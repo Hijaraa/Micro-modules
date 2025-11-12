@@ -1,5 +1,3 @@
-version: '3.8'
-
 services:
   # MongoDB
   mongodb:
@@ -19,6 +17,32 @@ services:
       - safeops-network
     healthcheck:
       test: echo 'db.runCommand("ping").ok' | mongosh localhost:27017/test --quiet
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Mongo Express UI
+  mongo-express:
+    image: mongo-express:1.0.2-20
+    container_name: safeops-mongo-express
+    restart: unless-stopped
+    ports:
+      - "8082:8081"   # UI accessible on localhost:8082
+    environment:
+      ME_CONFIG_MONGODB_SERVER: mongodb
+      ME_CONFIG_MONGODB_PORT: 27017
+      ME_CONFIG_MONGODB_ENABLE_ADMIN: "true"
+      ME_CONFIG_MONGODB_ADMINUSERNAME: admin
+      ME_CONFIG_MONGODB_ADMINPASSWORD: admin123
+      ME_CONFIG_BASICAUTH_USERNAME: admin
+      ME_CONFIG_BASICAUTH_PASSWORD: admin
+    depends_on:
+      mongodb:
+        condition: service_healthy
+    networks:
+      - safeops-network
+    healthcheck:
+      test: ["CMD", "node", "-e", "require('http').get('http://localhost:8081', r=>process.exit(r.statusCode===200?0:1)).on('error',()=>process.exit(1))"]
       interval: 10s
       timeout: 5s
       retries: 5
@@ -62,41 +86,41 @@ services:
       retries: 5
 
   # Log Collector Service
-  log-collector:
-    build:
-      context: ../
-      dockerfile: docker/Dockerfile
-    container_name: safeops-log-collector
-    restart: unless-stopped
-    ports:
-      - "8081:8081"
-    environment:
-      SPRING_PROFILES_ACTIVE: docker
-      MONGODB_HOST: mongodb
-      MONGODB_PORT: 27017
-      MONGODB_DATABASE: safeops_logs
-      MONGODB_USERNAME: admin
-      MONGODB_PASSWORD: admin123
-      RABBITMQ_HOST: rabbitmq
-      RABBITMQ_PORT: 5672
-      RABBITMQ_USERNAME: guest
-      RABBITMQ_PASSWORD: guest
-      GITHUB_TOKEN: ${GITHUB_TOKEN:-}
-      GITLAB_TOKEN: ${GITLAB_TOKEN:-}
-      JENKINS_URL: ${JENKINS_URL:-http://localhost:8080}
-      JENKINS_USERNAME: ${JENKINS_USERNAME:-}
-      JENKINS_TOKEN: ${JENKINS_TOKEN:-}
-    depends_on:
-      mongodb:
-        condition: service_healthy
-      rabbitmq:
-        condition: service_healthy
-      redis:
-        condition: service_healthy
-    networks:
-      - safeops-network
-    volumes:
-      - ./logs:/app/logs
+#  log-collector:
+#    build:
+#      context: ../
+#      dockerfile: docker/Dockerfile
+#    container_name: safeops-log-collector
+#    restart: unless-stopped
+#    ports:
+#      - "8081:8081"
+#    environment:
+#      SPRING_PROFILES_ACTIVE: docker
+#      MONGODB_HOST: mongodb
+#      MONGODB_PORT: 27017
+#      MONGODB_DATABASE: safeops_logs
+#      MONGODB_USERNAME: admin
+#      MONGODB_PASSWORD: admin123
+#      RABBITMQ_HOST: rabbitmq
+#      RABBITMQ_PORT: 5672
+#      RABBITMQ_USERNAME: guest
+#      RABBITMQ_PASSWORD: guest
+#      GITHUB_TOKEN: ${GITHUB_TOKEN:-}
+#      GITLAB_TOKEN: ${GITLAB_TOKEN:-}
+#      JENKINS_URL: ${JENKINS_URL:-http://localhost:8080}
+#      JENKINS_USERNAME: ${JENKINS_USERNAME:-}
+#      JENKINS_TOKEN: ${JENKINS_TOKEN:-}
+#    depends_on:
+#      mongodb:
+#        condition: service_healthy
+#      rabbitmq:
+#        condition: service_healthy
+#      redis:
+#        condition: service_healthy
+#    networks:
+#      - safeops-network
+#    volumes:
+#      - ./logs:/app/logs
 
 volumes:
   mongodb_data:

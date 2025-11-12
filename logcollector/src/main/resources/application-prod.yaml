@@ -1,0 +1,50 @@
+# Production profile configuration
+spring:
+  data:
+    mongodb:
+      host: ${MONGODB_HOST}
+      port: ${MONGODB_PORT}
+  rabbitmq:
+    host: ${RABBITMQ_HOST}
+    port: ${RABBITMQ_PORT}
+
+server:
+  port: 8081
+
+logging:
+  level:
+    root: WARN
+    com.safeops: INFO
+  file:
+    name: /var/log/safeops/log-collector.log
+    max-size: 100MB
+    max-history: 30
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  ```
+
+---
+
+## **18.4: Custom Banner**
+
+Create: `src/main/resources/banner.txt`
+  ```
+  _____       __     ____
+  / ___/____ _/ /__  / __ \____  _____
+  \__ \/ __ `/ / _ \/ / / / __ \/ ___/
+  ___/ / /_/ / /  __/ /_/ / /_/ (__  )
+  /____/\__,_/_/\___/\____/ .___/____/
+  /_/
+  _                ______      ____           __
+  / /   ____  ____ / ____/___  / / /__  _____/ /_____  _____
+  / /   / __ \/ __ `/ /   / __ \/ / / _ \/ ___/ __/ __ \/ ___/
+  / /___/ /_/ / /_/ / /___/ /_/ / / /  __/ /__/ /_/ /_/ / /
+  /_____/\____/\__, /\____/\____/_/_/\___/\___/\__/\____/_/
+  /____/
+  
+  :: SafeOps LogCollector :: Running on Spring Boot ${spring-boot.version}
+  :: Collecting CI/CD logs from GitHub, GitLab & Jenkins ::

@@ -1,0 +1,24 @@
+# Development profile configuration
+spring:
+  data:
+    mongodb:
+      host: localhost
+      port: 27017
+  rabbitmq:
+    host: localhost
+    port: 5672
+
+server:
+  port: 8081
+
+logging:
+  level:
+    root: DEBUG
+    com.safeops: TRACE
+    org.springframework.web: DEBUG
+
+app:
+  github:
+    webhook-secret: dev-secret-github
+  gitlab:
+    webhook-secret: dev-secret-gitlab

@@ -32,7 +32,7 @@ spring:
 
 # Server Configuration
 server:
-  port: ${SERVER_PORT:8088}
+  port: ${SERVER_PORT:8081}
   error:
     include-message: always
     include-binding-errors: always
@@ -43,6 +43,7 @@ management:
     web:
       exposure:
         include: health,info,metrics,prometheus
+      base-path: /actuator
   endpoint:
     health:
       show-details: always
@@ -57,6 +58,7 @@ logging:
     root: INFO
     com.safeops: DEBUG
     org.springframework.data.mongodb: DEBUG
+    org.springframework.amqp: DEBUG
   pattern:
     console: "%d{yyyy-MM-dd HH:mm:ss} - %msg%n"
     file: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
@@ -69,14 +71,14 @@ app:
   github:
     api-url: https://api.github.com
     token: ${GITHUB_TOKEN:}
-    webhook-secret: ${GITHUB_WEBHOOK_SECRET:}
+    webhook-secret: ${GITHUB_WEBHOOK_SECRET:my_super_secret_token_12345}
     rate-limit: 5000
 
   # GitLab Configuration
   gitlab:
     api-url: https://gitlab.com/api/v4
     token: ${GITLAB_TOKEN:}
-    webhook-secret: ${GITLAB_WEBHOOK_SECRET:}
+    webhook-secret: ${GITLAB_WEBHOOK_SECRET:my_super_secret_token_12345}
 
   # Jenkins Configuration
   jenkins:
@@ -143,3 +145,4 @@ resilience4j:
         waitDuration: 1000
         enableExponentialBackoff: true
         exponentialBackoffMultiplier: 2
+
