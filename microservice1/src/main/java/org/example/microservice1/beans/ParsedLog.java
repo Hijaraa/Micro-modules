@@ -193,31 +193,5 @@ public class ParsedLog {
     @Column(name = "completed_at")
     private Instant completedAt;
 
-    // ===== HELPER METHODS =====
 
-    /**
-     * Ajoute une détection de secret à ce log
-     */
-    public void addSecretDetection(SecretDetection secret) {
-        secretDetections.add(secret);
-        secret.setParsedLog(this);
-        this.secretsFound = secretDetections.size();
-    }
-
-    /**
-     * Marque le parsing comme terminé avec succès
-     */
-    public void markAsCompleted() {
-        this.status = ParseStatus.COMPLETED;
-        this.completedAt = Instant.now();
-    }
-
-    /**
-     * Marque le parsing comme échoué
-     */
-    public void markAsFailed(String errorMessage) {
-        this.status = ParseStatus.FAILED;
-        this.errorMessage = errorMessage;
-        this.completedAt = Instant.now();
-    }
 }

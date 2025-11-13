@@ -12,7 +12,6 @@ import java.time.Instant;
 
 /**
  * Entité représentant un secret détecté dans un log
- * VOTRE RESPONSABILITÉ PRINCIPALE
  */
 @Entity
 @Table(name = "secret_detections", indexes = {
@@ -128,7 +127,9 @@ public class SecretDetection {
     // ===== GESTION DES FAUX POSITIFS =====
 
     /**
-     * Marqué comme faux positif par un utilisateur
+     * Le système a détecté quelque chose comme secret,
+     *
+     * mais l’utilisateur confirme que ce n’est PAS un vrai secret
      */
     @Column(name = "is_false_positive")
     @Builder.Default
@@ -185,39 +186,4 @@ public class SecretDetection {
     @Column(name = "created_at", nullable = false, updatable = false)
     private Instant createdAt;
 
-    // ===== HELPER METHODS =====
-
-    /**
-     * Masque une valeur (garde début et fin, masque le milieu)
-     */
-    public static String maskSecret(String value) {
-        if (value == null || value.length() < 8) {
-            return "***";
-        }
-        int visibleChars = Math.min(4, value.length() / 4);
-        String start = value.substring(0, visibleChars);
-        String end = value.substring(value.length() - visibleChars);
-        int maskedLength = value.length() - (2 * visibleChars);
-        return start + "*".repeat(Math.max(maskedLength, 4)) + end;
-    }
-
-    /**
-     * Marque comme faux positif
-     */
-    public void markAsFalsePositive(String keycloakId, String reason) {
-        this.isFalsePositive = true;
-        this.markedBy = keycloakId;
-        this.markedAt = Instant.now();
-        this.falsePositiveReason = reason;
-    }
-
-    /**
-     * Marque comme résolu
-     */
-    public void markAsResolved(String keycloakId, String note) {
-        this.isResolved = true;
-        this.resolvedBy = keycloakId;
-        this.resolvedAt = Instant.now();
-        this.resolutionNote = note;
-    }
 }
