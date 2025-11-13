@@ -20,8 +20,5 @@ public interface ParsedLogDao extends JpaRepository<ParsedLog, Long> {
     // Lister un range par date de création
     List<ParsedLog> findByCreatedAtBetween(Instant start, Instant end);
 
-    // Recherche multi-critères (ex: pour dashboard)
-    List<ParsedLog> findByKeycloakIdAndStatusAndPlatform(
-            String keycloakId, ParseStatus status, LogPlatform platform
-    );
+    List<ParsedLog> findByKeycloakIdAndStatusAndPlatform(String keycloakId, ParseStatus status, LogPlatform platform);
 }
