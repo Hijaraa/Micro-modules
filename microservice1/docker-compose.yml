@@ -12,6 +12,28 @@ services:
       - keycloak_data:/opt/keycloak/data
     command:
       - 'start-dev'
+    networks:
+      - micro_net
+
+  postgres_db:
+    container_name: postgres_db1
+    image: postgres:15
+    restart: always
+    environment:
+      POSTGRES_DB: microDb1
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: 1234
+    ports:
+      - "5432:5432"
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    networks:
+      - micro_net
 
 volumes:
   keycloak_data:
+  pg_data:
+
+networks:
+  micro_net:
+    driver: bridge

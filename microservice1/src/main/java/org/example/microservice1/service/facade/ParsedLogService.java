@@ -3,12 +3,22 @@ package org.example.microservice1.service.facade;
 import org.example.microservice1.beans.LogPlatform;
 import org.example.microservice1.beans.ParseStatus;
 import org.example.microservice1.beans.ParsedLog;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.time.Instant;
 import java.util.List;
+import java.util.Optional;
 
+// les donnees deja parsees/creees
 public interface ParsedLogService {
     ParsedLog findByLogId(String logId);
+    long deleteByLogId(String logId);
+    List<ParsedLog> findAll();
+    Optional<ParsedLog> findById(Long id);
+    int save(ParsedLog parsedLog);
+
+    @Transactional
+    ParsedLog update(String logId, ParsedLog parsedLog);
 
     // Lister les logs par utilisateur
     List<ParsedLog> findByKeycloakId(String keycloakId);

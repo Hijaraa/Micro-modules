@@ -1,17 +1,13 @@
 package org.example.microservice1.ws.dto;
 
-import jakarta.persistence.*;
-import lombok.Builder;
-import org.example.microservice1.beans.ParsedLog;
+import lombok.Data;
 import org.example.microservice1.beans.Severity;
-import org.springframework.data.annotation.CreatedDate;
-
 import java.time.Instant;
-
+@Data
 public class SecretDetectionDto {
 
     private Long id;
-    private ParsedLog parsedLog;
+    private ParsedLogDto parsedLogDto;
     private String secretType;
     private String patternName;
     private Severity severity;
@@ -27,6 +23,7 @@ public class SecretDetectionDto {
     private Boolean isFalsePositive = false;
     private String markedBy;
     private Instant markedAt;
+    private Boolean isResolved = false;
     private String falsePositiveReason;
     private Instant resolvedAt;
     private String resolvedBy;

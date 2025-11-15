@@ -34,8 +34,8 @@ public class SecretDetection {
     /**
      * Référence au log parsé
      */
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "parsed_log_id", nullable = false)
+    @ManyToOne(fetch = FetchType.EAGER)
+    @JoinColumn(name = "parsed_log_id")
     private ParsedLog parsedLog;
 
     // ===== TYPE DE SECRET =====
@@ -44,8 +44,10 @@ public class SecretDetection {
      * Type de secret détecté
      * Exemples: AWS_ACCESS_KEY, GITHUB_TOKEN, GOOGLE_API_KEY, SLACK_WEBHOOK, etc.
      */
-    @Column(nullable = false, name = "secret_type", length = 100)
-    private String secretType;
+
+    @Column(name = "secret_type", length = 100)
+    @Builder.Default
+    private String secretType = "UNKNOWN";
 
     /**
      * Nom du pattern regex qui a matché
@@ -54,12 +56,11 @@ public class SecretDetection {
     @Column(name = "pattern_name", length = 100)
     private String patternName;
 
-    /**
-     * Sévérité du secret
-     */
+
     @Enumerated(EnumType.STRING)
-    @Column(nullable = false, length = 20)
-    private Severity severity;
+    @Column(length = 20)
+    @Builder.Default
+    private Severity severity = Severity.LOW;
 
     // ===== LOCALISATION =====
 
@@ -183,7 +184,7 @@ public class SecretDetection {
     // ===== AUDIT =====
 
     @CreatedDate
-    @Column(name = "created_at", nullable = false, updatable = false)
+    @Column(name = "created_at", updatable = false)
     private Instant createdAt;
 
 }

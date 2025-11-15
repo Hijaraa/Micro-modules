@@ -1,17 +1,13 @@
 package org.example.microservice1.ws.dto;
 
-import jakarta.persistence.*;
-import lombok.Builder;
+import lombok.Data;
 import org.example.microservice1.beans.LogPlatform;
 import org.example.microservice1.beans.ParseStatus;
-import org.example.microservice1.beans.SecretDetection;
-import org.springframework.data.annotation.CreatedDate;
-import org.springframework.data.annotation.LastModifiedDate;
 
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
-
+@Data
 public class ParsedLogDto {
     private Long id;
 
@@ -50,7 +46,7 @@ public class ParsedLogDto {
 
     private Integer secretsFound = 0;
 
-    private List<SecretDetection> secretDetections = new ArrayList<>();
+    private List<SecretDetectionDto> secretDetections = new ArrayList<>();
 
 
     private Boolean isAutomatic = true;

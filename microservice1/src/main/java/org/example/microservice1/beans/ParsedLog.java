@@ -40,13 +40,13 @@ public class ParsedLog {
      * ID du log original (venant de LogCollector)
      * Format: github-{owner}-{repo}-{runId} ou gitlab-{projectId}-{pipelineId}
      */
-    @Column(nullable = false, name = "log_id", length = 255, unique = true)
+    @Column( name = "log_id", length = 255, unique = true)
     private String logId;
 
     /**
      * ID de l'utilisateur Keycloak qui a demandé le parsing
      */
-    @Column(nullable = false, name = "keycloak_id", length = 100)
+    @Column( name = "keycloak_id", length = 100)
     private String keycloakId;
 
     // ===== INFORMATIONS SOURCE =====
@@ -55,7 +55,7 @@ public class ParsedLog {
      * Plateforme d'origine du log
      */
     @Enumerated(EnumType.STRING)
-    @Column(nullable = false, length = 20)
+    @Column( length = 20)
     private LogPlatform platform;
 
     /**
@@ -160,7 +160,7 @@ public class ParsedLog {
     /**
      * Relation OneToMany avec SecretDetection
      */
-    @OneToMany(mappedBy = "parsedLog", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
+    @OneToMany(mappedBy = "parsedLog", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.EAGER)
     @Builder.Default
     private List<SecretDetection> secretDetections = new ArrayList<>();
 
@@ -183,7 +183,7 @@ public class ParsedLog {
     // ===== AUDIT =====
 
     @CreatedDate
-    @Column(name = "created_at", nullable = false, updatable = false)
+    @Column(name = "created_at",  updatable = false)
     private Instant createdAt;
 
     @LastModifiedDate
