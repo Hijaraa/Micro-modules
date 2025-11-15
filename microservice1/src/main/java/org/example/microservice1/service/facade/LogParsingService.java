@@ -8,7 +8,6 @@ import org.example.microservice1.beans.ParsedLog;
  */
 public interface LogParsingService {
     ParsedLog parse(String rawLog);
-
     // Parse un log brut, retourne un ParsedLog structuré
     ParsedLog parseLog(String rawLog, LogPlatform platform);
 

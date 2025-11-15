@@ -5,7 +5,6 @@ import org.example.microservice1.beans.Severity;
 import java.time.Instant;
 @Data
 public class SecretDetectionDto {
-
     private Long id;
     private ParsedLogDto parsedLogDto;
     private String secretType;

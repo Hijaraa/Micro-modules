@@ -18,7 +18,6 @@ public class SecretDetectionProvided {
     @Autowired private SecretDetectionService service;
     @Autowired private SecretDetectionConverter converter;
 
-
     @Transactional
     @DeleteMapping("id/{id}")
     public int deleteById(@PathVariable long id){

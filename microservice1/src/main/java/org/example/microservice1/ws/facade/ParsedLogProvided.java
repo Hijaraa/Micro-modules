@@ -27,12 +27,9 @@ public class ParsedLogProvided {
     @PostMapping("")
     public int save(@RequestBody ParsedLogDto dto,
                     @AuthenticationPrincipal Jwt jwt){
-        // ✅ EXTRAIRE L'ID KEYCLOAK DU JWT
+        // EXTRAIRE L'ID KEYCLOAK DU JWT
         String keycloakId = jwt.getSubject();
-
         ParsedLog bean = converter.toBean(dto);
-
-        // ✅ FORCER LE KEYCLOAK_ID
         bean.setKeycloakId(keycloakId);
         return service.save(bean);
     }
@@ -46,6 +43,8 @@ public class ParsedLogProvided {
     public long deleteByLogId(@PathVariable String logId){
         return service.deleteByLogId(logId);
     }
+
+
     @PutMapping("logId/{logId}")
     public ParsedLogDto update(@PathVariable String logId,@RequestBody ParsedLogDto dto){
         ParsedLog bean = converter.toBean(dto);

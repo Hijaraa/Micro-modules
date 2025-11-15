@@ -14,8 +14,9 @@ public interface ParsedLogService {
     ParsedLog findByLogId(String logId);
     long deleteByLogId(String logId);
     List<ParsedLog> findAll();
-    Optional<ParsedLog> findById(Long id);
     int save(ParsedLog parsedLog);
+
+    Optional<ParsedLog> findById(Long id);
 
     @Transactional
     ParsedLog update(String logId, ParsedLog parsedLog);

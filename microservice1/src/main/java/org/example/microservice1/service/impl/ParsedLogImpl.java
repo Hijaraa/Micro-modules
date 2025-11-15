@@ -13,11 +13,9 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.ReflectionUtils;
 
+import java.util.*;
 import java.lang.reflect.Field;
 import java.time.Instant;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Optional;
 
 @Service
 public class ParsedLogImpl implements ParsedLogService {
@@ -40,35 +38,42 @@ public class ParsedLogImpl implements ParsedLogService {
     }
 
     @Override
-    public Optional<ParsedLog> findById(Long id) {
-        return dao.findById(id);
-    }
-
-    @Override
     public int save(ParsedLog parsedLog) {
-       /* if (findById(parsedLog.getId()) != null) {
-            return -1;
-        }*/
+
         if (parsedLog.getId() != null) {
             if (findById(parsedLog.getId()).isPresent()) {
-                return -1; // ou lever une exception si tu préfères
+                return -1;
             }
         }
         else {
-            if(parsedLog.getSecretDetections()!=null && !parsedLog.getSecretDetections().isEmpty()){
+
+            if (parsedLog.getSecretDetections() != null && !parsedLog.getSecretDetections().isEmpty()) {
                 List<SecretDetection> secretDetections = new ArrayList<>();
                 for (SecretDetection secretDetection : parsedLog.getSecretDetections()) {
-                    SecretDetection sq= secretDetectionDao.findById(secretDetection.getId())
-                            .orElseThrow(()-> new EntityNotFoundException("Secret Detection not found for id: " + secretDetection.getId()));
-                    secretDetections.add(sq);
+                    if (secretDetection.getId() != null) {
+                        SecretDetection sq = secretDetectionDao.findById(secretDetection.getId())
+                                .orElseThrow(() -> new EntityNotFoundException(
+                                        "Secret Detection not found for id: " + secretDetection.getId()));
+                        sq.setParsedLog(parsedLog);
+                        secretDetections.add(sq);
+                    } else {
+                        secretDetection.setParsedLog(parsedLog);
+                        secretDetections.add(secretDetection);
+                    }
                 }
                 parsedLog.setSecretDetections(secretDetections);
-                parsedLog.setSecretDetections(secretDetections);
             }
+
         }
         dao.save(parsedLog);
         return 1;
     }
+
+    @Override
+    public Optional<ParsedLog> findById(Long id) {
+        return dao.findById(id);
+    }
+
     @Transactional
     @Override
     public ParsedLog update(String logId, ParsedLog parsedLog) {
@@ -77,16 +82,13 @@ public class ParsedLogImpl implements ParsedLogService {
             throw new EntityNotFoundException("ParsedLog not found for logId: " + logId);
         }
 
-        // ✅ Copier tous les champs non-null avec Reflection
         Field[] fields = ParsedLog.class.getDeclaredFields();
         for (Field field : fields) {
             field.setAccessible(true);
-
-            // Ne pas modifier : id, logId, keycloakId, createdAt, secretDetections
             String fieldName = field.getName();
-            if (fieldName.equals("id") || fieldName.equals("logId") ||
-                    fieldName.equals("keycloakId") || fieldName.equals("createdAt") ||
-                    fieldName.equals("secretDetections")) {
+            if ("id".equals(fieldName) || "logId".equals(fieldName) ||
+                    "keycloakId".equals(fieldName) || "createdAt".equals(fieldName) ||
+                    "secretDetections".equals(fieldName)) {
                 continue;
             }
 
@@ -95,20 +97,6 @@ public class ParsedLogImpl implements ParsedLogService {
                 ReflectionUtils.setField(field, existing, newValue);
             }
         }
-
-        // Gérer les SecretDetections séparément
-        if (parsedLog.getSecretDetections() != null && !parsedLog.getSecretDetections().isEmpty()) {
-            List<SecretDetection> secretDetections = new ArrayList<>();
-            for (SecretDetection secretDetection : parsedLog.getSecretDetections()) {
-                SecretDetection sd = secretDetectionDao.findById(secretDetection.getId())
-                        .orElseThrow(() -> new EntityNotFoundException(
-                                "Secret Detection not found for id: " + secretDetection.getId()
-                        ));
-                secretDetections.add(sd);
-            }
-            existing.setSecretDetections(secretDetections);
-        }
-
         return dao.save(existing);
     }
 
