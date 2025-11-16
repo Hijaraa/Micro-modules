@@ -16,6 +16,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
 import java.util.stream.Collectors;
 
@@ -214,19 +215,46 @@ public class LogCollectorService {
     /**
      * Send log to parser queue via RabbitMQ
      */
+
     private void sendToParserQueue(LogDocument log) {
         try {
+            // Au lieu d'envoyer l'objet complet, envoyer juste les infos essentielles
+            Map<String, Object> message = Map.of(
+                    "logId", log.getLogId(),
+                    "id", log.getId(),
+                    "platform", log.getPlatform().name(),
+                    "repository", log.getRepository()
+            );
+
             rabbitTemplate.convertAndSend(
                     "logs.exchange",
                     "logs.collected." + log.getPlatform().name().toLowerCase(),
-                    log
+                    message
             );
-            System.out.println("Log sent to parser queue: {}" + log.getLogId());
 //            log.info("Log sent to parser queue: {}", log.getLogId());
+            System.out.println("Log sent to parser queue: {}" + log.getLogId());
         } catch (Exception e) {
-            System.out.println("Failed to send log to parser queue: {}" + log.getLogId() + ", " + e);
 //            log.error("Failed to send log to parser queue: {}", log.getLogId(), e);
+            System.out.println("Failed to send log to parser queue: {}" + log.getLogId() + ", " + e);
+
             // Don't throw exception - log is already saved
         }
     }
+
+
+//    private void sendToParserQueue(LogDocument log) {
+//        try {
+//            rabbitTemplate.convertAndSend(
+//                    "logs.exchange",
+//                    "logs.collected." + log.getPlatform().name().toLowerCase(),
+//                    log
+//            );
+//            System.out.println("Log sent to parser queue: {}" + log.getLogId());
+////            log.info("Log sent to parser queue: {}", log.getLogId());
+//        } catch (Exception e) {
+//            System.out.println("Failed to send log to parser queue: {}" + log.getLogId() + ", " + e);
+////            log.error("Failed to send log to parser queue: {}", log.getLogId(), e);
+//            // Don't throw exception - log is already saved
+//        }
+//    }
 }

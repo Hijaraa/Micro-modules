@@ -23,15 +23,31 @@ public class WebhookController {
     /**
      * Receive GitHub webhook
      */
+//    @PostMapping("/github")
+//    public ResponseEntity<ApiResponse<String>> handleGitHubWebhook(
+//            @RequestHeader("X-Hub-Signature-256") String signature,
+//            @RequestHeader("X-GitHub-Event") String eventType,
+//            @RequestBody Map<String, Object> payload) {
+//
+//        log.info("Received GitHub webhook: {} - Event ID: {}",
+//                eventType,
+//                payload.get("delivery"));
+//
+//        webhookService.handleGitHubWebhook(signature, eventType, payload);
+//
+//        return ResponseEntity.ok(ApiResponse.success(
+//                "GitHub webhook received successfully",
+//                "Webhook processing initiated"));
+//    }
+
     @PostMapping("/github")
     public ResponseEntity<ApiResponse<String>> handleGitHubWebhook(
             @RequestHeader("X-Hub-Signature-256") String signature,
             @RequestHeader("X-GitHub-Event") String eventType,
+            @RequestHeader(value = "X-GitHub-Delivery", required = false) String eventId,
             @RequestBody Map<String, Object> payload) {
 
-        log.info("Received GitHub webhook: {} - Event ID: {}",
-                eventType,
-                payload.get("delivery"));
+        log.info("Received GitHub webhook: {} - Event ID: {}", eventType, eventId);
 
         webhookService.handleGitHubWebhook(signature, eventType, payload);
 
@@ -39,6 +55,7 @@ public class WebhookController {
                 "GitHub webhook received successfully",
                 "Webhook processing initiated"));
     }
+
 
     /**
      * Receive GitLab webhook

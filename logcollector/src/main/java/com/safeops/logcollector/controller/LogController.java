@@ -173,7 +173,7 @@ public class LogController {
 
         log.info("Collecting GitLab logs: {} - {}", projectId, pipelineId);
 
-        LogDocument log = gitLabCollectorService.collectPipelineLogs(projectId, pipelineId);
+        LogDocument log = gitLabCollectorService.collectPipelineLogs(projectId, pipelineId); // LogController.java:176
         LogResponse response = LogResponse.fromEntity(log);
 
         return ResponseEntity

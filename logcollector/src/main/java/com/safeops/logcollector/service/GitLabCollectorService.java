@@ -8,9 +8,6 @@ import io.github.resilience4j.circuitbreaker.annotation.CircuitBreaker;
 import io.github.resilience4j.retry.annotation.Retry;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.gitlab4j.api.GitLabApi;
-import org.gitlab4j.api.GitLabApiException;
-import org.gitlab4j.api.models.*;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
@@ -39,37 +36,51 @@ public class GitLabCollectorService {
         try {
             log.info("Collecting logs for GitLab pipeline: {} - {}", projectId, pipelineId);
 
-            GitLabApi gitLabApi = gitLabApiClient.getGitLabClient();
-
             // Get pipeline details
-            Pipeline pipeline = gitLabApi.getPipelineApi().getPipeline(projectId, pipelineId);
-            Project project = gitLabApi.getProjectApi().getProject(projectId);
+            Map<String, Object> pipeline = gitLabApiClient.getPipeline(projectId, pipelineId);
+            if (pipeline == null) {
+                throw new ApiConnectionException("GitLab",
+                        "/projects/" + projectId + "/pipelines/" + pipelineId,
+                        "Pipeline not found");
+            }
+
+            // Get project details
+            Map<String, Object> project = gitLabApiClient.getProject(projectId);
+            if (project == null) {
+                throw new ApiConnectionException("GitLab",
+                        "/projects/" + projectId,
+                        "Project not found");
+            }
 
             // Get all jobs in the pipeline
-            List<Job> jobs = gitLabApi.getJobApi().getJobsForPipeline(projectId, pipelineId);
+            List<Map<String, Object>> jobs = gitLabApiClient.getJobsForPipeline(projectId, pipelineId);
 
             // Collect logs from all jobs
             StringBuilder allLogs = new StringBuilder();
             allLogs.append("=== GitLab CI Pipeline ===\n");
             allLogs.append("Pipeline ID: ").append(pipelineId).append("\n");
-            allLogs.append("Project: ").append(project.getNameWithNamespace()).append("\n");
-            allLogs.append("Status: ").append(pipeline.getStatus()).append("\n");
-            allLogs.append("Ref: ").append(pipeline.getRef()).append("\n");
-            allLogs.append("SHA: ").append(pipeline.getSha()).append("\n\n");
+            allLogs.append("Project: ").append(project.get("name_with_namespace")).append("\n");
+            allLogs.append("Status: ").append(pipeline.get("status")).append("\n");
+            allLogs.append("Ref: ").append(pipeline.get("ref")).append("\n");
+            allLogs.append("SHA: ").append(pipeline.get("sha")).append("\n\n");
 
-            for (Job job : jobs) {
-                allLogs.append("\n=== Job: ").append(job.getName()).append(" ===\n");
-                allLogs.append("Status: ").append(job.getStatus()).append("\n");
-                allLogs.append("Stage: ").append(job.getStage()).append("\n");
+            if (jobs != null) {
+                for (Map<String, Object> job : jobs) {
+                    allLogs.append("\n=== Job: ").append(job.get("name")).append(" ===\n");
+                    allLogs.append("Status: ").append(job.get("status")).append("\n");
+                    allLogs.append("Stage: ").append(job.get("stage")).append("\n");
 
-                try {
-                    String jobLog = gitLabApi.getJobApi().getTrace(projectId, job.getId());
-                    if (jobLog != null && !jobLog.isEmpty()) {
-                        allLogs.append(jobLog).append("\n");
+                    try {
+                        Number jobIdNum = (Number) job.get("id");
+                        Long jobId = jobIdNum.longValue();
+                        String jobLog = gitLabApiClient.getJobTrace(projectId, jobId);
+                        if (jobLog != null && !jobLog.isEmpty()) {
+                            allLogs.append(jobLog).append("\n");
+                        }
+                    } catch (Exception e) {
+                        log.warn("Failed to get trace for job {}: {}", job.get("id"), e.getMessage());
+                        allLogs.append("(Log unavailable)\n");
                     }
-                } catch (GitLabApiException e) {
-                    log.warn("Failed to get trace for job {}: {}", job.getId(), e.getMessage());
-                    allLogs.append("(Log unavailable)\n");
                 }
             }
 
@@ -77,24 +88,24 @@ public class GitLabCollectorService {
             LogDocument logDocument = LogDocument.builder()
                     .logId(String.valueOf(pipelineId))
                     .platform(LogDocument.Platform.GITLAB_CI)
-                    .repository(project.getPathWithNamespace())
-                    .branch(pipeline.getRef())
-                    .commit(pipeline.getSha())
-                    .author(pipeline.getUser() != null ? pipeline.getUser().getName() : "Unknown")
-                    .status(mapGitLabStatus(pipeline.getStatus()))
+                    .repository((String) project.get("path_with_namespace"))
+                    .branch((String) pipeline.get("ref"))
+                    .commit((String) pipeline.get("sha"))
+                    .author(extractAuthor(pipeline))
+                    .status(mapGitLabStatus((String) pipeline.get("status")))
                     .workflowName("Pipeline #" + pipelineId)
-                    .jobName(jobs.isEmpty() ? "N/A" : jobs.get(0).getName())
+                    .jobName(jobs != null && !jobs.isEmpty() ? (String) jobs.get(0).get("name") : "N/A")
                     .rawLog(allLogs.toString())
                     .duration(calculateDuration(pipeline))
-                    .startedAt(toLocalDateTime(pipeline.getCreatedAt()))
-                    .completedAt(toLocalDateTime(pipeline.getUpdatedAt()))
-                    .triggeredBy(pipeline.getSource())
+                    .startedAt(parseDate((String) pipeline.get("created_at")))
+                    .completedAt(parseDate((String) pipeline.get("updated_at")))
+                    .triggeredBy((String) pipeline.get("source"))
                     .metadata(buildMetadata(pipeline, project))
                     .build();
 
             return logCollectorService.storeLogFromApi(logDocument);
 
-        } catch (GitLabApiException e) {
+        } catch (Exception e) {
             log.error("Failed to collect GitLab pipeline logs: {} - {}", projectId, pipelineId, e);
             throw new ApiConnectionException("GitLab",
                     "/projects/" + projectId + "/pipelines/" + pipelineId,
@@ -109,26 +120,28 @@ public class GitLabCollectorService {
         try {
             log.info("Collecting recent pipelines for project: {}", projectId);
 
-            GitLabApi gitLabApi = gitLabApiClient.getGitLabClient();
-            List<Pipeline> pipelines = gitLabApi.getPipelineApi()
-                    .getPipelines(projectId)
-                    .stream()
-                    .limit(limit)
-                    .collect(Collectors.toList());
+            List<Map<String, Object>> pipelines = gitLabApiClient.getRecentPipelines(projectId, limit);
+
+            if (pipelines == null || pipelines.isEmpty()) {
+                log.warn("No pipelines found for project: {}", projectId);
+                return Collections.emptyList();
+            }
 
             return pipelines.stream()
                     .map(pipeline -> {
                         try {
-                            return collectPipelineLogs(projectId, pipeline.getId());
+                            Number idNum = (Number) pipeline.get("id");
+                            Long pipelineId = idNum.longValue();
+                            return collectPipelineLogs(projectId, pipelineId);
                         } catch (Exception e) {
-                            log.error("Failed to collect logs for pipeline: {}", pipeline.getId(), e);
+                            log.error("Failed to collect logs for pipeline: {}", pipeline.get("id"), e);
                             return null;
                         }
                     })
                     .filter(Objects::nonNull)
                     .collect(Collectors.toList());
 
-        } catch (GitLabApiException e) {
+        } catch (Exception e) {
             log.error("Failed to collect recent pipelines for project: {}", projectId, e);
             throw new ApiConnectionException("GitLab",
                     "/projects/" + projectId + "/pipelines",
@@ -137,74 +150,30 @@ public class GitLabCollectorService {
     }
 
     /**
-     * Collect logs from a specific job
+     * Extract author from pipeline data
      */
-    public LogDocument collectJobLogs(Long projectId, Long jobId) {
-        try {
-            log.info("Collecting logs for GitLab job: {} - {}", projectId, jobId);
-
-            GitLabApi gitLabApi = gitLabApiClient.getGitLabClient();
-            Job job = gitLabApi.getJobApi().getJob(projectId, jobId);
-            Project project = gitLabApi.getProjectApi().getProject(projectId);
-            String trace = gitLabApi.getJobApi().getTrace(projectId, jobId);
-
-            LogDocument logDocument = LogDocument.builder()
-                    .logId(String.valueOf(jobId))
-                    .platform(LogDocument.Platform.GITLAB_CI)
-                    .repository(project.getPathWithNamespace())
-                    .branch(job.getRef())
-                    .commit(job.getCommit().getId())
-                    .author(job.getUser() != null ? job.getUser().getName() : "Unknown")
-                    .status(mapGitLabJobStatus(job.getStatus()))
-                    .workflowName(job.getPipeline() != null ? "Pipeline #" + job.getPipeline().getId() : "N/A")
-                    .jobName(job.getName())
-                    .rawLog(trace != null ? trace : "No logs available")
-                    .duration(job.getDuration() != null ? job.getDuration().longValue() : null)
-                    .startedAt(toLocalDateTime(job.getStartedAt()))
-                    .completedAt(toLocalDateTime(job.getFinishedAt()))
-                    .metadata(buildJobMetadata(job, project))
-                    .build();
-
-            return logCollectorService.storeLogFromApi(logDocument);
-
-        } catch (GitLabApiException e) {
-            log.error("Failed to collect GitLab job logs: {} - {}", projectId, jobId, e);
-            throw new ApiConnectionException("GitLab",
-                    "/projects/" + projectId + "/jobs/" + jobId,
-                    e.getMessage(), e);
+    @SuppressWarnings("unchecked")
+    private String extractAuthor(Map<String, Object> pipeline) {
+        Map<String, Object> user = (Map<String, Object>) pipeline.get("user");
+        if (user != null && user.containsKey("name")) {
+            return (String) user.get("name");
         }
+        return "Unknown";
     }
 
     /**
      * Map GitLab pipeline status to LogStatus
      */
-    private LogDocument.LogStatus mapGitLabStatus(PipelineStatus status) {
+    private LogDocument.LogStatus mapGitLabStatus(String status) {
         if (status == null) return LogDocument.LogStatus.UNKNOWN;
 
-        return switch (status) {
-            case SUCCESS -> LogDocument.LogStatus.SUCCESS;
-            case FAILED -> LogDocument.LogStatus.FAILURE;
-            case RUNNING -> LogDocument.LogStatus.RUNNING;
-            case PENDING -> LogDocument.LogStatus.PENDING;
-            case CANCELED -> LogDocument.LogStatus.CANCELLED;
-            case SKIPPED -> LogDocument.LogStatus.SKIPPED;
-            default -> LogDocument.LogStatus.UNKNOWN;
-        };
-    }
-
-    /**
-     * Map GitLab job status to LogStatus
-     */
-    private LogDocument.LogStatus mapGitLabJobStatus(JobStatus status) {
-        if (status == null) return LogDocument.LogStatus.UNKNOWN;
-
-        return switch (status) {
-            case SUCCESS -> LogDocument.LogStatus.SUCCESS;
-            case FAILED -> LogDocument.LogStatus.FAILURE;
-            case RUNNING -> LogDocument.LogStatus.RUNNING;
-            case PENDING -> LogDocument.LogStatus.PENDING;
-            case CANCELED -> LogDocument.LogStatus.CANCELLED;
-            case SKIPPED -> LogDocument.LogStatus.SKIPPED;
+        return switch (status.toLowerCase()) {
+            case "success" -> LogDocument.LogStatus.SUCCESS;
+            case "failed" -> LogDocument.LogStatus.FAILURE;
+            case "running" -> LogDocument.LogStatus.RUNNING;
+            case "pending" -> LogDocument.LogStatus.PENDING;
+            case "canceled" -> LogDocument.LogStatus.CANCELLED;
+            case "skipped" -> LogDocument.LogStatus.SKIPPED;
             default -> LogDocument.LogStatus.UNKNOWN;
         };
     }
@@ -212,51 +181,39 @@ public class GitLabCollectorService {
     /**
      * Calculate pipeline duration
      */
-    private Long calculateDuration(Pipeline pipeline) {
-        if (pipeline.getCreatedAt() != null && pipeline.getUpdatedAt() != null) {
-            long startMillis = pipeline.getCreatedAt().getTime();
-            long endMillis = pipeline.getUpdatedAt().getTime();
-            return (endMillis - startMillis) / 1000;
+    private Long calculateDuration(Map<String, Object> pipeline) {
+        Object durationObj = pipeline.get("duration");
+        if (durationObj instanceof Number) {
+            return ((Number) durationObj).longValue();
         }
         return null;
     }
 
     /**
-     * Build metadata for pipeline
+     * Build metadata map
      */
-    private Map<String, Object> buildMetadata(Pipeline pipeline, Project project) {
+    private Map<String, Object> buildMetadata(Map<String, Object> pipeline, Map<String, Object> project) {
         Map<String, Object> metadata = new HashMap<>();
-        metadata.put("gitlab_pipeline_id", pipeline.getId());
-        metadata.put("gitlab_project_id", project.getId());
-        metadata.put("project_name", project.getNameWithNamespace());
-        metadata.put("source", pipeline.getSource());
-        metadata.put("web_url", pipeline.getWebUrl());
+        metadata.put("gitlab_pipeline_id", pipeline.get("id"));
+        metadata.put("gitlab_project_id", project.get("id"));
+        metadata.put("project_name", project.get("name_with_namespace"));
+        metadata.put("source", pipeline.get("source"));
+        metadata.put("web_url", pipeline.get("web_url"));
         return metadata;
     }
 
     /**
-     * Build metadata for job
+     * Parse ISO date string to LocalDateTime
      */
-    private Map<String, Object> buildJobMetadata(Job job, Project project) {
-        Map<String, Object> metadata = new HashMap<>();
-        metadata.put("gitlab_job_id", job.getId());
-        metadata.put("gitlab_project_id", project.getId());
-        metadata.put("stage", job.getStage());
-        metadata.put("web_url", job.getWebUrl());
-        if (job.getPipeline() != null) {
-            metadata.put("pipeline_id", job.getPipeline().getId());
+    private LocalDateTime parseDate(String dateStr) {
+        if (dateStr == null || dateStr.isEmpty()) return null;
+        try {
+            return LocalDateTime.parse(dateStr.replace("Z", ""),
+                    java.time.format.DateTimeFormatter.ISO_LOCAL_DATE_TIME);
+        } catch (Exception e) {
+            log.warn("Failed to parse date: {}", dateStr);
+            return null;
         }
-        return metadata;
-    }
-
-    /**
-     * Convert Date to LocalDateTime
-     */
-    private LocalDateTime toLocalDateTime(Date date) {
-        if (date == null) return null;
-        return date.toInstant()
-                .atZone(ZoneId.systemDefault())
-                .toLocalDateTime();
     }
 
     /**

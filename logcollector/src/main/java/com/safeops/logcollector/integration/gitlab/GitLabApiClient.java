@@ -3,12 +3,15 @@ package com.safeops.logcollector.integration.gitlab;
 import com.safeops.logcollector.config.AppProperties;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.gitlab4j.api.GitLabApi;
-import org.gitlab4j.api.GitLabApiException;
 import org.springframework.stereotype.Component;
+import org.springframework.web.reactive.function.client.WebClient;
+import reactor.core.publisher.Mono;
+
+import java.util.List;
+import java.util.Map;
 
 /**
- * Client for GitLab API interactions
+ * Client for GitLab API interactions using WebClient
  */
 @Slf4j
 @Component
@@ -16,29 +19,110 @@ import org.springframework.stereotype.Component;
 public class GitLabApiClient {
 
     private final AppProperties appProperties;
-
-    private GitLabApi gitLabClient;
+    private final WebClient webClient;
 
     /**
-     * Get authenticated GitLab client
+     * Get pipeline details
      */
-    public GitLabApi getGitLabClient() {
-        if (gitLabClient == null) {
-            log.info("Initializing GitLab API client");
+    public Map<String, Object> getPipeline(Long projectId, Long pipelineId) {
+        String url = String.format("%s/projects/%d/pipelines/%d",
+                appProperties.getGitlab().getApiUrl(),
+                projectId,
+                pipelineId);
 
-            String token = appProperties.getGitlab().getToken();
-            String apiUrl = appProperties.getGitlab().getApiUrl();
+        log.info("Fetching GitLab pipeline: {}", url);
 
-            if (token == null || token.isEmpty()) {
-                throw new IllegalStateException("GitLab token not configured");
-            }
+        return webClient.get()
+                .uri(url)
+                .header("PRIVATE-TOKEN", appProperties.getGitlab().getToken())
+                .retrieve()
+                .bodyToMono(Map.class)
+                .onErrorResume(e -> {
+                    log.error("Failed to fetch pipeline: {}", e.getMessage());
+                    return Mono.empty();
+                })
+                .block();
+    }
 
-            gitLabClient = new GitLabApi(apiUrl, token);
+    /**
+     * Get project details
+     */
+    public Map<String, Object> getProject(Long projectId) {
+        String url = String.format("%s/projects/%d",
+                appProperties.getGitlab().getApiUrl(),
+                projectId);
 
-            log.info("GitLab API client initialized successfully");
-        }
+        log.info("Fetching GitLab project: {}", url);
 
-        return gitLabClient;
+        return webClient.get()
+                .uri(url)
+                .header("PRIVATE-TOKEN", appProperties.getGitlab().getToken())
+                .retrieve()
+                .bodyToMono(Map.class)
+                .block();
+    }
+
+    /**
+     * Get jobs for a pipeline
+     */
+    @SuppressWarnings("unchecked")
+    public List<Map<String, Object>> getJobsForPipeline(Long projectId, Long pipelineId) {
+        String url = String.format("%s/projects/%d/pipelines/%d/jobs",
+                appProperties.getGitlab().getApiUrl(),
+                projectId,
+                pipelineId);
+
+        log.info("Fetching GitLab jobs: {}", url);
+
+        return webClient.get()
+                .uri(url)
+                .header("PRIVATE-TOKEN", appProperties.getGitlab().getToken())
+                .retrieve()
+                .bodyToMono(List.class)
+                .block();
+    }
+
+    /**
+     * Get job trace (logs)
+     */
+    public String getJobTrace(Long projectId, Long jobId) {
+        String url = String.format("%s/projects/%d/jobs/%d/trace",
+                appProperties.getGitlab().getApiUrl(),
+                projectId,
+                jobId);
+
+        log.info("Fetching GitLab job trace: {}", url);
+
+        return webClient.get()
+                .uri(url)
+                .header("PRIVATE-TOKEN", appProperties.getGitlab().getToken())
+                .retrieve()
+                .bodyToMono(String.class)
+                .onErrorResume(e -> {
+                    log.warn("Failed to fetch job trace: {}", e.getMessage());
+                    return Mono.just("(Log unavailable)");
+                })
+                .block();
+    }
+
+    /**
+     * Get recent pipelines for a project
+     */
+    @SuppressWarnings("unchecked")
+    public List<Map<String, Object>> getRecentPipelines(Long projectId, int limit) {
+        String url = String.format("%s/projects/%d/pipelines?per_page=%d&order_by=id&sort=desc",
+                appProperties.getGitlab().getApiUrl(),
+                projectId,
+                limit);
+
+        log.info("Fetching recent GitLab pipelines: {}", url);
+
+        return webClient.get()
+                .uri(url)
+                .header("PRIVATE-TOKEN", appProperties.getGitlab().getToken())
+                .retrieve()
+                .bodyToMono(List.class)
+                .block();
     }
 
     /**
@@ -46,25 +130,20 @@ public class GitLabApiClient {
      */
     public boolean isAuthenticated() {
         try {
-            GitLabApi client = getGitLabClient();
-            client.getUserApi().getCurrentUser();
+            String url = appProperties.getGitlab().getApiUrl() + "/user";
+
+            Map<String, Object> response = webClient.get()
+                    .uri(url)
+                    .header("PRIVATE-TOKEN", appProperties.getGitlab().getToken())
+                    .retrieve()
+                    .bodyToMono(Map.class)
+                    .block();
+
+            log.info("GitLab authenticated as: {}", response.get("username"));
             return true;
-        } catch (GitLabApiException e) {
+        } catch (Exception e) {
             log.error("Failed to authenticate with GitLab", e);
             return false;
-        }
-    }
-
-    /**
-     * Get current user info
-     */
-    public void logCurrentUser() {
-        try {
-            GitLabApi client = getGitLabClient();
-            var user = client.getUserApi().getCurrentUser();
-            log.info("GitLab authenticated as: {} ({})", user.getName(), user.getUsername());
-        } catch (GitLabApiException e) {
-            log.error("Failed to get current user", e);
         }
     }
 }
