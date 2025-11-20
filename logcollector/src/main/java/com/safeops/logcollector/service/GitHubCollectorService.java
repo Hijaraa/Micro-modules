@@ -27,13 +27,6 @@ public class GitHubCollectorService {
     private final GitHubApiClient gitHubApiClient;
     private final LogCollectorService logCollectorService;
 
-    /**
-     * Collect complete logs from a GitHub Actions workflow run
-     * Downloads ZIP file with ALL detailed logs OR fetches job by job
-     */
-    /**
-     * Collect logs from a specific GitHub Actions workflow run
-     */
     @CircuitBreaker(name = "githubApi", fallbackMethod = "collectLogsFallback")
     @Retry(name = "githubApi")
     public LogDocument collectWorkflowRunLogs(String owner, String repo, Long runId) {

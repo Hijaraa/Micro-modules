@@ -81,12 +81,7 @@ public class GitHubApiClient {
         return List.of();
     }
 
-    /**
-     * Download complete workflow logs as ZIP and extract
-     */
-    /**
-     * Download complete workflow logs as ZIP and extract
-     */
+
     public String downloadWorkflowLogsZip(String owner, String repo, Long runId) {
         String url = String.format("%s/repos/%s/%s/actions/runs/%d/logs",
                 appProperties.getGithub().getApiUrl(),
@@ -97,8 +92,7 @@ public class GitHubApiClient {
         log.info("📥 Downloading GitHub workflow logs (ZIP): {}", url);
 
         try {
-            // GitHub returns 302 redirect to actual ZIP file
-            // We need to follow redirects manually
+
             Mono<byte[]> zipDataMono = webClient.get()
                     .uri(url)
                     .headers(this::addGitHubHeaders)

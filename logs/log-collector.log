@@ -1158,3 +1158,258 @@ Caused by: com.safeops.logcollector.exception.ApiConnectionException: Failed to 
 2025-11-20 15:37:17 [http-nio-8081-exec-6] INFO  c.s.l.service.LogCollectorService - Log from API stored with ID: 19540435337
 2025-11-20 15:37:17 [http-nio-8081-exec-6] DEBUG o.s.amqp.rabbit.core.RabbitTemplate - Executing callback RabbitTemplate$$Lambda/0x000001d781888e38 on RabbitMQ Channel: Cached Rabbit Channel: AMQChannel(amqp://guest@127.0.0.1:5672/,1), conn: Proxy@4a36cf04 Shared Rabbit Connection: SimpleConnection@143e8870 [delegate=amqp://guest@127.0.0.1:5672/, localPort=62828]
 2025-11-20 15:37:17 [http-nio-8081-exec-6] DEBUG o.s.amqp.rabbit.core.RabbitTemplate - Publishing message [(Body:'[B@3d2e7c5c(byte[137])' MessageProperties [headers={__ContentTypeId__=java.lang.Object, __KeyTypeId__=java.lang.Object, __TypeId__=java.util.ImmutableCollections$MapN}, contentType=application/json, contentEncoding=UTF-8, contentLength=137, deliveryMode=PERSISTENT, priority=0, deliveryTag=0])] on exchange [logs.exchange], routingKey = [logs.collected.github_actions]
+2025-11-20 16:30:05 [main] INFO  c.s.l.LogcollectorApplication - Starting LogcollectorApplication using Java 21.0.9 with PID 47764 (C:\SafeOps-LogMiner\logcollector\target\classes started by CODE212 Student in C:\SafeOps-LogMiner)
+2025-11-20 16:30:05 [main] DEBUG c.s.l.LogcollectorApplication - Running with Spring Boot v3.2.0, Spring v6.1.1
+2025-11-20 16:30:05 [main] INFO  c.s.l.LogcollectorApplication - No active profile set, falling back to 1 default profile: "default"
+2025-11-20 16:30:07 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data MongoDB repositories in DEFAULT mode.
+2025-11-20 16:30:07 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 184 ms. Found 2 MongoDB repository interfaces.
+2025-11-20 16:30:08 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8081 (http)
+2025-11-20 16:30:08 [main] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2025-11-20 16:30:08 [main] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.16]
+2025-11-20 16:30:08 [main] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2025-11-20 16:30:08 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 2579 ms
+2025-11-20 16:30:08 [main] INFO  org.mongodb.driver.client - MongoClient with metadata {"driver": {"name": "mongo-java-driver|sync", "version": "4.11.1"}, "os": {"type": "Windows", "name": "Windows 11", "architecture": "amd64", "version": "10.0"}, "platform": "Java/Microsoft/21.0.9+10-LTS"} created with settings MongoClientSettings{readPreference=primary, writeConcern=WriteConcern{w=null, wTimeout=null ms, journal=null}, retryWrites=true, retryReads=true, readConcern=ReadConcern{level=null}, credential=MongoCredential{mechanism=null, userName='admin', source='admin', password=<hidden>, mechanismProperties=<hidden>}, transportSettings=null, streamFactoryFactory=null, commandListeners=[], codecRegistry=ProvidersCodecRegistry{codecProviders=[ValueCodecProvider{}, BsonValueCodecProvider{}, DBRefCodecProvider{}, DBObjectCodecProvider{}, DocumentCodecProvider{}, CollectionCodecProvider{}, IterableCodecProvider{}, MapCodecProvider{}, GeoJsonCodecProvider{}, GridFSFileCodecProvider{}, Jsr310CodecProvider{}, JsonObjectCodecProvider{}, BsonCodecProvider{}, EnumCodecProvider{}, com.mongodb.client.model.mql.ExpressionCodecProvider@4a6a6a69, com.mongodb.Jep395RecordCodecProvider@5d7f1e59, com.mongodb.KotlinCodecProvider@53e93fb7]}, loggerSettings=LoggerSettings{maxDocumentLength=1000}, clusterSettings={hosts=[localhost:27017], srvServiceName=mongodb, mode=SINGLE, requiredClusterType=UNKNOWN, requiredReplicaSetName='null', serverSelector='null', clusterListeners='[]', serverSelectionTimeout='30000 ms', localThreshold='15 ms'}, socketSettings=SocketSettings{connectTimeoutMS=10000, readTimeoutMS=30000, receiveBufferSize=0, proxySettings=ProxySettings{host=null, port=null, username=null, password=null}}, heartbeatSocketSettings=SocketSettings{connectTimeoutMS=10000, readTimeoutMS=10000, receiveBufferSize=0, proxySettings=ProxySettings{host=null, port=null, username=null, password=null}}, connectionPoolSettings=ConnectionPoolSettings{maxSize=100, minSize=10, maxWaitTimeMS=30000, maxConnectionLifeTimeMS=0, maxConnectionIdleTimeMS=60000, maintenanceInitialDelayMS=0, maintenanceFrequencyMS=60000, connectionPoolListeners=[], maxConnecting=2}, serverSettings=ServerSettings{heartbeatFrequencyMS=10000, minHeartbeatFrequencyMS=500, serverListeners='[]', serverMonitorListeners='[]'}, sslSettings=SslSettings{enabled=false, invalidHostNameAllowed=false, context=null}, applicationName='null', compressorList=[], uuidRepresentation=UNSPECIFIED, serverApi=null, autoEncryptionSettings=null, dnsClient=null, inetAddressResolver=null, contextProvider=null}
+2025-11-20 16:30:08 [cluster-ClusterId{value='691f34001b0c2a42da014415', description='null'}-localhost:27017] INFO  org.mongodb.driver.cluster - Monitor thread successfully connected to server with description ServerDescription{address=localhost:27017, type=STANDALONE, state=CONNECTED, ok=true, minWireVersion=0, maxWireVersion=21, maxDocumentSize=16777216, logicalSessionTimeoutMinutes=30, roundTripTimeNanos=44090500}
+2025-11-20 16:30:11 [main] INFO  o.s.b.a.e.web.EndpointLinksResolver - Exposing 4 endpoint(s) beneath base path '/actuator'
+2025-11-20 16:30:11 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8081 (http) with context path ''
+2025-11-20 16:30:11 [main] INFO  c.s.l.LogcollectorApplication - Started LogcollectorApplication in 6.293 seconds (process running for 6.844)
+2025-11-20 16:39:07 [http-nio-8081-exec-1] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2025-11-20 16:39:07 [http-nio-8081-exec-1] INFO  o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2025-11-20 16:39:07 [http-nio-8081-exec-1] INFO  o.s.web.servlet.DispatcherServlet - Completed initialization in 2 ms
+2025-11-20 16:39:07 [http-nio-8081-exec-1] INFO  c.s.l.controller.WebhookController - Received GitLab webhook: Push Hook
+2025-11-20 16:39:07 [http-nio-8081-exec-1] INFO  c.s.l.service.WebhookService - Received GitLab webhook: Push Hook
+2025-11-20 16:39:07 [http-nio-8081-exec-1] DEBUG o.s.data.mongodb.core.MongoTemplate - Inserting Document containing fields: [eventId, platform, eventType, payload, signature, processed, receivedAt, retryCount] in collection: webhook_events
+2025-11-20 16:39:07 [http-nio-8081-exec-1] INFO  c.s.l.service.WebhookService - Ignoring GitLab event type: Push Hook
+2025-11-20 16:39:08 [http-nio-8081-exec-4] INFO  c.s.l.controller.WebhookController - Received GitLab webhook: Job Hook
+2025-11-20 16:39:08 [http-nio-8081-exec-4] INFO  c.s.l.service.WebhookService - Received GitLab webhook: Job Hook
+2025-11-20 16:39:08 [http-nio-8081-exec-4] DEBUG o.s.data.mongodb.core.MongoTemplate - Inserting Document containing fields: [eventId, platform, eventType, payload, signature, processed, receivedAt, retryCount] in collection: webhook_events
+2025-11-20 16:39:08 [http-nio-8081-exec-4] INFO  c.s.l.service.WebhookService - Processing GitLab job event (not collecting individual job logs)
+2025-11-20 16:39:08 [http-nio-8081-exec-4] DEBUG o.s.data.mongodb.core.MongoTemplate - Saving Document containing fields: [_id, eventId, platform, eventType, payload, signature, processed, receivedAt, processedAt, retryCount]
+2025-11-20 16:39:09 [http-nio-8081-exec-3] INFO  c.s.l.controller.WebhookController - Received GitLab webhook: Job Hook
+2025-11-20 16:39:09 [http-nio-8081-exec-3] INFO  c.s.l.service.WebhookService - Received GitLab webhook: Job Hook
+2025-11-20 16:39:09 [http-nio-8081-exec-3] DEBUG o.s.data.mongodb.core.MongoTemplate - Inserting Document containing fields: [eventId, platform, eventType, payload, signature, processed, receivedAt, retryCount] in collection: webhook_events
+2025-11-20 16:39:09 [http-nio-8081-exec-3] INFO  c.s.l.service.WebhookService - Processing GitLab job event (not collecting individual job logs)
+2025-11-20 16:39:09 [http-nio-8081-exec-3] DEBUG o.s.data.mongodb.core.MongoTemplate - Saving Document containing fields: [_id, eventId, platform, eventType, payload, signature, processed, receivedAt, processedAt, retryCount]
+2025-11-20 16:39:09 [http-nio-8081-exec-2] INFO  c.s.l.controller.WebhookController - Received GitLab webhook: Pipeline Hook
+2025-11-20 16:39:09 [http-nio-8081-exec-2] INFO  c.s.l.service.WebhookService - Received GitLab webhook: Pipeline Hook
+2025-11-20 16:39:09 [http-nio-8081-exec-2] DEBUG o.s.data.mongodb.core.MongoTemplate - Inserting Document containing fields: [eventId, platform, eventType, payload, signature, processed, receivedAt, retryCount] in collection: webhook_events
+2025-11-20 16:39:09 [http-nio-8081-exec-5] INFO  c.s.l.controller.WebhookController - Received GitLab webhook: Job Hook
+2025-11-20 16:39:09 [http-nio-8081-exec-5] INFO  c.s.l.service.WebhookService - Received GitLab webhook: Job Hook
+2025-11-20 16:39:09 [http-nio-8081-exec-5] DEBUG o.s.data.mongodb.core.MongoTemplate - Inserting Document containing fields: [eventId, platform, eventType, payload, signature, processed, receivedAt, retryCount] in collection: webhook_events
+2025-11-20 16:39:09 [http-nio-8081-exec-5] INFO  c.s.l.service.WebhookService - Processing GitLab job event (not collecting individual job logs)
+2025-11-20 16:39:09 [http-nio-8081-exec-5] DEBUG o.s.data.mongodb.core.MongoTemplate - Saving Document containing fields: [_id, eventId, platform, eventType, payload, signature, processed, receivedAt, processedAt, retryCount]
+2025-11-20 16:39:09 [http-nio-8081-exec-6] INFO  c.s.l.controller.WebhookController - Received GitLab webhook: Job Hook
+2025-11-20 16:39:09 [http-nio-8081-exec-6] INFO  c.s.l.service.WebhookService - Received GitLab webhook: Job Hook
+2025-11-20 16:39:09 [http-nio-8081-exec-6] DEBUG o.s.data.mongodb.core.MongoTemplate - Inserting Document containing fields: [eventId, platform, eventType, payload, signature, processed, receivedAt, retryCount] in collection: webhook_events
+2025-11-20 16:39:09 [http-nio-8081-exec-6] INFO  c.s.l.service.WebhookService - Processing GitLab job event (not collecting individual job logs)
+2025-11-20 16:39:09 [http-nio-8081-exec-6] DEBUG o.s.data.mongodb.core.MongoTemplate - Saving Document containing fields: [_id, eventId, platform, eventType, payload, signature, processed, receivedAt, processedAt, retryCount]
+2025-11-20 16:39:10 [http-nio-8081-exec-7] INFO  c.s.l.controller.WebhookController - Received GitLab webhook: Job Hook
+2025-11-20 16:39:10 [http-nio-8081-exec-7] INFO  c.s.l.service.WebhookService - Received GitLab webhook: Job Hook
+2025-11-20 16:39:10 [http-nio-8081-exec-7] DEBUG o.s.data.mongodb.core.MongoTemplate - Inserting Document containing fields: [eventId, platform, eventType, payload, signature, processed, receivedAt, retryCount] in collection: webhook_events
+2025-11-20 16:39:10 [http-nio-8081-exec-7] INFO  c.s.l.service.WebhookService - Processing GitLab job event (not collecting individual job logs)
+2025-11-20 16:39:10 [http-nio-8081-exec-7] DEBUG o.s.data.mongodb.core.MongoTemplate - Saving Document containing fields: [_id, eventId, platform, eventType, payload, signature, processed, receivedAt, processedAt, retryCount]
+2025-11-20 16:39:10 [http-nio-8081-exec-8] INFO  c.s.l.controller.WebhookController - Received GitLab webhook: Pipeline Hook
+2025-11-20 16:39:10 [http-nio-8081-exec-8] INFO  c.s.l.service.WebhookService - Received GitLab webhook: Pipeline Hook
+2025-11-20 16:39:10 [http-nio-8081-exec-8] DEBUG o.s.data.mongodb.core.MongoTemplate - Inserting Document containing fields: [eventId, platform, eventType, payload, signature, processed, receivedAt, retryCount] in collection: webhook_events
+2025-11-20 16:39:46 [http-nio-8081-exec-9] INFO  c.s.l.controller.WebhookController - Received GitLab webhook: Job Hook
+2025-11-20 16:39:46 [http-nio-8081-exec-9] INFO  c.s.l.service.WebhookService - Received GitLab webhook: Job Hook
+2025-11-20 16:39:46 [http-nio-8081-exec-9] DEBUG o.s.data.mongodb.core.MongoTemplate - Inserting Document containing fields: [eventId, platform, eventType, payload, signature, processed, receivedAt, retryCount] in collection: webhook_events
+2025-11-20 16:39:46 [http-nio-8081-exec-9] INFO  c.s.l.service.WebhookService - Processing GitLab job event (not collecting individual job logs)
+2025-11-20 16:39:46 [http-nio-8081-exec-9] DEBUG o.s.data.mongodb.core.MongoTemplate - Saving Document containing fields: [_id, eventId, platform, eventType, payload, signature, processed, receivedAt, processedAt, retryCount]
+2025-11-20 16:39:46 [http-nio-8081-exec-10] INFO  c.s.l.controller.WebhookController - Received GitLab webhook: Job Hook
+2025-11-20 16:39:46 [http-nio-8081-exec-10] INFO  c.s.l.service.WebhookService - Received GitLab webhook: Job Hook
+2025-11-20 16:39:46 [http-nio-8081-exec-10] DEBUG o.s.data.mongodb.core.MongoTemplate - Inserting Document containing fields: [eventId, platform, eventType, payload, signature, processed, receivedAt, retryCount] in collection: webhook_events
+2025-11-20 16:39:46 [http-nio-8081-exec-10] INFO  c.s.l.service.WebhookService - Processing GitLab job event (not collecting individual job logs)
+2025-11-20 16:39:46 [http-nio-8081-exec-10] DEBUG o.s.data.mongodb.core.MongoTemplate - Saving Document containing fields: [_id, eventId, platform, eventType, payload, signature, processed, receivedAt, processedAt, retryCount]
+2025-11-20 16:39:46 [http-nio-8081-exec-1] INFO  c.s.l.controller.WebhookController - Received GitLab webhook: Job Hook
+2025-11-20 16:39:46 [http-nio-8081-exec-1] INFO  c.s.l.service.WebhookService - Received GitLab webhook: Job Hook
+2025-11-20 16:39:46 [http-nio-8081-exec-1] DEBUG o.s.data.mongodb.core.MongoTemplate - Inserting Document containing fields: [eventId, platform, eventType, payload, signature, processed, receivedAt, retryCount] in collection: webhook_events
+2025-11-20 16:39:46 [http-nio-8081-exec-1] INFO  c.s.l.service.WebhookService - Processing GitLab job event (not collecting individual job logs)
+2025-11-20 16:39:46 [http-nio-8081-exec-1] DEBUG o.s.data.mongodb.core.MongoTemplate - Saving Document containing fields: [_id, eventId, platform, eventType, payload, signature, processed, receivedAt, processedAt, retryCount]
+2025-11-20 16:40:23 [http-nio-8081-exec-10] INFO  c.s.l.controller.WebhookController - Received GitLab webhook: Job Hook
+2025-11-20 16:40:23 [http-nio-8081-exec-10] INFO  c.s.l.service.WebhookService - Received GitLab webhook: Job Hook
+2025-11-20 16:40:23 [http-nio-8081-exec-10] DEBUG o.s.data.mongodb.core.MongoTemplate - Inserting Document containing fields: [eventId, platform, eventType, payload, signature, processed, receivedAt, retryCount] in collection: webhook_events
+2025-11-20 16:40:23 [http-nio-8081-exec-10] INFO  c.s.l.service.WebhookService - Processing GitLab job event (not collecting individual job logs)
+2025-11-20 16:40:23 [http-nio-8081-exec-10] DEBUG o.s.data.mongodb.core.MongoTemplate - Saving Document containing fields: [_id, eventId, platform, eventType, payload, signature, processed, receivedAt, processedAt, retryCount]
+2025-11-20 16:40:23 [http-nio-8081-exec-1] INFO  c.s.l.controller.WebhookController - Received GitLab webhook: Job Hook
+2025-11-20 16:40:23 [http-nio-8081-exec-1] INFO  c.s.l.service.WebhookService - Received GitLab webhook: Job Hook
+2025-11-20 16:40:23 [http-nio-8081-exec-1] DEBUG o.s.data.mongodb.core.MongoTemplate - Inserting Document containing fields: [eventId, platform, eventType, payload, signature, processed, receivedAt, retryCount] in collection: webhook_events
+2025-11-20 16:40:23 [http-nio-8081-exec-1] INFO  c.s.l.service.WebhookService - Processing GitLab job event (not collecting individual job logs)
+2025-11-20 16:40:23 [http-nio-8081-exec-1] DEBUG o.s.data.mongodb.core.MongoTemplate - Saving Document containing fields: [_id, eventId, platform, eventType, payload, signature, processed, receivedAt, processedAt, retryCount]
+2025-11-20 16:40:24 [http-nio-8081-exec-4] INFO  c.s.l.controller.WebhookController - Received GitLab webhook: Job Hook
+2025-11-20 16:40:24 [http-nio-8081-exec-4] INFO  c.s.l.service.WebhookService - Received GitLab webhook: Job Hook
+2025-11-20 16:40:24 [http-nio-8081-exec-4] DEBUG o.s.data.mongodb.core.MongoTemplate - Inserting Document containing fields: [eventId, platform, eventType, payload, signature, processed, receivedAt, retryCount] in collection: webhook_events
+2025-11-20 16:40:24 [http-nio-8081-exec-4] INFO  c.s.l.service.WebhookService - Processing GitLab job event (not collecting individual job logs)
+2025-11-20 16:40:24 [http-nio-8081-exec-4] DEBUG o.s.data.mongodb.core.MongoTemplate - Saving Document containing fields: [_id, eventId, platform, eventType, payload, signature, processed, receivedAt, processedAt, retryCount]
+2025-11-20 16:40:57 [http-nio-8081-exec-5] INFO  c.s.l.controller.WebhookController - Received GitLab webhook: Job Hook
+2025-11-20 16:40:57 [http-nio-8081-exec-5] INFO  c.s.l.service.WebhookService - Received GitLab webhook: Job Hook
+2025-11-20 16:40:57 [http-nio-8081-exec-5] DEBUG o.s.data.mongodb.core.MongoTemplate - Inserting Document containing fields: [eventId, platform, eventType, payload, signature, processed, receivedAt, retryCount] in collection: webhook_events
+2025-11-20 16:40:57 [http-nio-8081-exec-5] INFO  c.s.l.service.WebhookService - Processing GitLab job event (not collecting individual job logs)
+2025-11-20 16:40:57 [http-nio-8081-exec-5] DEBUG o.s.data.mongodb.core.MongoTemplate - Saving Document containing fields: [_id, eventId, platform, eventType, payload, signature, processed, receivedAt, processedAt, retryCount]
+2025-11-20 16:40:57 [http-nio-8081-exec-6] INFO  c.s.l.controller.WebhookController - Received GitLab webhook: Pipeline Hook
+2025-11-20 16:40:57 [http-nio-8081-exec-6] INFO  c.s.l.service.WebhookService - Received GitLab webhook: Pipeline Hook
+2025-11-20 16:40:57 [http-nio-8081-exec-6] DEBUG o.s.data.mongodb.core.MongoTemplate - Inserting Document containing fields: [eventId, platform, eventType, payload, signature, processed, receivedAt, retryCount] in collection: webhook_events
+2025-11-20 16:40:57 [http-nio-8081-exec-6] INFO  o.s.a.r.c.CachingConnectionFactory - Attempting to connect to: [localhost:5672]
+2025-11-20 16:40:57 [http-nio-8081-exec-6] INFO  o.s.a.r.c.CachingConnectionFactory - Created new connection: rabbitConnectionFactory#5f1f0ee6:0/SimpleConnection@192ca30f [delegate=amqp://guest@127.0.0.1:5672/, localPort=54169]
+2025-11-20 16:40:57 [http-nio-8081-exec-6] DEBUG o.s.amqp.rabbit.core.RabbitAdmin - Initializing declarations
+2025-11-20 16:40:57 [http-nio-8081-exec-6] DEBUG o.s.a.r.c.CachingConnectionFactory - Creating cached Rabbit Channel from AMQChannel(amqp://guest@127.0.0.1:5672/,1)
+2025-11-20 16:40:57 [http-nio-8081-exec-6] DEBUG o.s.amqp.rabbit.core.RabbitTemplate - Executing callback RabbitAdmin$$Lambda/0x00000259268a6900 on RabbitMQ Channel: Cached Rabbit Channel: AMQChannel(amqp://guest@127.0.0.1:5672/,1), conn: Proxy@2594e582 Shared Rabbit Connection: SimpleConnection@192ca30f [delegate=amqp://guest@127.0.0.1:5672/, localPort=54169]
+2025-11-20 16:40:57 [http-nio-8081-exec-6] DEBUG o.s.amqp.rabbit.core.RabbitAdmin - declaring Exchange 'logs.exchange'
+2025-11-20 16:40:57 [http-nio-8081-exec-6] DEBUG o.s.amqp.rabbit.core.RabbitAdmin - declaring Exchange 'webhooks.exchange'
+2025-11-20 16:40:57 [http-nio-8081-exec-6] DEBUG o.s.amqp.rabbit.core.RabbitAdmin - declaring Exchange 'logs.dlx'
+2025-11-20 16:40:57 [http-nio-8081-exec-6] DEBUG o.s.amqp.rabbit.core.RabbitAdmin - declaring Queue 'logs.to.parse'
+2025-11-20 16:40:57 [http-nio-8081-exec-6] DEBUG o.s.amqp.rabbit.core.RabbitAdmin - declaring Queue 'logs.parsed'
+2025-11-20 16:40:57 [http-nio-8081-exec-6] DEBUG o.s.amqp.rabbit.core.RabbitAdmin - declaring Queue 'webhooks.received'
+2025-11-20 16:40:57 [http-nio-8081-exec-6] DEBUG o.s.amqp.rabbit.core.RabbitAdmin - declaring Queue 'logs.dlq'
+2025-11-20 16:40:57 [http-nio-8081-exec-6] DEBUG o.s.amqp.rabbit.core.RabbitAdmin - Binding destination [logs.to.parse (QUEUE)] to exchange [logs.exchange] with routing key [logs.collected.#]
+2025-11-20 16:40:57 [http-nio-8081-exec-6] DEBUG o.s.amqp.rabbit.core.RabbitAdmin - Binding destination [logs.parsed (QUEUE)] to exchange [logs.exchange] with routing key [logs.parsed.#]
+2025-11-20 16:40:57 [http-nio-8081-exec-6] DEBUG o.s.amqp.rabbit.core.RabbitAdmin - Binding destination [webhooks.received (QUEUE)] to exchange [webhooks.exchange] with routing key [webhook.#]
+2025-11-20 16:40:57 [http-nio-8081-exec-6] DEBUG o.s.amqp.rabbit.core.RabbitAdmin - Binding destination [logs.dlq (QUEUE)] to exchange [logs.dlx] with routing key [failed]
+2025-11-20 16:40:57 [http-nio-8081-exec-6] DEBUG o.s.amqp.rabbit.core.RabbitAdmin - Declarations finished
+2025-11-20 16:40:57 [http-nio-8081-exec-6] DEBUG o.s.amqp.rabbit.core.RabbitTemplate - Executing callback RabbitTemplate$$Lambda/0x0000025926883520 on RabbitMQ Channel: Cached Rabbit Channel: AMQChannel(amqp://guest@127.0.0.1:5672/,1), conn: Proxy@2594e582 Shared Rabbit Connection: SimpleConnection@192ca30f [delegate=amqp://guest@127.0.0.1:5672/, localPort=54169]
+2025-11-20 16:40:57 [http-nio-8081-exec-6] DEBUG o.s.amqp.rabbit.core.RabbitTemplate - Publishing message [(Body:'[B@7faeeb4c(byte[78])' MessageProperties [headers={__ContentTypeId__=java.lang.Object, __KeyTypeId__=java.lang.Object, __TypeId__=java.util.ImmutableCollections$MapN}, contentType=application/json, contentEncoding=UTF-8, contentLength=78, deliveryMode=PERSISTENT, priority=0, deliveryTag=0])] on exchange [webhooks.exchange], routingKey = [webhook.gitlab_ci]
+2025-11-20 16:40:57 [http-nio-8081-exec-6] INFO  c.s.l.service.WebhookService - Sent webhook to processing queue: GITLAB_CI
+2025-11-20 16:40:57 [http-nio-8081-exec-6] DEBUG o.s.data.mongodb.core.MongoTemplate - Saving Document containing fields: [_id, eventId, platform, eventType, payload, signature, processed, receivedAt, processedAt, retryCount]
+2025-11-20 16:48:19 [http-nio-8081-exec-3] INFO  c.s.l.controller.LogController - Collecting GitLab logs: 76033391 - 2170263694
+2025-11-20 16:48:19 [http-nio-8081-exec-3] INFO  c.s.l.service.GitLabCollectorService - Collecting logs for GitLab pipeline: 76033391 - 2170263694
+2025-11-20 16:48:19 [http-nio-8081-exec-3] INFO  c.s.l.i.gitlab.GitLabApiClient - Fetching GitLab pipeline: https://gitlab.com/api/v4/projects/76033391/pipelines/2170263694
+2025-11-20 16:48:26 [http-nio-8081-exec-3] INFO  c.s.l.i.gitlab.GitLabApiClient - Fetching GitLab project: https://gitlab.com/api/v4/projects/76033391
+2025-11-20 16:48:31 [http-nio-8081-exec-3] INFO  c.s.l.i.gitlab.GitLabApiClient - Fetching GitLab jobs: https://gitlab.com/api/v4/projects/76033391/pipelines/2170263694/jobs
+2025-11-20 16:48:32 [http-nio-8081-exec-3] INFO  c.s.l.i.gitlab.GitLabApiClient - Fetching GitLab job trace: https://gitlab.com/api/v4/projects/76033391/jobs/12160901558/trace
+2025-11-20 16:48:32 [http-nio-8081-exec-3] INFO  c.s.l.i.gitlab.GitLabApiClient - Fetching GitLab job trace: https://gitlab.com/api/v4/projects/76033391/jobs/12160901553/trace
+2025-11-20 16:48:32 [http-nio-8081-exec-3] INFO  c.s.l.i.gitlab.GitLabApiClient - Fetching GitLab job trace: https://gitlab.com/api/v4/projects/76033391/jobs/12160901547/trace
+2025-11-20 16:48:33 [http-nio-8081-exec-3] DEBUG o.s.data.mongodb.core.MongoTemplate - Inserting Document containing fields: [logId, platform, repository, branch, commit, author, status, workflowName, jobName, rawLog, duration, startedAt, completedAt, createdAt, updatedAt, metadata, processed, triggeredBy] in collection: logs
+2025-11-20 16:48:33 [http-nio-8081-exec-3] INFO  c.s.l.service.LogCollectorService - Log from API stored with ID: 2170263694
+2025-11-20 16:48:33 [http-nio-8081-exec-3] DEBUG o.s.amqp.rabbit.core.RabbitTemplate - Executing callback RabbitTemplate$$Lambda/0x0000025926883520 on RabbitMQ Channel: Cached Rabbit Channel: AMQChannel(amqp://guest@127.0.0.1:5672/,1), conn: Proxy@2594e582 Shared Rabbit Connection: SimpleConnection@192ca30f [delegate=amqp://guest@127.0.0.1:5672/, localPort=54169]
+2025-11-20 16:48:33 [http-nio-8081-exec-3] DEBUG o.s.amqp.rabbit.core.RabbitTemplate - Publishing message [(Body:'[B@14d41c7c(byte[131])' MessageProperties [headers={__ContentTypeId__=java.lang.Object, __KeyTypeId__=java.lang.Object, __TypeId__=java.util.ImmutableCollections$MapN}, contentType=application/json, contentEncoding=UTF-8, contentLength=131, deliveryMode=PERSISTENT, priority=0, deliveryTag=0])] on exchange [logs.exchange], routingKey = [logs.collected.gitlab_ci]
+2025-11-20 17:04:50 [http-nio-8081-exec-7] INFO  c.s.l.controller.WebhookController - Received GitHub webhook: push - Event ID: a48731b0-c62a-11f0-895c-e7fe9c1e39da
+2025-11-20 17:04:50 [http-nio-8081-exec-7] INFO  c.s.l.service.WebhookService - Received GitHub webhook: push
+2025-11-20 17:04:50 [http-nio-8081-exec-7] DEBUG o.s.data.mongodb.core.MongoTemplate - Inserting Document containing fields: [eventId, platform, eventType, payload, signature, processed, receivedAt, retryCount] in collection: webhook_events
+2025-11-20 17:04:50 [http-nio-8081-exec-7] INFO  c.s.l.service.WebhookService - Ignoring GitHub event type: push
+2025-11-20 17:04:52 [http-nio-8081-exec-5] INFO  c.s.l.controller.WebhookController - Received GitHub webhook: workflow_run - Event ID: a5a0a4a0-c62a-11f0-9782-01a7bcdc1544
+2025-11-20 17:04:52 [http-nio-8081-exec-5] INFO  c.s.l.service.WebhookService - Received GitHub webhook: workflow_run
+2025-11-20 17:04:52 [http-nio-8081-exec-5] DEBUG o.s.data.mongodb.core.MongoTemplate - Inserting Document containing fields: [eventId, platform, eventType, payload, signature, processed, receivedAt, retryCount] in collection: webhook_events
+2025-11-20 17:04:53 [http-nio-8081-exec-6] INFO  c.s.l.controller.WebhookController - Received GitHub webhook: check_run - Event ID: a5e71f52-c62a-11f0-8d79-311c687d69b3
+2025-11-20 17:04:53 [http-nio-8081-exec-6] INFO  c.s.l.service.WebhookService - Received GitHub webhook: check_run
+2025-11-20 17:04:53 [http-nio-8081-exec-6] DEBUG o.s.data.mongodb.core.MongoTemplate - Inserting Document containing fields: [eventId, platform, eventType, payload, signature, processed, receivedAt, retryCount] in collection: webhook_events
+2025-11-20 17:04:53 [http-nio-8081-exec-6] INFO  c.s.l.service.WebhookService - Ignoring GitHub event type: check_run
+2025-11-20 17:04:53 [http-nio-8081-exec-9] INFO  c.s.l.controller.WebhookController - Received GitHub webhook: workflow_job - Event ID: a5ea09b0-c62a-11f0-8a01-802219d859a5
+2025-11-20 17:04:53 [http-nio-8081-exec-9] INFO  c.s.l.service.WebhookService - Received GitHub webhook: workflow_job
+2025-11-20 17:04:53 [http-nio-8081-exec-9] DEBUG o.s.data.mongodb.core.MongoTemplate - Inserting Document containing fields: [eventId, platform, eventType, payload, signature, processed, receivedAt, retryCount] in collection: webhook_events
+2025-11-20 17:04:53 [http-nio-8081-exec-9] INFO  c.s.l.service.WebhookService - Processing GitHub workflow_job event (not collecting individual job logs)
+2025-11-20 17:04:53 [http-nio-8081-exec-9] DEBUG o.s.data.mongodb.core.MongoTemplate - Saving Document containing fields: [_id, eventId, platform, eventType, payload, signature, processed, receivedAt, processedAt, retryCount]
+2025-11-20 17:04:56 [http-nio-8081-exec-8] INFO  c.s.l.controller.WebhookController - Received GitHub webhook: workflow_job - Event ID: a7e404f0-c62a-11f0-8c08-114d87cb0723
+2025-11-20 17:04:56 [http-nio-8081-exec-8] INFO  c.s.l.service.WebhookService - Received GitHub webhook: workflow_job
+2025-11-20 17:04:56 [http-nio-8081-exec-10] INFO  c.s.l.controller.WebhookController - Received GitHub webhook: workflow_run - Event ID: a7d89340-c62a-11f0-9a36-2a40688fbe16
+2025-11-20 17:04:56 [http-nio-8081-exec-10] INFO  c.s.l.service.WebhookService - Received GitHub webhook: workflow_run
+2025-11-20 17:04:56 [http-nio-8081-exec-8] DEBUG o.s.data.mongodb.core.MongoTemplate - Inserting Document containing fields: [eventId, platform, eventType, payload, signature, processed, receivedAt, retryCount] in collection: webhook_events
+2025-11-20 17:04:56 [http-nio-8081-exec-10] DEBUG o.s.data.mongodb.core.MongoTemplate - Inserting Document containing fields: [eventId, platform, eventType, payload, signature, processed, receivedAt, retryCount] in collection: webhook_events
+2025-11-20 17:04:56 [http-nio-8081-exec-8] INFO  c.s.l.service.WebhookService - Processing GitHub workflow_job event (not collecting individual job logs)
+2025-11-20 17:04:56 [http-nio-8081-exec-8] DEBUG o.s.data.mongodb.core.MongoTemplate - Saving Document containing fields: [_id, eventId, platform, eventType, payload, signature, processed, receivedAt, processedAt, retryCount]
+2025-11-20 17:05:03 [http-nio-8081-exec-1] INFO  c.s.l.controller.WebhookController - Received GitHub webhook: check_run - Event ID: abad1ee6-c62a-11f0-8e43-f4467d6de516
+2025-11-20 17:05:03 [http-nio-8081-exec-4] INFO  c.s.l.controller.WebhookController - Received GitHub webhook: workflow_job - Event ID: abb09d50-c62a-11f0-900b-933fbc4710d2
+2025-11-20 17:05:03 [http-nio-8081-exec-1] INFO  c.s.l.service.WebhookService - Received GitHub webhook: check_run
+2025-11-20 17:05:03 [http-nio-8081-exec-4] INFO  c.s.l.service.WebhookService - Received GitHub webhook: workflow_job
+2025-11-20 17:05:03 [http-nio-8081-exec-3] INFO  c.s.l.controller.WebhookController - Received GitHub webhook: check_run - Event ID: abb64368-c62a-11f0-9d08-c6dc729cd9cf
+2025-11-20 17:05:03 [http-nio-8081-exec-3] INFO  c.s.l.service.WebhookService - Received GitHub webhook: check_run
+2025-11-20 17:05:03 [http-nio-8081-exec-4] DEBUG o.s.data.mongodb.core.MongoTemplate - Inserting Document containing fields: [eventId, platform, eventType, payload, signature, processed, receivedAt, retryCount] in collection: webhook_events
+2025-11-20 17:05:03 [http-nio-8081-exec-1] DEBUG o.s.data.mongodb.core.MongoTemplate - Inserting Document containing fields: [eventId, platform, eventType, payload, signature, processed, receivedAt, retryCount] in collection: webhook_events
+2025-11-20 17:05:03 [http-nio-8081-exec-3] DEBUG o.s.data.mongodb.core.MongoTemplate - Inserting Document containing fields: [eventId, platform, eventType, payload, signature, processed, receivedAt, retryCount] in collection: webhook_events
+2025-11-20 17:05:03 [http-nio-8081-exec-1] INFO  c.s.l.service.WebhookService - Ignoring GitHub event type: check_run
+2025-11-20 17:05:03 [http-nio-8081-exec-4] INFO  c.s.l.service.WebhookService - Processing GitHub workflow_job event (not collecting individual job logs)
+2025-11-20 17:05:03 [http-nio-8081-exec-3] INFO  c.s.l.service.WebhookService - Ignoring GitHub event type: check_run
+2025-11-20 17:05:03 [http-nio-8081-exec-4] DEBUG o.s.data.mongodb.core.MongoTemplate - Saving Document containing fields: [_id, eventId, platform, eventType, payload, signature, processed, receivedAt, processedAt, retryCount]
+2025-11-20 17:05:03 [http-nio-8081-exec-2] INFO  c.s.l.controller.WebhookController - Received GitHub webhook: workflow_job - Event ID: abbb24a0-c62a-11f0-8c2c-b2d770e12a7f
+2025-11-20 17:05:03 [http-nio-8081-exec-2] INFO  c.s.l.service.WebhookService - Received GitHub webhook: workflow_job
+2025-11-20 17:05:03 [http-nio-8081-exec-2] DEBUG o.s.data.mongodb.core.MongoTemplate - Inserting Document containing fields: [eventId, platform, eventType, payload, signature, processed, receivedAt, retryCount] in collection: webhook_events
+2025-11-20 17:05:03 [http-nio-8081-exec-2] INFO  c.s.l.service.WebhookService - Processing GitHub workflow_job event (not collecting individual job logs)
+2025-11-20 17:05:03 [http-nio-8081-exec-2] DEBUG o.s.data.mongodb.core.MongoTemplate - Saving Document containing fields: [_id, eventId, platform, eventType, payload, signature, processed, receivedAt, processedAt, retryCount]
+2025-11-20 17:05:06 [http-nio-8081-exec-7] INFO  c.s.l.controller.WebhookController - Received GitHub webhook: workflow_job - Event ID: ad85ab70-c62a-11f0-9cd7-ee2d4e5093fd
+2025-11-20 17:05:06 [http-nio-8081-exec-7] INFO  c.s.l.service.WebhookService - Received GitHub webhook: workflow_job
+2025-11-20 17:05:06 [http-nio-8081-exec-7] DEBUG o.s.data.mongodb.core.MongoTemplate - Inserting Document containing fields: [eventId, platform, eventType, payload, signature, processed, receivedAt, retryCount] in collection: webhook_events
+2025-11-20 17:05:06 [http-nio-8081-exec-7] INFO  c.s.l.service.WebhookService - Processing GitHub workflow_job event (not collecting individual job logs)
+2025-11-20 17:05:06 [http-nio-8081-exec-7] DEBUG o.s.data.mongodb.core.MongoTemplate - Saving Document containing fields: [_id, eventId, platform, eventType, payload, signature, processed, receivedAt, processedAt, retryCount]
+2025-11-20 17:05:06 [http-nio-8081-exec-5] INFO  c.s.l.controller.WebhookController - Received GitHub webhook: workflow_run - Event ID: ad7aaef0-c62a-11f0-85a1-03043fae47c3
+2025-11-20 17:05:06 [http-nio-8081-exec-5] INFO  c.s.l.service.WebhookService - Received GitHub webhook: workflow_run
+2025-11-20 17:05:06 [http-nio-8081-exec-5] DEBUG o.s.data.mongodb.core.MongoTemplate - Inserting Document containing fields: [eventId, platform, eventType, payload, signature, processed, receivedAt, retryCount] in collection: webhook_events
+2025-11-20 17:05:14 [http-nio-8081-exec-6] INFO  c.s.l.controller.WebhookController - Received GitHub webhook: workflow_job - Event ID: b28852d0-c62a-11f0-8657-9d3feee888fa
+2025-11-20 17:05:14 [http-nio-8081-exec-6] INFO  c.s.l.service.WebhookService - Received GitHub webhook: workflow_job
+2025-11-20 17:05:14 [http-nio-8081-exec-6] DEBUG o.s.data.mongodb.core.MongoTemplate - Inserting Document containing fields: [eventId, platform, eventType, payload, signature, processed, receivedAt, retryCount] in collection: webhook_events
+2025-11-20 17:05:14 [http-nio-8081-exec-6] INFO  c.s.l.service.WebhookService - Processing GitHub workflow_job event (not collecting individual job logs)
+2025-11-20 17:05:14 [http-nio-8081-exec-6] DEBUG o.s.data.mongodb.core.MongoTemplate - Saving Document containing fields: [_id, eventId, platform, eventType, payload, signature, processed, receivedAt, processedAt, retryCount]
+2025-11-20 17:05:14 [http-nio-8081-exec-9] INFO  c.s.l.controller.WebhookController - Received GitHub webhook: check_run - Event ID: b285a030-c62a-11f0-9d7e-0185754d86e6
+2025-11-20 17:05:14 [http-nio-8081-exec-9] INFO  c.s.l.service.WebhookService - Received GitHub webhook: check_run
+2025-11-20 17:05:14 [http-nio-8081-exec-9] DEBUG o.s.data.mongodb.core.MongoTemplate - Inserting Document containing fields: [eventId, platform, eventType, payload, signature, processed, receivedAt, retryCount] in collection: webhook_events
+2025-11-20 17:05:14 [http-nio-8081-exec-9] INFO  c.s.l.service.WebhookService - Ignoring GitHub event type: check_run
+2025-11-20 17:05:15 [http-nio-8081-exec-10] INFO  c.s.l.controller.WebhookController - Received GitHub webhook: check_run - Event ID: b28e1382-c62a-11f0-897a-8c8c6c5648f8
+2025-11-20 17:05:15 [http-nio-8081-exec-10] INFO  c.s.l.service.WebhookService - Received GitHub webhook: check_run
+2025-11-20 17:05:15 [http-nio-8081-exec-10] DEBUG o.s.data.mongodb.core.MongoTemplate - Inserting Document containing fields: [eventId, platform, eventType, payload, signature, processed, receivedAt, retryCount] in collection: webhook_events
+2025-11-20 17:05:15 [http-nio-8081-exec-10] INFO  c.s.l.service.WebhookService - Ignoring GitHub event type: check_run
+2025-11-20 17:05:15 [http-nio-8081-exec-8] INFO  c.s.l.controller.WebhookController - Received GitHub webhook: workflow_job - Event ID: b29439b0-c62a-11f0-8fba-b0996f1d18e1
+2025-11-20 17:05:15 [http-nio-8081-exec-8] INFO  c.s.l.service.WebhookService - Received GitHub webhook: workflow_job
+2025-11-20 17:05:15 [http-nio-8081-exec-8] DEBUG o.s.data.mongodb.core.MongoTemplate - Inserting Document containing fields: [eventId, platform, eventType, payload, signature, processed, receivedAt, retryCount] in collection: webhook_events
+2025-11-20 17:05:15 [http-nio-8081-exec-8] INFO  c.s.l.service.WebhookService - Processing GitHub workflow_job event (not collecting individual job logs)
+2025-11-20 17:05:15 [http-nio-8081-exec-8] DEBUG o.s.data.mongodb.core.MongoTemplate - Saving Document containing fields: [_id, eventId, platform, eventType, payload, signature, processed, receivedAt, processedAt, retryCount]
+2025-11-20 17:05:18 [http-nio-8081-exec-3] INFO  c.s.l.controller.WebhookController - Received GitHub webhook: workflow_run - Event ID: b4d6afa0-c62a-11f0-9fab-53afa6e07218
+2025-11-20 17:05:18 [http-nio-8081-exec-1] INFO  c.s.l.controller.WebhookController - Received GitHub webhook: workflow_job - Event ID: b4e1d330-c62a-11f0-9a15-5297e16f5caa
+2025-11-20 17:05:18 [http-nio-8081-exec-3] INFO  c.s.l.service.WebhookService - Received GitHub webhook: workflow_run
+2025-11-20 17:05:18 [http-nio-8081-exec-1] INFO  c.s.l.service.WebhookService - Received GitHub webhook: workflow_job
+2025-11-20 17:05:18 [http-nio-8081-exec-1] DEBUG o.s.data.mongodb.core.MongoTemplate - Inserting Document containing fields: [eventId, platform, eventType, payload, signature, processed, receivedAt, retryCount] in collection: webhook_events
+2025-11-20 17:05:18 [http-nio-8081-exec-3] DEBUG o.s.data.mongodb.core.MongoTemplate - Inserting Document containing fields: [eventId, platform, eventType, payload, signature, processed, receivedAt, retryCount] in collection: webhook_events
+2025-11-20 17:05:18 [http-nio-8081-exec-1] INFO  c.s.l.service.WebhookService - Processing GitHub workflow_job event (not collecting individual job logs)
+2025-11-20 17:05:18 [http-nio-8081-exec-1] DEBUG o.s.data.mongodb.core.MongoTemplate - Saving Document containing fields: [_id, eventId, platform, eventType, payload, signature, processed, receivedAt, processedAt, retryCount]
+2025-11-20 17:05:26 [http-nio-8081-exec-4] INFO  c.s.l.controller.WebhookController - Received GitHub webhook: check_suite - Event ID: b9caff20-c62a-11f0-846a-f3d775364d6e
+2025-11-20 17:05:26 [http-nio-8081-exec-4] INFO  c.s.l.service.WebhookService - Received GitHub webhook: check_suite
+2025-11-20 17:05:26 [http-nio-8081-exec-4] DEBUG o.s.data.mongodb.core.MongoTemplate - Inserting Document containing fields: [eventId, platform, eventType, payload, signature, processed, receivedAt, retryCount] in collection: webhook_events
+2025-11-20 17:05:26 [http-nio-8081-exec-4] INFO  c.s.l.service.WebhookService - Ignoring GitHub event type: check_suite
+2025-11-20 17:05:26 [http-nio-8081-exec-2] INFO  c.s.l.controller.WebhookController - Received GitHub webhook: workflow_run - Event ID: b9d140b0-c62a-11f0-9fe6-aae85fea5cbc
+2025-11-20 17:05:26 [http-nio-8081-exec-2] INFO  c.s.l.service.WebhookService - Received GitHub webhook: workflow_run
+2025-11-20 17:05:26 [http-nio-8081-exec-2] DEBUG o.s.data.mongodb.core.MongoTemplate - Inserting Document containing fields: [eventId, platform, eventType, payload, signature, processed, receivedAt, retryCount] in collection: webhook_events
+2025-11-20 17:05:26 [http-nio-8081-exec-2] DEBUG o.s.amqp.rabbit.core.RabbitTemplate - Executing callback RabbitTemplate$$Lambda/0x0000025926883520 on RabbitMQ Channel: Cached Rabbit Channel: AMQChannel(amqp://guest@127.0.0.1:5672/,1), conn: Proxy@2594e582 Shared Rabbit Connection: SimpleConnection@192ca30f [delegate=amqp://guest@127.0.0.1:5672/, localPort=54169]
+2025-11-20 17:05:26 [http-nio-8081-exec-2] DEBUG o.s.amqp.rabbit.core.RabbitTemplate - Publishing message [(Body:'[B@7b782ff1(byte[113])' MessageProperties [headers={__ContentTypeId__=java.lang.Object, __KeyTypeId__=java.lang.Object, __TypeId__=java.util.ImmutableCollections$MapN}, contentType=application/json, contentEncoding=UTF-8, contentLength=113, deliveryMode=PERSISTENT, priority=0, deliveryTag=0])] on exchange [webhooks.exchange], routingKey = [webhook.github_actions]
+2025-11-20 17:05:26 [http-nio-8081-exec-2] INFO  c.s.l.service.WebhookService - Sent webhook to processing queue: GITHUB_ACTIONS
+2025-11-20 17:05:26 [http-nio-8081-exec-2] DEBUG o.s.data.mongodb.core.MongoTemplate - Saving Document containing fields: [_id, eventId, platform, eventType, payload, signature, processed, receivedAt, processedAt, retryCount]
+2025-11-20 17:05:26 [http-nio-8081-exec-7] INFO  c.s.l.controller.WebhookController - Received GitHub webhook: check_run - Event ID: b9d03e4a-c62a-11f0-8f6a-f64d6190fba3
+2025-11-20 17:05:26 [http-nio-8081-exec-7] INFO  c.s.l.service.WebhookService - Received GitHub webhook: check_run
+2025-11-20 17:05:26 [http-nio-8081-exec-7] DEBUG o.s.data.mongodb.core.MongoTemplate - Inserting Document containing fields: [eventId, platform, eventType, payload, signature, processed, receivedAt, retryCount] in collection: webhook_events
+2025-11-20 17:05:26 [http-nio-8081-exec-7] INFO  c.s.l.service.WebhookService - Ignoring GitHub event type: check_run
+2025-11-20 17:05:26 [http-nio-8081-exec-5] INFO  c.s.l.controller.WebhookController - Received GitHub webhook: workflow_job - Event ID: b9d670d0-c62a-11f0-9490-fe05d86ce798
+2025-11-20 17:05:26 [http-nio-8081-exec-5] INFO  c.s.l.service.WebhookService - Received GitHub webhook: workflow_job
+2025-11-20 17:05:26 [http-nio-8081-exec-5] DEBUG o.s.data.mongodb.core.MongoTemplate - Inserting Document containing fields: [eventId, platform, eventType, payload, signature, processed, receivedAt, retryCount] in collection: webhook_events
+2025-11-20 17:05:26 [http-nio-8081-exec-5] INFO  c.s.l.service.WebhookService - Processing GitHub workflow_job event (not collecting individual job logs)
+2025-11-20 17:05:26 [http-nio-8081-exec-5] DEBUG o.s.data.mongodb.core.MongoTemplate - Saving Document containing fields: [_id, eventId, platform, eventType, payload, signature, processed, receivedAt, processedAt, retryCount]
+2025-11-20 17:23:24 [http-nio-8081-exec-10] INFO  c.s.l.controller.LogController - Collecting GitHub logs: salaheddinemchich/safeops-test-webhook - 19543218958
+2025-11-20 17:23:24 [http-nio-8081-exec-10] INFO  c.s.l.service.GitHubCollectorService - 🚀 Collecting COMPLETE logs for GitHub workflow: salaheddinemchich/safeops-test-webhook - 19543218958
+2025-11-20 17:23:24 [http-nio-8081-exec-10] INFO  c.s.l.i.github.GitHubApiClient - Fetching GitHub workflow run: https://api.github.com/repos/salaheddinemchich/safeops-test-webhook/actions/runs/19543218958
+2025-11-20 17:23:30 [http-nio-8081-exec-10] INFO  c.s.l.i.github.GitHubApiClient - Fetching GitHub workflow jobs: https://api.github.com/repos/salaheddinemchich/safeops-test-webhook/actions/runs/19543218958/jobs
+2025-11-20 17:23:30 [http-nio-8081-exec-10] INFO  c.s.l.service.GitHubCollectorService - 📥 Step 1: Attempting ZIP download...
+2025-11-20 17:23:30 [http-nio-8081-exec-10] INFO  c.s.l.i.github.GitHubApiClient - 📥 Downloading GitHub workflow logs (ZIP): https://api.github.com/repos/salaheddinemchich/safeops-test-webhook/actions/runs/19543218958/logs
+2025-11-20 17:23:30 [reactor-http-nio-5] INFO  c.s.l.i.github.GitHubApiClient - 📍 Following redirect to: https://results-receiver.actions.githubusercontent.com/rest/runs/3bdf23a4-8c72-4aca-a652-8fd01c8ad21a/logs?filename=logs_50395231008.zip&signature=1763655810.d50f81a55f5d9a233324e42ea7ec7caad1368a9a51c54dbfa3136f4fa8736291
+2025-11-20 17:23:37 [http-nio-8081-exec-10] INFO  c.s.l.i.github.GitHubApiClient - ✅ ZIP downloaded successfully: 22640 bytes
+2025-11-20 17:23:37 [http-nio-8081-exec-10] INFO  c.s.l.i.github.GitHubApiClient - 📄 Extracting file 1: 0_🚀 Deploy.txt
+2025-11-20 17:23:37 [http-nio-8081-exec-10] INFO  c.s.l.i.github.GitHubApiClient - 📄 Extracting file 2: 🚀 Deploy/system.txt
+2025-11-20 17:23:37 [http-nio-8081-exec-10] INFO  c.s.l.i.github.GitHubApiClient - 📄 Extracting file 3: 🚀 Deploy/1_Set up job.txt
+2025-11-20 17:23:37 [http-nio-8081-exec-10] INFO  c.s.l.i.github.GitHubApiClient - 📄 Extracting file 4: 🚀 Deploy/2_🧩 Checkout source code.txt
+2025-11-20 17:23:37 [http-nio-8081-exec-10] INFO  c.s.l.i.github.GitHubApiClient - 📄 Extracting file 5: 🚀 Deploy/3_🚀 Deploy to staging.txt
+2025-11-20 17:23:37 [http-nio-8081-exec-10] INFO  c.s.l.i.github.GitHubApiClient - 📄 Extracting file 6: 🚀 Deploy/6_Post 🧩 Checkout source code.txt
+2025-11-20 17:23:37 [http-nio-8081-exec-10] INFO  c.s.l.i.github.GitHubApiClient - 📄 Extracting file 7: 🚀 Deploy/7_Complete job.txt
+2025-11-20 17:23:37 [http-nio-8081-exec-10] INFO  c.s.l.i.github.GitHubApiClient - 📄 Extracting file 8: 1_🧪 Test.txt
+2025-11-20 17:23:37 [http-nio-8081-exec-10] INFO  c.s.l.i.github.GitHubApiClient - 📄 Extracting file 9: 🧪 Test/system.txt
+2025-11-20 17:23:37 [http-nio-8081-exec-10] INFO  c.s.l.i.github.GitHubApiClient - 📄 Extracting file 10: 🧪 Test/1_Set up job.txt
+2025-11-20 17:23:37 [http-nio-8081-exec-10] INFO  c.s.l.i.github.GitHubApiClient - 📄 Extracting file 11: 🧪 Test/2_🧩 Checkout source code.txt
+2025-11-20 17:23:37 [http-nio-8081-exec-10] INFO  c.s.l.i.github.GitHubApiClient - 📄 Extracting file 12: 🧪 Test/3_🧪 Run unit & integration tests.txt
+2025-11-20 17:23:37 [http-nio-8081-exec-10] INFO  c.s.l.i.github.GitHubApiClient - 📄 Extracting file 13: 🧪 Test/6_Post 🧩 Checkout source code.txt
+2025-11-20 17:23:37 [http-nio-8081-exec-10] INFO  c.s.l.i.github.GitHubApiClient - 📄 Extracting file 14: 🧪 Test/7_Complete job.txt
+2025-11-20 17:23:37 [http-nio-8081-exec-10] INFO  c.s.l.i.github.GitHubApiClient - 📄 Extracting file 15: 2_🔨 Build.txt
+2025-11-20 17:23:37 [http-nio-8081-exec-10] INFO  c.s.l.i.github.GitHubApiClient - 📄 Extracting file 16: 🔨 Build/system.txt
+2025-11-20 17:23:37 [http-nio-8081-exec-10] INFO  c.s.l.i.github.GitHubApiClient - 📄 Extracting file 17: 🔨 Build/1_Set up job.txt
+2025-11-20 17:23:37 [http-nio-8081-exec-10] INFO  c.s.l.i.github.GitHubApiClient - 📄 Extracting file 18: 🔨 Build/2_🧩 Checkout source code.txt
+2025-11-20 17:23:37 [http-nio-8081-exec-10] INFO  c.s.l.i.github.GitHubApiClient - 📄 Extracting file 19: 🔨 Build/3_🔧 Build application.txt
+2025-11-20 17:23:37 [http-nio-8081-exec-10] INFO  c.s.l.i.github.GitHubApiClient - 📄 Extracting file 20: 🔨 Build/6_Post 🧩 Checkout source code.txt
+2025-11-20 17:23:37 [http-nio-8081-exec-10] INFO  c.s.l.i.github.GitHubApiClient - 📄 Extracting file 21: 🔨 Build/7_Complete job.txt
+2025-11-20 17:23:37 [http-nio-8081-exec-10] INFO  c.s.l.i.github.GitHubApiClient - ✅ Extracted 21 files, 67973 total characters from ZIP
+2025-11-20 17:23:37 [http-nio-8081-exec-10] INFO  c.s.l.service.GitHubCollectorService - ✅ FINAL: GitHub logs collected successfully: 70098 total characters
+2025-11-20 17:23:37 [http-nio-8081-exec-10] DEBUG o.s.data.mongodb.core.MongoTemplate - Inserting Document containing fields: [logId, platform, repository, branch, commit, author, status, workflowName, jobName, rawLog, duration, startedAt, completedAt, createdAt, updatedAt, metadata, processed, triggeredBy] in collection: logs
+2025-11-20 17:23:37 [http-nio-8081-exec-10] INFO  c.s.l.service.LogCollectorService - Log from API stored with ID: 19543218958
+2025-11-20 17:23:37 [http-nio-8081-exec-10] DEBUG o.s.amqp.rabbit.core.RabbitTemplate - Executing callback RabbitTemplate$$Lambda/0x0000025926883520 on RabbitMQ Channel: Cached Rabbit Channel: AMQChannel(amqp://guest@127.0.0.1:5672/,1), conn: Proxy@2594e582 Shared Rabbit Connection: SimpleConnection@192ca30f [delegate=amqp://guest@127.0.0.1:5672/, localPort=54169]
+2025-11-20 17:23:37 [http-nio-8081-exec-10] DEBUG o.s.amqp.rabbit.core.RabbitTemplate - Publishing message [(Body:'[B@2cb6d0a0(byte[137])' MessageProperties [headers={__ContentTypeId__=java.lang.Object, __KeyTypeId__=java.lang.Object, __TypeId__=java.util.ImmutableCollections$MapN}, contentType=application/json, contentEncoding=UTF-8, contentLength=137, deliveryMode=PERSISTENT, priority=0, deliveryTag=0])] on exchange [logs.exchange], routingKey = [logs.collected.github_actions]
