@@ -31,6 +31,9 @@ public class GitHubCollectorService {
      * Collect complete logs from a GitHub Actions workflow run
      * Downloads ZIP file with ALL detailed logs OR fetches job by job
      */
+    /**
+     * Collect logs from a specific GitHub Actions workflow run
+     */
     @CircuitBreaker(name = "githubApi", fallbackMethod = "collectLogsFallback")
     @Retry(name = "githubApi")
     public LogDocument collectWorkflowRunLogs(String owner, String repo, Long runId) {
@@ -45,14 +48,60 @@ public class GitHubCollectorService {
                         "Workflow run not found");
             }
 
-            // Get workflow jobs
+            // Get workflow jobs for metadata
             List<Map<String, Object>> jobs = gitHubApiClient.getWorkflowJobs(owner, repo, runId);
 
-            // Build summary header
+            // === STRATEGY 1: Try to download complete ZIP logs ===
+            log.info("📥 Step 1: Attempting ZIP download...");
+            String zipLogs = gitHubApiClient.downloadWorkflowLogsZip(owner, repo, runId);
+
+            // === STRATEGY 2: If ZIP fails, fetch logs job by job ===
+            StringBuilder jobByJobLogs = new StringBuilder();
+            if (zipLogs == null || zipLogs.isEmpty()) {
+                log.info("⚠️  ZIP download failed or empty. Fetching logs JOB BY JOB...");
+
+                if (jobs != null && !jobs.isEmpty()) {
+                    int jobCount = 0;
+                    for (Map<String, Object> job : jobs) {
+                        jobCount++;
+                        Number jobIdNum = (Number) job.get("id");
+                        Long jobId = jobIdNum.longValue();
+                        String jobName = (String) job.get("name");
+
+                        log.info("📄 [{}/{}] Fetching logs for job: {} (ID: {})",
+                                jobCount, jobs.size(), jobName, jobId);
+
+                        String jobLog = gitHubApiClient.getJobLogs(owner, repo, jobId);
+
+                        if (jobLog != null && !jobLog.isEmpty()) {
+                            jobByJobLogs.append("\n\n");
+                            jobByJobLogs.append("═".repeat(80)).append("\n");
+                            jobByJobLogs.append("📄 JOB #").append(jobCount).append(": ").append(jobName).append("\n");
+                            jobByJobLogs.append("    Job ID: ").append(jobId)
+                                    .append(" | Status: ").append(job.get("conclusion")).append("\n");
+                            jobByJobLogs.append("    Started: ").append(job.get("started_at"))
+                                    .append(" | Completed: ").append(job.get("completed_at")).append("\n");
+                            jobByJobLogs.append("═".repeat(80)).append("\n\n");
+                            jobByJobLogs.append(jobLog);
+
+                            log.info("✅ Job {} logs collected: {} characters", jobName, jobLog.length());
+                        } else {
+                            log.warn("⚠️  Job {} logs unavailable", jobId);
+                            jobByJobLogs.append("\n\n⚠️  Logs not available for this job\n");
+                        }
+                    }
+                    log.info("✅ Job-by-job collection complete: {} jobs, {} total characters",
+                            jobCount, jobByJobLogs.length());
+                }
+            }
+
+            // Build complete log document
             StringBuilder allLogs = new StringBuilder();
-            allLogs.append("╔══════════════════════════════════════════════════════════════════╗\n");
-            allLogs.append("║        🚀 GITHUB ACTIONS WORKFLOW RUN SUMMARY 🚀                 ║\n");
-            allLogs.append("╚══════════════════════════════════════════════════════════════════╝\n\n");
+
+            // === HEADER ===
+            allLogs.append("╔").append("═".repeat(70)).append("╗\n");
+            allLogs.append("║        🚀 GITHUB ACTIONS WORKFLOW RUN SUMMARY 🚀").append(" ".repeat(17)).append("║\n");
+            allLogs.append("╚").append("═".repeat(70)).append("╝\n\n");
 
             allLogs.append("📌 Run ID: ").append(runId).append("\n");
             allLogs.append("📦 Repository: ").append(owner).append("/").append(repo).append("\n");
@@ -66,119 +115,56 @@ public class GitHubCollectorService {
             allLogs.append("🕐 Started: ").append(workflowRun.get("created_at")).append("\n");
             allLogs.append("🕐 Completed: ").append(workflowRun.get("updated_at")).append("\n");
             allLogs.append("⏱️  Duration: ").append(calculateDuration(workflowRun)).append(" seconds\n");
-            allLogs.append("🔗 URL: ").append(workflowRun.get("html_url")).append("\n");
-            allLogs.append("\n");
+            allLogs.append("🔗 URL: ").append(workflowRun.get("html_url")).append("\n\n");
 
-            // Add jobs summary
-            allLogs.append("╔══════════════════════════════════════════════════════════════════╗\n");
-            allLogs.append("║                    📋 JOBS SUMMARY                               ║\n");
-            allLogs.append("╚══════════════════════════════════════════════════════════════════╝\n\n");
+            // === JOBS SUMMARY ===
+            allLogs.append("╔").append("═".repeat(70)).append("╗\n");
+            allLogs.append("║                    📋 JOBS SUMMARY").append(" ".repeat(33)).append("║\n");
+            allLogs.append("╚").append("═".repeat(70)).append("╝\n\n");
 
             if (jobs != null && !jobs.isEmpty()) {
                 int jobNum = 1;
                 for (Map<String, Object> job : jobs) {
-                    allLogs.append(String.format("JOB #%d: %s\n", jobNum++, job.get("name")));
+                    allLogs.append("JOB #").append(jobNum++).append(": ").append(job.get("name")).append("\n");
                     allLogs.append("  ├─ Status: ").append(job.get("status")).append("\n");
                     allLogs.append("  ├─ Conclusion: ").append(job.get("conclusion")).append("\n");
                     allLogs.append("  ├─ Started: ").append(job.get("started_at")).append("\n");
                     allLogs.append("  └─ Completed: ").append(job.get("completed_at")).append("\n");
 
-                    // Add steps if available
                     @SuppressWarnings("unchecked")
                     List<Map<String, Object>> steps = (List<Map<String, Object>>) job.get("steps");
                     if (steps != null && !steps.isEmpty()) {
                         allLogs.append("  └─ Steps:\n");
-                        for (int i = 0; i < steps.size(); i++) {
-                            Map<String, Object> step = steps.get(i);
-                            String prefix = (i == steps.size() - 1) ? "     └─" : "     ├─";
-                            allLogs.append(prefix).append(" ")
-                                    .append(step.get("name"))
-                                    .append(" → ")
-                                    .append(step.get("conclusion"))
-                                    .append("\n");
+                        for (Map<String, Object> step : steps) {
+                            allLogs.append("     ├─ ").append(step.get("name"))
+                                    .append(" → ").append(step.get("conclusion")).append("\n");
                         }
                     }
                     allLogs.append("\n");
                 }
-            } else {
-                allLogs.append("⚠️  No jobs found for this workflow run\n\n");
             }
 
-            // ========== CRITICAL: FETCH COMPLETE LOGS ==========
-
-            // Try ZIP download first
-            log.info("📥 Step 1: Attempting ZIP download...");
-            String zipLogs = gitHubApiClient.downloadCompleteWorkflowLogs(owner, repo, runId);
-
-            boolean hasZipLogs = zipLogs != null &&
-                    !zipLogs.contains("not available") &&
-                    !zipLogs.contains("unavailable") &&
-                    !zipLogs.contains("expired") &&
-                    zipLogs.length() > 1000;
-
-            if (hasZipLogs) {
-                log.info("✅ ZIP logs successfully downloaded: {} characters", zipLogs.length());
+            // === COMPLETE LOGS (ZIP or job-by-job) ===
+            if (zipLogs != null && !zipLogs.isEmpty()) {
+                allLogs.append("\n\n╔").append("═".repeat(70)).append("╗\n");
+                allLogs.append("║    🔍 COMPLETE WORKFLOW LOGS (from ZIP) 🔍").append(" ".repeat(25)).append("║\n");
+                allLogs.append("╚").append("═".repeat(70)).append("╝\n\n");
                 allLogs.append(zipLogs);
+            } else if (jobByJobLogs.length() > 0) {
+                allLogs.append("\n\n╔").append("═".repeat(70)).append("╗\n");
+                allLogs.append("║    🔍 COMPLETE JOB LOGS (Fetched Individually) 🔍").append(" ".repeat(17)).append("║\n");
+                allLogs.append("╚").append("═".repeat(70)).append("╝\n\n");
+                allLogs.append(jobByJobLogs);
             } else {
-                // ZIP failed - Fetch job by job (THIS IS THE FIX!)
-                log.warn("⚠️  ZIP download failed or empty. Fetching logs JOB BY JOB...");
-
-                if (jobs != null && !jobs.isEmpty()) {
-                    allLogs.append("\n");
-                    allLogs.append("╔══════════════════════════════════════════════════════════════════╗\n");
-                    allLogs.append("║    🔍 COMPLETE JOB LOGS (Fetched Individually) 🔍               ║\n");
-                    allLogs.append("╚══════════════════════════════════════════════════════════════════╝\n\n");
-
-                    int totalJobsProcessed = 0;
-                    int totalCharsCollected = 0;
-
-                    for (int i = 0; i < jobs.size(); i++) {
-                        Map<String, Object> job = jobs.get(i);
-                        Number jobIdNum = (Number) job.get("id");
-                        Long jobId = jobIdNum.longValue();
-                        String jobName = (String) job.get("name");
-                        String jobConclusion = (String) job.get("conclusion");
-
-                        log.info("📄 [{}/{}] Fetching logs for job: {} (ID: {})",
-                                i + 1, jobs.size(), jobName, jobId);
-
-                        allLogs.append("\n");
-                        allLogs.append("═══════════════════════════════════════════════════════════════════\n");
-                        allLogs.append(String.format("📄 JOB #%d: %s\n", i + 1, jobName));
-                        allLogs.append(String.format("    Job ID: %d | Status: %s\n", jobId, jobConclusion));
-                        allLogs.append(String.format("    Started: %s | Completed: %s\n",
-                                job.get("started_at"), job.get("completed_at")));
-                        allLogs.append("═══════════════════════════════════════════════════════════════════\n\n");
-
-                        // Fetch individual job logs
-                        String jobLogs = gitHubApiClient.getJobLogs(owner, repo, jobId);
-
-                        if (jobLogs != null && !jobLogs.contains("unavailable") && jobLogs.length() > 50) {
-                            allLogs.append(jobLogs);
-                            allLogs.append("\n\n");
-                            totalCharsCollected += jobLogs.length();
-                            totalJobsProcessed++;
-                            log.info("✅ Job logs collected: {} characters", jobLogs.length());
-                        } else {
-                            allLogs.append("⚠️  Logs not available for this job\n\n");
-                            log.warn("⚠️  Job {} logs unavailable", jobId);
-                        }
-                    }
-
-                    allLogs.append("╔══════════════════════════════════════════════════════════════════╗\n");
-                    allLogs.append(String.format("║  ✅ Summary: %d/%d jobs processed | %d characters collected    ║\n",
-                            totalJobsProcessed, jobs.size(), totalCharsCollected));
-                    allLogs.append("╚══════════════════════════════════════════════════════════════════╝\n");
-
-                    log.info("✅ Job-by-job collection complete: {} jobs, {} total characters",
-                            totalJobsProcessed, totalCharsCollected);
-
-                } else {
-                    allLogs.append("\n⚠️  No jobs available to fetch logs from.\n");
-                    allLogs.append("View logs at: ").append(workflowRun.get("html_url")).append("\n");
-                    log.warn("⚠️  No jobs available for workflow {}", runId);
-                }
+                allLogs.append("\n\n⚠️  WARNING: No detailed logs available.\n");
+                allLogs.append("This can happen if:\n");
+                allLogs.append("  - Logs have expired (GitHub retention period)\n");
+                allLogs.append("  - Workflow is still running\n");
+                allLogs.append("  - Insufficient permissions on the GitHub token\n\n");
+                allLogs.append("✅ Job summaries and metadata are still captured above.\n");
             }
+
+            log.info("✅ FINAL: GitHub logs collected successfully: {} total characters", allLogs.length());
 
             // Build log document
             LogDocument logDocument = LogDocument.builder()
@@ -202,11 +188,10 @@ public class GitHubCollectorService {
                     .metadata(buildMetadata(workflowRun, owner, repo))
                     .build();
 
-            log.info("✅ FINAL: GitHub logs collected successfully: {} total characters", allLogs.length());
             return logCollectorService.storeLogFromApi(logDocument);
 
         } catch (Exception e) {
-            log.error("❌ Failed to collect GitHub workflow logs: {}/{} - {}", owner, repo, runId, e);
+            log.error("Failed to collect GitHub workflow logs: {}/{} - {}", owner, repo, runId, e);
             throw new ApiConnectionException("GitHub",
                     String.format("/repos/%s/%s/actions/runs/%d", owner, repo, runId),
                     e.getMessage(), e);
