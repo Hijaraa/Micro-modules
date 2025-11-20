@@ -7,11 +7,15 @@ import org.springframework.stereotype.Component;
 import org.springframework.web.reactive.function.client.WebClient;
 import reactor.core.publisher.Mono;
 
+import java.io.*;
 import java.util.List;
 import java.util.Map;
+import java.util.zip.ZipEntry;
+import java.util.zip.ZipInputStream;
 
 /**
  * Client for GitHub API interactions using WebClient
+ * Downloads complete logs as ZIP files
  */
 @Slf4j
 @Component
@@ -76,35 +80,152 @@ public class GitHubApiClient {
     }
 
     /**
-     * Get workflow run logs (download URL)
+     * Get logs for a specific job
+     * GitHub provides job logs directly without needing ZIP download
      */
-    public String getWorkflowLogs(String owner, String repo, Long runId) {
+    public String getJobLogs(String owner, String repo, Long jobId) {
+        String url = String.format("%s/repos/%s/%s/actions/jobs/%d/logs",
+                appProperties.getGithub().getApiUrl(),
+                owner,
+                repo,
+                jobId);
+
+        log.info("Fetching GitHub job logs: {}", url);
+
+        try {
+            String logs = webClient.get()
+                    .uri(url)
+                    .header("Authorization", "Bearer " + appProperties.getGithub().getToken())
+                    .header("Accept", "application/vnd.github+json")
+                    .header("X-GitHub-Api-Version", "2022-11-28")
+                    .retrieve()
+                    .bodyToMono(String.class)
+                    .doOnError(error -> log.warn("Failed to fetch job {} logs: {}", jobId, error.getMessage()))
+                    .onErrorReturn("(Job logs unavailable)")
+                    .block();
+
+            return logs != null ? logs : "(Job logs unavailable)";
+        } catch (Exception e) {
+            log.warn("Error fetching job {} logs: {}", jobId, e.getMessage());
+            return "(Job logs unavailable)";
+        }
+    }
+
+    /**
+     * Download complete workflow logs as ZIP and extract all content
+     * This gets ALL detailed logs from every step of every job
+     */
+    public String downloadCompleteWorkflowLogs(String owner, String repo, Long runId) {
         String url = String.format("%s/repos/%s/%s/actions/runs/%d/logs",
                 appProperties.getGithub().getApiUrl(),
                 owner,
                 repo,
                 runId);
 
-        log.info("Fetching GitHub workflow logs: {}", url);
+        log.info("Downloading complete GitHub workflow logs (ZIP): {}", url);
 
-        // GitHub returns a redirect URL for logs
-        // We need to follow the redirect and download
         try {
-            return webClient.get()
+            // Download ZIP file containing all logs
+            byte[] zipData = webClient.get()
                     .uri(url)
                     .header("Authorization", "Bearer " + appProperties.getGithub().getToken())
                     .header("Accept", "application/vnd.github+json")
+                    .header("X-GitHub-Api-Version", "2022-11-28")
                     .retrieve()
-                    .bodyToMono(String.class)
+                    .bodyToMono(byte[].class)
+                    .doOnError(error -> log.error("Error downloading logs: {}", error.getMessage()))
                     .onErrorResume(e -> {
-                        log.warn("Failed to fetch workflow logs: {}", e.getMessage());
-                        return Mono.just("(Logs unavailable - may require download from GitHub UI)");
+                        log.warn("Failed to download logs: {}", e.getMessage());
+                        return Mono.empty();
                     })
                     .block();
+
+            if (zipData == null || zipData.length == 0) {
+                log.warn("No log data received - workflow may still be running or logs expired");
+                return "(Logs not available - workflow may still be running or logs have expired after 90 days)";
+            }
+
+            log.info("Successfully downloaded ZIP file: {} bytes", zipData.length);
+
+            // Extract and parse all logs from ZIP
+            return extractAllLogsFromZip(zipData);
+
         } catch (Exception e) {
-            log.warn("Failed to download logs: {}", e.getMessage());
-            return "(Logs unavailable)";
+            log.error("Failed to download workflow logs", e);
+            return "(Failed to download logs: " + e.getMessage() + ")";
         }
+    }
+
+    /**
+     * Extract all log files from ZIP and format them nicely
+     */
+    private String extractAllLogsFromZip(byte[] zipData) {
+        StringBuilder allLogs = new StringBuilder();
+        allLogs.append("\n");
+        allLogs.append("╔══════════════════════════════════════════════════════════════════╗\n");
+        allLogs.append("║          🚀 COMPLETE GITHUB ACTIONS WORKFLOW LOGS 🚀             ║\n");
+        allLogs.append("╚══════════════════════════════════════════════════════════════════╝\n\n");
+
+        int fileCount = 0;
+
+        try (ByteArrayInputStream bais = new ByteArrayInputStream(zipData);
+             ZipInputStream zis = new ZipInputStream(bais)) {
+
+            ZipEntry entry;
+            while ((entry = zis.getNextEntry()) != null) {
+                if (!entry.isDirectory() && entry.getName().endsWith(".txt")) {
+                    fileCount++;
+                    String fileName = entry.getName();
+
+                    log.info("Extracting log file {}: {} ({} bytes)",
+                            fileCount, fileName, entry.getSize());
+
+                    // Read the log content
+                    String logContent = readZipEntry(zis);
+
+                    // Format nicely with header
+                    allLogs.append("\n");
+                    allLogs.append("═══════════════════════════════════════════════════════════════════\n");
+                    allLogs.append("📄 ").append(fileName).append("\n");
+                    allLogs.append("═══════════════════════════════════════════════════════════════════\n");
+                    allLogs.append(logContent);
+                    allLogs.append("\n\n");
+                }
+                zis.closeEntry();
+            }
+
+            log.info("Successfully extracted {} log files from ZIP", fileCount);
+
+            if (fileCount == 0) {
+                return "(ZIP file downloaded but contained no log files)";
+            }
+
+            allLogs.append("\n");
+            allLogs.append("╔══════════════════════════════════════════════════════════════════╗\n");
+            allLogs.append("║  ✅ END OF LOGS - Total files extracted: ").append(String.format("%-26d", fileCount)).append("║\n");
+            allLogs.append("╚══════════════════════════════════════════════════════════════════╝\n");
+
+            return allLogs.toString();
+
+        } catch (IOException e) {
+            log.error("Failed to extract ZIP logs", e);
+            return "(Failed to extract logs from ZIP: " + e.getMessage() + ")";
+        }
+    }
+
+    /**
+     * Read content from ZIP entry
+     */
+    private String readZipEntry(ZipInputStream zis) throws IOException {
+        ByteArrayOutputStream baos = new ByteArrayOutputStream();
+        byte[] buffer = new byte[4096];
+        int len;
+
+        while ((len = zis.read(buffer)) > 0) {
+            baos.write(buffer, 0, len);
+        }
+
+        return baos.toString("UTF-8");
     }
 
     /**
@@ -170,10 +291,13 @@ public class GitHubApiClient {
                     .bodyToMono(Map.class)
                     .block();
 
-            log.info("GitHub authenticated as: {}", response.get("login"));
-            return true;
+            if (response != null && response.containsKey("login")) {
+                log.info("✅ GitHub authenticated as: {}", response.get("login"));
+                return true;
+            }
+            return false;
         } catch (Exception e) {
-            log.error("Failed to authenticate with GitHub", e);
+            log.error("❌ Failed to authenticate with GitHub", e);
             return false;
         }
     }

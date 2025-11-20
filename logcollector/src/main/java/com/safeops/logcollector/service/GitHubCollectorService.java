@@ -11,12 +11,12 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
-import java.time.ZoneId;
 import java.util.*;
 import java.util.stream.Collectors;
 
 /**
  * Service for collecting logs from GitHub Actions
+ * Downloads complete detailed logs from GitHub workflow runs
  */
 @Slf4j
 @Service
@@ -28,13 +28,14 @@ public class GitHubCollectorService {
     private final LogCollectorService logCollectorService;
 
     /**
-     * Collect logs from a specific GitHub Actions workflow run
+     * Collect complete logs from a GitHub Actions workflow run
+     * Downloads ZIP file with ALL detailed logs OR fetches job by job
      */
     @CircuitBreaker(name = "githubApi", fallbackMethod = "collectLogsFallback")
     @Retry(name = "githubApi")
     public LogDocument collectWorkflowRunLogs(String owner, String repo, Long runId) {
         try {
-            log.info("Collecting logs for GitHub workflow run: {}/{} - {}", owner, repo, runId);
+            log.info("🚀 Collecting COMPLETE logs for GitHub workflow: {}/{} - {}", owner, repo, runId);
 
             // Get workflow run details
             Map<String, Object> workflowRun = gitHubApiClient.getWorkflowRun(owner, repo, runId);
@@ -47,47 +48,136 @@ public class GitHubCollectorService {
             // Get workflow jobs
             List<Map<String, Object>> jobs = gitHubApiClient.getWorkflowJobs(owner, repo, runId);
 
-            // Try to get logs
-            String logs = gitHubApiClient.getWorkflowLogs(owner, repo, runId);
-
-            // Build logs summary
+            // Build summary header
             StringBuilder allLogs = new StringBuilder();
-            allLogs.append("=== GitHub Actions Workflow Run ===\n");
-            allLogs.append("Run ID: ").append(runId).append("\n");
-            allLogs.append("Repository: ").append(owner).append("/").append(repo).append("\n");
-            allLogs.append("Workflow: ").append(workflowRun.get("name")).append("\n");
-            allLogs.append("Status: ").append(workflowRun.get("status")).append("\n");
-            allLogs.append("Conclusion: ").append(workflowRun.get("conclusion")).append("\n");
-            allLogs.append("Branch: ").append(extractFromMap(workflowRun, "head_branch")).append("\n");
-            allLogs.append("Commit: ").append(extractFromMap(workflowRun, "head_sha")).append("\n");
-            allLogs.append("Event: ").append(workflowRun.get("event")).append("\n\n");
+            allLogs.append("╔══════════════════════════════════════════════════════════════════╗\n");
+            allLogs.append("║        🚀 GITHUB ACTIONS WORKFLOW RUN SUMMARY 🚀                 ║\n");
+            allLogs.append("╚══════════════════════════════════════════════════════════════════╝\n\n");
 
-            // Add jobs information
-            allLogs.append("=== Jobs ===\n");
+            allLogs.append("📌 Run ID: ").append(runId).append("\n");
+            allLogs.append("📦 Repository: ").append(owner).append("/").append(repo).append("\n");
+            allLogs.append("⚙️  Workflow: ").append(workflowRun.get("name")).append("\n");
+            allLogs.append("📊 Status: ").append(workflowRun.get("status")).append("\n");
+            allLogs.append("✅ Conclusion: ").append(workflowRun.get("conclusion")).append("\n");
+            allLogs.append("🌿 Branch: ").append(extractFromMap(workflowRun, "head_branch")).append("\n");
+            allLogs.append("💾 Commit: ").append(extractFromMap(workflowRun, "head_sha")).append("\n");
+            allLogs.append("🎯 Event: ").append(workflowRun.get("event")).append("\n");
+            allLogs.append("👤 Author: ").append(extractAuthor(workflowRun)).append("\n");
+            allLogs.append("🕐 Started: ").append(workflowRun.get("created_at")).append("\n");
+            allLogs.append("🕐 Completed: ").append(workflowRun.get("updated_at")).append("\n");
+            allLogs.append("⏱️  Duration: ").append(calculateDuration(workflowRun)).append(" seconds\n");
+            allLogs.append("🔗 URL: ").append(workflowRun.get("html_url")).append("\n");
+            allLogs.append("\n");
+
+            // Add jobs summary
+            allLogs.append("╔══════════════════════════════════════════════════════════════════╗\n");
+            allLogs.append("║                    📋 JOBS SUMMARY                               ║\n");
+            allLogs.append("╚══════════════════════════════════════════════════════════════════╝\n\n");
+
             if (jobs != null && !jobs.isEmpty()) {
+                int jobNum = 1;
                 for (Map<String, Object> job : jobs) {
-                    allLogs.append("\nJob: ").append(job.get("name")).append("\n");
-                    allLogs.append("  Status: ").append(job.get("status")).append("\n");
-                    allLogs.append("  Conclusion: ").append(job.get("conclusion")).append("\n");
-                    allLogs.append("  Started: ").append(job.get("started_at")).append("\n");
-                    allLogs.append("  Completed: ").append(job.get("completed_at")).append("\n");
+                    allLogs.append(String.format("JOB #%d: %s\n", jobNum++, job.get("name")));
+                    allLogs.append("  ├─ Status: ").append(job.get("status")).append("\n");
+                    allLogs.append("  ├─ Conclusion: ").append(job.get("conclusion")).append("\n");
+                    allLogs.append("  ├─ Started: ").append(job.get("started_at")).append("\n");
+                    allLogs.append("  └─ Completed: ").append(job.get("completed_at")).append("\n");
 
                     // Add steps if available
                     @SuppressWarnings("unchecked")
                     List<Map<String, Object>> steps = (List<Map<String, Object>>) job.get("steps");
-                    if (steps != null) {
-                        for (Map<String, Object> step : steps) {
-                            allLogs.append("    - ").append(step.get("name"))
-                                    .append(": ").append(step.get("conclusion")).append("\n");
+                    if (steps != null && !steps.isEmpty()) {
+                        allLogs.append("  └─ Steps:\n");
+                        for (int i = 0; i < steps.size(); i++) {
+                            Map<String, Object> step = steps.get(i);
+                            String prefix = (i == steps.size() - 1) ? "     └─" : "     ├─";
+                            allLogs.append(prefix).append(" ")
+                                    .append(step.get("name"))
+                                    .append(" → ")
+                                    .append(step.get("conclusion"))
+                                    .append("\n");
                         }
                     }
+                    allLogs.append("\n");
                 }
+            } else {
+                allLogs.append("⚠️  No jobs found for this workflow run\n\n");
             }
 
-            // Add raw logs if available
-            if (logs != null && !logs.isEmpty() && !logs.contains("unavailable")) {
-                allLogs.append("\n=== Raw Logs ===\n");
-                allLogs.append(logs);
+            // ========== CRITICAL: FETCH COMPLETE LOGS ==========
+
+            // Try ZIP download first
+            log.info("📥 Step 1: Attempting ZIP download...");
+            String zipLogs = gitHubApiClient.downloadCompleteWorkflowLogs(owner, repo, runId);
+
+            boolean hasZipLogs = zipLogs != null &&
+                    !zipLogs.contains("not available") &&
+                    !zipLogs.contains("unavailable") &&
+                    !zipLogs.contains("expired") &&
+                    zipLogs.length() > 1000;
+
+            if (hasZipLogs) {
+                log.info("✅ ZIP logs successfully downloaded: {} characters", zipLogs.length());
+                allLogs.append(zipLogs);
+            } else {
+                // ZIP failed - Fetch job by job (THIS IS THE FIX!)
+                log.warn("⚠️  ZIP download failed or empty. Fetching logs JOB BY JOB...");
+
+                if (jobs != null && !jobs.isEmpty()) {
+                    allLogs.append("\n");
+                    allLogs.append("╔══════════════════════════════════════════════════════════════════╗\n");
+                    allLogs.append("║    🔍 COMPLETE JOB LOGS (Fetched Individually) 🔍               ║\n");
+                    allLogs.append("╚══════════════════════════════════════════════════════════════════╝\n\n");
+
+                    int totalJobsProcessed = 0;
+                    int totalCharsCollected = 0;
+
+                    for (int i = 0; i < jobs.size(); i++) {
+                        Map<String, Object> job = jobs.get(i);
+                        Number jobIdNum = (Number) job.get("id");
+                        Long jobId = jobIdNum.longValue();
+                        String jobName = (String) job.get("name");
+                        String jobConclusion = (String) job.get("conclusion");
+
+                        log.info("📄 [{}/{}] Fetching logs for job: {} (ID: {})",
+                                i + 1, jobs.size(), jobName, jobId);
+
+                        allLogs.append("\n");
+                        allLogs.append("═══════════════════════════════════════════════════════════════════\n");
+                        allLogs.append(String.format("📄 JOB #%d: %s\n", i + 1, jobName));
+                        allLogs.append(String.format("    Job ID: %d | Status: %s\n", jobId, jobConclusion));
+                        allLogs.append(String.format("    Started: %s | Completed: %s\n",
+                                job.get("started_at"), job.get("completed_at")));
+                        allLogs.append("═══════════════════════════════════════════════════════════════════\n\n");
+
+                        // Fetch individual job logs
+                        String jobLogs = gitHubApiClient.getJobLogs(owner, repo, jobId);
+
+                        if (jobLogs != null && !jobLogs.contains("unavailable") && jobLogs.length() > 50) {
+                            allLogs.append(jobLogs);
+                            allLogs.append("\n\n");
+                            totalCharsCollected += jobLogs.length();
+                            totalJobsProcessed++;
+                            log.info("✅ Job logs collected: {} characters", jobLogs.length());
+                        } else {
+                            allLogs.append("⚠️  Logs not available for this job\n\n");
+                            log.warn("⚠️  Job {} logs unavailable", jobId);
+                        }
+                    }
+
+                    allLogs.append("╔══════════════════════════════════════════════════════════════════╗\n");
+                    allLogs.append(String.format("║  ✅ Summary: %d/%d jobs processed | %d characters collected    ║\n",
+                            totalJobsProcessed, jobs.size(), totalCharsCollected));
+                    allLogs.append("╚══════════════════════════════════════════════════════════════════╝\n");
+
+                    log.info("✅ Job-by-job collection complete: {} jobs, {} total characters",
+                            totalJobsProcessed, totalCharsCollected);
+
+                } else {
+                    allLogs.append("\n⚠️  No jobs available to fetch logs from.\n");
+                    allLogs.append("View logs at: ").append(workflowRun.get("html_url")).append("\n");
+                    log.warn("⚠️  No jobs available for workflow {}", runId);
+                }
             }
 
             // Build log document
@@ -112,10 +202,11 @@ public class GitHubCollectorService {
                     .metadata(buildMetadata(workflowRun, owner, repo))
                     .build();
 
+            log.info("✅ FINAL: GitHub logs collected successfully: {} total characters", allLogs.length());
             return logCollectorService.storeLogFromApi(logDocument);
 
         } catch (Exception e) {
-            log.error("Failed to collect GitHub workflow logs: {}/{} - {}", owner, repo, runId, e);
+            log.error("❌ Failed to collect GitHub workflow logs: {}/{} - {}", owner, repo, runId, e);
             throw new ApiConnectionException("GitHub",
                     String.format("/repos/%s/%s/actions/runs/%d", owner, repo, runId),
                     e.getMessage(), e);
@@ -158,17 +249,11 @@ public class GitHubCollectorService {
         }
     }
 
-    /**
-     * Extract string value from map
-     */
     private String extractFromMap(Map<String, Object> map, String key) {
         Object value = map.get(key);
         return value != null ? value.toString() : "unknown";
     }
 
-    /**
-     * Extract author from workflow run data
-     */
     @SuppressWarnings("unchecked")
     private String extractAuthor(Map<String, Object> workflowRun) {
         try {
@@ -190,9 +275,6 @@ public class GitHubCollectorService {
         return "Unknown";
     }
 
-    /**
-     * Map GitHub status and conclusion to LogStatus
-     */
     private LogDocument.LogStatus mapGitHubStatus(String status, String conclusion) {
         if ("completed".equalsIgnoreCase(status)) {
             if (conclusion == null) return LogDocument.LogStatus.UNKNOWN;
@@ -212,9 +294,6 @@ public class GitHubCollectorService {
         return LogDocument.LogStatus.UNKNOWN;
     }
 
-    /**
-     * Calculate duration in seconds
-     */
     private Long calculateDuration(Map<String, Object> workflowRun) {
         try {
             String createdAt = (String) workflowRun.get("created_at");
@@ -234,9 +313,6 @@ public class GitHubCollectorService {
         return null;
     }
 
-    /**
-     * Build metadata map
-     */
     private Map<String, Object> buildMetadata(Map<String, Object> workflowRun, String owner, String repo) {
         Map<String, Object> metadata = new HashMap<>();
         metadata.put("github_run_id", workflowRun.get("id"));
@@ -249,9 +325,6 @@ public class GitHubCollectorService {
         return metadata;
     }
 
-    /**
-     * Parse ISO date string to LocalDateTime
-     */
     private LocalDateTime parseDate(String dateStr) {
         if (dateStr == null || dateStr.isEmpty()) return null;
         try {
@@ -263,9 +336,6 @@ public class GitHubCollectorService {
         }
     }
 
-    /**
-     * Fallback method for circuit breaker
-     */
     private LogDocument collectLogsFallback(String owner, String repo, Long runId, Exception e) {
         log.error("Circuit breaker fallback triggered for GitHub: {}/{} - {}", owner, repo, runId, e);
         throw new ApiConnectionException("GitHub",
