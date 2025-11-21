@@ -29,6 +29,13 @@ spring:
           initial-interval: 1000
           multiplier: 2.0
           max-interval: 10000
+  task:
+    execution:
+          pool:
+            core-size: 2
+            max-size: 4
+            queue-capacity: 100
+          thread-name-prefix: "task-executor-"
 
 # Server Configuration
 server:
@@ -54,16 +61,29 @@ management:
 
 # Logging Configuration
 logging:
-  level:
-    root: INFO
-    com.safeops: DEBUG
-    org.springframework.data.mongodb: DEBUG
-    org.springframework.amqp: DEBUG
   pattern:
-    console: "%d{yyyy-MM-dd HH:mm:ss} - %msg%n"
-    file: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+    console: "%clr(%d{HH:mm:ss.SSS}){faint} %clr([%thread]){bright_blue} %clr(%level){FATAL=bright_red bold, ERROR=red bold, WARN=bright_yellow italic, INFO=bright_green, DEBUG=magenta italic, TRACE=bright_magenta} %clr(%logger){yellow} %clr(-){faint} %clr(%msg){white}%n"
+    file: "%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %level %logger - %msg%n"
+
+  level:
+    com.kafka.demo: DEBUG
+    org.springframework: INFO
+    org.springframework.web: DEBUG
+    org.springframework.kafka: DEBUG
+    org.springframework.scheduling: DEBUG
+    org.springframework.task: DEBUG
+    org.apache.kafka: INFO
+    org.apache.kafka.clients.producer: DEBUG
+    org.apache.kafka.clients.consumer: DEBUG
+    org.hibernate.SQL: DEBUG
+    org.hibernate.type.descriptor.sql.BasicBinder: TRACE
+    com.zaxxer.hikari: DEBUG
+    org.apache.catalina: INFO
+    org.apache.coyote: INFO
+    root: INFO
+
   file:
-    name: logs/log-collector.log
+    name: logs/demo-application.log
 
 # Custom Application Properties
 app:
@@ -96,6 +116,11 @@ app:
     exchanges:
       logs: logs.exchange
       webhooks: webhooks.exchange
+
+  security:
+    jwt:
+      secret: ${JWT_SECRET:6b3f53c3f23f19bb1a9f9a87060159b20993e7bbf4aaf49dbb8c303c962e1475}
+      expiration: 86400000  # 24 hours in milliseconds
 
 # Resilience4j Configuration
 resilience4j:
