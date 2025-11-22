@@ -8,6 +8,8 @@ import com.safeops.logcollector.service.GitHubCollectorService;
 import com.safeops.logcollector.service.GitLabCollectorService;
 import com.safeops.logcollector.service.JenkinsCollectorService;
 import com.safeops.logcollector.service.LogCollectorService;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -17,6 +19,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.time.LocalDateTime;
@@ -29,6 +32,8 @@ import java.util.List;
 @RestController
 @RequestMapping("/api/logs")
 @RequiredArgsConstructor
+@Tag(name = "Logs", description = "API de gestion des logs CI/CD")
+@SecurityRequirement(name = "Bearer Authentication")  // 🔐 Toutes les routes nécessitent un token
 public class LogController {
 
     private final LogCollectorService logCollectorService;
@@ -111,6 +116,7 @@ public class LogController {
      * Delete log by ID
      */
     @DeleteMapping("/{id}")
+    @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<ApiResponse<Void>> deleteLog(@PathVariable String id) {
         log.info("Deleting log: {}", id);
 

@@ -120,7 +120,8 @@ app:
   security:
     jwt:
       secret: ${JWT_SECRET:6b3f53c3f23f19bb1a9f9a87060159b20993e7bbf4aaf49dbb8c303c962e1475}
-      expiration: 86400000  # 24 hours in milliseconds
+      expiration: ${JWT_EXPIRATION:86400000}
+      refresh-expiration: ${JWT_REFRESH_EXPIRATION:604800000}
 
 # Resilience4j Configuration
 resilience4j:

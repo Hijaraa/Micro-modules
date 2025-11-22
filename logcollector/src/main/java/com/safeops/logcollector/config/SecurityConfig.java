@@ -33,16 +33,50 @@ public class SecurityConfig {
         http
                 .csrf(AbstractHttpConfigurer::disable)
                 .authorizeHttpRequests(auth -> auth
-                        // Public endpoints
+                        // ========================================
+                        // 🟢 ROUTES PUBLIQUES (pas de token requis)
+                        // ========================================
                         .requestMatchers(
+                                // Auth endpoints
                                 "/api/auth/**",
-                                "/api/webhooks/**",  // Webhooks doivent être publics
-                                "/actuator/**",
+
+                                // Webhooks (GitHub/GitLab envoient sans token)
+                                "/api/webhooks/**",
+
+                                // Swagger UI
+                                "/swagger-ui/**",
+                                "/swagger-ui.html",
+                                "/v3/api-docs/**",
+                                "/swagger-resources/**",
+                                "/webjars/**",
+
+                                // Actuator (health check)
+                                "/actuator/health",
+                                "/actuator/info",
+
+                                // Error page
                                 "/error"
                         ).permitAll()
-                        // Protected endpoints
+
+                        // ========================================
+                        // 🔒 ROUTES PROTÉGÉES - Authentification requise
+                        // ========================================
                         .requestMatchers("/api/logs/**").authenticated()
+                        .requestMatchers("/api/credentials/**").authenticated()
+
+                        // ========================================
+                        // 🔴 ROUTES ADMIN UNIQUEMENT
+                        // ========================================
                         .requestMatchers("/api/admin/**").hasRole("ADMIN")
+                        .requestMatchers("/actuator/**").hasRole("ADMIN")
+
+                        // ========================================
+                        // 🟡 ROUTES DEVELOPER (pour futurs services)
+                        // ========================================
+                        .requestMatchers("/api/parser/**").hasAnyRole("USER", "DEVELOPER", "ADMIN")
+                        .requestMatchers("/api/alerts/**").hasAnyRole("USER", "DEVELOPER", "ADMIN")
+
+                        // Tout le reste: authentification requise
                         .anyRequest().authenticated()
                 )
                 .sessionManagement(session -> session

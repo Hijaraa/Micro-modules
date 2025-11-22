@@ -18,6 +18,12 @@ import java.util.stream.Collectors;
 
 /**
  * User entity for authentication and authorization
+ *
+ * EXPLICATION:
+ * - Stocké dans MongoDB collection "users"
+ * - Implémente UserDetails pour intégration avec Spring Security
+ * - Password TOUJOURS crypté avec BCrypt
+ * - Roles définissent les permissions
  */
 @Data
 @Builder
@@ -27,38 +33,45 @@ import java.util.stream.Collectors;
 public class User implements UserDetails {
 
     @Id
-    private String id;
+    private String id;  // MongoDB auto-generated ID
 
     @Indexed(unique = true)
-    private String username;
+    private String username;  // Identifiant de connexion (unique)
 
     @Indexed(unique = true)
-    private String email;
+    private String email;  // Email (unique, pour récupération de mot de passe)
 
-    private String password;  // BCrypt hashed
+    private String password;  // Mot de passe CRYPTÉ avec BCrypt
 
-    private String fullName;
-
-    @Builder.Default
-    private List<Role> roles = List.of(Role.USER);
+    private String fullName;  // Nom complet de l'utilisateur
 
     @Builder.Default
-    private Boolean enabled = true;
+    private List<Role> roles = List.of(Role.USER);  // Rôles par défaut
 
     @Builder.Default
-    private Boolean accountNonExpired = true;
+    private Boolean enabled = true;  // Compte actif?
 
     @Builder.Default
-    private Boolean accountNonLocked = true;
+    private Boolean accountNonExpired = true;  // Compte non expiré?
 
     @Builder.Default
-    private Boolean credentialsNonExpired = true;
+    private Boolean accountNonLocked = true;  // Compte non verrouillé?
 
-    private LocalDateTime createdAt;
-    private LocalDateTime updatedAt;
-    private LocalDateTime lastLoginAt;
+    @Builder.Default
+    private Boolean credentialsNonExpired = true;  // Credentials non expirés?
 
-    // UserDetails implementation
+    private LocalDateTime createdAt;  // Date de création du compte
+    private LocalDateTime updatedAt;  // Dernière modification
+    private LocalDateTime lastLoginAt;  // Dernière connexion
+
+    /**
+     * Convertit les Roles en GrantedAuthority pour Spring Security
+     *
+     * EXPLICATION:
+     * - Spring Security utilise GrantedAuthority pour les permissions
+     * - On préfixe avec "ROLE_" par convention
+     * - Exemple: Role.USER devient "ROLE_USER"
+     */
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
         return roles.stream()
@@ -96,10 +109,19 @@ public class User implements UserDetails {
         return enabled;
     }
 
+    /**
+     * Enum définissant les rôles disponibles
+     *
+     * EXPLICATION:
+     * - USER: Utilisateur standard (lecture logs, collection)
+     * - ADMIN: Administrateur (gestion users, toutes permissions)
+     * - DEVELOPER: Développeur (lecture + collection + webhooks)
+     * - VIEWER: Observateur (lecture seule)
+     */
     public enum Role {
-        USER,
-        ADMIN,
-        DEVELOPER,
-        VIEWER
+        USER,       // Permissions standard
+        ADMIN,      // Toutes les permissions
+        DEVELOPER,  // Permissions de développeur
+        VIEWER      // Lecture seule
     }
 }
