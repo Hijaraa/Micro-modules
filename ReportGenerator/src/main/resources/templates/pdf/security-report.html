@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>DevOps Security Report</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 20mm;
+            @top-center {
+                content: "DevOps Security Report";
+                font-size: 10pt;
+                color: #666;
+            }
+            @bottom-right {
+                content: "Page " counter(page) " of " counter(pages);
+                font-size: 9pt;
+                color: #666;
+            }
+        }
+
+        body {
+            font-family: 'Helvetica', 'Arial', sans-serif;
+            font-size: 11pt;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .cover-page {
+            text-align: center;
+            padding-top: 150px;
+            page-break-after: always;
+        }
+
+        .cover-title {
+            font-size: 36pt;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 20px;
+        }
+
+        .cover-subtitle {
+            font-size: 18pt;
+            color: #7f8c8d;
+            margin-bottom: 40px;
+        }
+
+        .cover-info {
+            font-size: 14pt;
+            margin: 10px 0;
+        }
+
+        .score-badge {
+            display: inline-block;
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            font-size: 48pt;
+            font-weight: bold;
+            line-height: 120px;
+            margin: 30px auto;
+        }
+
+        h1 {
+            color: #2c3e50;
+            font-size: 24pt;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+            margin-top: 30px;
+            page-break-after: avoid;
+        }
+
+        h2 {
+            color: #34495e;
+            font-size: 18pt;
+            margin-top: 25px;
+            page-break-after: avoid;
+        }
+
+        h3 {
+            color: #7f8c8d;
+            font-size: 14pt;
+            margin-top: 20px;
+        }
+
+        .executive-summary {
+            background: #ecf0f1;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            page-break-inside: avoid;
+        }
+
+        .metric-grid {
+            display: table;
+            width: 100%;
+            margin: 20px 0;
+        }
+
+        .metric-item {
+            display: table-cell;
+            text-align: center;
+            padding: 15px;
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            width: 25%;
+        }
+
+        .metric-value {
+            font-size: 28pt;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+
+        .metric-label {
+            font-size: 10pt;
+            color: #7f8c8d;
+            text-transform: uppercase;
+        }
+
+        .severity-critical {
+            background-color: #dc3545;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-weight: bold;
+            font-size: 10pt;
+        }
+
+        .severity-high {
+            background-color: #fd7e14;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-weight: bold;
+            font-size: 10pt;
+        }
+
+        .severity-medium {
+            background-color: #ffc107;
+            color: #333;
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-weight: bold;
+            font-size: 10pt;
+        }
+
+        .severity-low {
+            background-color: #28a745;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-weight: bold;
+            font-size: 10pt;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            page-break-inside: avoid;
+        }
+
+        table th {
+            background-color: #3498db;
+            color: white;
+            padding: 12px;
+            text-align: left;
+            font-weight: bold;
+        }
+
+        table td {
+            padding: 10px;
+            border-bottom: 1px solid #dee2e6;
+        }
+
+        table tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+
+        .vulnerability-card {
+            border-left: 4px solid #e74c3c;
+            background: #fff5f5;
+            padding: 15px;
+            margin: 15px 0;
+            page-break-inside: avoid;
+        }
+
+        .vulnerability-title {
+            font-weight: bold;
+            font-size: 12pt;
+            margin-bottom: 8px;
+        }
+
+        .code-block {
+            background: #2c3e50;
+            color: #ecf0f1;
+            padding: 15px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            font-size: 9pt;
+            overflow-x: auto;
+            white-space: pre-wrap;
+            margin: 10px 0;
+        }
+
+        .chart-container {
+            text-align: center;
+            margin: 30px 0;
+            page-break-inside: avoid;
+        }
+
+        .chart-container img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        .recommendation-box {
+            background: #d1ecf1;
+            border-left: 4px solid #0c5460;
+            padding: 15px;
+            margin: 15px 0;
+            page-break-inside: avoid;
+        }
+
+        .footer {
+            margin-top: 50px;
+            padding-top: 20px;
+            border-top: 2px solid #dee2e6;
+            text-align: center;
+            color: #7f8c8d;
+            font-size: 9pt;
+        }
+
+        .page-break {
+            page-break-before: always;
+        }
+    </style>
+</head>
+<body>
+<!-- COVER PAGE -->
+<div class="cover-page">
+    <div class="cover-title">DevOps Security Report</div>
+    <div class="cover-subtitle" th:text="${#strings.escapeXml(projectName)}">Project Name</div>
+
+    <div class="score-badge" th:text="${vulnReport.score}">6.5</div>
+
+    <div class="cover-info">
+        <strong>Project ID:</strong> <span th:text="${#strings.escapeXml(projectId)}">project-123</span>
+    </div>
+    <div class="cover-info">
+        <strong>Report Date:</strong> <span th:text="${#strings.escapeXml(reportDate)}">November 22, 2024</span>
+    </div>
+    <div class="cover-info">
+        <strong>Scan Status:</strong> <span style="color: #28a745;">COMPLETED</span>
+    </div>
+</div>
+
+<!-- EXECUTIVE SUMMARY -->
+<h1>Executive Summary</h1>
+<div class="executive-summary">
+    <p>This security report provides a comprehensive analysis of your CI/CD pipeline security posture.
+        The analysis includes vulnerability detection, anomaly identification, and automated fix suggestions.</p>
+
+    <p><strong>Overall Security Score:</strong>
+        <span th:text="${vulnReport.score}">6.5</span>/10.0
+        (<span th:text="${#strings.escapeXml(vulnReport.trend)}">WORSENING</span> from previous scan)
+    </p>
+</div>
+
+<!-- KEY METRICS -->
+<h2>Key Metrics</h2>
+<div class="metric-grid">
+    <div class="metric-item">
+        <div class="metric-value" th:text="${vulnReport.totalVulnerabilities}">23</div>
+        <div class="metric-label">Total Vulnerabilities</div>
+    </div>
+    <div class="metric-item">
+        <div class="metric-value" th:text="${vulnReport.severityCounts['CRITICAL']}">2</div>
+        <div class="metric-label">Critical Issues</div>
+    </div>
+    <div class="metric-item">
+        <div class="metric-value" th:text="${anomalyReport.totalAnomalies}">5</div>
+        <div class="metric-label">Anomalies Detected</div>
+    </div>
+    <div class="metric-item">
+        <div class="metric-value" th:text="${fixSuggestions.autoApplicable}">12</div>
+        <div class="metric-label">Auto-Fixable</div>
+    </div>
+</div>
+
+<!-- CHARTS -->
+<h2>Visual Analysis</h2>
+
+<div class="chart-container">
+    <h3>Vulnerabilities by Severity</h3>
+    <img th:src="'data:image/png;base64,' + ${severityChartBase64}" alt="Severity Chart"/>
+</div>
+
+<div class="chart-container">
+    <h3>Top 10 Security Issues</h3>
+    <img th:src="'data:image/png;base64,' + ${topIssuesChartBase64}" alt="Top Issues Chart"/>
+</div>
+
+<div class="page-break"></div>
+
+<div class="chart-container">
+    <h3>Security Score Trend</h3>
+    <img th:src="'data:image/png;base64,' + ${scoreTrendChartBase64}" alt="Score Trend Chart"/>
+</div>
+
+<div class="chart-container">
+    <h3>Anomalies by Severity</h3>
+    <img th:src="'data:image/png;base64,' + ${anomalyChartBase64}" alt="Anomaly Chart"/>
+</div>
+
+<!-- VULNERABILITIES DETAILS -->
+<div class="page-break"></div>
+<h1>Vulnerability Details</h1>
+
+<h2>Severity Breakdown</h2>
+<table>
+    <thead>
+    <tr>
+        <th>Severity</th>
+        <th>Count</th>
+        <th>Percentage</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr>
+        <td><span class="severity-critical">CRITICAL</span></td>
+        <td th:text="${vulnReport.severityCounts['CRITICAL']}">2</td>
+        <td th:text="${#numbers.formatDecimal(vulnReport.severityCounts['CRITICAL'] * 100.0 / vulnReport.totalVulnerabilities, 1, 1)} + '%'">8.7%</td>
+    </tr>
+    <tr>
+        <td><span class="severity-high">HIGH</span></td>
+        <td th:text="${vulnReport.severityCounts['HIGH']}">7</td>
+        <td th:text="${#numbers.formatDecimal(vulnReport.severityCounts['HIGH'] * 100.0 / vulnReport.totalVulnerabilities, 1, 1)} + '%'">30.4%</td>
+    </tr>
+    <tr>
+        <td><span class="severity-medium">MEDIUM</span></td>
+        <td th:text="${vulnReport.severityCounts['MEDIUM']}">10</td>
+        <td th:text="${#numbers.formatDecimal(vulnReport.severityCounts['MEDIUM'] * 100.0 / vulnReport.totalVulnerabilities, 1, 1)} + '%'">43.5%</td>
+    </tr>
+    <tr>
+        <td><span class="severity-low">LOW</span></td>
+        <td th:text="${vulnReport.severityCounts['LOW']}">4</td>
+        <td th:text="${#numbers.formatDecimal(vulnReport.severityCounts['LOW'] * 100.0 / vulnReport.totalVulnerabilities, 1, 1)} + '%'">17.4%</td>
+    </tr>
+    </tbody>
+</table>
+
+<h2>Critical & High Severity Issues</h2>
+<div th:each="vuln : ${vulnReport.vulnerabilities}" th:if="${vuln.severity == 'CRITICAL' or vuln.severity == 'HIGH'}">
+    <div class="vulnerability-card">
+        <div class="vulnerability-title">
+            <span th:class="'severity-' + ${#strings.toLowerCase(vuln.severity)}" th:text="${#strings.escapeXml(vuln.severity)}">CRITICAL</span>
+            <span th:text="${#strings.escapeXml(vuln.name)}">Vulnerability Name</span>
+        </div>
+        <p><strong>Description:</strong> <span th:text="${#strings.escapeXml(vuln.description)}">Description here</span></p>
+        <p><strong>Location:</strong> <span th:text="${#strings.escapeXml(vuln.filePath)}">File path</span> (Line <span th:text="${vuln.lineNumber}">12</span>)</p>
+        <p><strong>OWASP Mapping:</strong> <span th:text="${#strings.escapeXml(vuln.owaspMapping)}">CICD-SEC-4</span></p>
+
+        <!-- FIX: Escape XML in code block -->
+        <div class="code-block" th:text="${#strings.escapeXml(vuln.context) ?: 'N/A'}">
+            Code context here
+        </div>
+
+        <div class="recommendation-box">
+            <strong>Remediation:</strong> <span th:text="${#strings.escapeXml(vuln.remediation) ?: 'N/A'}">Fix suggestion</span>
+        </div>
+    </div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+    <p>DevOps Security Scanner - Report Generated on <span th:text="${#strings.escapeXml(reportDate)}">Date</span></p>
+    <p>© 2024 Security Team. Confidential - Internal Use Only</p>
+</div>
+</body>
+</html>
