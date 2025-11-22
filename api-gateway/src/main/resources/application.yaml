@@ -1,0 +1,159 @@
+# ============================================
+#     CONFIGURATION API GATEWAY
+# ============================================
+spring:
+  application:
+    name: api-gateway
+
+  # ==========================================
+  #     SPRING CLOUD GATEWAY ROUTES
+  # ==========================================
+  cloud:
+    gateway:
+      # Configuration globale
+      default-filters:
+        - DedupeResponseHeader=Access-Control-Allow-Credentials Access-Control-Allow-Origin
+      
+      # CORS Configuration
+      globalcors:
+        corsConfigurations:
+          '[/**]':
+            allowedOrigins: "*"
+            allowedMethods:
+              - GET
+              - POST
+              - PUT
+              - DELETE
+              - OPTIONS
+            allowedHeaders: "*"
+            exposedHeaders:
+              - Authorization
+      
+      # ==========================================
+      #     ROUTES VERS LES MICROSERVICES
+      # ==========================================
+      routes:
+        # ========================================
+        #     ROUTE 1: AUTHENTICATION (PUBLIC)
+        # ========================================
+        - id: auth-service
+          uri: http://localhost:9091  # LogCollector qui gère l'auth
+          predicates:
+            - Path=/api/auth/**
+          filters:
+            - RewritePath=/api/auth/(?<segment>.*), /api/auth/${segment}
+        
+        # ========================================
+        #     ROUTE 2: WEBHOOKS (PUBLIC)
+        # ========================================
+        - id: webhooks-service
+          uri: http://localhost:9091  # LogCollector
+          predicates:
+            - Path=/api/webhooks/**
+          filters:
+            - RewritePath=/api/webhooks/(?<segment>.*), /api/webhooks/${segment}
+        
+        # ========================================
+        #     ROUTE 3: LOGS (PROTÉGÉ)
+        # ========================================
+        - id: logs-service
+          uri: http://localhost:9091  # LogCollector
+          predicates:
+            - Path=/api/logs/**
+          filters:
+            - RewritePath=/api/logs/(?<segment>.*), /api/logs/${segment}
+            - name: JwtAuthentication  # Filtre JWT custom
+        
+        # ========================================
+        #     ROUTE 4: LOG PARSER (PROTÉGÉ)
+        # ========================================
+        - id: parser-service
+          uri: http://localhost:8082  # LogParser
+          predicates:
+            - Path=/api/parser/**
+          filters:
+            - RewritePath=/api/parser/(?<segment>.*), /api/parser/${segment}
+            - name: JwtAuthentication
+        
+        # ========================================
+        #     ROUTE 5: VULNERABILITY DETECTOR (PROTÉGÉ)
+        # ========================================
+        - id: vuln-service
+          uri: http://localhost:8083  # VulnDetector
+          predicates:
+            - Path=/api/vulnerabilities/**
+          filters:
+            - RewritePath=/api/vulnerabilities/(?<segment>.*), /api/vulnerabilities/${segment}
+            - name: JwtAuthentication
+        
+        # ========================================
+        #     ROUTE 6: REPORTS (PROTÉGÉ)
+        # ========================================
+        - id: reports-service
+          uri: http://localhost:8084  # ReportGenerator
+          predicates:
+            - Path=/api/reports/**
+          filters:
+            - RewritePath=/api/reports/(?<segment>.*), /api/reports/${segment}
+            - name: JwtAuthentication
+        
+        # ========================================
+        #     ROUTE 7: ANOMALY DETECTION (PROTÉGÉ)
+        # ========================================
+        - id: anomaly-service
+          uri: http://localhost:8085  # AnomalyDetector
+          predicates:
+            - Path=/api/anomaly/**
+          filters:
+            - RewritePath=/api/anomaly/(?<segment>.*), /api/anomaly/${segment}
+            - name: JwtAuthentication
+  data:
+    redis:
+          host: ${REDIS_HOST:localhost}
+          port: ${REDIS_PORT:6379}
+
+# ============================================
+#     CONFIGURATION SERVEUR
+# ============================================
+server:
+  port: 9090
+  error:
+    include-message: always
+
+# ============================================
+#     ACTUATOR
+# ============================================
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus,gateway
+  endpoint:
+    health:
+      show-details: always
+
+# ============================================
+#     JWT CONFIGURATION
+# ============================================
+app:
+  security:
+    jwt:
+      # ⚠️ IMPORTANT: Utiliser la MÊME clé que LogCollector
+      secret: ${JWT_SECRET:6b3f53c3f23f19bb1a9f9a87060159b20993e7bbf4aaf49dbb8c303c962e1475}
+      expiration: ${JWT_EXPIRATION:86400000}
+      refresh-expiration: ${JWT_REFRESH_EXPIRATION:604800000}
+
+# ============================================
+#     REDIS CONFIGURATION (Rate Limiting)
+# ============================================
+
+# ============================================
+#     LOGGING
+# ============================================
+logging:
+  level:
+    root: INFO
+    com.safeops.gateway: DEBUG
+    org.springframework.cloud.gateway: DEBUG
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} - %msg%n"

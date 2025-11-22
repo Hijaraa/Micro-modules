@@ -1,4 +1,4 @@
-package com.safeops.logcollector.repository;
+package com.safeops.logcollector.respository;
 
 import com.safeops.logcollector.model.User;
 import org.springframework.data.mongodb.repository.MongoRepository;

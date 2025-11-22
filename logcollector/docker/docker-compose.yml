@@ -1,5 +1,7 @@
 services:
-  # MongoDB
+  # ============================================
+  #              MONGODB
+  # ============================================
   mongodb:
     image: mongo:7.0
     container_name: safeops-mongodb
@@ -21,7 +23,9 @@ services:
       timeout: 5s
       retries: 5
 
-  # Mongo Express UI
+  # ============================================
+  #           MONGO EXPRESS UI
+  # ============================================
   mongo-express:
     image: mongo-express:1.0.2-20
     container_name: safeops-mongo-express
@@ -47,7 +51,9 @@ services:
       timeout: 5s
       retries: 5
 
-  # RabbitMQ
+  # ============================================
+  #              RABBITMQ
+  # ============================================
   rabbitmq:
     image: rabbitmq:3.12-management
     container_name: safeops-rabbitmq
@@ -56,8 +62,7 @@ services:
       - "5672:5672"   # AMQP protocol
       - "15672:15672" # Management UI
     environment:
-      RABBITMQ_DEFAULT_USER:
-
+      RABBITMQ_DEFAULT_USER: guest
       RABBITMQ_DEFAULT_PASS: guest
     volumes:
       - rabbitmq_data:/var/lib/rabbitmq
@@ -69,7 +74,9 @@ services:
       timeout: 5s
       retries: 5
 
-  # Redis (for caching)
+  # ============================================
+  #               REDIS
+  # ============================================
   redis:
     image: redis:7.2-alpine
     container_name: safeops-redis
@@ -86,42 +93,82 @@ services:
       timeout: 5s
       retries: 5
 
-  # Log Collector Service
-#  log-collector:
-#    build:
-#      context: ../
-#      dockerfile: docker/Dockerfile
-#    container_name: safeops-log-collector
-#    restart: unless-stopped
-#    ports:
-#      - "8081:8081"
-#    environment:
-#      SPRING_PROFILES_ACTIVE: docker
-#      MONGODB_HOST: mongodb
-#      MONGODB_PORT: 27017
-#      MONGODB_DATABASE: safeops_logs
-#      MONGODB_USERNAME: admin
-#      MONGODB_PASSWORD: admin123
-#      RABBITMQ_HOST: rabbitmq
-#      RABBITMQ_PORT: 5672
-#      RABBITMQ_USERNAME: guest
-#      RABBITMQ_PASSWORD: guest
-#      GITHUB_TOKEN: ${GITHUB_TOKEN:-}
-#      GITLAB_TOKEN: ${GITLAB_TOKEN:-}
-#      JENKINS_URL: ${JENKINS_URL:-http://localhost:8080}
-#      JENKINS_USERNAME: ${JENKINS_USERNAME:-}
-#      JENKINS_TOKEN: ${JENKINS_TOKEN:-}
-#    depends_on:
-#      mongodb:
-#        condition: service_healthy
-#      rabbitmq:
-#        condition: service_healthy
-#      redis:
-#        condition: service_healthy
-#    networks:
-#      - safeops-network
-#    volumes:
-#      - ./logs:/app/logs
+  # ============================================
+  #              JENKINS
+  # ============================================
+  jenkins:
+    image: jenkins/jenkins:lts-jdk17
+    container_name: safeops-jenkins
+    restart: unless-stopped
+    ports:
+      - "8080:8080"   # Jenkins Web UI
+      - "50000:50000" # Jenkins agent port
+    environment:
+      # JVM Options
+      JAVA_OPTS: >-
+        -Djenkins.install.runSetupWizard=false
+        -Dhudson.security.csrf.GlobalCrumbIssuerConfiguration.DISABLE_CSRF_PROTECTION=true
+      # Jenkins Configuration
+      JENKINS_OPTS: "--prefix=/jenkins"
+    volumes:
+      # Persist Jenkins data
+      - jenkins_home:/var/jenkins_home
+      # Docker socket (pour Docker-in-Docker si nécessaire)
+      - /var/run/docker.sock:/var/run/docker.sock
+      # Configuration initiale (optionnel)
+      - ./jenkins/init.groovy.d:/usr/share/jenkins/ref/init.groovy.d:ro
+    networks:
+      - safeops-network
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:8080/jenkins/login || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 90s
+    user: root  # Nécessaire pour accéder au Docker socket
+
+  # ============================================
+  #          LOG COLLECTOR SERVICE
+  # ============================================
+  # Décommente quand tu veux conteneuriser ton app
+  # log-collector:
+  #   build:
+  #     context: ../logcollector
+  #     dockerfile: Dockerfile
+  #   container_name: safeops-log-collector
+  #   restart: unless-stopped
+  #   ports:
+  #     - "8081:8081"
+  #   environment:
+  #     SPRING_PROFILES_ACTIVE: docker
+  #     MONGODB_HOST: mongodb
+  #     MONGODB_PORT: 27017
+  #     MONGODB_DATABASE: safeops_logs
+  #     MONGODB_USERNAME: admin
+  #     MONGODB_PASSWORD: admin123
+  #     RABBITMQ_HOST: rabbitmq
+  #     RABBITMQ_PORT: 5672
+  #     RABBITMQ_USERNAME: guest
+  #     RABBITMQ_PASSWORD: guest
+  #     GITHUB_TOKEN: ${GITHUB_TOKEN:-}
+  #     GITLAB_TOKEN: ${GITLAB_TOKEN:-}
+  #     # Jenkins Configuration
+  #     JENKINS_URL: http://jenkins:8080/jenkins
+  #     JENKINS_USERNAME: ${JENKINS_USERNAME:-admin}
+  #     JENKINS_TOKEN: ${JENKINS_TOKEN:-}
+  #   depends_on:
+  #     mongodb:
+  #       condition: service_healthy
+  #     rabbitmq:
+  #       condition: service_healthy
+  #     redis:
+  #       condition: service_healthy
+  #     jenkins:
+  #       condition: service_healthy
+  #   networks:
+  #     - safeops-network
+  #   volumes:
+  #     - ./logs:/app/logs
 
 volumes:
   mongodb_data:
@@ -129,6 +176,8 @@ volumes:
   rabbitmq_data:
     driver: local
   redis_data:
+    driver: local
+  jenkins_home:
     driver: local
 
 networks:
