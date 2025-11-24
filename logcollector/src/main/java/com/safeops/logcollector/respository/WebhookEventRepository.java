@@ -21,6 +21,20 @@ public interface WebhookEventRepository extends MongoRepository<WebhookEvent, St
             LogDocument.Platform platform,
             Boolean processed
     );
+    
+    // Pagination support
+    org.springframework.data.domain.Page<WebhookEvent> findByPlatform(
+            LogDocument.Platform platform,
+            org.springframework.data.domain.Pageable pageable);
+    
+    org.springframework.data.domain.Page<WebhookEvent> findByProcessed(
+            Boolean processed,
+            org.springframework.data.domain.Pageable pageable);
+    
+    org.springframework.data.domain.Page<WebhookEvent> findByPlatformAndProcessed(
+            LogDocument.Platform platform,
+            Boolean processed,
+            org.springframework.data.domain.Pageable pageable);
 
     List<WebhookEvent> findByReceivedAtBetween(LocalDateTime start, LocalDateTime end);
     Long countByPlatformAndProcessed(LogDocument.Platform platform, Boolean processed);

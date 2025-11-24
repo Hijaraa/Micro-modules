@@ -11,13 +11,25 @@
         <module name="logcollector" />
         <module name="log-collector" />
       </profile>
+      <profile name="Annotation profile for ReportGenerator Service" enabled="true">
+        <sourceOutputDir name="target/generated-sources/annotations" />
+        <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
+        <outputRelativeToContentRoot value="true" />
+        <processorPath useClasspath="false">
+          <entry name="$MAVEN_REPOSITORY$/org/projectlombok/lombok/1.18.42/lombok-1.18.42.jar" />
+        </processorPath>
+        <module name="microservice1" />
+        <module name="ReportGeneratorService" />
+      </profile>
     </annotationProcessing>
   </component>
   <component name="JavacSettings">
     <option name="ADDITIONAL_OPTIONS_OVERRIDE">
+      <module name="ReportGeneratorService" options="-parameters" />
       <module name="api-gateway" options="-parameters" />
       <module name="log-collector" options="-parameters" />
       <module name="logcollector" options="-parameters" />
+      <module name="microservice1" options="-parameters" />
     </option>
   </component>
 </project>

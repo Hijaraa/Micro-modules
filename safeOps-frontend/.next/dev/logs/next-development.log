@@ -41,3 +41,630 @@
 [00:05:42.646] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/logs/stats color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/logs/stats","o":"http://localhost:3000/dashboard/logs/stats","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1763996896672}
 [00:05:43.513] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/logs/upload color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/logs/upload","o":"http://localhost:3000/dashboard/logs/upload","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1763996897511}
 [00:05:54.660] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/webhooks color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/webhooks","o":"http://localhost:3000/dashboard/webhooks","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1763996908681}
+[00:18:41.656] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/logs color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/logs","o":"http://localhost:3000/dashboard/logs","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1763997675655}
+[00:18:45.409] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/logs/collect color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/logs/collect","o":"http://localhost:3000/dashboard/logs/collect","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1763997679434}
+[00:18:45.543] Browser WARN    Jenkins jobs endpoint not available, returning empty array
+[00:18:45.648] Browser WARN    Jenkins jobs endpoint not available, returning empty array
+[00:18:58.299] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/logs/stats color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/logs/stats","o":"http://localhost:3000/dashboard/logs/stats","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1763997692318}
+[00:18:59.990] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/logs/collect color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/logs/collect","o":"http://localhost:3000/dashboard/logs/collect","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1763997694015}
+[00:19:00.104] Browser WARN    Jenkins jobs endpoint not available, returning empty array
+[00:19:00.221] Browser WARN    Jenkins jobs endpoint not available, returning empty array
+[00:29:21.400] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:29:21.639] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
+[00:29:21.639] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/dashboard/logs/collect","route":"/dashboard/logs/collect"}
+[00:29:21.639] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/logs/collect color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/logs/collect","o":"http://localhost:3000/dashboard/logs/collect","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1763998315667}
+[00:29:23.042] Browser WARN    Jenkins jobs endpoint not available, returning empty array
+[00:29:23.922] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/webhooks color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/webhooks","o":"http://localhost:3000/dashboard/webhooks","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1763998317944}
+[00:29:42.623] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/logs/upload color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/logs/upload","o":"http://localhost:3000/dashboard/logs/upload","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1763998336616}
+[00:29:44.179] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/logs/stats color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/logs/stats","o":"http://localhost:3000/dashboard/logs/stats","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1763998338200}
+[00:29:50.453] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/logs/collect color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/logs/collect","o":"http://localhost:3000/dashboard/logs/collect","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1763998344477}
+[00:29:50.582] Browser WARN    Jenkins jobs endpoint not available, returning empty array
+[00:29:50.686] Browser WARN    Jenkins jobs endpoint not available, returning empty array
+[00:29:52.974] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/logs color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/logs","o":"http://localhost:3000/dashboard/logs","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1763998346967}
+[00:29:55.993] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/logs/69243d850ac10d3de6bff926 color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/logs/[id]","o":"http://localhost:3000/dashboard/logs/69243d850ac10d3de6bff926","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1763998350004}
+[00:30:08.813] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/webhooks color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/webhooks","o":"http://localhost:3000/dashboard/webhooks","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1763998362840}
+[00:40:46.229] Server  LOG      ✓ Compiled in 340ms
+[00:40:48.187] Server  LOG      ✓ Compiled in 241ms
+[00:40:50.642] Server  LOG      ✓ Compiled in 153ms
+[00:40:54.509] Server  LOG      ✓ Compiled in 137ms
+[00:42:14.690] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:42:14.860] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
+[00:42:14.860] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/dashboard/webhooks","route":"/dashboard/webhooks"}
+[00:42:14.860] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/webhooks color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/webhooks","o":"http://localhost:3000/dashboard/webhooks","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1763999088887}
+[00:42:18.780] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/logs color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/logs","o":"http://localhost:3000/dashboard/logs","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1763999092774}
+[00:42:21.184] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/logs/collect color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/logs/collect","o":"http://localhost:3000/dashboard/logs/collect","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1763999095191}
+[00:42:21.584] Browser WARN    Jenkins jobs endpoint not available, returning empty array
+[00:42:21.709] Browser WARN    Jenkins jobs endpoint not available, returning empty array
+[00:42:22.518] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/logs/stats color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/logs/stats","o":"http://localhost:3000/dashboard/logs/stats","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1763999096546}
+[00:42:25.589] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/logs/upload color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/logs/upload","o":"http://localhost:3000/dashboard/logs/upload","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1763999099588}
+[00:42:27.256] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/webhooks color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/webhooks","o":"http://localhost:3000/dashboard/webhooks","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1763999101284}
+[00:44:13.480] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/auth color: rgb(120, 120, 120) color: inherit {"dp":"/auth","o":"http://localhost:3000/auth","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1763999207493}
+[00:44:38.359] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:44:38.589] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
+[00:44:38.589] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/dashboard/logs","route":"/dashboard/logs"}
+[00:44:38.589] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/logs color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/logs","o":"http://localhost:3000/dashboard/logs","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1763999232613}
+[00:44:41.921] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/logs/collect color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/logs/collect","o":"http://localhost:3000/dashboard/logs/collect","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1763999235941}
+[00:44:42.055] Browser WARN    Jenkins jobs endpoint not available, returning empty array
+[00:44:42.166] Browser WARN    Jenkins jobs endpoint not available, returning empty array
+[00:45:32.596] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/logs color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/logs","o":"http://localhost:3000/dashboard/logs","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1763999286584}
+[00:45:38.652] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/logs/collect color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/logs/collect","o":"http://localhost:3000/dashboard/logs/collect","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1763999292678}
+[00:45:38.781] Browser WARN    Jenkins jobs endpoint not available, returning empty array
+[00:45:38.891] Browser WARN    Jenkins jobs endpoint not available, returning empty array
+[00:46:15.384] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/webhooks color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/webhooks","o":"http://localhost:3000/dashboard/webhooks","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1763999329402}
+[00:54:13.134] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/logs/upload color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/logs/upload","o":"http://localhost:3000/dashboard/logs/upload","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1763999807136}
+[00:54:14.989] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/logs/stats color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/logs/stats","o":"http://localhost:3000/dashboard/logs/stats","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1763999809017}
+[00:54:16.039] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/logs/collect color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/logs/collect","o":"http://localhost:3000/dashboard/logs/collect","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1763999810057}
+[00:54:16.152] Browser WARN    Jenkins jobs endpoint not available, returning empty array
+[00:54:16.255] Browser WARN    Jenkins jobs endpoint not available, returning empty array
+[00:54:17.490] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/logs color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/logs","o":"http://localhost:3000/dashboard/logs","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1763999811495}
+[00:54:19.256] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/webhooks color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/webhooks","o":"http://localhost:3000/dashboard/webhooks","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1763999813278}
+[01:09:57.365] Server  LOG      ✓ Compiled in 211ms
+[01:10:04.351] Server  LOG      ✓ Compiled in 190ms
+[01:12:08.375] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/auth color: rgb(120, 120, 120) color: inherit {"dp":"/auth","o":"http://localhost:3000/auth","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764000882386}
+[01:12:16.566] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[01:12:16.786] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
+[01:12:16.786] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/dashboard/logs","route":"/dashboard/logs"}
+[01:12:16.786] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/logs color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/logs","o":"http://localhost:3000/dashboard/logs","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764000890814}
+[01:12:18.830] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/webhooks color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/webhooks","o":"http://localhost:3000/dashboard/webhooks","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764000892846}
+[01:12:24.506] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/logs color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/logs","o":"http://localhost:3000/dashboard/logs","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764000898506}
+[01:12:27.180] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/logs/69243d850ac10d3de6bff926 color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/logs/[id]","o":"http://localhost:3000/dashboard/logs/69243d850ac10d3de6bff926","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764000901181}
+[01:12:30.328] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/logs/collect color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/logs/collect","o":"http://localhost:3000/dashboard/logs/collect","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764000904344}
+[01:12:30.744] Browser WARN    Jenkins jobs endpoint not available, returning empty array
+[01:12:30.853] Browser WARN    Jenkins jobs endpoint not available, returning empty array
+[01:12:31.896] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/logs/stats color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/logs/stats","o":"http://localhost:3000/dashboard/logs/stats","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764000905925}
+[01:12:37.671] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/logs/upload color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/logs/upload","o":"http://localhost:3000/dashboard/logs/upload","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764000911667}
+[01:12:39.983] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/webhooks color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/webhooks","o":"http://localhost:3000/dashboard/webhooks","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764000914011}
+[01:12:44.773] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/webhooks/events color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/webhooks/events","o":"http://localhost:3000/dashboard/webhooks/events","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764000918762}
+[01:12:56.230] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/webhooks color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/webhooks","o":"http://localhost:3000/dashboard/webhooks","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764000930246}
+[01:13:54.945] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/webhooks/events color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/webhooks/events","o":"http://localhost:3000/dashboard/webhooks/events","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764000988923}
+[01:14:45.538] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/webhooks/events/692484ef1275e957138087c3 color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/webhooks/events/[id]","o":"http://localhost:3000/dashboard/webhooks/events/692484ef1275e957138087c3","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764001039561}
+[01:14:51.785] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/webhooks/events color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/webhooks/events","o":"http://localhost:3000/dashboard/webhooks/events","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764001045754}
+[01:15:33.879] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/webhooks/events/692484ef1275e957138087c3 color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/webhooks/events/[id]","o":"http://localhost:3000/dashboard/webhooks/events/692484ef1275e957138087c3","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764001087899}
+[01:15:56.698] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/logs/692485561275e957138087c4 color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/logs/[id]","o":"http://localhost:3000/dashboard/logs/692485561275e957138087c4","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764001110627}
+[01:16:34.171] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/logs color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/logs","o":"http://localhost:3000/dashboard/logs","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764001148161}
+[01:16:45.009] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/logs/collect color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/logs/collect","o":"http://localhost:3000/dashboard/logs/collect","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764001159036}
+[01:16:45.133] Browser WARN    Jenkins jobs endpoint not available, returning empty array
+[01:16:45.258] Browser WARN    Jenkins jobs endpoint not available, returning empty array
+[01:16:46.562] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/logs/upload color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/logs/upload","o":"http://localhost:3000/dashboard/logs/upload","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764001160560}
+[01:16:47.461] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/logs/stats color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/logs/stats","o":"http://localhost:3000/dashboard/logs/stats","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764001161484}
+[01:16:53.664] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/webhooks color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/webhooks","o":"http://localhost:3000/dashboard/webhooks","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764001167692}
+[01:17:00.377] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/webhooks/events color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/webhooks/events","o":"http://localhost:3000/dashboard/webhooks/events","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764001174346}
+[01:17:07.642] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/webhooks/events/692484ef1275e957138087c3 color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/webhooks/events/[id]","o":"http://localhost:3000/dashboard/webhooks/events/692484ef1275e957138087c3","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764001181656}
+[01:17:48.894] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/webhooks/events color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/webhooks/events","o":"http://localhost:3000/dashboard/webhooks/events","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764001222856}
+[01:25:16.339] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/webhooks/events/692487361834f545a36b2935 color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/webhooks/events/[id]","o":"http://localhost:3000/dashboard/webhooks/events/692487361834f545a36b2935","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764001670361}
+[01:25:24.141] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/webhooks/events color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/webhooks/events","o":"http://localhost:3000/dashboard/webhooks/events","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764001678120}
+[01:25:44.813] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/webhooks/events/692487361834f545a36b2935 color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/webhooks/events/[id]","o":"http://localhost:3000/dashboard/webhooks/events/692487361834f545a36b2935","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764001698842}
+[01:25:47.027] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/logs/upload color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/logs/upload","o":"http://localhost:3000/dashboard/logs/upload","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764001701034}
+[01:25:48.368] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/logs/stats color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/logs/stats","o":"http://localhost:3000/dashboard/logs/stats","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764001702395}
+[01:25:50.987] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/logs/collect color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/logs/collect","o":"http://localhost:3000/dashboard/logs/collect","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764001705012}
+[01:25:51.346] Browser WARN    Jenkins jobs endpoint not available, returning empty array
+[01:25:51.453] Browser WARN    Jenkins jobs endpoint not available, returning empty array
+[01:25:53.519] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/logs color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/logs","o":"http://localhost:3000/dashboard/logs","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764001707522}
+[01:25:57.247] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/logs/692485561275e957138087c4 color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/logs/[id]","o":"http://localhost:3000/dashboard/logs/692485561275e957138087c4","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764001711186}
+[01:26:14.971] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/webhooks color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/webhooks","o":"http://localhost:3000/dashboard/webhooks","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764001728998}
+[01:26:16.191] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/webhooks/events color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/webhooks/events","o":"http://localhost:3000/dashboard/webhooks/events","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764001730177}
+[01:26:31.051] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/webhooks/events/692487351834f545a36b2932 color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/webhooks/events/[id]","o":"http://localhost:3000/dashboard/webhooks/events/692487351834f545a36b2932","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764001745076}
+[01:26:47.927] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/webhooks/events color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/webhooks/events","o":"http://localhost:3000/dashboard/webhooks/events","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764001761901}
+[01:26:51.503] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/auth color: rgb(120, 120, 120) color: inherit {"dp":"/auth","o":"http://localhost:3000/auth","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764001765525}
+[01:27:43.519] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[01:27:43.814] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
+[01:27:43.814] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/dashboard/logs","route":"/dashboard/logs"}
+[01:27:43.814] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/logs color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/logs","o":"http://localhost:3000/dashboard/logs","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764001817833}
+[01:27:49.269] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/logs/collect color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/logs/collect","o":"http://localhost:3000/dashboard/logs/collect","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764001823283}
+[01:27:49.402] Browser WARN    Jenkins jobs endpoint not available, returning empty array
+[01:27:49.507] Browser WARN    Jenkins jobs endpoint not available, returning empty array
+[01:27:58.177] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/logs color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/logs","o":"http://localhost:3000/dashboard/logs","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764001832164}
+[01:28:00.298] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/logs/692485561275e957138087c4 color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/logs/[id]","o":"http://localhost:3000/dashboard/logs/692485561275e957138087c4","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764001834166}
+[01:28:17.242] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/logs/collect color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/logs/collect","o":"http://localhost:3000/dashboard/logs/collect","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764001851256}
+[01:28:17.356] Browser WARN    Jenkins jobs endpoint not available, returning empty array
+[01:28:17.509] Browser WARN    Jenkins jobs endpoint not available, returning empty array
+[01:28:18.977] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/logs/stats color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/logs/stats","o":"http://localhost:3000/dashboard/logs/stats","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764001853006}
+[01:28:21.397] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/logs/upload color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/logs/upload","o":"http://localhost:3000/dashboard/logs/upload","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764001855380}
+[01:28:22.831] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/webhooks color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/webhooks","o":"http://localhost:3000/dashboard/webhooks","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764001856849}
+[01:28:38.398] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/webhooks/events color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/webhooks/events","o":"http://localhost:3000/dashboard/webhooks/events","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764001872379}
+[01:28:40.404] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/webhooks/events/692487351834f545a36b2932 color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/webhooks/events/[id]","o":"http://localhost:3000/dashboard/webhooks/events/692487351834f545a36b2932","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764001874431}
+[01:28:55.898] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/logs/692488611834f545a36b2936 color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/logs/[id]","o":"http://localhost:3000/dashboard/logs/692488611834f545a36b2936","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764001889810}
+[01:28:59.434] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/logs color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/logs","o":"http://localhost:3000/dashboard/logs","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764001893436}
+[01:35:12.177] Server  LOG      ✓ Compiled in 125ms
+[01:35:23.684] Server  LOG      ✓ Compiled in 149ms
+[01:36:08.696] Server  LOG      ✓ Compiled in 1076ms
+[01:36:58.681] Server  LOG      ✓ Compiled in 202ms
+[01:37:04.815] Server  LOG      ✓ Compiled in 230ms
+[01:37:05.670] Browser ERROR   ./IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/logs/stats/page.tsx:10:10
+Ecmascript file had an error
+   8 | import { getLogStats } from "@/lib/services/logs.service"
+   9 | import type { LogStats } from "@/types/logs.types"
+> 10 | import { PieChart, Pie, Cell, ResponsiveContainer, BarChart, Bar, XAxis, YAxis, Tooltip, Legend } from "recharts"
+     |          ^^^^^^^^
+  11 | import { t } from "@/lib/i18n"
+  12 |
+  13 | export default function LogStatsPage() {
+
+the name `PieChart` is defined multiple times
+
+Import traces:
+  Client Component Browser:
+    ./IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/logs/stats/page.tsx [Client Component Browser]
+    ./IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/logs/stats/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/logs/stats/page.tsx [Client Component SSR]
+    ./IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/logs/stats/page.tsx [Server Component]
+[01:37:12.624] Server  LOG      ✓ Compiled in 120ms
+[01:37:13.681] Browser ERROR   ./IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/logs/stats/page.tsx:10:10
+Ecmascript file had an error
+   8 | import { getLogStats } from "@/lib/services/logs.service"
+   9 | import type { LogStats } from "@/types/logs.types"
+> 10 | import { PieChart, Pie, Cell, ResponsiveContainer, BarChart, Bar, XAxis, YAxis, Tooltip, Legend } from "recharts"
+     |          ^^^^^^^^
+  11 | import { t } from "@/lib/i18n"
+  12 |
+  13 | export default function LogStatsPage() {
+
+the name `PieChart` is defined multiple times
+
+Import traces:
+  Client Component Browser:
+    ./IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/logs/stats/page.tsx [Client Component Browser]
+    ./IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/logs/stats/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/logs/stats/page.tsx [Client Component SSR]
+    ./IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/logs/stats/page.tsx [Server Component]
+[01:37:19.374] Server  LOG      ✓ Compiled in 103ms
+[01:37:19.677] Browser ERROR   ./IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/logs/stats/page.tsx:10:10
+Ecmascript file had an error
+   8 | import { getLogStats } from "@/lib/services/logs.service"
+   9 | import type { LogStats } from "@/types/logs.types"
+> 10 | import { PieChart, Pie, Cell, ResponsiveContainer, BarChart, Bar, XAxis, YAxis, Tooltip, Legend } from "recharts"
+     |          ^^^^^^^^
+  11 | import { t } from "@/lib/i18n"
+  12 |
+  13 | export default function LogStatsPage() {
+
+the name `PieChart` is defined multiple times
+
+Import traces:
+  Client Component Browser:
+    ./IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/logs/stats/page.tsx [Client Component Browser]
+    ./IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/logs/stats/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/logs/stats/page.tsx [Client Component SSR]
+    ./IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/logs/stats/page.tsx [Server Component]
+[01:37:50.675] Browser ERROR   ./IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/logs/stats/page.tsx:10:10
+Ecmascript file had an error
+   8 | import { getLogStats } from "@/lib/services/logs.service"
+   9 | import type { LogStats } from "@/types/logs.types"
+> 10 | import { PieChart, Pie, Cell, ResponsiveContainer, BarChart, Bar, XAxis, YAxis, Tooltip, Legend } from "recharts"
+     |          ^^^^^^^^
+  11 | import { t } from "@/lib/i18n"
+  12 |
+  13 | export default function LogStatsPage() {
+
+the name `PieChart` is defined multiple times
+
+Import traces:
+  Client Component Browser:
+    ./IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/logs/stats/page.tsx [Client Component Browser]
+    ./IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/logs/stats/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/logs/stats/page.tsx [Client Component SSR]
+    ./IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/logs/stats/page.tsx [Server Component]
+[01:37:53.586] Server  LOG      ✓ Compiled in 245ms
+[01:37:54.678] Browser ERROR   ./IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/logs/stats/page.tsx:10:10
+Ecmascript file had an error
+   8 | import { getLogStats } from "@/lib/services/logs.service"
+   9 | import type { LogStats } from "@/types/logs.types"
+> 10 | import { PieChart, Pie, Cell, ResponsiveContainer, BarChart, Bar, XAxis, YAxis, Tooltip, Legend } from "recharts"
+     |          ^^^^^^^^
+  11 | import { t } from "@/lib/i18n"
+  12 |
+  13 | export default function LogStatsPage() {
+
+the name `PieChart` is defined multiple times
+
+Import traces:
+  Client Component Browser:
+    ./IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/logs/stats/page.tsx [Client Component Browser]
+    ./IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/logs/stats/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/logs/stats/page.tsx [Client Component SSR]
+    ./IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/logs/stats/page.tsx [Server Component]
+[01:38:07.908] Server  LOG      ✓ Compiled in 290ms
+[01:38:08.611] Server  LOG      ✓ Compiled in 106ms
+[01:38:09.667] Browser ERROR   ./IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/logs/stats/page.tsx:10:10
+Ecmascript file had an error
+   8 | import { getLogStats } from "@/lib/services/logs.service"
+   9 | import type { LogStats } from "@/types/logs.types"
+> 10 | import { PieChart, Pie, Cell, ResponsiveContainer, BarChart, Bar, XAxis, YAxis, Tooltip, Legend } from "recharts"
+     |          ^^^^^^^^
+  11 | import { t } from "@/lib/i18n"
+  12 |
+  13 | export default function LogStatsPage() {
+
+the name `PieChart` is defined multiple times
+
+Import traces:
+  Client Component Browser:
+    ./IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/logs/stats/page.tsx [Client Component Browser]
+    ./IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/logs/stats/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/logs/stats/page.tsx [Client Component SSR]
+    ./IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/logs/stats/page.tsx [Server Component]
+[01:38:09.667] Browser ERROR   ./IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/logs/stats/page.tsx:10:10
+Ecmascript file had an error
+   8 | import { getLogStats } from "@/lib/services/logs.service"
+   9 | import type { LogStats } from "@/types/logs.types"
+> 10 | import { PieChart, Pie, Cell, ResponsiveContainer, BarChart, Bar, XAxis, YAxis, Tooltip, Legend } from "recharts"
+     |          ^^^^^^^^
+  11 | import { t } from "@/lib/i18n"
+  12 |
+  13 | export default function LogStatsPage() {
+
+the name `PieChart` is defined multiple times
+
+Import traces:
+  Client Component Browser:
+    ./IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/logs/stats/page.tsx [Client Component Browser]
+    ./IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/logs/stats/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/logs/stats/page.tsx [Client Component SSR]
+    ./IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/logs/stats/page.tsx [Server Component]
+[01:38:10.548] Server  LOG      ✓ Compiled in 367ms
+[01:38:10.675] Browser ERROR   ./IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/logs/stats/page.tsx:10:10
+Ecmascript file had an error
+   8 | import { getLogStats } from "@/lib/services/logs.service"
+   9 | import type { LogStats } from "@/types/logs.types"
+> 10 | import { PieChart, Pie, Cell, ResponsiveContainer, BarChart, Bar, XAxis, YAxis, Tooltip, Legend } from "recharts"
+     |          ^^^^^^^^
+  11 | import { t } from "@/lib/i18n"
+  12 |
+  13 | export default function LogStatsPage() {
+
+the name `PieChart` is defined multiple times
+
+Import traces:
+  Client Component Browser:
+    ./IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/logs/stats/page.tsx [Client Component Browser]
+    ./IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/logs/stats/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/logs/stats/page.tsx [Client Component SSR]
+    ./IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/logs/stats/page.tsx [Server Component]
+[01:38:32.667] Browser ERROR   ./IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/logs/stats/page.tsx:10:10
+Ecmascript file had an error
+   8 | import { getLogStats } from "@/lib/services/logs.service"
+   9 | import type { LogStats } from "@/types/logs.types"
+> 10 | import { PieChart, Pie, Cell, ResponsiveContainer, BarChart, Bar, XAxis, YAxis, Tooltip, Legend } from "recharts"
+     |          ^^^^^^^^
+  11 | import { t } from "@/lib/i18n"
+  12 |
+  13 | export default function LogStatsPage() {
+
+the name `PieChart` is defined multiple times
+
+Import traces:
+  Client Component Browser:
+    ./IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/logs/stats/page.tsx [Client Component Browser]
+    ./IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/logs/stats/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/logs/stats/page.tsx [Client Component SSR]
+    ./IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/logs/stats/page.tsx [Server Component]
+[01:38:56.669] Browser ERROR   ./IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/logs/stats/page.tsx:10:10
+Ecmascript file had an error
+   8 | import { getLogStats } from "@/lib/services/logs.service"
+   9 | import type { LogStats } from "@/types/logs.types"
+> 10 | import { PieChart, Pie, Cell, ResponsiveContainer, BarChart, Bar, XAxis, YAxis, Tooltip, Legend } from "recharts"
+     |          ^^^^^^^^
+  11 | import { t } from "@/lib/i18n"
+  12 |
+  13 | export default function LogStatsPage() {
+
+the name `PieChart` is defined multiple times
+
+Import traces:
+  Client Component Browser:
+    ./IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/logs/stats/page.tsx [Client Component Browser]
+    ./IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/logs/stats/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/logs/stats/page.tsx [Client Component SSR]
+    ./IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/logs/stats/page.tsx [Server Component]
+[01:39:03.670] Browser ERROR   ./IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/logs/stats/page.tsx:10:10
+Ecmascript file had an error
+   8 | import { getLogStats } from "@/lib/services/logs.service"
+   9 | import type { LogStats } from "@/types/logs.types"
+> 10 | import { PieChart, Pie, Cell, ResponsiveContainer, BarChart, Bar, XAxis, YAxis, Tooltip, Legend } from "recharts"
+     |          ^^^^^^^^
+  11 | import { t } from "@/lib/i18n"
+  12 |
+  13 | export default function LogStatsPage() {
+
+the name `PieChart` is defined multiple times
+
+Import traces:
+  Client Component Browser:
+    ./IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/logs/stats/page.tsx [Client Component Browser]
+    ./IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/logs/stats/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/logs/stats/page.tsx [Client Component SSR]
+    ./IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/logs/stats/page.tsx [Server Component]
+[01:39:30.681] Browser ERROR   ./IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/logs/stats/page.tsx:10:10
+Ecmascript file had an error
+   8 | import { getLogStats } from "@/lib/services/logs.service"
+   9 | import type { LogStats } from "@/types/logs.types"
+> 10 | import { PieChart, Pie, Cell, ResponsiveContainer, BarChart, Bar, XAxis, YAxis, Tooltip, Legend } from "recharts"
+     |          ^^^^^^^^
+  11 | import { t } from "@/lib/i18n"
+  12 |
+  13 | export default function LogStatsPage() {
+
+the name `PieChart` is defined multiple times
+
+Import traces:
+  Client Component Browser:
+    ./IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/logs/stats/page.tsx [Client Component Browser]
+    ./IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/logs/stats/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/logs/stats/page.tsx [Client Component SSR]
+    ./IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/logs/stats/page.tsx [Server Component]
+[01:39:44.060] Browser ERROR   ./IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/logs/stats/page.tsx:10:10
+Ecmascript file had an error
+   8 | import { getLogStats } from "@/lib/services/logs.service"
+   9 | import type { LogStats } from "@/types/logs.types"
+> 10 | import { PieChart, Pie, Cell, ResponsiveContainer, BarChart, Bar, XAxis, YAxis, Tooltip, Legend } from "recharts"
+     |          ^^^^^^^^
+  11 | import { t } from "@/lib/i18n"
+  12 |
+  13 | export default function LogStatsPage() {
+
+the name `PieChart` is defined multiple times
+
+Import traces:
+  Client Component Browser:
+    ./IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/logs/stats/page.tsx [Client Component Browser]
+    ./IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/logs/stats/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/logs/stats/page.tsx [Client Component SSR]
+    ./IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/logs/stats/page.tsx [Server Component]
+[01:39:44.733] Browser ERROR   ./IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/logs/stats/page.tsx:10:10
+Ecmascript file had an error
+   8 | import { getLogStats } from "@/lib/services/logs.service"
+   9 | import type { LogStats } from "@/types/logs.types"
+> 10 | import { PieChart, Pie, Cell, ResponsiveContainer, BarChart, Bar, XAxis, YAxis, Tooltip, Legend } from "recharts"
+     |          ^^^^^^^^
+  11 | import { t } from "@/lib/i18n"
+  12 |
+  13 | export default function LogStatsPage() {
+
+the name `PieChart` is defined multiple times
+
+Import traces:
+  Client Component Browser:
+    ./IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/logs/stats/page.tsx [Client Component Browser]
+    ./IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/logs/stats/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/logs/stats/page.tsx [Client Component SSR]
+    ./IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/logs/stats/page.tsx [Server Component]
+[01:39:44.733] Browser ERROR   ./IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/logs/stats/page.tsx:10:10
+Ecmascript file had an error
+   8 | import { getLogStats } from "@/lib/services/logs.service"
+   9 | import type { LogStats } from "@/types/logs.types"
+> 10 | import { PieChart, Pie, Cell, ResponsiveContainer, BarChart, Bar, XAxis, YAxis, Tooltip, Legend } from "recharts"
+     |          ^^^^^^^^
+  11 | import { t } from "@/lib/i18n"
+  12 |
+  13 | export default function LogStatsPage() {
+
+the name `PieChart` is defined multiple times
+
+Import traces:
+  Client Component Browser:
+    ./IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/logs/stats/page.tsx [Client Component Browser]
+    ./IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/logs/stats/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/logs/stats/page.tsx [Client Component SSR]
+    ./IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/logs/stats/page.tsx [Server Component]
+[01:39:45.228] Browser ERROR   uncaughtError: Error: ./IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/logs/stats/page.tsx:10:10
+Ecmascript file had an error
+   8 | import { getLogStats } from "@/lib/services/logs.service"
+   9 | import type { LogStats } from "@/types/logs.types"
+> 10 | import { PieChart, Pie, Cell, ResponsiveContainer, BarChart, Bar, XAxis, YAxis, Tooltip, Legend } from "recharts"
+     |          ^^^^^^^^
+  11 | import { t } from "@/lib/i18n"
+  12 |
+  13 | export default function LogStatsPage() {
+
+the name `PieChart` is defined multiple times
+
+Import traces:
+  Client Component Browser:
+    ./IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/logs/stats/page.tsx [Client Component Browser]
+    ./IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/logs/stats/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/logs/stats/page.tsx [Client Component SSR]
+    ./IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/logs/stats/page.tsx [Server Component]
+
+
+[01:39:45.405] Browser ERROR   ./IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/logs/stats/page.tsx:10:10
+Ecmascript file had an error
+   8 | import { getLogStats } from "@/lib/services/logs.service"
+   9 | import type { LogStats } from "@/types/logs.types"
+> 10 | import { PieChart, Pie, Cell, ResponsiveContainer, BarChart, Bar, XAxis, YAxis, Tooltip, Legend } from "recharts"
+     |          ^^^^^^^^
+  11 | import { t } from "@/lib/i18n"
+  12 |
+  13 | export default function LogStatsPage() {
+
+the name `PieChart` is defined multiple times
+
+Import traces:
+  Client Component Browser:
+    ./IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/logs/stats/page.tsx [Client Component Browser]
+    ./IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/logs/stats/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/logs/stats/page.tsx [Client Component SSR]
+    ./IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/logs/stats/page.tsx [Server Component]
+[01:39:45.405] Browser ERROR   ./IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/logs/stats/page.tsx:10:10
+Ecmascript file had an error
+   8 | import { getLogStats } from "@/lib/services/logs.service"
+   9 | import type { LogStats } from "@/types/logs.types"
+> 10 | import { PieChart, Pie, Cell, ResponsiveContainer, BarChart, Bar, XAxis, YAxis, Tooltip, Legend } from "recharts"
+     |          ^^^^^^^^
+  11 | import { t } from "@/lib/i18n"
+  12 |
+  13 | export default function LogStatsPage() {
+
+the name `PieChart` is defined multiple times
+
+Import traces:
+  Client Component Browser:
+    ./IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/logs/stats/page.tsx [Client Component Browser]
+    ./IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/logs/stats/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/logs/stats/page.tsx [Client Component SSR]
+    ./IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/logs/stats/page.tsx [Server Component]
+[01:40:11.607] Server  LOG      ✓ Compiled in 231ms
+[01:40:11.818] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[01:40:12.683] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
+[01:40:12.683] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/","route":"/"}
+[01:40:12.683] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/ color: rgb(120, 120, 120) color: inherit {"dp":"/","o":"http://localhost:3000/","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764002566094}
+[01:40:36.082] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/auth color: rgb(120, 120, 120) color: inherit {"dp":"/auth","o":"http://localhost:3000/auth","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764002590090}
+[01:40:40.943] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[01:40:41.121] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
+[01:40:41.121] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/auth","route":"/auth"}
+[01:40:41.121] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/auth color: rgb(120, 120, 120) color: inherit {"dp":"/auth","o":"http://localhost:3000/auth","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764002595149}
+[01:40:45.814] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[01:40:45.992] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
+[01:40:45.992] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/auth","route":"/auth"}
+[01:40:45.992] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/auth color: rgb(120, 120, 120) color: inherit {"dp":"/auth","o":"http://localhost:3000/auth","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764002600007}
+[01:40:52.280] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/ color: rgb(120, 120, 120) color: inherit {"dp":"/","o":"http://localhost:3000/","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764002606291}
+[01:41:05.240] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/auth color: rgb(120, 120, 120) color: inherit {"dp":"/auth","o":"http://localhost:3000/auth","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764002619258}
+[01:41:39.719] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[01:41:39.947] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
+[01:41:39.947] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/dashboard/logs","route":"/dashboard/logs"}
+[01:41:39.947] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/logs color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/logs","o":"http://localhost:3000/dashboard/logs","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764002653946}
+[01:41:42.005] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/logs/collect color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/logs/collect","o":"http://localhost:3000/dashboard/logs/collect","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764002656023}
+[01:41:42.725] Browser WARN    Jenkins jobs endpoint not available, returning empty array
+[01:41:42.883] Browser WARN    Jenkins jobs endpoint not available, returning empty array
+[01:41:43.481] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/logs/stats color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/logs/stats","o":"http://localhost:3000/dashboard/logs/stats","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764002657461}
+[01:42:11.241] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/webhooks color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/webhooks","o":"http://localhost:3000/dashboard/webhooks","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764002685268}
+[01:42:14.828] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/logs/upload color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/logs/upload","o":"http://localhost:3000/dashboard/logs/upload","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764002688824}
+[01:42:19.307] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/logs/stats color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/logs/stats","o":"http://localhost:3000/dashboard/logs/stats","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764002693335}
+[01:42:26.906] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/logs/collect color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/logs/collect","o":"http://localhost:3000/dashboard/logs/collect","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764002700927}
+[01:42:27.036] Browser WARN    Jenkins jobs endpoint not available, returning empty array
+[01:42:27.144] Browser WARN    Jenkins jobs endpoint not available, returning empty array
+[01:42:31.127] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/logs color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/logs","o":"http://localhost:3000/dashboard/logs","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764002705134}
+[01:42:52.131] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[01:42:52.344] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
+[01:42:52.344] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/dashboard/logs","route":"/dashboard/logs"}
+[01:42:52.344] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/logs color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/logs","o":"http://localhost:3000/dashboard/logs","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764002726365}
+[01:42:55.743] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[01:42:56.006] Browser ERROR   A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+%s%s https://react.dev/link/hydration-mismatch 
+
+  ...
+    <div className="grid grid-...">
+      ...
+        <SelectCollectionProvider scope={undefined}>
+          <SelectCollectionProviderProvider scope={undefined} itemMap={Map} collectionRef={{current:null}}>
+            <SelectProvider scope={undefined} onNativeOptionAdd={function Select.useCallback} ...>
+              <SelectTrigger id="platform" className="bg-muted/4...">
+                <SelectTrigger data-slot="select-tri..." data-size="default" className={"data-[pl..."} id="platform">
+                  <PopperAnchor asChild={true} __scopePopper={{Popper:[...]}}>
+                    <Primitive.div asChild={true} ref={function}>
+                      <Slot ref={function}>
+                        <SlotClone ref={function}>
+                          <Primitive.button type="button" role="combobox" aria-controls="radix-_R_h..." ...>
+                            <button
+                              type="button"
+                              role="combobox"
++                             aria-controls="radix-_R_hl5esneitqlb_"
+-                             aria-controls="radix-_R_26klritqitqlb_"
+                              aria-expanded={false}
+                              aria-required={undefined}
+                              aria-autocomplete="none"
+                              dir="ltr"
+                              data-state="closed"
+                              disabled={false}
+                              data-disabled={undefined}
+                              data-placeholder={undefined}
+                              data-slot="select-trigger"
+                              data-size="default"
+                              className={"data-[placeholder]:text-muted-foreground [&_svg:not([class*='text-'])]:text..."}
+                              id="platform"
+                              onClick={function handleEvent}
+                              onPointerDown={function handleEvent}
+                              onKeyDown={function handleEvent}
+                              ref={function}
+                            >
+              ...
+        ...
+      ...
+        <SelectCollectionProvider scope={undefined}>
+          <SelectCollectionProviderProvider scope={undefined} itemMap={Map} collectionRef={{current:null}}>
+            <SelectProvider scope={undefined} onNativeOptionAdd={function Select.useCallback} ...>
+              <SelectTrigger id="status" className="bg-muted/4...">
+                <SelectTrigger data-slot="select-tri..." data-size="default" className={"data-[pl..."} id="status">
+                  <PopperAnchor asChild={true} __scopePopper={{Popper:[...]}}>
+                    <Primitive.div asChild={true} ref={function}>
+                      <Slot ref={function}>
+                        <SlotClone ref={function}>
+                          <Primitive.button type="button" role="combobox" aria-controls="radix-_R_i..." ...>
+                            <button
+                              type="button"
+                              role="combobox"
++                             aria-controls="radix-_R_il5esneitqlb_"
+-                             aria-controls="radix-_R_2aklritqitqlb_"
+                              aria-expanded={false}
+                              aria-required={undefined}
+                              aria-autocomplete="none"
+                              dir="ltr"
+                              data-state="closed"
+                              disabled={false}
+                              data-disabled={undefined}
+                              data-placeholder={undefined}
+                              data-slot="select-trigger"
+                              data-size="default"
+                              className={"data-[placeholder]:text-muted-foreground [&_svg:not([class*='text-'])]:text..."}
+                              id="status"
+                              onClick={function handleEvent}
+                              onPointerDown={function handleEvent}
+                              onKeyDown={function handleEvent}
+                              ref={function}
+                            >
+              ...
+        ...
+      ...
+
+[01:42:56.006] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
+[01:42:56.006] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/dashboard/logs","route":"/dashboard/logs"}
+[01:42:56.006] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/logs color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/logs","o":"http://localhost:3000/dashboard/logs","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764002730034}
+[01:43:02.864] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/auth color: rgb(120, 120, 120) color: inherit {"dp":"/auth","o":"http://localhost:3000/auth","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764002736881}
+[01:43:15.857] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[01:43:15.982] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
+[01:43:15.982] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/","route":"/"}
+[01:43:15.982] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/ color: rgb(120, 120, 120) color: inherit {"dp":"/","o":"http://localhost:3000/","r":"","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764002750002}

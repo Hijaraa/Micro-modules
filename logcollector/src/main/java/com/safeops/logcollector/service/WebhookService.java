@@ -11,10 +11,13 @@ import com.safeops.logcollector.util.WebhookValidator;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.amqp.rabbit.core.RabbitTemplate;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
+import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
@@ -40,22 +43,33 @@ public class WebhookService {
      * Handle GitHub webhook
      */
     @Transactional
-    public void handleGitHubWebhook(String signature, String eventType, Map<String, Object> payload) {
+    public void handleGitHubWebhook(String signature, String eventType, Map<String, Object> payload, String rawBody) {
         log.info("Received GitHub webhook: {}", eventType);
 
-        // Validate signature
-        if (!webhookValidator.validateGitHubSignature(signature, payload, appProperties.getGithub().getWebhookSecret())) {
-            throw new WebhookValidationException("GitHub", "Invalid signature");
-        }
-
-        // Store webhook event
+        // Extract event ID from payload (stored by controller from X-GitHub-Delivery header)
+        String eventId = extractEventId(payload, "delivery");
+        
+        // Store webhook event first (even if validation fails, so we can see it in UI)
         WebhookEvent webhookEvent = storeWebhookEvent(
                 LogDocument.Platform.GITHUB_ACTIONS,
-                extractEventId(payload, "delivery"),
+                eventId,
                 eventType,
                 payload,
                 signature
         );
+
+        // Validate signature (but don't throw - mark as failed instead)
+        boolean isValid = webhookValidator.validateGitHubSignature(signature, rawBody, appProperties.getGithub().getWebhookSecret());
+        
+        if (!isValid) {
+            log.warn("GitHub webhook signature validation failed for event: {}", eventId);
+            markWebhookAsFailed(webhookEvent, "Invalid signature");
+            // Don't throw - allow webhook to be stored for debugging
+            return;
+        }
+
+        // Mark as processed if validation passed
+        markWebhookAsProcessed(webhookEvent);
 
         // Process based on event type
         if ("workflow_run".equals(eventType)) {
@@ -64,6 +78,7 @@ public class WebhookService {
             processGitHubWorkflowJob(payload, webhookEvent);
         } else {
             log.info("Ignoring GitHub event type: {}", eventType);
+            markWebhookAsProcessed(webhookEvent);
         }
     }
 
@@ -236,10 +251,14 @@ public class WebhookService {
             Map<String, Object> payload,
             String signature) {
 
+        // Extract repository information from payload
+        String repository = extractRepository(platform, payload);
+
         WebhookEvent webhookEvent = WebhookEvent.builder()
                 .eventId(eventId)
                 .platform(platform)
                 .eventType(eventType)
+                .repository(repository)
                 .payload(payload)
                 .signature(signature)
                 .processed(false)
@@ -248,6 +267,42 @@ public class WebhookService {
                 .build();
 
         return webhookEventRepository.save(webhookEvent);
+    }
+
+    /**
+     * Extract repository information from payload based on platform
+     */
+    private String extractRepository(LogDocument.Platform platform, Map<String, Object> payload) {
+        if (payload == null) {
+            return null;
+        }
+
+        try {
+            switch (platform) {
+                case GITHUB_ACTIONS -> {
+                    @SuppressWarnings("unchecked")
+                    Map<String, Object> repository = (Map<String, Object>) payload.get("repository");
+                    if (repository != null) {
+                        return (String) repository.get("full_name");
+                    }
+                }
+                case GITLAB_CI -> {
+                    @SuppressWarnings("unchecked")
+                    Map<String, Object> project = (Map<String, Object>) payload.get("project");
+                    if (project != null) {
+                        return (String) project.get("path_with_namespace");
+                    }
+                }
+                case JENKINS -> {
+                    // Jenkins doesn't have repository concept in webhook, use job name
+                    return (String) payload.get("name");
+                }
+            }
+        } catch (Exception e) {
+            log.warn("Failed to extract repository from payload", e);
+        }
+
+        return null;
     }
 
     /**
@@ -293,8 +348,27 @@ public class WebhookService {
      * Extract event ID from payload
      */
     private String extractEventId(Map<String, Object> payload, String key) {
+        if (payload == null) {
+            return UUID.randomUUID().toString();
+        }
+        
+        // Check if delivery object exists (GitHub)
+        @SuppressWarnings("unchecked")
+        Map<String, Object> delivery = (Map<String, Object>) payload.get(key);
+        if (delivery != null) {
+            Object id = delivery.get("id");
+            if (id != null) {
+                return id.toString();
+            }
+        }
+        
+        // Fallback: try direct key access
         Object value = payload.get(key);
-        return value != null ? value.toString() : UUID.randomUUID().toString();
+        if (value != null) {
+            return value.toString();
+        }
+        
+        return UUID.randomUUID().toString();
     }
 
     /**
@@ -318,11 +392,17 @@ public class WebhookService {
 
                     // Retry based on platform
                     switch (event.getPlatform()) {
-                        case GITHUB_ACTIONS -> handleGitHubWebhook(
-                                event.getSignature(),
-                                event.getEventType(),
-                                event.getPayload()
-                        );
+                        case GITHUB_ACTIONS -> {
+                            // Reconstruct raw body from payload for validation
+                            String rawBody = new com.fasterxml.jackson.databind.ObjectMapper()
+                                    .writeValueAsString(event.getPayload());
+                            handleGitHubWebhook(
+                                    event.getSignature(),
+                                    event.getEventType(),
+                                    event.getPayload(),
+                                    rawBody
+                            );
+                        }
                         case GITLAB_CI -> handleGitLabWebhook(
                                 event.getSignature(),
                                 event.getEventType(),
@@ -426,5 +506,32 @@ public class WebhookService {
             case "jenkins" -> config.getJenkinsSecret();
             default -> null;
         };
+    }
+
+    /**
+     * List webhook events with pagination and filters
+     */
+    public Page<WebhookEvent> listWebhookEvents(
+            LogDocument.Platform platform,
+            Boolean processed,
+            Pageable pageable) {
+
+        if (platform != null && processed != null) {
+            return webhookEventRepository.findByPlatformAndProcessed(platform, processed, pageable);
+        } else if (platform != null) {
+            return webhookEventRepository.findByPlatform(platform, pageable);
+        } else if (processed != null) {
+            return webhookEventRepository.findByProcessed(processed, pageable);
+        } else {
+            return webhookEventRepository.findAll(pageable);
+        }
+    }
+
+    /**
+     * Get webhook event by ID
+     */
+    public WebhookEvent getWebhookEventById(String id) {
+        return webhookEventRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Webhook event not found: " + id));
     }
 }

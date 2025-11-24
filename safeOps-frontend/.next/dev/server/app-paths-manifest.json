@@ -6,5 +6,8 @@
   "/dashboard/logs/page": "app/dashboard/logs/page.js",
   "/dashboard/logs/stats/page": "app/dashboard/logs/stats/page.js",
   "/dashboard/logs/upload/page": "app/dashboard/logs/upload/page.js",
-  "/dashboard/webhooks/page": "app/dashboard/webhooks/page.js"
+  "/dashboard/webhooks/events/[id]/page": "app/dashboard/webhooks/events/[id]/page.js",
+  "/dashboard/webhooks/events/page": "app/dashboard/webhooks/events/page.js",
+  "/dashboard/webhooks/page": "app/dashboard/webhooks/page.js",
+  "/page": "app/page.js"
 }

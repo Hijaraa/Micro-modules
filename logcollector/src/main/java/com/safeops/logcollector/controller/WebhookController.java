@@ -1,12 +1,26 @@
 package com.safeops.logcollector.controller;
 
 import com.safeops.logcollector.dto.response.ApiResponse;
+import com.safeops.logcollector.dto.response.LogResponse;
+import com.safeops.logcollector.dto.response.WebhookEventResponse;
+import com.safeops.logcollector.model.LogDocument;
+import com.safeops.logcollector.service.GitHubCollectorService;
+import com.safeops.logcollector.service.GitLabCollectorService;
+import com.safeops.logcollector.service.JenkinsCollectorService;
 import com.safeops.logcollector.service.WebhookService;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
 import java.util.Map;
 
 /**
@@ -14,11 +28,15 @@ import java.util.Map;
  */
 @Slf4j
 @RestController
-@RequestMapping("/webhooks")
+@RequestMapping("/api/webhooks")
 @RequiredArgsConstructor
+@Tag(name = "Webhooks", description = "API for receiving and managing webhook events from CI/CD platforms")
 public class WebhookController {
 
     private final WebhookService webhookService;
+    private final GitHubCollectorService gitHubCollectorService;
+    private final GitLabCollectorService gitLabCollectorService;
+    private final JenkinsCollectorService jenkinsCollectorService;
 
     /**
      * Receive GitHub webhook
@@ -40,16 +58,48 @@ public class WebhookController {
 //                "Webhook processing initiated"));
 //    }
 
+    /**
+     * Receive GitHub webhook
+     */
     @PostMapping("/github")
     public ResponseEntity<ApiResponse<String>> handleGitHubWebhook(
             @RequestHeader("X-Hub-Signature-256") String signature,
             @RequestHeader("X-GitHub-Event") String eventType,
             @RequestHeader(value = "X-GitHub-Delivery", required = false) String eventId,
-            @RequestBody Map<String, Object> payload) {
+            @RequestBody byte[] rawBodyBytes) {
 
         log.info("Received GitHub webhook: {} - Event ID: {}", eventType, eventId);
 
-        webhookService.handleGitHubWebhook(signature, eventType, payload);
+        // Convert bytes to string using UTF-8 (preserves exact body)
+        String rawBody = new String(rawBodyBytes, java.nio.charset.StandardCharsets.UTF_8);
+
+        // Parse JSON payload
+        Map<String, Object> payload;
+        try {
+            payload = new com.fasterxml.jackson.databind.ObjectMapper().readValue(rawBody, Map.class);
+        } catch (Exception e) {
+            log.error("Failed to parse webhook payload", e);
+            return ResponseEntity.badRequest()
+                    .body(ApiResponse.error("Invalid JSON payload", "INVALID_PAYLOAD"));
+        }
+
+        // Use eventId from header if available, otherwise extract from payload
+        String deliveryId = eventId;
+        if (deliveryId == null || deliveryId.isEmpty()) {
+            @SuppressWarnings("unchecked")
+            Map<String, Object> delivery = (Map<String, Object>) payload.get("delivery");
+            if (delivery != null) {
+                deliveryId = (String) delivery.get("id");
+            }
+        }
+
+        // Store eventId in payload for service to use
+        if (deliveryId != null && !deliveryId.isEmpty()) {
+            payload.put("delivery", Map.of("id", deliveryId));
+        }
+
+        // Pass raw body for signature validation
+        webhookService.handleGitHubWebhook(signature, eventType, payload, rawBody);
 
         return ResponseEntity.ok(ApiResponse.success(
                 "GitHub webhook received successfully",
@@ -105,6 +155,7 @@ public class WebhookController {
      * Retry failed webhooks
      */
     @PostMapping("/retry")
+    @SecurityRequirement(name = "Bearer Authentication")
     public ResponseEntity<ApiResponse<String>> retryFailedWebhooks(
             @RequestParam(defaultValue = "3") int maxRetries) {
 
@@ -115,5 +166,155 @@ public class WebhookController {
         return ResponseEntity.ok(ApiResponse.success(
                 "Failed webhooks retry initiated",
                 "Retry process started"));
+    }
+
+    // ========== WEBHOOK EVENT MANAGEMENT ENDPOINTS ==========
+
+    /**
+     * List all webhook events with pagination
+     */
+    @GetMapping("/events")
+    @SecurityRequirement(name = "Bearer Authentication")
+    public ResponseEntity<ApiResponse<Map<String, Object>>> listWebhookEvents(
+            @RequestParam(required = false) LogDocument.Platform platform,
+            @RequestParam(required = false) Boolean processed,
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "20") int size,
+            @RequestParam(defaultValue = "receivedAt") String sortBy,
+            @RequestParam(defaultValue = "DESC") Sort.Direction direction) {
+
+        log.info("Listing webhook events - platform: {}, processed: {}", platform, processed);
+
+        Pageable pageable = PageRequest.of(page, size, Sort.by(direction, sortBy));
+        Page<com.safeops.logcollector.model.WebhookEvent> events = webhookService.listWebhookEvents(
+                platform, processed, pageable);
+
+        List<WebhookEventResponse> responses = events.getContent().stream()
+                .map(WebhookEventResponse::fromEntity)
+                .toList();
+
+        Map<String, Object> payload = new java.util.HashMap<>();
+        payload.put("items", responses);
+        payload.put("total", events.getTotalElements());
+        payload.put("page", events.getNumber());
+        payload.put("size", events.getSize());
+        payload.put("hasNext", events.hasNext());
+        payload.put("hasPrevious", events.hasPrevious());
+
+        return ResponseEntity.ok(ApiResponse.success("Webhook events retrieved successfully", payload));
+    }
+
+    /**
+     * Get webhook event by ID
+     */
+    @GetMapping("/events/{id}")
+    @SecurityRequirement(name = "Bearer Authentication")
+    public ResponseEntity<ApiResponse<WebhookEventResponse>> getWebhookEventById(@PathVariable String id) {
+        log.info("Fetching webhook event by ID: {}", id);
+
+        com.safeops.logcollector.model.WebhookEvent event = webhookService.getWebhookEventById(id);
+        WebhookEventResponse response = WebhookEventResponse.fromEntity(event);
+
+        return ResponseEntity.ok(ApiResponse.success("Webhook event retrieved successfully", response));
+    }
+
+    /**
+     * Get webhook event metadata (extracted information)
+     */
+    @GetMapping("/events/{id}/metadata")
+    @SecurityRequirement(name = "Bearer Authentication")
+    public ResponseEntity<ApiResponse<Map<String, Object>>> getWebhookEventMetadata(@PathVariable String id) {
+        log.info("Fetching webhook event metadata for ID: {}", id);
+
+        com.safeops.logcollector.model.WebhookEvent event = webhookService.getWebhookEventById(id);
+        WebhookEventResponse response = WebhookEventResponse.fromEntity(event);
+
+        Map<String, Object> metadata = new java.util.HashMap<>();
+        metadata.put("id", response.getId());
+        metadata.put("eventId", response.getEventId());
+        metadata.put("platform", response.getPlatform());
+        metadata.put("eventType", response.getEventType());
+        metadata.put("repository", response.getRepository());
+        metadata.put("metadata", response.getMetadata());
+        metadata.put("runId", response.getRunId());
+        metadata.put("owner", response.getOwner());
+        metadata.put("repo", response.getRepo());
+        metadata.put("pipelineId", response.getPipelineId());
+        metadata.put("projectId", response.getProjectId());
+        metadata.put("jobName", response.getJobName());
+        metadata.put("buildNumber", response.getBuildNumber());
+        metadata.put("status", response.getStatus());
+        metadata.put("workflowName", response.getWorkflowName());
+        metadata.put("processed", response.getProcessed());
+        metadata.put("receivedAt", response.getReceivedAt());
+
+        return ResponseEntity.ok(ApiResponse.success("Webhook event metadata retrieved successfully", metadata));
+    }
+
+    /**
+     * Manually trigger log collection from a webhook event
+     */
+    @PostMapping("/events/{id}/collect")
+    @SecurityRequirement(name = "Bearer Authentication")
+    public ResponseEntity<ApiResponse<LogResponse>> collectLogsFromWebhook(@PathVariable String id) {
+        log.info("Manually triggering log collection for webhook event: {}", id);
+
+        com.safeops.logcollector.model.WebhookEvent event = webhookService.getWebhookEventById(id);
+        WebhookEventResponse webhookResponse = WebhookEventResponse.fromEntity(event);
+
+        LogResponse logResponse;
+
+        try {
+            switch (webhookResponse.getPlatform()) {
+                case GITHUB_ACTIONS -> {
+                    if (webhookResponse.getOwner() == null || webhookResponse.getRepo() == null 
+                            || webhookResponse.getRunId() == null) {
+                        return ResponseEntity.badRequest()
+                                .body(ApiResponse.error(
+                                        "Missing required GitHub metadata (owner, repo, runId)",
+                                        "INVALID_METADATA"));
+                    }
+                    Long runId = Long.parseLong(webhookResponse.getRunId());
+                    com.safeops.logcollector.model.LogDocument log = gitHubCollectorService
+                            .collectWorkflowRunLogs(webhookResponse.getOwner(), webhookResponse.getRepo(), runId);
+                    logResponse = LogResponse.fromEntity(log);
+                }
+                case GITLAB_CI -> {
+                    if (webhookResponse.getProjectId() == null || webhookResponse.getPipelineId() == null) {
+                        return ResponseEntity.badRequest()
+                                .body(ApiResponse.error(
+                                        "Missing required GitLab metadata (projectId, pipelineId)",
+                                        "INVALID_METADATA"));
+                    }
+                    com.safeops.logcollector.model.LogDocument log = gitLabCollectorService
+                            .collectPipelineLogs(webhookResponse.getProjectId(), webhookResponse.getPipelineId());
+                    logResponse = LogResponse.fromEntity(log);
+                }
+                case JENKINS -> {
+                    if (webhookResponse.getJobName() == null || webhookResponse.getBuildNumber() == null) {
+                        return ResponseEntity.badRequest()
+                                .body(ApiResponse.error(
+                                        "Missing required Jenkins metadata (jobName, buildNumber)",
+                                        "INVALID_METADATA"));
+                    }
+                    com.safeops.logcollector.model.LogDocument log = jenkinsCollectorService
+                            .collectBuildLogs(webhookResponse.getJobName(), webhookResponse.getBuildNumber());
+                    logResponse = LogResponse.fromEntity(log);
+                }
+                default -> {
+                    return ResponseEntity.badRequest()
+                            .body(ApiResponse.error("Unsupported platform", "UNSUPPORTED_PLATFORM"));
+                }
+            }
+
+            return ResponseEntity
+                    .status(HttpStatus.CREATED)
+                    .body(ApiResponse.success("Logs collected successfully from webhook event", logResponse));
+
+        } catch (Exception e) {
+            log.error("Failed to collect logs from webhook event: {}", id, e);
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body(ApiResponse.error("Failed to collect logs: " + e.getMessage(), "COLLECTION_FAILED"));
+        }
     }
 }

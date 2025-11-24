@@ -14,6 +14,7 @@ import {
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 import { ThemeToggle } from "@/components/theme-toggle"
+import { LanguageSwitcher } from "@/components/language-switcher"
 
 export default function DashboardLayout({
   children,
@@ -76,7 +77,10 @@ export default function DashboardLayout({
                 <h1 className="text-xl font-bold text-[var(--color-sidebar-foreground)]">SafeOps LogMiner</h1>
                 <p className="text-xs text-[var(--color-sidebar-foreground)]/70 mt-1">Log Collection</p>
               </div>
-              <ThemeToggle />
+              <div className="flex items-center gap-2">
+                <LanguageSwitcher />
+                <ThemeToggle />
+              </div>
             </div>
           </div>
 

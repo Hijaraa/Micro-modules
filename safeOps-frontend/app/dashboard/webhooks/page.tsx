@@ -1,7 +1,8 @@
 "use client"
 
 import { useState, useEffect } from "react"
-import { Github, Gitlab, Server, Copy, RefreshCw, ExternalLink, Activity, Eye, EyeOff } from "lucide-react"
+import { useRouter } from "next/navigation"
+import { Github, Gitlab, Server, Copy, RefreshCw, ExternalLink, Activity, Eye, EyeOff, List } from "lucide-react"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -18,6 +19,7 @@ import {
 } from "@/lib/services/webhook-config.service"
 
 export default function WebhooksPage() {
+  const router = useRouter()
   const { toast } = useToast()
   const [config, setConfig] = useState<WebhookConfig | null>(null)
   const [urls, setUrls] = useState<WebhookUrls | null>(null)
@@ -203,11 +205,21 @@ export default function WebhooksPage() {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div>
-        <h1 className="text-3xl font-bold text-foreground">Webhook Configuration</h1>
-        <p className="text-muted-foreground mt-1">
-          Configure your webhook endpoints and secrets for automatic log collection
-        </p>
+      <div className="flex items-center justify-between">
+        <div>
+          <h1 className="text-3xl font-bold text-foreground">Webhook Configuration</h1>
+          <p className="text-muted-foreground mt-1">
+            Configure your webhook endpoints and secrets for automatic log collection
+          </p>
+        </div>
+        <Button
+          onClick={() => router.push("/dashboard/webhooks/events")}
+          variant="outline"
+          className="bg-muted/40 border-border text-foreground"
+        >
+          <List className="h-4 w-4 mr-2" />
+          View Events
+        </Button>
       </div>
 
       {/* Base URL Configuration */}
