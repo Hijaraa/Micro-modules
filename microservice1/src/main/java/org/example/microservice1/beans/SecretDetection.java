@@ -1,0 +1,190 @@
+package org.example.microservice1.beans;
+
+import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+import org.springframework.data.annotation.CreatedDate;
+import org.springframework.data.jpa.domain.support.AuditingEntityListener;
+
+import java.time.Instant;
+
+/**
+ * Entité représentant un secret détecté dans un log
+ */
+@Entity
+@Table(name = "secret_detections", indexes = {
+        @Index(name = "idx_parsed_log_id", columnList = "parsed_log_id"),
+        @Index(name = "idx_severity", columnList = "severity"),
+        @Index(name = "idx_secret_type", columnList = "secret_type"),
+        @Index(name = "idx_is_false_positive", columnList = "is_false_positive")
+})
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
+@EntityListeners(AuditingEntityListener.class)
+public class SecretDetection {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    /**
+     * Référence au log parsé
+     */
+    @ManyToOne(fetch = FetchType.EAGER)
+    @JoinColumn(name = "parsed_log_id")
+    private ParsedLog parsedLog;
+
+    // ===== TYPE DE SECRET =====
+
+    /**
+     * Type de secret détecté
+     * Exemples: AWS_ACCESS_KEY, GITHUB_TOKEN, GOOGLE_API_KEY, SLACK_WEBHOOK, etc.
+     */
+
+    @Column(name = "secret_type", length = 100)
+    @Builder.Default
+    private String secretType = "UNKNOWN";
+
+    /**
+     * Nom du pattern regex qui a matché
+     * Référence au fichier secret-patterns.yml
+     */
+    @Column(name = "pattern_name", length = 100)
+    private String patternName;
+
+
+    @Enumerated(EnumType.STRING)
+    @Column(length = 20)
+    @Builder.Default
+    private Severity severity = Severity.LOW;
+
+    // ===== LOCALISATION =====
+
+    /**
+     * Numéro de ligne où le secret a été trouvé
+     */
+    @Column(name = "line_number")
+    private Integer lineNumber;
+
+    /**
+     * Position de début dans la ligne (colonne)
+     */
+    @Column(name = "column_start")
+    private Integer columnStart;
+
+    /**
+     * Position de fin dans la ligne (colonne)
+     */
+    @Column(name = "column_end")
+    private Integer columnEnd;
+
+    // ===== CONTENU =====
+
+    /**
+     * Valeur matchée (PARTIELLEMENT MASQUÉE)
+     * Exemple: "AKIA****************WXYZ" au lieu de la clé complète
+     */
+    @Column(name = "matched_value", columnDefinition = "TEXT")
+    private String matchedValue;
+
+    /**
+     * Contexte: 2 lignes avant le secret
+     */
+    @Column(name = "context_before", columnDefinition = "TEXT")
+    private String contextBefore;
+
+    /**
+     * Ligne contenant le secret (masqué)
+     */
+    @Column(name = "context_line", columnDefinition = "TEXT")
+    private String contextLine;
+
+    /**
+     * Contexte: 2 lignes après le secret
+     */
+    @Column(name = "context_after", columnDefinition = "TEXT")
+    private String contextAfter;
+
+    // ===== MÉTADONNÉES =====
+
+    /**
+     * Variable ou clé dans laquelle le secret a été trouvé
+     * Exemple: "AWS_SECRET_ACCESS_KEY", "token", "api_key"
+     */
+    @Column(name = "variable_name", length = 255)
+    private String variableName;
+
+    /**
+     * Step/Job où le secret a été détecté
+     * Exemple: "Build", "Deploy", "Test"
+     */
+    @Column(name = "step_name", length = 255)
+    private String stepName;
+
+    // ===== GESTION DES FAUX POSITIFS =====
+
+    /**
+     * Le système a détecté quelque chose comme secret,
+     *
+     * mais l’utilisateur confirme que ce n’est PAS un vrai secret
+     */
+    @Column(name = "is_false_positive")
+    @Builder.Default
+    private Boolean isFalsePositive = false;
+
+    /**
+     * ID Keycloak de l'utilisateur qui a marqué comme faux positif
+     */
+    @Column(name = "marked_by", length = 100)
+    private String markedBy;
+
+    /**
+     * Date de marquage comme faux positif
+     */
+    @Column(name = "marked_at")
+    private Instant markedAt;
+
+    /**
+     * Raison du marquage comme faux positif
+     */
+    @Column(name = "false_positive_reason", columnDefinition = "TEXT")
+    private String falsePositiveReason;
+
+    // ===== RÉSOLUTION =====
+
+    /**
+     * Le secret a été résolu (révoqué, rotation effectuée)
+     */
+    @Column(name = "is_resolved")
+    @Builder.Default
+    private Boolean isResolved = false;
+
+    /**
+     * Date de résolution
+     */
+    @Column(name = "resolved_at")
+    private Instant resolvedAt;
+
+    /**
+     * ID Keycloak de l'utilisateur qui a résolu
+     */
+    @Column(name = "resolved_by", length = 100)
+    private String resolvedBy;
+
+    /**
+     * Note de résolution
+     */
+    @Column(name = "resolution_note", columnDefinition = "TEXT")
+    private String resolutionNote;
+
+    // ===== AUDIT =====
+
+    @CreatedDate
+    @Column(name = "created_at", updatable = false)
+    private Instant createdAt;
+
+}
