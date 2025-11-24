@@ -17,6 +17,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
+import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -40,6 +41,36 @@ public class LogController {
     private final GitHubCollectorService gitHubCollectorService;
     private final GitLabCollectorService gitLabCollectorService;
     private final JenkinsCollectorService jenkinsCollectorService;
+
+    /**
+     * Search logs with filters and pagination
+     */
+    @GetMapping
+    public ResponseEntity<ApiResponse<java.util.Map<String, Object>>> searchLogs(
+            @RequestParam(required = false) LogDocument.Platform platform,
+            @RequestParam(required = false) LogDocument.LogStatus status,
+            @RequestParam(required = false) String repository,
+            @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime from,
+            @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime to,
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "20") int size,
+            @RequestParam(defaultValue = "createdAt") String sortBy,
+            @RequestParam(defaultValue = "DESC") Sort.Direction direction
+    ) {
+
+        Pageable pageable = PageRequest.of(page, size, Sort.by(direction, sortBy));
+        Page<LogResponse> logs = logCollectorService.searchLogs(platform, status, repository, from, to, pageable);
+
+        java.util.Map<String, Object> payload = new java.util.HashMap<>();
+        payload.put("items", logs.getContent());
+        payload.put("total", logs.getTotalElements());
+        payload.put("page", logs.getNumber());
+        payload.put("size", logs.getSize());
+        payload.put("hasNext", logs.hasNext());
+        payload.put("hasPrevious", logs.hasPrevious());
+
+        return ResponseEntity.ok(ApiResponse.success("Logs retrieved successfully", payload));
+    }
 
     /**
      * Upload a log manually

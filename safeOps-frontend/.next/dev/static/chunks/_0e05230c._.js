@@ -643,9 +643,9 @@ if (typeof globalThis.$RefreshHelpers$ === 'object' && globalThis.$RefreshHelper
 /**
  * API Configuration
  * 
- * Spring Boot Backend API Configuration
- * Base URL: http://localhost:8080
- */ // Spring Boot Backend API Base URL
+ * API Gateway Configuration
+ * Base URL: http://localhost:9090
+ */ // API Gateway Base URL
 __turbopack_context__.s([
     "API_BASE_URL",
     ()=>API_BASE_URL,
@@ -655,7 +655,7 @@ __turbopack_context__.s([
     ()=>getApiUrl
 ]);
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$build$2f$polyfills$2f$process$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = /*#__PURE__*/ __turbopack_context__.i("[project]/node_modules/next/dist/build/polyfills/process.js [app-client] (ecmascript)");
-const API_BASE_URL = __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$build$2f$polyfills$2f$process$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"].env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:8080";
+const API_BASE_URL = __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$build$2f$polyfills$2f$process$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"].env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:9090";
 const API_ENDPOINTS = {
     LOGIN: "/api/auth/login",
     REGISTER: "/api/auth/register",
@@ -674,7 +674,7 @@ if (typeof globalThis.$RefreshHelpers$ === 'object' && globalThis.$RefreshHelper
 
 /**
  * Logs API Service
- * All API calls go through the API Gateway at http://localhost:8080
+ * All API calls go through the API Gateway at http://localhost:9090
  */ __turbopack_context__.s([
     "collectGitHubLogs",
     ()=>collectGitHubLogs,
@@ -845,85 +845,57 @@ async function getJenkinsJobs() {
     }
 }
 async function getLogs(filters, pagination) {
-    // If repository filter is set, use repository endpoint
-    if (filters?.repository) {
-        const repoLogs = await getLogsByRepository(filters.repository, pagination);
-        return {
-            logs: repoLogs,
-            total: repoLogs.length,
-            page: pagination?.page || 0,
-            size: pagination?.size || 20
-        };
-    }
-    // If platform filter is set, use platform endpoint
+    const params = new URLSearchParams();
+    // Pagination & sorting
+    params.set('page', String(pagination?.page ?? 0));
+    params.set('size', String(pagination?.size ?? 20));
+    params.set('sortBy', pagination?.sort ?? 'createdAt');
+    params.set('direction', (pagination?.order ?? 'desc').toUpperCase());
+    // Filters
     if (filters?.platform && filters.platform !== 'ALL') {
-        const platformLogs = await getLogsByPlatform(filters.platform);
-        // Apply status filter client-side if needed
-        let filteredLogs = platformLogs;
-        if (filters.status && filters.status !== 'ALL') {
-            filteredLogs = platformLogs.filter((log)=>log.status === filters.status);
-        }
-        // Apply pagination client-side
-        const page = pagination?.page || 0;
-        const size = pagination?.size || 20;
-        const start = page * size;
-        const end = start + size;
-        const paginatedLogs = filteredLogs.slice(start, end);
-        return {
-            logs: paginatedLogs,
-            total: filteredLogs.length,
-            page,
-            size
-        };
+        params.set('platform', filters.platform);
     }
-    // If no filters, fetch all platforms and combine
-    const [githubLogs, gitlabLogs, jenkinsLogs] = await Promise.all([
-        getLogsByPlatform('GITHUB_ACTIONS'),
-        getLogsByPlatform('GITLAB_CI'),
-        getLogsByPlatform('JENKINS')
-    ]);
-    let allLogs = [
-        ...githubLogs,
-        ...gitlabLogs,
-        ...jenkinsLogs
-    ];
-    // Apply status filter client-side if needed
     if (filters?.status && filters.status !== 'ALL') {
-        allLogs = allLogs.filter((log)=>log.status === filters.status);
+        params.set('status', filters.status);
     }
-    // Sort by createdAt descending
-    allLogs.sort((a, b)=>new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
-    // Apply pagination
-    const page = pagination?.page || 0;
-    const size = pagination?.size || 20;
-    const start = page * size;
-    const end = start + size;
-    const paginatedLogs = allLogs.slice(start, end);
+    if (filters?.repository) {
+        params.set('repository', filters.repository);
+    }
+    if (filters?.dateFrom) {
+        const fromDate = new Date(filters.dateFrom);
+        params.set('from', fromDate.toISOString());
+    }
+    if (filters?.dateTo) {
+        const toDate = new Date(filters.dateTo);
+        toDate.setHours(23, 59, 59, 999);
+        params.set('to', toDate.toISOString());
+    }
+    const url = `${LOGS_API_BASE}?${params.toString()}`;
+    const response = await authenticatedFetch(url, {
+        method: 'GET'
+    });
+    const data = await handleResponse(response);
     return {
-        logs: paginatedLogs,
-        total: allLogs.length,
-        page,
-        size
+        logs: data.items ?? [],
+        total: data.total ?? 0,
+        page: data.page ?? 0,
+        size: data.size ?? pagination?.size ?? 20
     };
 }
 async function getLogsByPlatform(platform) {
-    const url = `${LOGS_API_BASE}/platform/${platform}`;
-    const response = await authenticatedFetch(url, {
-        method: 'GET'
+    const result = await getLogs({
+        platform
+    }, {
+        page: 0,
+        size: 200
     });
-    return handleResponse(response);
+    return result.logs;
 }
 async function getLogsByRepository(repository, pagination) {
-    const params = new URLSearchParams();
-    if (pagination) {
-        params.append('page', pagination.page.toString());
-        params.append('size', pagination.size.toString());
-    }
-    const url = `${LOGS_API_BASE}/repository/${encodeURIComponent(repository)}${params.toString() ? `?${params.toString()}` : ''}`;
-    const response = await authenticatedFetch(url, {
-        method: 'GET'
-    });
-    return handleResponse(response);
+    const result = await getLogs({
+        repository
+    }, pagination);
+    return result.logs;
 }
 async function getLogById(id) {
     const url = `${LOGS_API_BASE}/${id}`;

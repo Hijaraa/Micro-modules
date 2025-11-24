@@ -4,7 +4,7 @@ import { API_BASE_URL, API_ENDPOINTS } from "@/lib/api-config"
 /**
  * Login API Route
  * 
- * Proxies login requests to Spring Boot backend at http://localhost:8080/api/auth/login
+ * Proxies login requests through the API Gateway at http://localhost:9090/api/auth/login
  * 
  * Spring Boot expects: { username, password }
  * Spring Boot returns: { token, username, authorities }

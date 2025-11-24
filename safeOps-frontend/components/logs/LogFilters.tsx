@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { Search, Filter, Calendar } from "lucide-react"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
@@ -23,6 +23,10 @@ interface LogFiltersProps {
 export function LogFilters({ filters, onFiltersChange, onReset }: LogFiltersProps) {
   const [localFilters, setLocalFilters] = useState<LogFilters>(filters)
 
+  useEffect(() => {
+    setLocalFilters(filters)
+  }, [filters])
+
   const handleChange = (key: keyof LogFilters, value: string) => {
     const newFilters = { ...localFilters, [key]: value === "ALL" ? undefined : value }
     setLocalFilters(newFilters)
@@ -36,16 +40,16 @@ export function LogFilters({ filters, onFiltersChange, onReset }: LogFiltersProp
   }
 
   return (
-    <div className="space-y-4 p-4 border rounded-lg bg-slate-900/50 border-blue-900/30">
-      <div className="flex items-center gap-2 mb-4">
-        <Filter className="w-4 h-4 text-blue-400" />
-        <h3 className="text-sm font-semibold text-white">Filters</h3>
+    <div className="space-y-4 p-4 border rounded-2xl bg-card border-border shadow-sm">
+      <div className="flex items-center gap-2 mb-4 text-muted-foreground">
+        <Filter className="w-4 h-4" />
+        <h3 className="text-sm font-semibold text-foreground">Filters</h3>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
         {/* Platform Filter */}
         <div className="space-y-2">
-          <Label htmlFor="platform" className="text-slate-300 text-xs">
+          <Label htmlFor="platform" className="text-xs text-muted-foreground">
             Platform
           </Label>
           <Select
@@ -54,7 +58,7 @@ export function LogFilters({ filters, onFiltersChange, onReset }: LogFiltersProp
           >
             <SelectTrigger
               id="platform"
-              className="bg-slate-800/50 border-blue-900/30 text-white"
+              className="bg-muted/40 border-border text-foreground"
             >
               <SelectValue placeholder="All Platforms" />
             </SelectTrigger>
@@ -69,7 +73,7 @@ export function LogFilters({ filters, onFiltersChange, onReset }: LogFiltersProp
 
         {/* Status Filter */}
         <div className="space-y-2">
-          <Label htmlFor="status" className="text-slate-300 text-xs">
+          <Label htmlFor="status" className="text-xs text-muted-foreground">
             Status
           </Label>
           <Select
@@ -78,7 +82,7 @@ export function LogFilters({ filters, onFiltersChange, onReset }: LogFiltersProp
           >
             <SelectTrigger
               id="status"
-              className="bg-slate-800/50 border-blue-900/30 text-white"
+              className="bg-muted/40 border-border text-foreground"
             >
               <SelectValue placeholder="All Status" />
             </SelectTrigger>
@@ -96,34 +100,50 @@ export function LogFilters({ filters, onFiltersChange, onReset }: LogFiltersProp
 
         {/* Repository Search */}
         <div className="space-y-2">
-          <Label htmlFor="repository" className="text-slate-300 text-xs">
+          <Label htmlFor="repository" className="text-xs text-muted-foreground">
             Repository
           </Label>
           <div className="relative">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-blue-400/50" />
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground/60" />
             <Input
               id="repository"
               placeholder="Search repository..."
               value={localFilters.repository || ""}
               onChange={(e) => handleChange("repository", e.target.value)}
-              className="pl-10 bg-slate-800/50 border-blue-900/30 text-white placeholder:text-slate-500"
+              className="pl-10 bg-muted/40 border-border text-foreground placeholder:text-muted-foreground/70"
             />
           </div>
         </div>
 
         {/* Date Range */}
         <div className="space-y-2">
-          <Label htmlFor="dateFrom" className="text-slate-300 text-xs">
+          <Label htmlFor="dateFrom" className="text-xs text-muted-foreground">
             Date From
           </Label>
           <div className="relative">
-            <Calendar className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-blue-400/50" />
+            <Calendar className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground/60" />
             <Input
               id="dateFrom"
               type="date"
               value={localFilters.dateFrom || ""}
               onChange={(e) => handleChange("dateFrom", e.target.value)}
-              className="pl-10 bg-slate-800/50 border-blue-900/30 text-white"
+              className="pl-10 bg-muted/40 border-border text-foreground"
+            />
+          </div>
+        </div>
+
+        <div className="space-y-2">
+          <Label htmlFor="dateTo" className="text-xs text-muted-foreground">
+            Date To
+          </Label>
+          <div className="relative">
+            <Calendar className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground/60" />
+            <Input
+              id="dateTo"
+              type="date"
+              value={localFilters.dateTo || ""}
+              onChange={(e) => handleChange("dateTo", e.target.value)}
+              className="pl-10 bg-muted/40 border-border text-foreground"
             />
           </div>
         </div>
@@ -135,7 +155,7 @@ export function LogFilters({ filters, onFiltersChange, onReset }: LogFiltersProp
           variant="outline"
           size="sm"
           onClick={handleReset}
-          className="bg-slate-800/50 border-blue-900/30 text-slate-300 hover:bg-slate-700/50"
+          className="bg-muted/40 border-border text-foreground hover:bg-muted/60"
         >
           Reset Filters
         </Button>

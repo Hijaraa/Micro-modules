@@ -83,7 +83,8 @@ export default function LogsListPage() {
     }
   }
 
-  const formatDuration = (seconds: number): string => {
+  const formatDuration = (seconds?: number): string => {
+    if (!seconds || Number.isNaN(seconds)) return "N/A"
     if (seconds < 60) return `${seconds}s`
     const minutes = Math.floor(seconds / 60)
     const remainingSeconds = seconds % 60
@@ -91,8 +92,10 @@ export default function LogsListPage() {
     return `${minutes}m ${remainingSeconds}s`
   }
 
-  const formatRelativeTime = (dateString: string): string => {
+  const formatRelativeTime = (dateString?: string): string => {
+    if (!dateString) return "N/A"
     const date = new Date(dateString)
+    if (Number.isNaN(date.getTime())) return "N/A"
     const now = new Date()
     const diffMs = now.getTime() - date.getTime()
     const diffMins = Math.floor(diffMs / 60000)
@@ -113,11 +116,11 @@ export default function LogsListPage() {
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-3xl font-bold text-white">Logs</h1>
-          <p className="text-slate-400 mt-1">View and manage collected logs</p>
+          <h1 className="text-3xl font-bold text-foreground">Logs</h1>
+          <p className="text-muted-foreground mt-1">View and manage collected logs</p>
         </div>
         <Link href="/dashboard/logs/collect">
-          <Button className="bg-blue-600 hover:bg-blue-500">
+          <Button className="bg-primary text-primary-foreground shadow hover:opacity-90">
             Collect Logs
           </Button>
         </Link>
@@ -131,16 +134,16 @@ export default function LogsListPage() {
       />
 
       {/* Table */}
-      <div className="border rounded-lg bg-slate-900/50 border-blue-900/30 overflow-hidden">
+      <div className="border rounded-2xl bg-card border-border shadow-sm overflow-hidden">
         {loading ? (
           <div className="p-4 space-y-3">
             {[...Array(5)].map((_, i) => (
-              <Skeleton key={i} className="h-12 w-full bg-slate-800" />
+              <Skeleton key={i} className="h-12 w-full" />
             ))}
           </div>
         ) : logs.length === 0 ? (
           <div className="p-12 text-center">
-            <p className="text-slate-400">No logs found</p>
+            <p className="text-muted-foreground">No logs found</p>
             <Link href="/dashboard/logs/collect">
               <Button variant="outline" className="mt-4">
                 Collect Your First Log
@@ -151,22 +154,22 @@ export default function LogsListPage() {
           <>
             <Table>
               <TableHeader>
-                <TableRow className="border-blue-900/30 hover:bg-slate-800/30">
-                  <TableHead className="text-slate-300">Status</TableHead>
-                  <TableHead className="text-slate-300">Platform</TableHead>
-                  <TableHead className="text-slate-300">Repository</TableHead>
-                  <TableHead className="text-slate-300">Branch</TableHead>
-                  <TableHead className="text-slate-300">Author</TableHead>
-                  <TableHead className="text-slate-300">Duration</TableHead>
-                  <TableHead className="text-slate-300">Started At</TableHead>
-                  <TableHead className="text-slate-300">Actions</TableHead>
+                <TableRow className="border-border/60 bg-muted/30 hover:bg-muted/50">
+                  <TableHead>Status</TableHead>
+                  <TableHead>Platform</TableHead>
+                  <TableHead>Repository</TableHead>
+                  <TableHead>Branch</TableHead>
+                  <TableHead>Author</TableHead>
+                  <TableHead>Duration</TableHead>
+                  <TableHead>Started At</TableHead>
+                  <TableHead>Actions</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
                 {logs.map((log) => (
                   <TableRow
                     key={log.id}
-                    className="border-blue-900/30 hover:bg-slate-800/30"
+                    className="border-border/60 hover:bg-muted/40 transition-colors"
                   >
                     <TableCell>
                       <StatusBadge status={log.status} />
@@ -174,24 +177,24 @@ export default function LogsListPage() {
                     <TableCell>
                       <div className="flex items-center gap-2">
                         <PlatformIcon platform={log.platform} />
-                        <span className="text-slate-300 text-sm">
+                        <span className="text-sm text-foreground">
                           {getPlatformName(log.platform)}
                         </span>
                       </div>
                     </TableCell>
-                    <TableCell className="text-slate-300 font-mono text-sm">
-                      {log.repository}
+                    <TableCell className="font-mono text-sm text-foreground">
+                      {log.repository || "N/A"}
                     </TableCell>
-                    <TableCell className="text-slate-300 text-sm">
+                    <TableCell className="text-sm text-foreground">
                       {log.branch || "-"}
                     </TableCell>
-                    <TableCell className="text-slate-300 text-sm">
+                    <TableCell className="text-sm text-foreground">
                       {log.author || "-"}
                     </TableCell>
-                    <TableCell className="text-slate-300 text-sm">
+                    <TableCell className="text-sm text-foreground">
                       {formatDuration(log.duration)}
                     </TableCell>
-                    <TableCell className="text-slate-400 text-sm">
+                    <TableCell className="text-sm text-muted-foreground">
                       {formatRelativeTime(log.startedAt)}
                     </TableCell>
                     <TableCell>
@@ -200,7 +203,7 @@ export default function LogsListPage() {
                           <Button
                             variant="ghost"
                             size="sm"
-                            className="h-8 w-8 p-0 text-blue-400 hover:text-blue-300"
+                            className="h-8 w-8 p-0 text-primary hover:text-primary/80"
                           >
                             <Eye className="w-4 h-4" />
                           </Button>
@@ -208,7 +211,7 @@ export default function LogsListPage() {
                         <Button
                           variant="ghost"
                           size="sm"
-                          className="h-8 w-8 p-0 text-red-400 hover:text-red-300"
+                          className="h-8 w-8 p-0 text-destructive hover:text-destructive/80"
                           onClick={() => handleDelete(log.id)}
                         >
                           <Trash2 className="w-4 h-4" />
@@ -221,9 +224,9 @@ export default function LogsListPage() {
             </Table>
 
             {/* Pagination */}
-            <div className="flex items-center justify-between p-4 border-t border-blue-900/30">
+            <div className="flex items-center justify-between p-4 border-t border-border/60 bg-muted/20">
               <div className="flex items-center gap-2">
-                <span className="text-sm text-slate-400">
+                <span className="text-sm text-muted-foreground">
                   Showing {logs.length} of {total} logs
                 </span>
                 <Select
@@ -232,7 +235,7 @@ export default function LogsListPage() {
                     setPagination({ ...pagination, size: parseInt(value), page: 0 })
                   }
                 >
-                  <SelectTrigger className="w-20 bg-slate-800/50 border-blue-900/30 text-white">
+                  <SelectTrigger className="w-20 bg-muted/40 border-border text-foreground">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
@@ -250,11 +253,11 @@ export default function LogsListPage() {
                     setPagination({ ...pagination, page: Math.max(0, pagination.page - 1) })
                   }
                   disabled={pagination.page === 0}
-                  className="bg-slate-800/50 border-blue-900/30 text-slate-300"
+                  className="bg-muted/40 border-border text-foreground"
                 >
                   <ChevronLeft className="w-4 h-4" />
                 </Button>
-                <span className="text-sm text-slate-400">
+                <span className="text-sm text-muted-foreground">
                   Page {pagination.page + 1} of {totalPages || 1}
                 </span>
                 <Button
@@ -267,7 +270,7 @@ export default function LogsListPage() {
                     })
                   }
                   disabled={pagination.page >= totalPages - 1}
-                  className="bg-slate-800/50 border-blue-900/30 text-slate-300"
+                  className="bg-muted/40 border-border text-foreground"
                 >
                   <ChevronRight className="w-4 h-4" />
                 </Button>

@@ -1,35 +1,35 @@
 # API Configuration Guide - Spring Boot Backend
 
-This project is now configured to connect to your Spring Boot backend API at `http://localhost:8080`.
+This project is now configured to connect to your API Gateway (Spring Cloud Gateway) at `http://localhost:9090`, which forwards requests to the Spring Boot microservices.
 
 ## ✅ Current Configuration
 
 ### Backend API
-- **Base URL**: `http://localhost:8080`
+- **Base URL**: `http://localhost:9090`
 - **API Prefix**: `/api/auth`
 
 ### Configured Endpoints
 
 1. **POST `/api/auth/login`**
-   - Spring Boot: `POST http://localhost:8080/api/auth/login`
+   - Gateway → Spring Boot: `POST http://localhost:9090/api/auth/login`
    - Request: `{ username, password }`
    - Response: `{ token, username, authorities }`
    - Frontend receives: `{ token, user: { id, username, email }, authorities }`
 
 2. **POST `/api/auth/register`**
-   - Spring Boot: `POST http://localhost:8080/api/auth/register`
+   - Gateway → Spring Boot: `POST http://localhost:9090/api/auth/register`
    - Request: `{ username, email, password, fullName }`
    - Response: `{ message, username, email, roles }`
    - Frontend receives: `{ token, user: { id, username, email, fullName }, roles }`
    - **Note**: Automatically logs in after registration to get token
 
 3. **GET `/api/auth/me`**
-   - Spring Boot: `GET http://localhost:8080/api/auth/me`
+   - Gateway → Spring Boot: `GET http://localhost:9090/api/auth/me`
    - Requires: `Authorization: Bearer <token>` header
    - Response: `{ username, email, fullName, roles, enabled, createdAt, lastLoginAt }`
 
 4. **POST `/api/auth/refresh`**
-   - Spring Boot: `POST http://localhost:8080/api/auth/refresh`
+   - Gateway → Spring Boot: `POST http://localhost:9090/api/auth/refresh`
    - Requires: `Authorization: Bearer <token>` header
    - Response: `{ token, username }`
 
@@ -72,7 +72,9 @@ Frontend Component
     ↓
 Next.js API Route (/api/auth/login)
     ↓
-Spring Boot Backend (http://localhost:8080/api/auth/login)
+API Gateway (http://localhost:9090/api/auth/login)
+    ↓
+Spring Boot microservice
     ↓
 Response transformed for frontend
     ↓
@@ -82,8 +84,8 @@ Frontend Component
 ### Authentication Flow
 
 1. **Login/Register**: User submits credentials
-2. **Next.js Route**: Proxies request to Spring Boot
-3. **Spring Boot**: Validates and returns JWT token
+2. **Next.js Route**: Proxies request to the API Gateway
+3. **Spring Boot**: Validates and returns JWT token (through the gateway)
 4. **Frontend**: Stores token in `localStorage`
 5. **Authenticated Requests**: Token sent in `Authorization: Bearer <token>` header
 
@@ -111,18 +113,18 @@ const response = await authenticatedFetch("/api/some-endpoint", {
 
 ## 🛠️ Customization
 
-### Change Backend URL
+### Change Gateway URL
 
 Edit `lib/api-config.ts`:
 
 ```typescript
-export const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:8080"
+export const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:9090"
 ```
 
 Or set environment variable:
 
 ```env
-NEXT_PUBLIC_API_BASE_URL=http://your-backend-url:8080
+NEXT_PUBLIC_API_BASE_URL=http://your-gateway-url:9090
 ```
 
 ### Add New Endpoints
@@ -184,7 +186,7 @@ NEXT_PUBLIC_API_BASE_URL=http://your-backend-url:8080
 
 ## 🧪 Testing
 
-1. **Start Spring Boot backend** on `http://localhost:8080`
+1. **Start the API Gateway** on `http://localhost:9090` (LogCollector service listens on `9091`)
 2. **Start Next.js frontend**: `npm run dev`
 3. **Test login/register** through the UI
 4. **Check browser console** for any errors
@@ -200,7 +202,7 @@ If you get CORS errors, ensure Spring Boot allows requests from `http://localhos
 ```
 
 ### Connection Refused
-- Ensure Spring Boot backend is running on port 8080
+- Ensure the API Gateway is running on port 9090
 - Check `API_BASE_URL` in `lib/api-config.ts`
 
 ### Token Issues

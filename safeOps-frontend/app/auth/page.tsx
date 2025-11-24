@@ -12,9 +12,19 @@ export default function AuthPage() {
   return (
     <AuthLayout>
       <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-        <TabsList className="grid w-full grid-cols-2 mb-8">
-          <TabsTrigger value="login">Login</TabsTrigger>
-          <TabsTrigger value="register">Register</TabsTrigger>
+        <TabsList className="grid w-full grid-cols-2 mb-8 rounded-full bg-muted/60 p-1">
+          <TabsTrigger
+            value="login"
+            className="data-[state=active]:bg-background data-[state=active]:shadow-sm rounded-full transition-all"
+          >
+            Login
+          </TabsTrigger>
+          <TabsTrigger
+            value="register"
+            className="data-[state=active]:bg-background data-[state=active]:shadow-sm rounded-full transition-all"
+          >
+            Register
+          </TabsTrigger>
         </TabsList>
 
         <TabsContent value="login">

@@ -4,7 +4,7 @@
 
 export type Platform = 'GITHUB_ACTIONS' | 'GITLAB_CI' | 'JENKINS'
 
-export type LogStatus = 'SUCCESS' | 'FAILURE' | 'RUNNING' | 'CANCELLED' | 'PENDING' | 'SKIPPED'
+export type LogStatus = 'SUCCESS' | 'FAILURE' | 'RUNNING' | 'CANCELLED' | 'PENDING' | 'SKIPPED' | 'UNKNOWN'
 
 export interface ApiResponse<T> {
   success: boolean
@@ -24,12 +24,14 @@ export interface LogResponse {
   status: LogStatus
   workflowName?: string
   jobName?: string
-  rawLog: string
-  duration: number // seconds
-  startedAt: string // ISO datetime
+  rawLog?: string
+  duration?: number // seconds
+  startedAt?: string // ISO datetime
   completedAt?: string
-  createdAt: string
-  metadata: Record<string, any>
+  createdAt?: string
+  metadata?: Record<string, any>
+  processed?: boolean
+  triggeredBy?: string
 }
 
 export interface LogStats {

@@ -8,16 +8,16 @@ Your Next.js frontend is now fully configured to work with your Spring Boot back
 
 | Frontend Route | Spring Boot Endpoint | Method |
 |---------------|---------------------|--------|
-| `/api/auth/login` | `http://localhost:8080/api/auth/login` | POST |
-| `/api/auth/register` | `http://localhost:8080/api/auth/register` | POST |
-| `/api/auth/me` | `http://localhost:8080/api/auth/me` | GET |
-| `/api/auth/refresh` | `http://localhost:8080/api/auth/refresh` | POST |
+| `/api/auth/login` | `http://localhost:9090/api/auth/login` | POST |
+| `/api/auth/register` | `http://localhost:9090/api/auth/register` | POST |
+| `/api/auth/me` | `http://localhost:9090/api/auth/me` | GET |
+| `/api/auth/refresh` | `http://localhost:9090/api/auth/refresh` | POST |
 
 ## 🚀 Quick Start
 
-1. **Start your Spring Boot backend**:
+1. **Start your API Gateway (Spring Cloud Gateway)**:
    ```bash
-   # Make sure it's running on http://localhost:8080
+   # Make sure it's running on http://localhost:9090
    ```
 
 2. **Start Next.js frontend**:
@@ -110,7 +110,7 @@ POST /api/auth/register
 ## 🐛 Troubleshooting
 
 **Connection Refused:**
-- Ensure Spring Boot is running on port 8080
+- Ensure the API Gateway is running on port 9090
 - Check `API_BASE_URL` in `lib/api-config.ts`
 
 **CORS Errors:**

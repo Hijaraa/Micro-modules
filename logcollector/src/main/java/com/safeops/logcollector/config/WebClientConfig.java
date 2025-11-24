@@ -66,7 +66,7 @@ public class WebClientConfig {
     @Bean(name = "jenkinsWebClient")
     public WebClient jenkinsWebClient(WebClient.Builder builder) {
         return builder
-                .baseUrl("http://localhost:8080") // Will be overridden by config
+                .baseUrl("http://localhost:8080/jenkins/") // Will be overridden by config
                 .build();
     }
 }

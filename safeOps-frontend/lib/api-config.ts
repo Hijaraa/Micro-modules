@@ -1,12 +1,12 @@
 /**
  * API Configuration
  * 
- * Spring Boot Backend API Configuration
- * Base URL: http://localhost:8080
+ * API Gateway Configuration
+ * Base URL: http://localhost:9090
  */
 
-// Spring Boot Backend API Base URL
-export const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:8080"
+// API Gateway Base URL
+export const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:9090"
 
 // API Endpoints (Spring Boot backend)
 export const API_ENDPOINTS = {

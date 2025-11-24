@@ -4,15 +4,16 @@ import { useEffect } from "react"
 import { useRouter, usePathname } from "next/navigation"
 import Link from "next/link"
 import {
-  LayoutDashboard,
   FileText,
   PlusCircle,
   BarChart3,
   Upload,
   LogOut,
+  LayoutDashboard,
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
+import { ThemeToggle } from "@/components/theme-toggle"
 
 export default function DashboardLayout({
   children,
@@ -56,17 +57,27 @@ export default function DashboardLayout({
       href: "/dashboard/logs/upload",
       icon: Upload,
     },
+    {
+      title: "Webhooks",
+      href: "/dashboard/webhooks",
+      icon: LayoutDashboard,
+    },
   ]
 
   return (
-    <div className="min-h-screen bg-slate-950">
+    <div className="min-h-screen bg-background text-foreground transition-colors">
       {/* Sidebar */}
-      <aside className="fixed left-0 top-0 h-full w-64 border-r border-blue-900/30 bg-slate-900/50 backdrop-blur">
+      <aside className="fixed left-0 top-0 h-full w-64 border-r border-[var(--color-sidebar-border)] bg-[var(--color-sidebar)]/90 backdrop-blur">
         <div className="flex h-full flex-col">
           {/* Logo/Header */}
-          <div className="border-b border-blue-900/30 p-6">
-            <h1 className="text-xl font-bold text-white">SafeOps LogMiner</h1>
-            <p className="text-xs text-slate-400 mt-1">Log Collection</p>
+          <div className="border-b border-[var(--color-sidebar-border)] p-6">
+            <div className="flex items-center justify-between">
+              <div>
+                <h1 className="text-xl font-bold text-[var(--color-sidebar-foreground)]">SafeOps LogMiner</h1>
+                <p className="text-xs text-[var(--color-sidebar-foreground)]/70 mt-1">Log Collection</p>
+              </div>
+              <ThemeToggle />
+            </div>
           </div>
 
           {/* Navigation */}
@@ -81,8 +92,8 @@ export default function DashboardLayout({
                   className={cn(
                     "flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors",
                     isActive
-                      ? "bg-blue-600 text-white"
-                      : "text-slate-300 hover:bg-slate-800/50 hover:text-white"
+                      ? "bg-[var(--color-sidebar-primary)] text-[var(--color-sidebar-primary-foreground)]"
+                      : "text-[var(--color-sidebar-foreground)]/80 hover:bg-[var(--color-sidebar-accent)] hover:text-[var(--color-sidebar-accent-foreground)]"
                   )}
                 >
                   <Icon className="w-4 h-4" />
@@ -93,11 +104,11 @@ export default function DashboardLayout({
           </nav>
 
           {/* Logout */}
-          <div className="border-t border-blue-900/30 p-4">
+          <div className="border-t border-[var(--color-sidebar-border)] p-4">
             <Button
               variant="ghost"
               onClick={handleLogout}
-              className="w-full justify-start text-slate-300 hover:text-white hover:bg-slate-800/50"
+              className="w-full justify-start text-[var(--color-sidebar-foreground)] hover:text-[var(--color-sidebar-primary-foreground)] hover:bg-[var(--color-sidebar-accent)]/60"
             >
               <LogOut className="w-4 h-4 mr-3" />
               Logout
@@ -107,7 +118,7 @@ export default function DashboardLayout({
       </aside>
 
       {/* Main Content */}
-      <main className="ml-64 p-8">
+      <main className="ml-64 p-8 bg-background">
         <div className="mx-auto max-w-7xl">{children}</div>
       </main>
     </div>

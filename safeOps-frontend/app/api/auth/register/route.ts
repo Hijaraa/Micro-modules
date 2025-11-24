@@ -4,7 +4,7 @@ import { API_BASE_URL, API_ENDPOINTS } from "@/lib/api-config"
 /**
  * Register API Route
  * 
- * Proxies registration requests to Spring Boot backend at http://localhost:8080/api/auth/register
+ * Proxies registration requests through the API Gateway at http://localhost:9090/api/auth/register
  * 
  * Spring Boot expects: { username, email, password, fullName }
  * Spring Boot returns: { message, username, email, roles }

@@ -1,0 +1,17 @@
+{
+  "/_global-error/page": "/_global-error",
+  "/_not-found/page": "/_not-found",
+  "/api/auth/login/route": "/api/auth/login",
+  "/api/auth/me/route": "/api/auth/me",
+  "/api/auth/refresh/route": "/api/auth/refresh",
+  "/api/auth/register/route": "/api/auth/register",
+  "/auth/page": "/auth",
+  "/dashboard/logs/[id]/page": "/dashboard/logs/[id]",
+  "/dashboard/logs/collect/page": "/dashboard/logs/collect",
+  "/dashboard/logs/page": "/dashboard/logs",
+  "/dashboard/logs/stats/page": "/dashboard/logs/stats",
+  "/dashboard/logs/upload/page": "/dashboard/logs/upload",
+  "/dashboard/page": "/dashboard",
+  "/dashboard/webhooks/page": "/dashboard/webhooks",
+  "/page": "/"
+}

@@ -523,9 +523,9 @@ function StatusBadge({ status, className }) {
 /**
  * API Configuration
  * 
- * Spring Boot Backend API Configuration
- * Base URL: http://localhost:8080
- */ // Spring Boot Backend API Base URL
+ * API Gateway Configuration
+ * Base URL: http://localhost:9090
+ */ // API Gateway Base URL
 __turbopack_context__.s([
     "API_BASE_URL",
     ()=>API_BASE_URL,
@@ -534,7 +534,7 @@ __turbopack_context__.s([
     "getApiUrl",
     ()=>getApiUrl
 ]);
-const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:8080";
+const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:9090";
 const API_ENDPOINTS = {
     LOGIN: "/api/auth/login",
     REGISTER: "/api/auth/register",
@@ -550,7 +550,7 @@ function getApiUrl(endpoint) {
 
 /**
  * Logs API Service
- * All API calls go through the API Gateway at http://localhost:8080
+ * All API calls go through the API Gateway at http://localhost:9090
  */ __turbopack_context__.s([
     "collectGitHubLogs",
     ()=>collectGitHubLogs,

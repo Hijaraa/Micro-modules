@@ -28,12 +28,14 @@ public class LogResponse {
     private LogDocument.LogStatus status;
     private String workflowName;
     private String jobName;
+    private String rawLog;
     private Long duration;
     private LocalDateTime startedAt;
     private LocalDateTime completedAt;
     private LocalDateTime createdAt;
     private Map<String, Object> metadata;
     private Boolean processed;
+    private String triggeredBy;
 
     // Factory method from entity
     public static LogResponse fromEntity(LogDocument log) {
@@ -48,12 +50,14 @@ public class LogResponse {
                 .status(log.getStatus())
                 .workflowName(log.getWorkflowName())
                 .jobName(log.getJobName())
+                .rawLog(log.getRawLog())
                 .duration(log.getDuration())
                 .startedAt(log.getStartedAt())
                 .completedAt(log.getCompletedAt())
                 .createdAt(log.getCreatedAt())
                 .metadata(log.getMetadata())
                 .processed(log.getProcessed())
+                .triggeredBy(log.getTriggeredBy())
                 .build();
     }
 }

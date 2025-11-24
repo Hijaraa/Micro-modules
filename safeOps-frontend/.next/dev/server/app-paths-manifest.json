@@ -1,13 +1,10 @@
 {
-  "/_not-found/page": "app/_not-found/page.js",
   "/api/auth/login/route": "app/api/auth/login/route.js",
-  "/api/auth/register/route": "app/api/auth/register/route.js",
   "/auth/page": "app/auth/page.js",
   "/dashboard/logs/[id]/page": "app/dashboard/logs/[id]/page.js",
   "/dashboard/logs/collect/page": "app/dashboard/logs/collect/page.js",
   "/dashboard/logs/page": "app/dashboard/logs/page.js",
   "/dashboard/logs/stats/page": "app/dashboard/logs/stats/page.js",
   "/dashboard/logs/upload/page": "app/dashboard/logs/upload/page.js",
-  "/dashboard/page": "app/dashboard/page.js",
-  "/page": "app/page.js"
+  "/dashboard/webhooks/page": "app/dashboard/webhooks/page.js"
 }

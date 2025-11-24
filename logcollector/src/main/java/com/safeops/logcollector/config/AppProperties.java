@@ -34,7 +34,7 @@ public class AppProperties {
 
     @Data
     public static class Jenkins {
-        private String url = "http://localhost:8080";
+        private String url = "http://localhost:8080/jenkins/";
         private String username;
         private String token;
         private Long pollingInterval = 60000L; // 1 minute

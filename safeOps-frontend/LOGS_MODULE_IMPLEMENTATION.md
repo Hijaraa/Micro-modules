@@ -166,7 +166,9 @@ API Service (lib/services/logs.service.ts)
     ↓
 Next.js API Route (app/api/auth/*/route.ts) [if needed]
     ↓
-Spring Boot Backend (http://localhost:8080)
+API Gateway (http://localhost:9090)
+    ↓
+LogCollector Spring Boot service (http://localhost:9091)
     ↓
 Response transformed
     ↓
@@ -177,7 +179,7 @@ UI Update
 
 ## 🚀 Usage
 
-1. **Start Spring Boot backend** on `http://localhost:8080`
+1. **Start the API Gateway** on `http://localhost:9090` (LogCollector service runs on `http://localhost:9091`)
 2. **Start Next.js frontend**: `npm run dev`
 3. **Login** at `http://localhost:3000/auth`
 4. **Navigate to Logs** - automatically redirected to `/dashboard/logs`

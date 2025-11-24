@@ -102,7 +102,7 @@ app:
 
   # Jenkins Configuration
   jenkins:
-    url: ${JENKINS_URL:http://localhost:8080}
+    url: ${JENKINS_URL:http://localhost:8080/jenkins/}
     username: ${JENKINS_USERNAME:}
     token: ${JENKINS_TOKEN:}
     polling-interval: 60000  # 1 minute

@@ -1,0 +1,94 @@
+package com.safeops.logcollector.controller;
+
+import com.safeops.logcollector.dto.response.ApiResponse;
+import com.safeops.logcollector.model.WebhookConfig;
+import com.safeops.logcollector.service.WebhookService;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.HashMap;
+import java.util.Map;
+
+/**
+ * REST Controller for webhook configuration management
+ */
+@Slf4j
+@RestController
+@RequestMapping("/api/webhooks/config")
+@RequiredArgsConstructor
+public class WebhookConfigController {
+
+    private final WebhookService webhookService;
+
+    /**
+     * Get webhook configuration
+     */
+    @GetMapping
+    public ResponseEntity<ApiResponse<WebhookConfig>> getWebhookConfig() {
+        WebhookConfig config = webhookService.getWebhookConfig();
+        return ResponseEntity.ok(ApiResponse.success("Webhook configuration retrieved", config));
+    }
+
+    /**
+     * Update base URL (ngrok URL)
+     */
+    @PutMapping("/base-url")
+    public ResponseEntity<ApiResponse<String>> updateBaseUrl(@RequestBody Map<String, String> request) {
+        String baseUrl = request.get("baseUrl");
+        if (baseUrl == null || baseUrl.trim().isEmpty()) {
+            return ResponseEntity.badRequest()
+                    .body(ApiResponse.error("Base URL is required", "INVALID_INPUT"));
+        }
+
+        WebhookConfig config = webhookService.updateBaseUrl(baseUrl.trim());
+        log.info("Base URL updated to: {}", config.getBaseUrl());
+        
+        return ResponseEntity.ok(ApiResponse.success("Base URL updated successfully", config.getBaseUrl()));
+    }
+
+    /**
+     * Regenerate webhook secret
+     */
+    @PostMapping("/regenerate-secret/{platform}")
+    public ResponseEntity<ApiResponse<String>> regenerateSecret(@PathVariable String platform) {
+        if (!isValidPlatform(platform)) {
+            return ResponseEntity.badRequest()
+                    .body(ApiResponse.error("Invalid platform. Must be: github, gitlab, or jenkins", "INVALID_PLATFORM"));
+        }
+
+        WebhookConfig config = webhookService.regenerateSecret(platform);
+        String secret = webhookService.getSecret(platform);
+        
+        log.info("Secret regenerated for platform: {}", platform);
+        
+        return ResponseEntity.ok(ApiResponse.success(
+                "Secret regenerated for " + platform,
+                secret
+        ));
+    }
+
+    /**
+     * Get full webhook URLs
+     */
+    @GetMapping("/urls")
+    public ResponseEntity<ApiResponse<Map<String, String>>> getWebhookUrls() {
+        String baseUrl = webhookService.getBaseUrl();
+        
+        Map<String, String> urls = new HashMap<>();
+        urls.put("github", baseUrl + "/api/webhooks/github");
+        urls.put("gitlab", baseUrl + "/api/webhooks/gitlab");
+        urls.put("jenkins", baseUrl + "/api/webhooks/jenkins");
+        
+        return ResponseEntity.ok(ApiResponse.success("Webhook URLs retrieved", urls));
+    }
+
+    private boolean isValidPlatform(String platform) {
+        return platform != null && 
+               (platform.equalsIgnoreCase("github") || 
+                platform.equalsIgnoreCase("gitlab") || 
+                platform.equalsIgnoreCase("jenkins"));
+    }
+}
+

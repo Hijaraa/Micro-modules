@@ -1,6 +1,6 @@
 /**
  * Logs API Service
- * All API calls go through the API Gateway at http://localhost:8080
+ * All API calls go through the API Gateway at http://localhost:9090
  */
 
 import { API_BASE_URL } from '@/lib/api-config'
@@ -13,9 +13,19 @@ import type {
   LogFilters,
   PaginationParams,
   JenkinsJob,
+  Platform,
 } from '@/types/logs.types'
 
 const LOGS_API_BASE = `${API_BASE_URL}/api/logs`
+
+type LogsSearchResponse = {
+  items: LogResponse[]
+  total: number
+  page: number
+  size: number
+  hasNext?: boolean
+  hasPrevious?: boolean
+}
 
 /**
  * Get authentication token from localStorage
@@ -210,78 +220,48 @@ export async function getJenkinsJobs(): Promise<JenkinsJob[]> {
 
 /**
  * Get all logs with filters and pagination
- * Note: Backend doesn't have a unified GET /api/logs endpoint
- * We'll fetch by platform and combine, or use repository endpoint if repository filter is set
  */
 export async function getLogs(
   filters?: LogFilters,
   pagination?: PaginationParams
 ): Promise<{ logs: LogResponse[]; total: number; page: number; size: number }> {
-  // If repository filter is set, use repository endpoint
-  if (filters?.repository) {
-    const repoLogs = await getLogsByRepository(filters.repository, pagination)
-    return {
-      logs: repoLogs,
-      total: repoLogs.length,
-      page: pagination?.page || 0,
-      size: pagination?.size || 20,
-    }
-  }
+  const params = new URLSearchParams()
 
-  // If platform filter is set, use platform endpoint
+  // Pagination & sorting
+  params.set('page', String(pagination?.page ?? 0))
+  params.set('size', String(pagination?.size ?? 20))
+  params.set('sortBy', pagination?.sort ?? 'createdAt')
+  params.set('direction', (pagination?.order ?? 'desc').toUpperCase())
+
+  // Filters
   if (filters?.platform && filters.platform !== 'ALL') {
-    const platformLogs = await getLogsByPlatform(filters.platform)
-    
-    // Apply status filter client-side if needed
-    let filteredLogs = platformLogs
-    if (filters.status && filters.status !== 'ALL') {
-      filteredLogs = platformLogs.filter(log => log.status === filters.status)
-    }
-
-    // Apply pagination client-side
-    const page = pagination?.page || 0
-    const size = pagination?.size || 20
-    const start = page * size
-    const end = start + size
-    const paginatedLogs = filteredLogs.slice(start, end)
-
-    return {
-      logs: paginatedLogs,
-      total: filteredLogs.length,
-      page,
-      size,
-    }
+    params.set('platform', filters.platform)
   }
-
-  // If no filters, fetch all platforms and combine
-  const [githubLogs, gitlabLogs, jenkinsLogs] = await Promise.all([
-    getLogsByPlatform('GITHUB_ACTIONS'),
-    getLogsByPlatform('GITLAB_CI'),
-    getLogsByPlatform('JENKINS'),
-  ])
-
-  let allLogs = [...githubLogs, ...gitlabLogs, ...jenkinsLogs]
-
-  // Apply status filter client-side if needed
   if (filters?.status && filters.status !== 'ALL') {
-    allLogs = allLogs.filter(log => log.status === filters.status)
+    params.set('status', filters.status)
+  }
+  if (filters?.repository) {
+    params.set('repository', filters.repository)
+  }
+  if (filters?.dateFrom) {
+    const fromDate = new Date(filters.dateFrom)
+    params.set('from', fromDate.toISOString())
+  }
+  if (filters?.dateTo) {
+    const toDate = new Date(filters.dateTo)
+    toDate.setHours(23, 59, 59, 999)
+    params.set('to', toDate.toISOString())
   }
 
-  // Sort by createdAt descending
-  allLogs.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())
-
-  // Apply pagination
-  const page = pagination?.page || 0
-  const size = pagination?.size || 20
-  const start = page * size
-  const end = start + size
-  const paginatedLogs = allLogs.slice(start, end)
+  const url = `${LOGS_API_BASE}?${params.toString()}`
+  const response = await authenticatedFetch(url, { method: 'GET' })
+  const data = await handleResponse<LogsSearchResponse>(response)
 
   return {
-    logs: paginatedLogs,
-    total: allLogs.length,
-    page,
-    size,
+    logs: data.items ?? [],
+    total: data.total ?? 0,
+    page: data.page ?? 0,
+    size: data.size ?? pagination?.size ?? 20,
   }
 }
 
@@ -290,14 +270,10 @@ export async function getLogs(
  * Backend: GET /api/logs/platform/{platform} returns List<LogResponse> (not paginated)
  */
 export async function getLogsByPlatform(
-  platform: string
+  platform: Platform
 ): Promise<LogResponse[]> {
-  const url = `${LOGS_API_BASE}/platform/${platform}`
-  const response = await authenticatedFetch(url, {
-    method: 'GET',
-  })
-
-  return handleResponse<LogResponse[]>(response)
+  const result = await getLogs({ platform }, { page: 0, size: 200 })
+  return result.logs
 }
 
 /**
@@ -307,18 +283,8 @@ export async function getLogsByRepository(
   repository: string,
   pagination?: PaginationParams
 ): Promise<LogResponse[]> {
-  const params = new URLSearchParams()
-  if (pagination) {
-    params.append('page', pagination.page.toString())
-    params.append('size', pagination.size.toString())
-  }
-
-  const url = `${LOGS_API_BASE}/repository/${encodeURIComponent(repository)}${params.toString() ? `?${params.toString()}` : ''}`
-  const response = await authenticatedFetch(url, {
-    method: 'GET',
-  })
-
-  return handleResponse<LogResponse[]>(response)
+  const result = await getLogs({ repository }, pagination)
+  return result.logs
 }
 
 /**

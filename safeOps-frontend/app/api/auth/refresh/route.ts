@@ -4,7 +4,7 @@ import { API_BASE_URL, API_ENDPOINTS } from "@/lib/api-config"
 /**
  * Refresh Token API Route
  * 
- * Proxies POST /api/auth/refresh requests to Spring Boot backend
+ * Proxies POST /api/auth/refresh requests through the API Gateway
  * Requires Bearer token in Authorization header
  * 
  * Spring Boot returns: { token, username }

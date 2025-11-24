@@ -151,9 +151,26 @@ app:
 #     LOGGING
 # ============================================
 logging:
-  level:
-    root: INFO
-    com.safeops.gateway: DEBUG
-    org.springframework.cloud.gateway: DEBUG
   pattern:
-    console: "%d{yyyy-MM-dd HH:mm:ss} - %msg%n"
+    console: "%clr(%d{HH:mm:ss.SSS}){faint} %clr([%thread]){bright_blue} %clr(%level){FATAL=bright_red bold, ERROR=red bold, WARN=bright_yellow italic, INFO=bright_green, DEBUG=magenta italic, TRACE=bright_magenta} %clr(%logger){yellow} %clr(-){faint} %clr(%msg){white}%n"
+    file: "%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %level %logger - %msg%n"
+
+  level:
+    com.kafka.demo: DEBUG
+    org.springframework: INFO
+    org.springframework.web: DEBUG
+    org.springframework.kafka: DEBUG
+    org.springframework.scheduling: DEBUG
+    org.springframework.task: DEBUG
+    org.apache.kafka: INFO
+    org.apache.kafka.clients.producer: DEBUG
+    org.apache.kafka.clients.consumer: DEBUG
+    org.hibernate.SQL: DEBUG
+    org.hibernate.type.descriptor.sql.BasicBinder: TRACE
+    com.zaxxer.hikari: DEBUG
+    org.apache.catalina: INFO
+    org.apache.coyote: INFO
+    root: INFO
+
+  file:
+    name: logs/demo-application.log

@@ -10,11 +10,16 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.amqp.rabbit.core.RabbitTemplate;
 import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.mongodb.core.MongoTemplate;
+import org.springframework.data.mongodb.core.query.Criteria;
+import org.springframework.data.mongodb.core.query.Query;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
@@ -30,6 +35,7 @@ public class LogCollectorService {
 
     private final LogRepository logRepository;
     private final RabbitTemplate rabbitTemplate;
+    private final MongoTemplate mongoTemplate;
 
     /**
      * Store a log document manually uploaded
@@ -139,6 +145,53 @@ public class LogCollectorService {
     public Page<LogResponse> getLogsByRepository(String repository, Pageable pageable) {
         return logRepository.findByRepositoryAndStatus(repository, null, pageable)
                 .map(LogResponse::fromEntity);
+    }
+
+    /**
+     * Advanced search across logs with optional filters
+     */
+    public Page<LogResponse> searchLogs(
+            LogDocument.Platform platform,
+            LogDocument.LogStatus status,
+            String repository,
+            LocalDateTime dateFrom,
+            LocalDateTime dateTo,
+            Pageable pageable
+    ) {
+        Query query = new Query();
+        List<Criteria> criteriaList = new ArrayList<>();
+
+        if (platform != null) {
+            criteriaList.add(Criteria.where("platform").is(platform));
+        }
+
+        if (status != null) {
+            criteriaList.add(Criteria.where("status").is(status));
+        }
+
+        if (repository != null && !repository.isBlank()) {
+            criteriaList.add(Criteria.where("repository").regex(".*" + repository + ".*", "i"));
+        }
+
+        if (dateFrom != null || dateTo != null) {
+            LocalDateTime from = dateFrom != null ? dateFrom : LocalDateTime.MIN;
+            LocalDateTime to = dateTo != null ? dateTo : LocalDateTime.now();
+            criteriaList.add(Criteria.where("createdAt").gte(from).lte(to));
+        }
+
+        if (!criteriaList.isEmpty()) {
+            query.addCriteria(new Criteria().andOperator(criteriaList.toArray(new Criteria[0])));
+        }
+
+        long total = mongoTemplate.count(query, LogDocument.class);
+        query.with(pageable);
+
+        List<LogResponse> logs = mongoTemplate.find(query, LogDocument.class)
+                .stream()
+                .map(LogResponse::fromEntity)
+                .collect(Collectors.toList());
+
+        return new PageImpl<>(logs, pageable, total);
     }
 
     /**

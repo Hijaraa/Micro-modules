@@ -3,7 +3,9 @@ package com.safeops.logcollector.service;
 import com.safeops.logcollector.config.AppProperties;
 import com.safeops.logcollector.exception.WebhookValidationException;
 import com.safeops.logcollector.model.LogDocument;
+import com.safeops.logcollector.model.WebhookConfig;
 import com.safeops.logcollector.model.WebhookEvent;
+import com.safeops.logcollector.respository.WebhookConfigRepository;
 import com.safeops.logcollector.respository.WebhookEventRepository;
 import com.safeops.logcollector.util.WebhookValidator;
 import lombok.RequiredArgsConstructor;
@@ -25,6 +27,7 @@ import java.util.UUID;
 public class WebhookService {
 
     private final WebhookEventRepository webhookEventRepository;
+    private final WebhookConfigRepository webhookConfigRepository;
     private final WebhookValidator webhookValidator;
     private final AppProperties appProperties;
     private final RabbitTemplate rabbitTemplate;
@@ -336,5 +339,92 @@ public class WebhookService {
                 log.warn("Max retries exceeded for webhook: {}", event.getEventId());
             }
         }
+    }
+
+    /**
+     * Get webhook configuration
+     */
+    public WebhookConfig getWebhookConfig() {
+        return webhookConfigRepository.findFirstByOrderByUpdatedAtDesc()
+                .orElseGet(() -> {
+                    // Initialize with defaults from application properties
+                    WebhookConfig config = WebhookConfig.builder()
+                            .baseUrl("http://localhost:9090")
+                            .githubSecret(appProperties.getGithub().getWebhookSecret())
+                            .gitlabSecret(appProperties.getGitlab().getWebhookSecret())
+                            .jenkinsSecret(UUID.randomUUID().toString())
+                            .createdAt(LocalDateTime.now())
+                            .updatedAt(LocalDateTime.now())
+                            .build();
+                    return webhookConfigRepository.save(config);
+                });
+    }
+
+    /**
+     * Update base URL
+     */
+    @Transactional
+    public WebhookConfig updateBaseUrl(String baseUrl) {
+        WebhookConfig config = webhookConfigRepository.findFirstByOrderByUpdatedAtDesc()
+                .orElseGet(() -> {
+                    WebhookConfig newConfig = WebhookConfig.builder()
+                            .githubSecret(appProperties.getGithub().getWebhookSecret())
+                            .gitlabSecret(appProperties.getGitlab().getWebhookSecret())
+                            .jenkinsSecret(UUID.randomUUID().toString())
+                            .createdAt(LocalDateTime.now())
+                            .build();
+                    return webhookConfigRepository.save(newConfig);
+                });
+
+        config.setBaseUrl(baseUrl);
+        config.setUpdatedAt(LocalDateTime.now());
+        return webhookConfigRepository.save(config);
+    }
+
+    /**
+     * Regenerate secret for a platform
+     */
+    @Transactional
+    public WebhookConfig regenerateSecret(String platform) {
+        WebhookConfig config = getWebhookConfig();
+        String newSecret = UUID.randomUUID().toString().replace("-", "");
+
+        switch (platform.toLowerCase()) {
+            case "github" -> {
+                config.setGithubSecret(newSecret);
+                // Also update in AppProperties for immediate use
+                appProperties.getGithub().setWebhookSecret(newSecret);
+            }
+            case "gitlab" -> {
+                config.setGitlabSecret(newSecret);
+                appProperties.getGitlab().setWebhookSecret(newSecret);
+            }
+            case "jenkins" -> {
+                config.setJenkinsSecret(newSecret);
+            }
+        }
+
+        config.setUpdatedAt(LocalDateTime.now());
+        return webhookConfigRepository.save(config);
+    }
+
+    /**
+     * Get base URL
+     */
+    public String getBaseUrl() {
+        return getWebhookConfig().getBaseUrl();
+    }
+
+    /**
+     * Get secret for platform
+     */
+    public String getSecret(String platform) {
+        WebhookConfig config = getWebhookConfig();
+        return switch (platform.toLowerCase()) {
+            case "github" -> config.getGithubSecret();
+            case "gitlab" -> config.getGitlabSecret();
+            case "jenkins" -> config.getJenkinsSecret();
+            default -> null;
+        };
     }
 }

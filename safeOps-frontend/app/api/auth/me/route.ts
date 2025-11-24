@@ -4,7 +4,7 @@ import { API_BASE_URL, API_ENDPOINTS } from "@/lib/api-config"
 /**
  * Get Current User API Route
  * 
- * Proxies GET /api/auth/me requests to Spring Boot backend
+ * Proxies GET /api/auth/me requests through the API Gateway
  * Requires Bearer token in Authorization header
  * 
  * Spring Boot returns: { username, email, fullName, roles, enabled, createdAt, lastLoginAt }

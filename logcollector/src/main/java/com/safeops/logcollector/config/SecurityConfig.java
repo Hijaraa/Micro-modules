@@ -41,7 +41,11 @@ public class SecurityConfig {
                                 "/api/auth/**",
 
                                 // Webhooks (GitHub/GitLab envoient sans token)
-                                "/api/webhooks/**",
+                                "/api/webhooks/github",
+                                "/api/webhooks/gitlab",
+                                "/api/webhooks/jenkins",
+                                "/api/webhooks/health",
+                                "/api/webhooks/retry",
 
                                 // Swagger UI
                                 "/swagger-ui/**",
@@ -63,6 +67,7 @@ public class SecurityConfig {
                         // ========================================
                         .requestMatchers("/api/logs/**").authenticated()
                         .requestMatchers("/api/credentials/**").authenticated()
+                        .requestMatchers("/api/webhooks/config/**").authenticated()
 
                         // ========================================
                         // 🔴 ROUTES ADMIN UNIQUEMENT
