@@ -44,8 +44,10 @@ public class LogController {
 
     /**
      * Search logs with filters and pagination
+     * All authenticated users can read logs
      */
     @GetMapping
+    @PreAuthorize("hasAnyRole('VIEWER', 'USER', 'DEVELOPER', 'ADMIN')")
     public ResponseEntity<ApiResponse<java.util.Map<String, Object>>> searchLogs(
             @RequestParam(required = false) LogDocument.Platform platform,
             @RequestParam(required = false) LogDocument.LogStatus status,
@@ -75,7 +77,12 @@ public class LogController {
     /**
      * Upload a log manually
      */
+    /**
+     * Upload log - USER, DEVELOPER, ADMIN can upload
+     * VIEWER cannot upload
+     */
     @PostMapping("/upload")
+    @PreAuthorize("hasAnyRole('USER', 'DEVELOPER', 'ADMIN')")
     public ResponseEntity<ApiResponse<LogResponse>> uploadLog(@Valid @RequestBody LogUploadRequest request) {
         log.info("Received log upload request for repository: {}", request.getRepository());
 
@@ -89,7 +96,11 @@ public class LogController {
     /**
      * Get log by ID
      */
+    /**
+     * Get log by ID - All authenticated users can read
+     */
     @GetMapping("/{id}")
+    @PreAuthorize("hasAnyRole('VIEWER', 'USER', 'DEVELOPER', 'ADMIN')")
     public ResponseEntity<ApiResponse<LogResponse>> getLogById(@PathVariable String id) {
         log.info("Fetching log by ID: {}", id);
 
@@ -99,9 +110,10 @@ public class LogController {
     }
 
     /**
-     * Get log by external log ID
+     * Get log by external log ID - All authenticated users can read
      */
     @GetMapping("/external/{logId}")
+    @PreAuthorize("hasAnyRole('VIEWER', 'USER', 'DEVELOPER', 'ADMIN')")
     public ResponseEntity<ApiResponse<LogResponse>> getLogByLogId(@PathVariable String logId) {
         log.info("Fetching log by logId: {}", logId);
 
@@ -111,9 +123,10 @@ public class LogController {
     }
 
     /**
-     * Get logs by repository
+     * Get logs by repository - All authenticated users can read
      */
     @GetMapping("/repository/{repository}")
+    @PreAuthorize("hasAnyRole('VIEWER', 'USER', 'DEVELOPER', 'ADMIN')")
     public ResponseEntity<ApiResponse<List<LogResponse>>> getLogsByRepository(
             @PathVariable String repository,
             @RequestParam(defaultValue = "0") int page,
@@ -130,9 +143,10 @@ public class LogController {
     }
 
     /**
-     * Get logs by platform
+     * Get logs by platform - All authenticated users can read
      */
     @GetMapping("/platform/{platform}")
+    @PreAuthorize("hasAnyRole('VIEWER', 'USER', 'DEVELOPER', 'ADMIN')")
     public ResponseEntity<ApiResponse<List<LogResponse>>> getLogsByPlatform(
             @PathVariable LogDocument.Platform platform) {
 
@@ -159,9 +173,10 @@ public class LogController {
     // ========== GITHUB ENDPOINTS ==========
 
     /**
-     * Collect logs from GitHub workflow run
+     * Collect logs from GitHub workflow run - DEVELOPER and ADMIN can collect
      */
     @PostMapping("/github/{owner}/{repo}/{runId}")
+    @PreAuthorize("hasAnyRole('DEVELOPER', 'ADMIN')")
     public ResponseEntity<ApiResponse<LogResponse>> collectGitHubLogs(
             @PathVariable String owner,
             @PathVariable String repo,
@@ -180,7 +195,11 @@ public class LogController {
     /**
      * Collect recent GitHub workflow runs
      */
+    /**
+     * Collect recent GitHub logs - DEVELOPER and ADMIN can collect
+     */
     @PostMapping("/github/{owner}/{repo}/recent")
+    @PreAuthorize("hasAnyRole('DEVELOPER', 'ADMIN')")
     public ResponseEntity<ApiResponse<List<LogResponse>>> collectRecentGitHubLogs(
             @PathVariable String owner,
             @PathVariable String repo,
@@ -201,9 +220,10 @@ public class LogController {
     // ========== GITLAB ENDPOINTS ==========
 
     /**
-     * Collect logs from GitLab pipeline
+     * Collect logs from GitLab pipeline - DEVELOPER and ADMIN can collect
      */
     @PostMapping("/gitlab/{projectId}/{pipelineId}")
+    @PreAuthorize("hasAnyRole('DEVELOPER', 'ADMIN')")
     public ResponseEntity<ApiResponse<LogResponse>> collectGitLabLogs(
             @PathVariable Long projectId,
             @PathVariable Long pipelineId) {
@@ -221,7 +241,11 @@ public class LogController {
     /**
      * Collect recent GitLab pipelines
      */
+    /**
+     * Collect recent GitLab logs - DEVELOPER and ADMIN can collect
+     */
     @PostMapping("/gitlab/{projectId}/recent")
+    @PreAuthorize("hasAnyRole('DEVELOPER', 'ADMIN')")
     public ResponseEntity<ApiResponse<List<LogResponse>>> collectRecentGitLabLogs(
             @PathVariable Long projectId,
             @RequestParam(defaultValue = "10") int limit) {
@@ -241,9 +265,10 @@ public class LogController {
     // ========== JENKINS ENDPOINTS ==========
 
     /**
-     * Collect logs from Jenkins build
+     * Collect logs from Jenkins build - DEVELOPER and ADMIN can collect
      */
     @PostMapping("/jenkins/{jobName}/{buildNumber}")
+    @PreAuthorize("hasAnyRole('DEVELOPER', 'ADMIN')")
     public ResponseEntity<ApiResponse<LogResponse>> collectJenkinsLogs(
             @PathVariable String jobName,
             @PathVariable Integer buildNumber) {
@@ -261,7 +286,11 @@ public class LogController {
     /**
      * Collect recent Jenkins builds
      */
+    /**
+     * Collect recent Jenkins logs - DEVELOPER and ADMIN can collect
+     */
     @PostMapping("/jenkins/{jobName}/recent")
+    @PreAuthorize("hasAnyRole('DEVELOPER', 'ADMIN')")
     public ResponseEntity<ApiResponse<List<LogResponse>>> collectRecentJenkinsLogs(
             @PathVariable String jobName,
             @RequestParam(defaultValue = "10") int limit) {
@@ -279,9 +308,10 @@ public class LogController {
     }
 
     /**
-     * Get all Jenkins jobs
+     * Get all Jenkins jobs - DEVELOPER and ADMIN can access
      */
     @GetMapping("/jenkins/jobs")
+    @PreAuthorize("hasAnyRole('DEVELOPER', 'ADMIN')")
     public ResponseEntity<ApiResponse<List<String>>> getAllJenkinsJobs() {
         log.info("Fetching all Jenkins jobs");
 
@@ -293,9 +323,10 @@ public class LogController {
     // ========== STATISTICS ENDPOINTS ==========
 
     /**
-     * Get statistics
+     * Get statistics - All authenticated users can view stats
      */
     @GetMapping("/stats")
+    @PreAuthorize("hasAnyRole('VIEWER', 'USER', 'DEVELOPER', 'ADMIN')")
     public ResponseEntity<ApiResponse<java.util.Map<String, Object>>> getStatistics() {
         log.info("Fetching log statistics");
 

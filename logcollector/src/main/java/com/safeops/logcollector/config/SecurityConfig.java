@@ -40,6 +40,9 @@ public class SecurityConfig {
                                 // Auth endpoints
                                 "/api/auth/**",
 
+                                // Setup endpoints (public, for initial admin creation)
+                                "/api/setup/**",
+
                                 // Webhooks (GitHub/GitLab envoient sans token)
                                 "/api/webhooks/github",
                                 "/api/webhooks/gitlab",

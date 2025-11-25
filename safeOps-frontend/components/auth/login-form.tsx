@@ -9,6 +9,7 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { useToast } from "@/hooks/use-toast"
+import { VerificationForm } from "@/components/auth/verification-form"
 
 export function LoginForm() {
   const [username, setUsername] = useState("")
@@ -17,6 +18,9 @@ export function LoginForm() {
   const [rememberMe, setRememberMe] = useState(false)
   const [isLoading, setIsLoading] = useState(false)
   const [errors, setErrors] = useState<{ username?: string; password?: string; general?: string }>({})
+  const [showVerification, setShowVerification] = useState(false)
+  const [verificationEmail, setVerificationEmail] = useState("")
+  const [isOldAccount, setIsOldAccount] = useState(false)
   const { toast } = useToast()
 
   const validateForm = () => {
@@ -55,11 +59,37 @@ export function LoginForm() {
         body: JSON.stringify({ username, password, rememberMe }),
       })
 
-      if (!response.ok) {
-        throw new Error("Invalid credentials")
+      const data = await response.json()
+
+      // Check if 2FA is required (email verified but 2FA needed)
+      if (response.ok && data.requiresTwoFactor) {
+        // 2FA required - show verification form
+        setVerificationEmail(data.email || "")
+        setIsOldAccount(false)
+        setShowVerification(true)
+        toast({
+          title: "Two-Factor Authentication",
+          description: data.message || "Please enter the verification code sent to your email.",
+        })
+        return
       }
 
-      const data = await response.json()
+      // Check if email verification is required
+      if (!response.ok && data.requiresVerification) {
+        // Email not verified - show verification form
+        setVerificationEmail(data.email || "")
+        setIsOldAccount(data.isOldAccount || false)
+        setShowVerification(true)
+        toast({
+          title: "Email Verification Required",
+          description: data.message || "Please verify your email to continue.",
+        })
+        return
+      }
+
+      if (!response.ok) {
+        throw new Error(data.error || data.message || "Invalid credentials")
+      }
 
       // Store token
       localStorage.setItem("token", data.token)
@@ -84,6 +114,83 @@ export function LoginForm() {
     } finally {
       setIsLoading(false)
     }
+  }
+
+  // Show verification form if email verification or 2FA is required
+  if (showVerification) {
+    return (
+      <div className="space-y-6">
+        <VerificationForm
+          email={verificationEmail}
+          codeType="login"
+          isOldAccount={isOldAccount}
+          onVerified={async (verificationCode?: string) => {
+            // After verification, try to login again automatically with the code
+            if (!verificationCode) {
+              toast({
+                variant: "destructive",
+                title: "Error",
+                description: "Verification code is required.",
+              })
+              return
+            }
+
+            try {
+              setIsLoading(true)
+              const loginResponse = await fetch("/api/auth/login", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ 
+                  username, 
+                  password, 
+                  rememberMe,
+                  verificationCode: verificationCode
+                }),
+              })
+
+              const loginData = await loginResponse.json()
+
+              if (loginResponse.ok && loginData.token) {
+                localStorage.setItem("token", loginData.token)
+                if (rememberMe) {
+                  localStorage.setItem("rememberMe", "true")
+                }
+                toast({
+                  title: "Success",
+                  description: "Successfully logged in!",
+                })
+                // Redirect immediately
+                window.location.href = "/dashboard/logs"
+              } else if (loginData.requiresTwoFactor) {
+                // Still need 2FA - code was invalid
+                setVerificationEmail(loginData.email || verificationEmail)
+                toast({
+                  variant: "destructive",
+                  title: "Verification Failed",
+                  description: loginData.message || "Invalid verification code. Please try again.",
+                })
+                setIsLoading(false)
+              } else {
+                // Login failed, show error
+                throw new Error(loginData.error || loginData.message || "Login failed")
+              }
+            } catch (error) {
+              setIsLoading(false)
+              toast({
+                variant: "destructive",
+                title: "Login Failed",
+                description: error instanceof Error ? error.message : "Please try logging in again.",
+              })
+            }
+          }}
+          onCancel={() => {
+            setShowVerification(false)
+            setVerificationEmail("")
+            setIsOldAccount(false)
+          }}
+        />
+      </div>
+    )
   }
 
   return (

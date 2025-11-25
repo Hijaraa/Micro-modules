@@ -2,7 +2,7 @@ var R=require("../../../../chunks/ssr/[turbopack]_runtime.js")("server/app/dashb
 R.c("server/chunks/ssr/[root-of-the-server]__38a0e673._.js")
 R.c("server/chunks/ssr/9da12_next_dist_d8377a22._.js")
 R.c("server/chunks/ssr/IdeaProjects_SafeOps-LogMiner_safeOps-frontend_23ed77af._.js")
-R.c("server/chunks/ssr/[root-of-the-server]__3dcbd5f6._.js")
+R.c("server/chunks/ssr/[root-of-the-server]__d2ec2065._.js")
 R.c("server/chunks/ssr/[root-of-the-server]__070d6749._.js")
 R.c("server/chunks/ssr/9da12_next_dist_adabb880._.js")
 R.c("server/chunks/ssr/9da12_next_dist_client_components_builtin_global-error_b273d5cb.js")

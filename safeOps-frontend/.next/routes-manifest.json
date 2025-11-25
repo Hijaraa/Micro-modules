@@ -27,6 +27,14 @@
         "nxtPid": "nxtPid"
       },
       "namedRegex": "^/dashboard/logs/(?<nxtPid>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/dashboard/webhooks/events/[id]",
+      "regex": "^/dashboard/webhooks/events/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/dashboard/webhooks/events/(?<nxtPid>[^/]+?)(?:/)?$"
     }
   ],
   "staticRoutes": [
@@ -113,6 +121,12 @@
       "regex": "^/dashboard/webhooks(?:/)?$",
       "routeKeys": {},
       "namedRegex": "^/dashboard/webhooks(?:/)?$"
+    },
+    {
+      "page": "/dashboard/webhooks/events",
+      "regex": "^/dashboard/webhooks/events(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/dashboard/webhooks/events(?:/)?$"
     }
   ],
   "dataRoutes": [],

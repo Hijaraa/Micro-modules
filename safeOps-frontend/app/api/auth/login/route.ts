@@ -14,7 +14,7 @@ import { API_BASE_URL, API_ENDPOINTS } from "@/lib/api-config"
 
 export async function POST(request: NextRequest) {
   try {
-    const { username, password, rememberMe } = await request.json()
+    const { username, password, rememberMe, verificationCode } = await request.json()
 
     // Basic validation
     if (!username || !password) {
@@ -31,15 +31,40 @@ export async function POST(request: NextRequest) {
       },
       body: JSON.stringify({ 
         username, 
-        password 
+        password,
+        verificationCode: verificationCode || null
         // Note: Spring Boot doesn't use rememberMe, but we keep it for frontend compatibility
       }),
     })
 
     const data = await response.json()
 
+    // Check if 2FA is required (successful response but requires 2FA)
+    if (response.ok && data.requiresTwoFactor) {
+      return NextResponse.json({
+        requiresTwoFactor: true,
+        message: data.message,
+        email: data.email,
+        codeLength: data.codeLength,
+        rateLimited: data.rateLimited || false,
+      }, { status: 200 })
+    }
+
     if (!response.ok) {
       // Handle Spring Boot error response
+      // If it's an email verification error, pass through the verification details
+      if (data.requiresVerification || data.error === "Email not verified") {
+        return NextResponse.json({
+          error: data.error || "Email not verified",
+          message: data.message,
+          requiresVerification: true,
+          isOldAccount: data.isOldAccount || false,
+          email: data.email,
+          codeEndpoint: data.codeEndpoint,
+          verifyEndpoint: data.verifyEndpoint,
+        }, { status: response.status })
+      }
+      
       const errorMessage = data.error || data.message || "Login failed"
       return NextResponse.json(
         { error: errorMessage },
@@ -50,7 +75,6 @@ export async function POST(request: NextRequest) {
     // Transform Spring Boot response to match frontend expectations
     // Spring Boot returns: { token, username, authorities }
     // Frontend expects: { token, user: { id, username, email } }
-    // Note: We don't have email in the login response, so we'll need to fetch it or adjust frontend
     return NextResponse.json({
       token: data.token,
       user: {

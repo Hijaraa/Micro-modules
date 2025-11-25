@@ -59,6 +59,7 @@ export function LogFilters({ filters, onFiltersChange, onReset }: LogFiltersProp
             <SelectTrigger
               id="platform"
               className="bg-muted/40 border-border text-foreground"
+              suppressHydrationWarning
             >
               <SelectValue placeholder="All Platforms" />
             </SelectTrigger>
@@ -83,6 +84,7 @@ export function LogFilters({ filters, onFiltersChange, onReset }: LogFiltersProp
             <SelectTrigger
               id="status"
               className="bg-muted/40 border-border text-foreground"
+              suppressHydrationWarning
             >
               <SelectValue placeholder="All Status" />
             </SelectTrigger>

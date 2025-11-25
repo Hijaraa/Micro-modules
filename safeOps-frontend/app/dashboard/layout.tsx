@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect } from "react"
+import { useEffect, useState } from "react"
 import { useRouter, usePathname } from "next/navigation"
 import Link from "next/link"
 import {
@@ -10,6 +10,8 @@ import {
   Upload,
   LogOut,
   LayoutDashboard,
+  Users,
+  Settings,
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
@@ -23,14 +25,37 @@ export default function DashboardLayout({
 }) {
   const router = useRouter()
   const pathname = usePathname()
+  const [userRoles, setUserRoles] = useState<string[]>([])
 
   useEffect(() => {
     // Check authentication
     const token = localStorage.getItem("token")
     if (!token) {
       router.push("/auth")
+      return
     }
+
+    // Fetch user roles
+    const fetchUserRoles = async () => {
+      try {
+        const response = await fetch("/api/auth/me", {
+        headers: {
+          "Authorization": `Bearer ${token}`,
+        },
+      })
+        if (response.ok) {
+          const data = await response.json()
+          setUserRoles(data.user?.roles || [])
+        }
+      } catch (error) {
+        console.error("Failed to fetch user roles:", error)
+      }
+    }
+
+    fetchUserRoles()
   }, [router])
+
+  const isAdmin = userRoles.includes("ADMIN")
 
   const handleLogout = () => {
     localStorage.removeItem("token")
@@ -63,6 +88,14 @@ export default function DashboardLayout({
       href: "/dashboard/webhooks",
       icon: LayoutDashboard,
     },
+    // Admin-only items
+    ...(isAdmin ? [
+      {
+        title: "Account Management",
+        href: "/dashboard/admin",
+        icon: Users,
+      },
+    ] : []),
   ]
 
   return (
@@ -107,8 +140,18 @@ export default function DashboardLayout({
             })}
           </nav>
 
-          {/* Logout */}
-          <div className="border-t border-[var(--color-sidebar-border)] p-4">
+          {/* User Actions */}
+          <div className="border-t border-[var(--color-sidebar-border)] p-4 space-y-2">
+            <Link
+              href="/dashboard/profile"
+              className={cn(
+                "flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors text-[var(--color-sidebar-foreground)]/80 hover:bg-[var(--color-sidebar-accent)] hover:text-[var(--color-sidebar-accent-foreground)]",
+                pathname === "/dashboard/profile" && "bg-[var(--color-sidebar-accent)]"
+              )}
+            >
+              <Settings className="w-4 h-4" />
+              My Account
+            </Link>
             <Button
               variant="ghost"
               onClick={handleLogout}

@@ -13,6 +13,23 @@ spring:
       authentication-database: admin
       auto-index-creation: true
 
+  # Mail Configuration (Gmail SMTP)
+  mail:
+    host: ${MAIL_HOST:smtp.gmail.com}
+    port: ${MAIL_PORT:587}
+    username: ${MAIL_USERNAME:salaheddinemchich@gmail.com}
+    password: ${MAIL_PASSWORD:sbxzprfjzuemswfl}   # Gmail App Password (no spaces)
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+            required: true
+          connectiontimeout: 5000
+          timeout: 5000
+          writetimeout: 5000
+
   # RabbitMQ Configuration
   rabbitmq:
     host: ${RABBITMQ_HOST:localhost}
@@ -29,13 +46,14 @@ spring:
           initial-interval: 1000
           multiplier: 2.0
           max-interval: 10000
+
   task:
     execution:
-          pool:
-            core-size: 2
-            max-size: 4
-            queue-capacity: 100
-          thread-name-prefix: "task-executor-"
+      pool:
+        core-size: 2
+        max-size: 4
+        queue-capacity: 100
+      thread-name-prefix: "task-executor-"
 
 # Server Configuration
 server:
@@ -87,6 +105,20 @@ logging:
 
 # Custom Application Properties
 app:
+  name: SafeOps LogMiner
+
+  mail:
+    from: ${APP_MAIL_FROM:salaheddinemchich@gmail.com}   # FIXED → must match Gmail SMTP
+
+  # Security Configuration
+  security:
+    email-verification-required: ${EMAIL_VERIFICATION_REQUIRED:true}
+    two-factor-required: ${TWO_FACTOR_REQUIRED:true}
+    jwt:
+      secret: ${JWT_SECRET:6b3f53c3f23f19bb1a9f9a87060159b20993e7bbf4aaf49dbb8c303c962e1475}
+      expiration: ${JWT_EXPIRATION:86400000}
+      refresh-expiration: ${JWT_REFRESH_EXPIRATION:604800000}
+
   # GitHub Configuration
   github:
     api-url: https://api.github.com
@@ -105,7 +137,7 @@ app:
     url: ${JENKINS_URL:http://localhost:8080/jenkins/}
     username: ${JENKINS_USERNAME:}
     token: ${JENKINS_TOKEN:}
-    polling-interval: 60000  # 1 minute
+    polling-interval: 60000
 
   # RabbitMQ Queues
   rabbitmq:
@@ -116,12 +148,6 @@ app:
     exchanges:
       logs: logs.exchange
       webhooks: webhooks.exchange
-
-  security:
-    jwt:
-      secret: ${JWT_SECRET:6b3f53c3f23f19bb1a9f9a87060159b20993e7bbf4aaf49dbb8c303c962e1475}
-      expiration: ${JWT_EXPIRATION:86400000}
-      refresh-expiration: ${JWT_REFRESH_EXPIRATION:604800000}
 
 # Resilience4j Configuration
 resilience4j:
@@ -171,4 +197,3 @@ resilience4j:
         waitDuration: 1000
         enableExponentialBackoff: true
         exponentialBackoffMultiplier: 2
-

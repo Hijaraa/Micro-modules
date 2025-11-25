@@ -12,6 +12,8 @@
   "/dashboard/logs/stats/page": "/dashboard/logs/stats",
   "/dashboard/logs/upload/page": "/dashboard/logs/upload",
   "/dashboard/page": "/dashboard",
+  "/dashboard/webhooks/events/[id]/page": "/dashboard/webhooks/events/[id]",
+  "/dashboard/webhooks/events/page": "/dashboard/webhooks/events",
   "/dashboard/webhooks/page": "/dashboard/webhooks",
   "/page": "/"
 }

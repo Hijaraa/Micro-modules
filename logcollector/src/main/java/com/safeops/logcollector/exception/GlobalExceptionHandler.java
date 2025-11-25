@@ -109,19 +109,46 @@ public class GlobalExceptionHandler {
                 .body(response);
     }
 
-    @ExceptionHandler(Exception.class)
-    public ResponseEntity<ApiResponse<Void>> handleGenericException(
-            Exception ex, WebRequest request) {
+    @ExceptionHandler(RuntimeException.class)
+    public ResponseEntity<Map<String, Object>> handleRuntimeException(
+            RuntimeException ex, WebRequest request) {
 
-        log.error("Unexpected Error: {}", ex.getMessage(), ex);
+        log.error("Runtime Exception at {}: {}", request.getDescription(false), ex.getMessage(), ex);
 
-        ApiResponse<Void> response = ApiResponse.error(
-                "An unexpected error occurred. Please try again later.",
-                "INTERNAL_SERVER_ERROR"
-        );
+        Map<String, Object> errorResponse = new HashMap<>();
+        errorResponse.put("error", ex.getClass().getSimpleName());
+        errorResponse.put("message", ex.getMessage());
+        errorResponse.put("path", request.getDescription(false));
+        
+        // Add stack trace in development mode
+        if (ex.getStackTrace().length > 0) {
+            errorResponse.put("location", ex.getStackTrace()[0].toString());
+        }
 
         return ResponseEntity
                 .status(HttpStatus.INTERNAL_SERVER_ERROR)
-                .body(response);
+                .body(errorResponse);
+    }
+
+    @ExceptionHandler(Exception.class)
+    public ResponseEntity<Map<String, Object>> handleGenericException(
+            Exception ex, WebRequest request) {
+
+        log.error("Unexpected Error at {}: {}", request.getDescription(false), ex.getMessage(), ex);
+
+        Map<String, Object> errorResponse = new HashMap<>();
+        errorResponse.put("error", "INTERNAL_SERVER_ERROR");
+        errorResponse.put("message", "An unexpected error occurred: " + ex.getMessage());
+        errorResponse.put("type", ex.getClass().getSimpleName());
+        errorResponse.put("path", request.getDescription(false));
+        
+        // Add stack trace location
+        if (ex.getStackTrace().length > 0) {
+            errorResponse.put("location", ex.getStackTrace()[0].toString());
+        }
+
+        return ResponseEntity
+                .status(HttpStatus.INTERNAL_SERVER_ERROR)
+                .body(errorResponse);
     }
 }

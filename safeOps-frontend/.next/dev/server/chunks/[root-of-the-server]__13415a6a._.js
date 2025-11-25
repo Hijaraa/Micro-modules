@@ -63,7 +63,22 @@ const API_ENDPOINTS = {
     LOGIN: "/api/auth/login",
     REGISTER: "/api/auth/register",
     ME: "/api/auth/me",
-    REFRESH: "/api/auth/refresh"
+    REFRESH: "/api/auth/refresh",
+    VERIFY_EMAIL: "/api/auth/verify-email",
+    RESEND_VERIFICATION: "/api/auth/resend-verification",
+    UPDATE_PROFILE: "/api/auth/me/profile",
+    CHANGE_PASSWORD: "/api/auth/me/password",
+    TOGGLE_2FA: "/api/auth/me/2fa",
+    LOGIN_HISTORY: "/api/auth/me/login-history",
+    // Admin endpoints
+    ADMIN_USERS: "/api/admin/users",
+    ADMIN_USER: "/api/admin/users",
+    ADMIN_UPDATE_ROLES: "/api/admin/users",
+    ADMIN_TOGGLE_ENABLED: "/api/admin/users",
+    ADMIN_RESET_PASSWORD: "/api/admin/users",
+    ADMIN_TOGGLE_2FA: "/api/admin/users",
+    ADMIN_RESET_2FA: "/api/admin/users",
+    ADMIN_AUDIT_LOGS: "/api/admin/audit-logs"
 };
 function getApiUrl(endpoint) {
     return `${API_BASE_URL}${endpoint}`;
@@ -82,7 +97,7 @@ var __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$L
 ;
 async function POST(request) {
     try {
-        const { username, password, rememberMe } = await request.json();
+        const { username, password, rememberMe, verificationCode } = await request.json();
         // Basic validation
         if (!username || !password) {
             return __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$server$2e$js__$5b$app$2d$route$5d$__$28$ecmascript$29$__["NextResponse"].json({
@@ -100,12 +115,39 @@ async function POST(request) {
             },
             body: JSON.stringify({
                 username,
-                password
+                password,
+                verificationCode: verificationCode || null
             })
         });
         const data = await response.json();
+        // Check if 2FA is required (successful response but requires 2FA)
+        if (response.ok && data.requiresTwoFactor) {
+            return __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$server$2e$js__$5b$app$2d$route$5d$__$28$ecmascript$29$__["NextResponse"].json({
+                requiresTwoFactor: true,
+                message: data.message,
+                email: data.email,
+                codeLength: data.codeLength,
+                rateLimited: data.rateLimited || false
+            }, {
+                status: 200
+            });
+        }
         if (!response.ok) {
             // Handle Spring Boot error response
+            // If it's an email verification error, pass through the verification details
+            if (data.requiresVerification || data.error === "Email not verified") {
+                return __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$server$2e$js__$5b$app$2d$route$5d$__$28$ecmascript$29$__["NextResponse"].json({
+                    error: data.error || "Email not verified",
+                    message: data.message,
+                    requiresVerification: true,
+                    isOldAccount: data.isOldAccount || false,
+                    email: data.email,
+                    codeEndpoint: data.codeEndpoint,
+                    verifyEndpoint: data.verifyEndpoint
+                }, {
+                    status: response.status
+                });
+            }
             const errorMessage = data.error || data.message || "Login failed";
             return __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$server$2e$js__$5b$app$2d$route$5d$__$28$ecmascript$29$__["NextResponse"].json({
                 error: errorMessage
@@ -116,7 +158,6 @@ async function POST(request) {
         // Transform Spring Boot response to match frontend expectations
         // Spring Boot returns: { token, username, authorities }
         // Frontend expects: { token, user: { id, username, email } }
-        // Note: We don't have email in the login response, so we'll need to fetch it or adjust frontend
         return __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$server$2e$js__$5b$app$2d$route$5d$__$28$ecmascript$29$__["NextResponse"].json({
             token: data.token,
             user: {

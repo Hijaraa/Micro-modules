@@ -1,0 +1,3 @@
+{
+  "/api/auth/me/login-history/route": "app/api/auth/me/login-history/route.js"
+}

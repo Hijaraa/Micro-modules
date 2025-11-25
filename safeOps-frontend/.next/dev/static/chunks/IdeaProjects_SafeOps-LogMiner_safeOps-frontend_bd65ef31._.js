@@ -339,7 +339,22 @@ const API_ENDPOINTS = {
     LOGIN: "/api/auth/login",
     REGISTER: "/api/auth/register",
     ME: "/api/auth/me",
-    REFRESH: "/api/auth/refresh"
+    REFRESH: "/api/auth/refresh",
+    VERIFY_EMAIL: "/api/auth/verify-email",
+    RESEND_VERIFICATION: "/api/auth/resend-verification",
+    UPDATE_PROFILE: "/api/auth/me/profile",
+    CHANGE_PASSWORD: "/api/auth/me/password",
+    TOGGLE_2FA: "/api/auth/me/2fa",
+    LOGIN_HISTORY: "/api/auth/me/login-history",
+    // Admin endpoints
+    ADMIN_USERS: "/api/admin/users",
+    ADMIN_USER: "/api/admin/users",
+    ADMIN_UPDATE_ROLES: "/api/admin/users",
+    ADMIN_TOGGLE_ENABLED: "/api/admin/users",
+    ADMIN_RESET_PASSWORD: "/api/admin/users",
+    ADMIN_TOGGLE_2FA: "/api/admin/users",
+    ADMIN_RESET_2FA: "/api/admin/users",
+    ADMIN_AUDIT_LOGS: "/api/admin/audit-logs"
 };
 function getApiUrl(endpoint) {
     return `${API_BASE_URL}${endpoint}`;

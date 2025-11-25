@@ -60,9 +60,16 @@ public class User implements UserDetails {
     @Builder.Default
     private Boolean credentialsNonExpired = true;  // Credentials non expirés?
 
+    @Builder.Default
+    private Boolean emailVerified = false;  // Email vérifié?
+
+    @Builder.Default
+    private Boolean twoFactorEnabled = true;  // 2FA activé par défaut
+
     private LocalDateTime createdAt;  // Date de création du compte
     private LocalDateTime updatedAt;  // Dernière modification
     private LocalDateTime lastLoginAt;  // Dernière connexion
+    private LocalDateTime emailVerifiedAt;  // Date de vérification de l'email
 
     /**
      * Convertit les Roles en GrantedAuthority pour Spring Security

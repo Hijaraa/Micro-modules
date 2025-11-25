@@ -9,6 +9,7 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { useToast } from "@/hooks/use-toast"
+import { VerificationForm } from "@/components/auth/verification-form"
 
 interface PasswordStrength {
   hasUppercase: boolean
@@ -25,6 +26,8 @@ export function RegisterForm() {
   const [confirmPassword, setConfirmPassword] = useState("")
   const [isLoading, setIsLoading] = useState(false)
   const [errors, setErrors] = useState<Record<string, string>>({})
+  const [showVerification, setShowVerification] = useState(false)
+  const [registeredEmail, setRegisteredEmail] = useState("")
   const { toast } = useToast()
 
   const getPasswordStrength = (pwd: string): PasswordStrength => {
@@ -99,14 +102,27 @@ export function RegisterForm() {
       }
 
       const data = await response.json()
-      localStorage.setItem("token", data.token)
 
-      toast({
-        title: "Success",
-        description: "Account created successfully!",
-      })
-
-      window.location.href = "/dashboard/logs"
+      // Check if email verification is required
+      if (data.emailVerified === false || data.message?.includes("verification")) {
+        // Show verification form
+        setRegisteredEmail(email)
+        setShowVerification(true)
+        toast({
+          title: "Registration Successful",
+          description: "Please verify your email to continue. A verification code has been sent to your email.",
+        })
+      } else {
+        // Email already verified or verification not required
+        if (data.token) {
+          localStorage.setItem("token", data.token)
+        }
+        toast({
+          title: "Success",
+          description: "Account created successfully!",
+        })
+        window.location.href = "/dashboard/logs"
+      }
     } catch (error) {
       setErrors({ general: error instanceof Error ? error.message : "Registration failed" })
       toast({
@@ -117,6 +133,30 @@ export function RegisterForm() {
     } finally {
       setIsLoading(false)
     }
+  }
+
+  // Show verification form if email verification is required
+  if (showVerification) {
+    return (
+      <div className="space-y-6">
+        <VerificationForm
+          email={registeredEmail}
+          codeType="registration"
+          onVerified={() => {
+            // After verification, redirect to login
+            toast({
+              title: "Email Verified",
+              description: "Your email has been verified. Please log in to continue.",
+            })
+            window.location.href = "/auth?tab=login"
+          }}
+          onCancel={() => {
+            setShowVerification(false)
+            setRegisteredEmail("")
+          }}
+        />
+      </div>
+    )
   }
 
   return (

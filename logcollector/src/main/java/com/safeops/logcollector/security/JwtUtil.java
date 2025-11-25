@@ -12,6 +12,7 @@ import javax.crypto.SecretKey;
 import java.nio.charset.StandardCharsets;
 import java.util.Date;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.function.Function;
 
@@ -74,10 +75,17 @@ public class JwtUtil {
     }
 
     /**
-     * Génère un token JWT pour un utilisateur
+     * Génère un token JWT pour un utilisateur avec les rôles inclus
      */
     public String generateToken(UserDetails userDetails) {
         Map<String, Object> claims = new HashMap<>();
+        
+        // Ajouter les rôles au token
+        List<String> roles = userDetails.getAuthorities().stream()
+                .map(authority -> authority.getAuthority().replace("ROLE_", ""))
+                .toList();
+        claims.put("roles", roles);
+        
         return createToken(claims, userDetails.getUsername());
     }
 
