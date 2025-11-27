@@ -78,6 +78,13 @@ public class User implements UserDetails {
     private Integer usernameChangeCount;
     private LocalDateTime usernameChangeWindowStart;
 
+    // 2FA reset rate limiting (user self-service)
+    // - twoFactorResetCount: number of 2FA reset attempts by the user
+    // - twoFactorResetWindowStart: start timestamp of the current rate-limit window
+    // After 3 attempts, user must request admin approval
+    private Integer twoFactorResetCount;
+    private LocalDateTime twoFactorResetWindowStart;
+
     private LocalDateTime createdAt;  // Date de création du compte
     private LocalDateTime updatedAt;  // Dernière modification
     private LocalDateTime lastLoginAt;  // Dernière connexion

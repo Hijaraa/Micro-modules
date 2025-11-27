@@ -67,6 +67,10 @@ interface User {
   twoFactorEnabled: boolean
   createdAt: string
   lastLoginAt: string | null
+  isFirstAdmin?: boolean // Indicates if this user is the first admin
+  canReset2FADirectly?: boolean // Can reset 2FA directly (less than 3 attempts)
+  twoFactorResetCount?: number // Number of 2FA reset attempts
+  twoFactorResetWindowStart?: string // Start of reset attempt window
 }
 
 interface RoleRequest {
@@ -150,11 +154,29 @@ function AdminPageContent() {
   const [deleteMode, setDeleteMode] = useState<"single" | "bulk" | "all">("single")
   const [userToDelete, setUserToDelete] = useState<User | null>(null)
 
+  // 2FA Reset Request functionality
+  const [is2FAResetRequestDialogOpen, setIs2FAResetRequestDialogOpen] = useState(false)
+  const [userFor2FAReset, setUserFor2FAReset] = useState<User | null>(null)
+  const [resetRequestReason, setResetRequestReason] = useState("")
+  const [isSubmittingResetRequest, setIsSubmittingResetRequest] = useState(false)
+  
+  // 2FA Reset Requests (for first admin)
+  const [twoFactorResetRequests, setTwoFactorResetRequests] = useState<any[]>([])
+  const [isLoading2FAResetRequests, setIsLoading2FAResetRequests] = useState(false)
+  const [selected2FAResetRequest, setSelected2FAResetRequest] = useState<any | null>(null)
+  const [is2FAResetApproveDialogOpen, setIs2FAResetApproveDialogOpen] = useState(false)
+  const [is2FAResetDenyDialogOpen, setIs2FAResetDenyDialogOpen] = useState(false)
+  const [deny2FAResetReason, setDeny2FAResetReason] = useState("")
+  const [isProcessing2FAResetRequest, setIsProcessing2FAResetRequest] = useState(false)
+
   useEffect(() => {
     fetchUsers()
     fetchPendingCount()
     if (activeTab === "requests") {
       fetchRoleRequests()
+    }
+    if (activeTab === "2fa-reset-requests") {
+      fetch2FAResetRequests()
     }
   }, [searchQuery, activeTab])
 
@@ -352,6 +374,31 @@ function AdminPageContent() {
       })
       return
     }
+    
+    // Check if trying to edit first admin as non-first admin
+    const isFirstAdmin = user.isFirstAdmin === true
+    const currentUserIsFirstAdmin = currentUser && users.find(u => u.id === currentUser.id)?.isFirstAdmin === true
+    const isCurrentUser = currentUser && user.id === currentUser.id
+    
+    if (isFirstAdmin && !currentUserIsFirstAdmin && !isCurrentUser) {
+      toast({
+        title: "Access Denied",
+        description: "The first admin can only be modified by themselves. Other admins do not have access to modify the first admin.",
+        variant: "destructive",
+      })
+      return
+    }
+
+    // Prevent non-first admins from editing their own roles
+    if (!currentUserIsFirstAdmin && isCurrentUser) {
+      toast({
+        title: "Access Denied",
+        description: "You cannot modify your own roles. Only the first admin can modify their own roles.",
+        variant: "destructive",
+      })
+      return
+    }
+    
     setSelectedUser(user)
     setEditForm({
       roles: user.roles || [],
@@ -390,28 +437,44 @@ function AdminPageContent() {
       const token = getAuthToken()
       if (!token) return
 
-      // Update roles
-      const rolesUrl = `/api/admin/users/${selectedUser.id}`
-      console.log("handleUpdateUser - Updating roles via:", rolesUrl)
-      const rolesResponse = await fetch(rolesUrl, {
-        method: "PUT",
-        headers: {
-          "Authorization": `Bearer ${token}`,
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          action: "update-roles",
-          roles: editForm.roles,
-        }),
-      })
+      // Update roles only if they've changed
+      const currentRoles = (selectedUser.roles || []).map((r: string) => r.toUpperCase()).sort()
+      const newRoles = (editForm.roles || []).map((r: string) => r.toUpperCase()).sort()
+      const rolesChanged = JSON.stringify(currentRoles) !== JSON.stringify(newRoles)
 
-      if (!rolesResponse.ok) {
-        const data = await rolesResponse.json()
-        throw new Error(data.error || "Failed to update roles")
+      if (rolesChanged) {
+        const rolesUrl = `/api/admin/users/${selectedUser.id}`
+        console.log("handleUpdateUser - Updating roles via:", rolesUrl)
+        console.log("handleUpdateUser - Current roles:", currentRoles)
+        console.log("handleUpdateUser - New roles:", newRoles)
+        
+        const rolesResponse = await fetch(rolesUrl, {
+          method: "PUT",
+          headers: {
+            "Authorization": `Bearer ${token}`,
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            action: "update-roles",
+            roles: editForm.roles.map((r: string) => r.toUpperCase()), // Ensure uppercase
+          }),
+        })
+
+        if (!rolesResponse.ok) {
+          const data = await rolesResponse.json()
+          throw new Error(data.error || data.message || "Failed to update roles")
+        }
+      } else {
+        console.log("handleUpdateUser - Roles unchanged, skipping update")
       }
 
       // Update enabled status
       if (editForm.enabled !== selectedUser.enabled) {
+        // Prevent first admin from disabling their own account
+        if (!editForm.enabled && selectedUser?.isFirstAdmin && currentUser && selectedUser.id === currentUser.id) {
+          throw new Error("The first admin cannot disable their own account. This ensures system security and prevents lockout.")
+        }
+
         const enableUrl = `/api/admin/users/${selectedUser.id}`
         console.log("handleUpdateUser - Updating enabled status via:", enableUrl)
         const enableResponse = await fetch(enableUrl, {
@@ -427,7 +490,7 @@ function AdminPageContent() {
         })
         if (!enableResponse.ok) {
           const errorData = await enableResponse.json()
-          throw new Error(errorData.error || "Failed to update enabled status")
+          throw new Error(errorData.error || errorData.message || "Failed to update enabled status")
         }
       }
 
@@ -459,13 +522,22 @@ function AdminPageContent() {
 
       setIsEditDialogOpen(false)
       setSelectedUser(null)
-      fetchUsers()
+      // Refresh users list to show updated data
+      // Use setTimeout to ensure the update completes before fetching
+      setTimeout(() => {
+        fetchUsers().catch(err => {
+          console.error("Error refreshing users after update:", err)
+          // Don't show error toast, just log it
+        })
+      }, 500)
     } catch (error: any) {
+      console.error("Error updating user:", error)
       toast({
         title: "Error",
         description: error.message || "Failed to update user",
         variant: "destructive",
       })
+      // Don't refresh users on error to avoid 403 issues
     } finally {
       setIsSaving(false)
     }
@@ -807,6 +879,17 @@ function AdminPageContent() {
   }
 
   const handleReset2FA = async (userId: string) => {
+    const user = users.find(u => u.id === userId)
+    if (!user) return
+
+    // Check if user can reset directly
+    if (user.canReset2FADirectly === false) {
+      // Show request dialog instead
+      setUserFor2FAReset(user)
+      setIs2FAResetRequestDialogOpen(true)
+      return
+    }
+
     try {
       const token = getAuthToken()
       if (!token) return
@@ -824,7 +907,13 @@ function AdminPageContent() {
 
       if (!response.ok) {
         const data = await response.json()
-        throw new Error(data.error || "Failed to reset 2FA")
+        if (data.requiresRequest) {
+          // User has reached limit, show request dialog
+          setUserFor2FAReset(user)
+          setIs2FAResetRequestDialogOpen(true)
+          return
+        }
+        throw new Error(data.error || data.message || "Failed to reset 2FA")
       }
 
       toast({
@@ -839,6 +928,186 @@ function AdminPageContent() {
         description: error.message || "Failed to reset 2FA",
         variant: "destructive",
       })
+    }
+  }
+
+  const handleRequest2FAReset = async () => {
+    if (!userFor2FAReset || !resetRequestReason.trim()) {
+      toast({
+        title: "Error",
+        description: "Please provide a reason for the 2FA reset request",
+        variant: "destructive",
+      })
+      return
+    }
+
+    if (resetRequestReason.trim().length < 10) {
+      toast({
+        title: "Error",
+        description: "Reason must be at least 10 characters",
+        variant: "destructive",
+      })
+      return
+    }
+
+    setIsSubmittingResetRequest(true)
+
+    try {
+      const token = getAuthToken()
+      if (!token) return
+
+      const response = await fetch("/api/auth/2fa-reset-request", {
+        method: "POST",
+        headers: {
+          "Authorization": `Bearer ${token}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          reason: resetRequestReason.trim(),
+        }),
+      })
+
+      const data = await response.json()
+
+      if (!response.ok) {
+        throw new Error(data.error || data.message || "Failed to submit 2FA reset request")
+      }
+
+      toast({
+        title: "Success",
+        description: "2FA reset request submitted. The first admin will review your request.",
+      })
+
+      setIs2FAResetRequestDialogOpen(false)
+      setResetRequestReason("")
+      setUserFor2FAReset(null)
+      fetchUsers()
+    } catch (error: any) {
+      toast({
+        title: "Error",
+        description: error.message || "Failed to submit 2FA reset request",
+        variant: "destructive",
+      })
+    } finally {
+      setIsSubmittingResetRequest(false)
+    }
+  }
+
+  const fetch2FAResetRequests = async () => {
+    setIsLoading2FAResetRequests(true)
+    try {
+      const token = getAuthToken()
+      if (!token) return
+
+      const response = await fetch("/api/admin/2fa-reset-requests", {
+        headers: {
+          "Authorization": `Bearer ${token}`,
+        },
+      })
+
+      if (response.ok) {
+        const data = await response.json()
+        setTwoFactorResetRequests(data.requests || [])
+      }
+    } catch (error) {
+      console.error("Error fetching 2FA reset requests:", error)
+    } finally {
+      setIsLoading2FAResetRequests(false)
+    }
+  }
+
+  const handleApprove2FAReset = async () => {
+    if (!selected2FAResetRequest) return
+
+    setIsProcessing2FAResetRequest(true)
+
+    try {
+      const token = getAuthToken()
+      if (!token) return
+
+      const response = await fetch(`/api/admin/2fa-reset-requests/${selected2FAResetRequest.id}/approve`, {
+        method: "POST",
+        headers: {
+          "Authorization": `Bearer ${token}`,
+        },
+      })
+
+      const data = await response.json()
+
+      if (!response.ok) {
+        throw new Error(data.error || data.message || "Failed to approve 2FA reset request")
+      }
+
+      toast({
+        title: "Success",
+        description: `2FA reset approved for ${selected2FAResetRequest.username}. They will receive an email notification.`,
+      })
+
+      setIs2FAResetApproveDialogOpen(false)
+      setSelected2FAResetRequest(null)
+      fetch2FAResetRequests()
+      fetchUsers()
+    } catch (error: any) {
+      toast({
+        title: "Error",
+        description: error.message || "Failed to approve 2FA reset request",
+        variant: "destructive",
+      })
+    } finally {
+      setIsProcessing2FAResetRequest(false)
+    }
+  }
+
+  const handleDeny2FAReset = async () => {
+    if (!selected2FAResetRequest || !deny2FAResetReason.trim()) {
+      toast({
+        title: "Error",
+        description: "Please provide a reason for denying the request",
+        variant: "destructive",
+      })
+      return
+    }
+
+    setIsProcessing2FAResetRequest(true)
+
+    try {
+      const token = getAuthToken()
+      if (!token) return
+
+      const response = await fetch(`/api/admin/2fa-reset-requests/${selected2FAResetRequest.id}/deny`, {
+        method: "POST",
+        headers: {
+          "Authorization": `Bearer ${token}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          reason: deny2FAResetReason.trim(),
+        }),
+      })
+
+      const data = await response.json()
+
+      if (!response.ok) {
+        throw new Error(data.error || data.message || "Failed to deny 2FA reset request")
+      }
+
+      toast({
+        title: "Success",
+        description: `2FA reset request denied. ${selected2FAResetRequest.username} will receive an email notification.`,
+      })
+
+      setIs2FAResetDenyDialogOpen(false)
+      setDeny2FAResetReason("")
+      setSelected2FAResetRequest(null)
+      fetch2FAResetRequests()
+    } catch (error: any) {
+      toast({
+        title: "Error",
+        description: error.message || "Failed to deny 2FA reset request",
+        variant: "destructive",
+      })
+    } finally {
+      setIsProcessing2FAResetRequest(false)
     }
   }
 
@@ -1006,12 +1275,19 @@ function AdminPageContent() {
   }
 
   const toggleSelectAll = () => {
-    if (selectedUserIds.size === users.length) {
+    const currentUserIsFirstAdmin = currentUser && users.find(u => u.id === currentUser.id)?.isFirstAdmin === true
+    
+    // Filter out current user and first admin (if current user is not first admin)
+    const selectableUsers = users.filter(user => {
+      const isCurrentUser = currentUser && user.id === currentUser.id
+      const isFirstAdmin = user.isFirstAdmin === true
+      return !isCurrentUser && (currentUserIsFirstAdmin || !isFirstAdmin)
+    })
+    
+    if (selectedUserIds.size === selectableUsers.length) {
       setSelectedUserIds(new Set())
     } else {
-      const allIds = users
-        .filter(user => !currentUser || user.id !== currentUser.id)
-        .map(user => user.id)
+      const allIds = selectableUsers.map(user => user.id)
       setSelectedUserIds(new Set(allIds))
     }
   }
@@ -1071,6 +1347,17 @@ function AdminPageContent() {
               </Badge>
             )}
           </TabsTrigger>
+          {currentUser && currentUser.isFirstAdmin && (
+            <TabsTrigger value="2fa-reset-requests">
+              <Shield className="w-4 h-4 mr-2" />
+              2FA Reset Requests
+              {twoFactorResetRequests.length > 0 && (
+                <Badge variant="destructive" className="ml-2">
+                  {twoFactorResetRequests.length}
+                </Badge>
+              )}
+            </TabsTrigger>
+          )}
         </TabsList>
 
         <TabsContent value="users" className="space-y-6">
@@ -1352,9 +1639,25 @@ function AdminPageContent() {
                 <TableRow>
                   <TableHead className="w-12">
                     <Checkbox
-                      checked={selectedUserIds.size > 0 && selectedUserIds.size === users.filter(u => !currentUser || u.id !== currentUser.id).length}
+                      checked={(() => {
+                        const currentUserIsFirstAdmin = currentUser && users.find(u => u.id === currentUser.id)?.isFirstAdmin === true
+                        const selectableUsers = users.filter(u => {
+                          const isCurrentUser = currentUser && u.id === currentUser.id
+                          const isFirstAdmin = u.isFirstAdmin === true
+                          return !isCurrentUser && (currentUserIsFirstAdmin || !isFirstAdmin)
+                        })
+                        return selectedUserIds.size > 0 && selectedUserIds.size === selectableUsers.length
+                      })()}
                       onCheckedChange={toggleSelectAll}
-                      disabled={users.filter(u => !currentUser || u.id !== currentUser.id).length === 0}
+                      disabled={(() => {
+                        const currentUserIsFirstAdmin = currentUser && users.find(u => u.id === currentUser.id)?.isFirstAdmin === true
+                        const selectableUsers = users.filter(u => {
+                          const isCurrentUser = currentUser && u.id === currentUser.id
+                          const isFirstAdmin = u.isFirstAdmin === true
+                          return !isCurrentUser && (currentUserIsFirstAdmin || !isFirstAdmin)
+                        })
+                        return selectableUsers.length === 0
+                      })()}
                     />
                   </TableHead>
                   <TableHead>Username</TableHead>
@@ -1370,6 +1673,11 @@ function AdminPageContent() {
                 {users.map((user) => {
                   const isCurrentUser = currentUser && user.id === currentUser.id
                   const isSelected = selectedUserIds.has(user.id)
+                  const isFirstAdmin = user.isFirstAdmin === true
+                  const currentUserIsFirstAdmin = currentUser && users.find(u => u.id === currentUser.id)?.isFirstAdmin === true
+                  
+                  // Other admins cannot interact with the first admin
+                  const canModifyFirstAdmin = !isFirstAdmin || currentUserIsFirstAdmin || isCurrentUser
                   
                   return (
                     <TableRow key={user.id}>
@@ -1377,13 +1685,16 @@ function AdminPageContent() {
                         <Checkbox
                           checked={isSelected}
                           onCheckedChange={() => toggleUserSelection(user.id)}
-                          disabled={isCurrentUser}
+                          disabled={isCurrentUser || (isFirstAdmin && !currentUserIsFirstAdmin)}
                         />
                       </TableCell>
                       <TableCell className="font-medium">
                         {user.username}
                         {isCurrentUser && (
                           <Badge variant="outline" className="ml-2 text-xs">You</Badge>
+                        )}
+                        {isFirstAdmin && !isCurrentUser && (
+                          <Badge variant="secondary" className="ml-2 text-xs">First Admin</Badge>
                         )}
                       </TableCell>
                       <TableCell>{user.email}</TableCell>
@@ -1409,42 +1720,67 @@ function AdminPageContent() {
                       </TableCell>
                       <TableCell>
                         <div className="flex items-center gap-2">
-                          <Button
-                            variant="ghost"
-                            size="sm"
-                            onClick={() => openEditDialog(user)}
-                          >
-                            <Edit className="w-4 h-4" />
-                          </Button>
-                          <Button
-                            variant="ghost"
-                            size="sm"
-                            onClick={() => {
-                              setSelectedUser(user)
-                              setIsPasswordDialogOpen(true)
-                            }}
-                          >
-                            <Lock className="w-4 h-4" />
-                          </Button>
-                          {user.twoFactorEnabled && (
-                            <Button
-                              variant="ghost"
-                              size="sm"
-                              onClick={() => handleReset2FA(user.id)}
-                              title="Reset 2FA"
-                            >
-                              <Shield className="w-4 h-4" />
-                            </Button>
-                          )}
-                          {!isCurrentUser && (
-                            <Button
-                              variant="ghost"
-                              size="sm"
-                              onClick={() => openDeleteDialog("single", user)}
-                              className="text-destructive hover:text-destructive hover:bg-destructive/10"
-                            >
-                              <Trash2 className="w-4 h-4" />
-                            </Button>
+                          {canModifyFirstAdmin ? (
+                            <>
+                              <Button
+                                variant="ghost"
+                                size="sm"
+                                onClick={() => openEditDialog(user)}
+                                disabled={!currentUserIsFirstAdmin && isCurrentUser}
+                                title={
+                                  isFirstAdmin && !isCurrentUser
+                                    ? "First admin can only be modified by themselves"
+                                    : !currentUserIsFirstAdmin && isCurrentUser
+                                    ? "You cannot modify your own roles. Only the first admin can modify their own roles."
+                                    : "Edit user"
+                                }
+                              >
+                                <Edit className="w-4 h-4" />
+                              </Button>
+                              <Button
+                                variant="ghost"
+                                size="sm"
+                                onClick={() => {
+                                  setSelectedUser(user)
+                                  setIsPasswordDialogOpen(true)
+                                }}
+                                title="Reset password"
+                              >
+                                <Lock className="w-4 h-4" />
+                              </Button>
+                              {user.twoFactorEnabled && (
+                                <Button
+                                  variant="ghost"
+                                  size="sm"
+                                  onClick={() => handleReset2FA(user.id)}
+                                  title={
+                                    user.canReset2FADirectly === false
+                                      ? "Request 2FA Reset (3 attempts reached)"
+                                      : "Reset 2FA"
+                                  }
+                                >
+                                  <Shield className="w-4 h-4" />
+                                  {user.canReset2FADirectly === false && (
+                                    <span className="ml-1 text-xs">⚠️</span>
+                                  )}
+                                </Button>
+                              )}
+                              {!isCurrentUser && (
+                                <Button
+                                  variant="ghost"
+                                  size="sm"
+                                  onClick={() => openDeleteDialog("single", user)}
+                                  className="text-destructive hover:text-destructive hover:bg-destructive/10"
+                                  title="Delete user"
+                                >
+                                  <Trash2 className="w-4 h-4" />
+                                </Button>
+                              )}
+                            </>
+                          ) : (
+                            <span className="text-xs text-muted-foreground">
+                              Protected
+                            </span>
                           )}
                         </div>
                       </TableCell>
@@ -1596,7 +1932,238 @@ function AdminPageContent() {
             </div>
           )}
         </TabsContent>
+
+        {/* 2FA Reset Requests Tab (First Admin Only) */}
+        {currentUser && currentUser.isFirstAdmin && (
+          <TabsContent value="2fa-reset-requests" className="space-y-6">
+            <Card>
+              <CardHeader>
+                <CardTitle>2FA Reset Requests</CardTitle>
+                <CardDescription>
+                  Review and approve/deny 2FA reset requests from users who have reached the 3-attempt limit
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                {isLoading2FAResetRequests ? (
+                  <div className="flex items-center justify-center py-8">
+                    <Loader2 className="w-6 h-6 animate-spin" />
+                  </div>
+                ) : twoFactorResetRequests.length === 0 ? (
+                  <div className="text-center py-8 text-muted-foreground">
+                    No pending 2FA reset requests
+                  </div>
+                ) : (
+                  <div className="space-y-4">
+                    {twoFactorResetRequests.map((request) => (
+                      <Card key={request.id}>
+                        <CardContent className="pt-6">
+                          <div className="flex items-start justify-between">
+                            <div className="space-y-2 flex-1">
+                              <div className="flex items-center gap-2">
+                                <Badge variant="outline">{request.username}</Badge>
+                                <span className="text-sm text-muted-foreground">{request.email}</span>
+                              </div>
+                              <div className="text-sm">
+                                <strong>Reason:</strong>
+                                <p className="mt-1 text-muted-foreground">{request.reason}</p>
+                              </div>
+                              <div className="text-xs text-muted-foreground">
+                                Requested: {new Date(request.requestedAt).toLocaleString()}
+                              </div>
+                            </div>
+                            <div className="flex gap-2">
+                              <Button
+                                variant="default"
+                                size="sm"
+                                onClick={() => {
+                                  setSelected2FAResetRequest(request)
+                                  setIs2FAResetApproveDialogOpen(true)
+                                }}
+                              >
+                                <CheckCircle2 className="w-4 h-4 mr-2" />
+                                Approve
+                              </Button>
+                              <Button
+                                variant="destructive"
+                                size="sm"
+                                onClick={() => {
+                                  setSelected2FAResetRequest(request)
+                                  setIs2FAResetDenyDialogOpen(true)
+                                }}
+                              >
+                                <XCircle className="w-4 h-4 mr-2" />
+                                Deny
+                              </Button>
+                            </div>
+                          </div>
+                        </CardContent>
+                      </Card>
+                    ))}
+                  </div>
+                )}
+              </CardContent>
+            </Card>
+          </TabsContent>
+        )}
       </Tabs>
+
+      {/* 2FA Reset Request Dialog */}
+      <Dialog open={is2FAResetRequestDialogOpen} onOpenChange={setIs2FAResetRequestDialogOpen}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Request 2FA Reset</DialogTitle>
+            <DialogDescription>
+              You have reached the maximum number of direct 2FA reset attempts (3). Please provide a reason for requesting a reset. The first admin will review your request.
+            </DialogDescription>
+          </DialogHeader>
+          <div className="space-y-4">
+            {userFor2FAReset && (
+              <div className="space-y-2">
+                <Label>User</Label>
+                <p className="text-sm text-muted-foreground">
+                  {userFor2FAReset.username} ({userFor2FAReset.email})
+                </p>
+              </div>
+            )}
+            <div className="space-y-2">
+              <Label htmlFor="reset-reason">Reason *</Label>
+              <Textarea
+                id="reset-reason"
+                value={resetRequestReason}
+                onChange={(e) => setResetRequestReason(e.target.value)}
+                placeholder="Please explain why you need to reset 2FA (minimum 10 characters)..."
+                rows={4}
+                minLength={10}
+                maxLength={500}
+              />
+              <p className="text-xs text-muted-foreground">
+                {resetRequestReason.length}/500 characters (minimum 10 required)
+              </p>
+            </div>
+          </div>
+          <DialogFooter>
+            <Button
+              variant="outline"
+              onClick={() => {
+                setIs2FAResetRequestDialogOpen(false)
+                setResetRequestReason("")
+                setUserFor2FAReset(null)
+              }}
+            >
+              Cancel
+            </Button>
+            <Button
+              onClick={handleRequest2FAReset}
+              disabled={isSubmittingResetRequest || resetRequestReason.trim().length < 10}
+            >
+              {isSubmittingResetRequest ? (
+                <>
+                  <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                  Submitting...
+                </>
+              ) : (
+                <>
+                  <Mail className="w-4 h-4 mr-2" />
+                  Submit Request
+                </>
+              )}
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+
+      {/* Approve 2FA Reset Request Dialog */}
+      <Dialog open={is2FAResetApproveDialogOpen} onOpenChange={setIs2FAResetApproveDialogOpen}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Approve 2FA Reset Request</DialogTitle>
+            <DialogDescription>
+              This will reset 2FA for {selected2FAResetRequest?.username} and send them an email notification.
+            </DialogDescription>
+          </DialogHeader>
+          <DialogFooter>
+            <Button
+              variant="outline"
+              onClick={() => {
+                setIs2FAResetApproveDialogOpen(false)
+                setSelected2FAResetRequest(null)
+              }}
+            >
+              Cancel
+            </Button>
+            <Button
+              onClick={handleApprove2FAReset}
+              disabled={isProcessing2FAResetRequest}
+            >
+              {isProcessing2FAResetRequest ? (
+                <>
+                  <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                  Processing...
+                </>
+              ) : (
+                <>
+                  <CheckCircle2 className="w-4 h-4 mr-2" />
+                  Approve & Reset 2FA
+                </>
+              )}
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+
+      {/* Deny 2FA Reset Request Dialog */}
+      <Dialog open={is2FAResetDenyDialogOpen} onOpenChange={setIs2FAResetDenyDialogOpen}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Deny 2FA Reset Request</DialogTitle>
+            <DialogDescription>
+              Provide a reason for denying this request. {selected2FAResetRequest?.username} will receive an email notification.
+            </DialogDescription>
+          </DialogHeader>
+          <div className="space-y-4">
+            <div className="space-y-2">
+              <Label htmlFor="deny-reason">Reason *</Label>
+              <Textarea
+                id="deny-reason"
+                value={deny2FAResetReason}
+                onChange={(e) => setDeny2FAResetReason(e.target.value)}
+                placeholder="Please provide a reason for denying this request..."
+                rows={4}
+                required
+              />
+            </div>
+          </div>
+          <DialogFooter>
+            <Button
+              variant="outline"
+              onClick={() => {
+                setIs2FAResetDenyDialogOpen(false)
+                setDeny2FAResetReason("")
+                setSelected2FAResetRequest(null)
+              }}
+            >
+              Cancel
+            </Button>
+            <Button
+              variant="destructive"
+              onClick={handleDeny2FAReset}
+              disabled={isProcessing2FAResetRequest || !deny2FAResetReason.trim()}
+            >
+              {isProcessing2FAResetRequest ? (
+                <>
+                  <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                  Processing...
+                </>
+              ) : (
+                <>
+                  <XCircle className="w-4 h-4 mr-2" />
+                  Deny Request
+                </>
+              )}
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
 
       {/* Edit User Dialog */}
       <Dialog open={isEditDialogOpen} onOpenChange={setIsEditDialogOpen}>
@@ -1607,58 +2174,133 @@ function AdminPageContent() {
               Update user roles, status, and 2FA settings
             </DialogDescription>
           </DialogHeader>
-          {selectedUser && (
-            <div className="space-y-4">
-              <div className="space-y-2">
-                <Label>Roles</Label>
-                <div className="flex flex-wrap gap-2">
-                  {["USER", "DEVELOPER", "VIEWER", "ADMIN"].map((role) => (
-                    <Button
-                      key={role}
-                      type="button"
-                      variant={
-                        editForm.roles.includes(role) ? "default" : "outline"
-                      }
-                      size="sm"
-                      onClick={() => {
-                        if (editForm.roles.includes(role)) {
-                          setEditForm({
-                            ...editForm,
-                            roles: editForm.roles.filter((r) => r !== role),
-                          })
-                        } else {
-                          setEditForm({
-                            ...editForm,
-                            roles: [...editForm.roles, role],
-                          })
+          {selectedUser && (() => {
+            const isFirstAdmin = selectedUser.isFirstAdmin === true
+            const currentUserIsFirstAdmin = currentUser && users.find(u => u.id === currentUser.id)?.isFirstAdmin === true
+            const isCurrentUser = currentUser && selectedUser.id === currentUser.id
+            const canModifyFirstAdmin = !isFirstAdmin || currentUserIsFirstAdmin || isCurrentUser
+            
+            return (
+              <div className="space-y-4">
+                {isFirstAdmin && !canModifyFirstAdmin && (
+                  <Alert variant="destructive">
+                    <AlertCircle className="h-4 w-4" />
+                    <AlertDescription>
+                      The first admin can only be modified by themselves. Other admins do not have access to modify the first admin.
+                    </AlertDescription>
+                  </Alert>
+                )}
+                <div className="space-y-2">
+                  <Label>Roles</Label>
+                  {isFirstAdmin && !canModifyFirstAdmin && (
+                    <p className="text-xs text-muted-foreground">
+                      The first admin's roles cannot be modified by other users.
+                    </p>
+                  )}
+                  <div className="flex flex-wrap gap-2">
+                    {["USER", "DEVELOPER", "VIEWER", "ADMIN"].map((role) => (
+                      <Button
+                        key={role}
+                        type="button"
+                        variant={
+                          editForm.roles.includes(role) ? "default" : "outline"
                         }
-                      }}
-                    >
-                      {role}
-                    </Button>
-                  ))}
+                        size="sm"
+                        disabled={isFirstAdmin && !canModifyFirstAdmin}
+                        onClick={() => {
+                          if (isFirstAdmin && !canModifyFirstAdmin) {
+                            toast({
+                              title: "Access Denied",
+                              description: "The first admin's roles cannot be modified by other users.",
+                              variant: "destructive",
+                            })
+                            return
+                          }
+                          if (editForm.roles.includes(role)) {
+                            setEditForm({
+                              ...editForm,
+                              roles: editForm.roles.filter((r) => r !== role),
+                            })
+                          } else {
+                            setEditForm({
+                              ...editForm,
+                              roles: [...editForm.roles, role],
+                            })
+                          }
+                        }}
+                      >
+                        {role}
+                      </Button>
+                    ))}
+                  </div>
                 </div>
-              </div>
               <div className="flex items-center justify-between">
-                <Label>Account Enabled</Label>
+                <div className="flex flex-col gap-1">
+                  <Label>Account Enabled</Label>
+                  {selectedUser?.isFirstAdmin && currentUser && selectedUser.id === currentUser.id && (
+                    <p className="text-xs text-muted-foreground">
+                      The first admin cannot disable their own account
+                    </p>
+                  )}
+                  {isFirstAdmin && !canModifyFirstAdmin && (
+                    <p className="text-xs text-muted-foreground">
+                      The first admin's account status cannot be modified by other users
+                    </p>
+                  )}
+                </div>
                 <Switch
                   checked={editForm.enabled}
-                  onCheckedChange={(checked) =>
+                  disabled={isFirstAdmin && !canModifyFirstAdmin || (selectedUser?.isFirstAdmin && currentUser && selectedUser.id === currentUser.id && !editForm.enabled)}
+                  onCheckedChange={(checked) => {
+                    if (isFirstAdmin && !canModifyFirstAdmin) {
+                      toast({
+                        title: "Access Denied",
+                        description: "The first admin's account status cannot be modified by other users.",
+                        variant: "destructive",
+                      })
+                      return
+                    }
+                    // Prevent disabling if user is first admin and it's their own account
+                    if (!checked && selectedUser?.isFirstAdmin && currentUser && selectedUser.id === currentUser.id) {
+                      toast({
+                        title: "Cannot Disable Account",
+                        description: "The first admin cannot disable their own account. This ensures system security and prevents lockout.",
+                        variant: "destructive",
+                      })
+                      return
+                    }
                     setEditForm({ ...editForm, enabled: checked })
-                  }
+                  }}
                 />
               </div>
               <div className="flex items-center justify-between">
-                <Label>2FA Enabled</Label>
+                <div className="flex flex-col gap-1">
+                  <Label>2FA Enabled</Label>
+                  {isFirstAdmin && !canModifyFirstAdmin && (
+                    <p className="text-xs text-muted-foreground">
+                      The first admin's 2FA settings cannot be modified by other users
+                    </p>
+                  )}
+                </div>
                 <Switch
                   checked={editForm.twoFactorEnabled}
-                  onCheckedChange={(checked) =>
+                  disabled={isFirstAdmin && !canModifyFirstAdmin}
+                  onCheckedChange={(checked) => {
+                    if (isFirstAdmin && !canModifyFirstAdmin) {
+                      toast({
+                        title: "Access Denied",
+                        description: "The first admin's 2FA settings cannot be modified by other users.",
+                        variant: "destructive",
+                      })
+                      return
+                    }
                     setEditForm({ ...editForm, twoFactorEnabled: checked })
-                  }
+                  }}
                 />
               </div>
             </div>
-          )}
+            )
+          })()}
           <DialogFooter>
             <Button
               variant="outline"

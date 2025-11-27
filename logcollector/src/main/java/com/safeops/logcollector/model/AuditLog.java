@@ -76,6 +76,7 @@ public class AuditLog {
         TWO_FACTOR_ENABLED,
         TWO_FACTOR_DISABLED,
         TWO_FACTOR_RESET,
+        TWO_FACTOR_RESET_REQUESTED,
 
         // Email verification
         EMAIL_VERIFIED,

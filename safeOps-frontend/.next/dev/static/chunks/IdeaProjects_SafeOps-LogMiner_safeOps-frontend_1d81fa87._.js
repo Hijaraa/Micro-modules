@@ -1540,12 +1540,28 @@ function AdminPageContent() {
     const [deleteDialogOpen, setDeleteDialogOpen] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(false);
     const [deleteMode, setDeleteMode] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])("single");
     const [userToDelete, setUserToDelete] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(null);
+    // 2FA Reset Request functionality
+    const [is2FAResetRequestDialogOpen, setIs2FAResetRequestDialogOpen] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(false);
+    const [userFor2FAReset, setUserFor2FAReset] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(null);
+    const [resetRequestReason, setResetRequestReason] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])("");
+    const [isSubmittingResetRequest, setIsSubmittingResetRequest] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(false);
+    // 2FA Reset Requests (for first admin)
+    const [twoFactorResetRequests, setTwoFactorResetRequests] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])([]);
+    const [isLoading2FAResetRequests, setIsLoading2FAResetRequests] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(false);
+    const [selected2FAResetRequest, setSelected2FAResetRequest] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(null);
+    const [is2FAResetApproveDialogOpen, setIs2FAResetApproveDialogOpen] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(false);
+    const [is2FAResetDenyDialogOpen, setIs2FAResetDenyDialogOpen] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(false);
+    const [deny2FAResetReason, setDeny2FAResetReason] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])("");
+    const [isProcessing2FAResetRequest, setIsProcessing2FAResetRequest] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(false);
     (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useEffect"])({
         "AdminPageContent.useEffect": ()=>{
             fetchUsers();
             fetchPendingCount();
             if (activeTab === "requests") {
                 fetchRoleRequests();
+            }
+            if (activeTab === "2fa-reset-requests") {
+                fetch2FAResetRequests();
             }
         }
     }["AdminPageContent.useEffect"], [
@@ -1730,6 +1746,27 @@ function AdminPageContent() {
             });
             return;
         }
+        // Check if trying to edit first admin as non-first admin
+        const isFirstAdmin = user.isFirstAdmin === true;
+        const currentUserIsFirstAdmin = currentUser && users.find((u)=>u.id === currentUser.id)?.isFirstAdmin === true;
+        const isCurrentUser = currentUser && user.id === currentUser.id;
+        if (isFirstAdmin && !currentUserIsFirstAdmin && !isCurrentUser) {
+            toast({
+                title: "Access Denied",
+                description: "The first admin can only be modified by themselves. Other admins do not have access to modify the first admin.",
+                variant: "destructive"
+            });
+            return;
+        }
+        // Prevent non-first admins from editing their own roles
+        if (!currentUserIsFirstAdmin && isCurrentUser) {
+            toast({
+                title: "Access Denied",
+                description: "You cannot modify your own roles. Only the first admin can modify their own roles.",
+                variant: "destructive"
+            });
+            return;
+        }
         setSelectedUser(user);
         setEditForm({
             roles: user.roles || [],
@@ -1762,26 +1799,39 @@ function AdminPageContent() {
         try {
             const token = getAuthToken();
             if (!token) return;
-            // Update roles
-            const rolesUrl = `/api/admin/users/${selectedUser.id}`;
-            console.log("handleUpdateUser - Updating roles via:", rolesUrl);
-            const rolesResponse = await fetch(rolesUrl, {
-                method: "PUT",
-                headers: {
-                    "Authorization": `Bearer ${token}`,
-                    "Content-Type": "application/json"
-                },
-                body: JSON.stringify({
-                    action: "update-roles",
-                    roles: editForm.roles
-                })
-            });
-            if (!rolesResponse.ok) {
-                const data = await rolesResponse.json();
-                throw new Error(data.error || "Failed to update roles");
+            // Update roles only if they've changed
+            const currentRoles = (selectedUser.roles || []).map((r)=>r.toUpperCase()).sort();
+            const newRoles = (editForm.roles || []).map((r)=>r.toUpperCase()).sort();
+            const rolesChanged = JSON.stringify(currentRoles) !== JSON.stringify(newRoles);
+            if (rolesChanged) {
+                const rolesUrl = `/api/admin/users/${selectedUser.id}`;
+                console.log("handleUpdateUser - Updating roles via:", rolesUrl);
+                console.log("handleUpdateUser - Current roles:", currentRoles);
+                console.log("handleUpdateUser - New roles:", newRoles);
+                const rolesResponse = await fetch(rolesUrl, {
+                    method: "PUT",
+                    headers: {
+                        "Authorization": `Bearer ${token}`,
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        action: "update-roles",
+                        roles: editForm.roles.map((r)=>r.toUpperCase())
+                    })
+                });
+                if (!rolesResponse.ok) {
+                    const data = await rolesResponse.json();
+                    throw new Error(data.error || data.message || "Failed to update roles");
+                }
+            } else {
+                console.log("handleUpdateUser - Roles unchanged, skipping update");
             }
             // Update enabled status
             if (editForm.enabled !== selectedUser.enabled) {
+                // Prevent first admin from disabling their own account
+                if (!editForm.enabled && selectedUser?.isFirstAdmin && currentUser && selectedUser.id === currentUser.id) {
+                    throw new Error("The first admin cannot disable their own account. This ensures system security and prevents lockout.");
+                }
                 const enableUrl = `/api/admin/users/${selectedUser.id}`;
                 console.log("handleUpdateUser - Updating enabled status via:", enableUrl);
                 const enableResponse = await fetch(enableUrl, {
@@ -1797,7 +1847,7 @@ function AdminPageContent() {
                 });
                 if (!enableResponse.ok) {
                     const errorData = await enableResponse.json();
-                    throw new Error(errorData.error || "Failed to update enabled status");
+                    throw new Error(errorData.error || errorData.message || "Failed to update enabled status");
                 }
             }
             // Update 2FA
@@ -1826,13 +1876,22 @@ function AdminPageContent() {
             });
             setIsEditDialogOpen(false);
             setSelectedUser(null);
-            fetchUsers();
+            // Refresh users list to show updated data
+            // Use setTimeout to ensure the update completes before fetching
+            setTimeout(()=>{
+                fetchUsers().catch((err)=>{
+                    console.error("Error refreshing users after update:", err);
+                // Don't show error toast, just log it
+                });
+            }, 500);
         } catch (error) {
+            console.error("Error updating user:", error);
             toast({
                 title: "Error",
                 description: error.message || "Failed to update user",
                 variant: "destructive"
             });
+        // Don't refresh users on error to avoid 403 issues
         } finally{
             setIsSaving(false);
         }
@@ -2128,6 +2187,15 @@ function AdminPageContent() {
         }
     };
     const handleReset2FA = async (userId)=>{
+        const user = users.find((u)=>u.id === userId);
+        if (!user) return;
+        // Check if user can reset directly
+        if (user.canReset2FADirectly === false) {
+            // Show request dialog instead
+            setUserFor2FAReset(user);
+            setIs2FAResetRequestDialogOpen(true);
+            return;
+        }
         try {
             const token = getAuthToken();
             if (!token) return;
@@ -2143,7 +2211,13 @@ function AdminPageContent() {
             });
             if (!response.ok) {
                 const data = await response.json();
-                throw new Error(data.error || "Failed to reset 2FA");
+                if (data.requiresRequest) {
+                    // User has reached limit, show request dialog
+                    setUserFor2FAReset(user);
+                    setIs2FAResetRequestDialogOpen(true);
+                    return;
+                }
+                throw new Error(data.error || data.message || "Failed to reset 2FA");
             }
             toast({
                 title: "Success",
@@ -2156,6 +2230,158 @@ function AdminPageContent() {
                 description: error.message || "Failed to reset 2FA",
                 variant: "destructive"
             });
+        }
+    };
+    const handleRequest2FAReset = async ()=>{
+        if (!userFor2FAReset || !resetRequestReason.trim()) {
+            toast({
+                title: "Error",
+                description: "Please provide a reason for the 2FA reset request",
+                variant: "destructive"
+            });
+            return;
+        }
+        if (resetRequestReason.trim().length < 10) {
+            toast({
+                title: "Error",
+                description: "Reason must be at least 10 characters",
+                variant: "destructive"
+            });
+            return;
+        }
+        setIsSubmittingResetRequest(true);
+        try {
+            const token = getAuthToken();
+            if (!token) return;
+            const response = await fetch("/api/auth/2fa-reset-request", {
+                method: "POST",
+                headers: {
+                    "Authorization": `Bearer ${token}`,
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    reason: resetRequestReason.trim()
+                })
+            });
+            const data = await response.json();
+            if (!response.ok) {
+                throw new Error(data.error || data.message || "Failed to submit 2FA reset request");
+            }
+            toast({
+                title: "Success",
+                description: "2FA reset request submitted. The first admin will review your request."
+            });
+            setIs2FAResetRequestDialogOpen(false);
+            setResetRequestReason("");
+            setUserFor2FAReset(null);
+            fetchUsers();
+        } catch (error) {
+            toast({
+                title: "Error",
+                description: error.message || "Failed to submit 2FA reset request",
+                variant: "destructive"
+            });
+        } finally{
+            setIsSubmittingResetRequest(false);
+        }
+    };
+    const fetch2FAResetRequests = async ()=>{
+        setIsLoading2FAResetRequests(true);
+        try {
+            const token = getAuthToken();
+            if (!token) return;
+            const response = await fetch("/api/admin/2fa-reset-requests", {
+                headers: {
+                    "Authorization": `Bearer ${token}`
+                }
+            });
+            if (response.ok) {
+                const data = await response.json();
+                setTwoFactorResetRequests(data.requests || []);
+            }
+        } catch (error) {
+            console.error("Error fetching 2FA reset requests:", error);
+        } finally{
+            setIsLoading2FAResetRequests(false);
+        }
+    };
+    const handleApprove2FAReset = async ()=>{
+        if (!selected2FAResetRequest) return;
+        setIsProcessing2FAResetRequest(true);
+        try {
+            const token = getAuthToken();
+            if (!token) return;
+            const response = await fetch(`/api/admin/2fa-reset-requests/${selected2FAResetRequest.id}/approve`, {
+                method: "POST",
+                headers: {
+                    "Authorization": `Bearer ${token}`
+                }
+            });
+            const data = await response.json();
+            if (!response.ok) {
+                throw new Error(data.error || data.message || "Failed to approve 2FA reset request");
+            }
+            toast({
+                title: "Success",
+                description: `2FA reset approved for ${selected2FAResetRequest.username}. They will receive an email notification.`
+            });
+            setIs2FAResetApproveDialogOpen(false);
+            setSelected2FAResetRequest(null);
+            fetch2FAResetRequests();
+            fetchUsers();
+        } catch (error) {
+            toast({
+                title: "Error",
+                description: error.message || "Failed to approve 2FA reset request",
+                variant: "destructive"
+            });
+        } finally{
+            setIsProcessing2FAResetRequest(false);
+        }
+    };
+    const handleDeny2FAReset = async ()=>{
+        if (!selected2FAResetRequest || !deny2FAResetReason.trim()) {
+            toast({
+                title: "Error",
+                description: "Please provide a reason for denying the request",
+                variant: "destructive"
+            });
+            return;
+        }
+        setIsProcessing2FAResetRequest(true);
+        try {
+            const token = getAuthToken();
+            if (!token) return;
+            const response = await fetch(`/api/admin/2fa-reset-requests/${selected2FAResetRequest.id}/deny`, {
+                method: "POST",
+                headers: {
+                    "Authorization": `Bearer ${token}`,
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    reason: deny2FAResetReason.trim()
+                })
+            });
+            const data = await response.json();
+            if (!response.ok) {
+                throw new Error(data.error || data.message || "Failed to deny 2FA reset request");
+            }
+            toast({
+                title: "Success",
+                description: `2FA reset request denied. ${selected2FAResetRequest.username} will receive an email notification.`
+            });
+            setIs2FAResetDenyDialogOpen(false);
+            setDeny2FAResetReason("");
+            setSelected2FAResetRequest(null);
+            fetch2FAResetRequests();
+        } catch (error) {
+            toast({
+                title: "Error",
+                description: error.message || "Failed to deny 2FA reset request",
+                variant: "destructive"
+            });
+        } finally{
+            setIsProcessing2FAResetRequest(false);
         }
     };
     // Delete user handlers
@@ -2299,10 +2525,17 @@ function AdminPageContent() {
         setSelectedUserIds(newSelection);
     };
     const toggleSelectAll = ()=>{
-        if (selectedUserIds.size === users.length) {
+        const currentUserIsFirstAdmin = currentUser && users.find((u)=>u.id === currentUser.id)?.isFirstAdmin === true;
+        // Filter out current user and first admin (if current user is not first admin)
+        const selectableUsers = users.filter((user)=>{
+            const isCurrentUser = currentUser && user.id === currentUser.id;
+            const isFirstAdmin = user.isFirstAdmin === true;
+            return !isCurrentUser && (currentUserIsFirstAdmin || !isFirstAdmin);
+        });
+        if (selectedUserIds.size === selectableUsers.length) {
             setSelectedUserIds(new Set());
         } else {
-            const allIds = users.filter((user)=>!currentUser || user.id !== currentUser.id).map((user)=>user.id);
+            const allIds = selectableUsers.map((user)=>user.id);
             setSelectedUserIds(new Set(allIds));
         }
     };
@@ -2320,12 +2553,12 @@ function AdminPageContent() {
                 className: "w-8 h-8 animate-spin"
             }, void 0, false, {
                 fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                lineNumber: 1030,
+                lineNumber: 1306,
                 columnNumber: 9
             }, this)
         }, void 0, false, {
             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-            lineNumber: 1029,
+            lineNumber: 1305,
             columnNumber: 7
         }, this);
     }
@@ -2342,7 +2575,7 @@ function AdminPageContent() {
                                 children: "Account Management"
                             }, void 0, false, {
                                 fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                lineNumber: 1039,
+                                lineNumber: 1315,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -2350,13 +2583,13 @@ function AdminPageContent() {
                                 children: "Manage users, roles, and permissions"
                             }, void 0, false, {
                                 fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                lineNumber: 1040,
+                                lineNumber: 1316,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                        lineNumber: 1038,
+                        lineNumber: 1314,
                         columnNumber: 9
                     }, this),
                     pendingCount > 0 && activeTab === "users" && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$alert$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Alert"], {
@@ -2366,7 +2599,7 @@ function AdminPageContent() {
                                 className: "h-4 w-4 text-amber-600 dark:text-amber-400"
                             }, void 0, false, {
                                 fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                lineNumber: 1044,
+                                lineNumber: 1320,
                                 columnNumber: 13
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$alert$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["AlertDescription"], {
@@ -2380,7 +2613,7 @@ function AdminPageContent() {
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                        lineNumber: 1046,
+                                        lineNumber: 1322,
                                         columnNumber: 15
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Button"], {
@@ -2390,25 +2623,25 @@ function AdminPageContent() {
                                         children: "View Requests"
                                     }, void 0, false, {
                                         fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                        lineNumber: 1047,
+                                        lineNumber: 1323,
                                         columnNumber: 15
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                lineNumber: 1045,
+                                lineNumber: 1321,
                                 columnNumber: 13
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                        lineNumber: 1043,
+                        lineNumber: 1319,
                         columnNumber: 11
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                lineNumber: 1037,
+                lineNumber: 1313,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$tabs$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Tabs"], {
@@ -2425,14 +2658,14 @@ function AdminPageContent() {
                                         className: "w-4 h-4 mr-2"
                                     }, void 0, false, {
                                         fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                        lineNumber: 1062,
+                                        lineNumber: 1338,
                                         columnNumber: 13
                                     }, this),
                                     "Users"
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                lineNumber: 1061,
+                                lineNumber: 1337,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$tabs$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["TabsTrigger"], {
@@ -2442,7 +2675,7 @@ function AdminPageContent() {
                                         className: "w-4 h-4 mr-2"
                                     }, void 0, false, {
                                         fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                        lineNumber: 1066,
+                                        lineNumber: 1342,
                                         columnNumber: 13
                                     }, this),
                                     "Role Requests",
@@ -2452,19 +2685,45 @@ function AdminPageContent() {
                                         children: pendingCount
                                     }, void 0, false, {
                                         fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                        lineNumber: 1069,
+                                        lineNumber: 1345,
                                         columnNumber: 15
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                lineNumber: 1065,
+                                lineNumber: 1341,
                                 columnNumber: 11
+                            }, this),
+                            currentUser && currentUser.isFirstAdmin && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$tabs$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["TabsTrigger"], {
+                                value: "2fa-reset-requests",
+                                children: [
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$shield$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Shield$3e$__["Shield"], {
+                                        className: "w-4 h-4 mr-2"
+                                    }, void 0, false, {
+                                        fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
+                                        lineNumber: 1352,
+                                        columnNumber: 15
+                                    }, this),
+                                    "2FA Reset Requests",
+                                    twoFactorResetRequests.length > 0 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$badge$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Badge"], {
+                                        variant: "destructive",
+                                        className: "ml-2",
+                                        children: twoFactorResetRequests.length
+                                    }, void 0, false, {
+                                        fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
+                                        lineNumber: 1355,
+                                        columnNumber: 17
+                                    }, this)
+                                ]
+                            }, void 0, true, {
+                                fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
+                                lineNumber: 1351,
+                                columnNumber: 13
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                        lineNumber: 1060,
+                        lineNumber: 1336,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$tabs$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["TabsContent"], {
@@ -2488,19 +2747,19 @@ function AdminPageContent() {
                                                                 className: "w-4 h-4 mr-2"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                                lineNumber: 1082,
+                                                                lineNumber: 1369,
                                                                 columnNumber: 15
                                                             }, this),
                                                             "Create User"
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                        lineNumber: 1081,
+                                                        lineNumber: 1368,
                                                         columnNumber: 13
                                                     }, this)
                                                 }, void 0, false, {
                                                     fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                    lineNumber: 1080,
+                                                    lineNumber: 1367,
                                                     columnNumber: 11
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$dialog$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["DialogContent"], {
@@ -2512,20 +2771,20 @@ function AdminPageContent() {
                                                                     children: "Create New User"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                                    lineNumber: 1088,
+                                                                    lineNumber: 1375,
                                                                     columnNumber: 15
                                                                 }, this),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$dialog$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["DialogDescription"], {
                                                                     children: "Create a new user account with a specific role"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                                    lineNumber: 1089,
+                                                                    lineNumber: 1376,
                                                                     columnNumber: 15
                                                                 }, this)
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                            lineNumber: 1087,
+                                                            lineNumber: 1374,
                                                             columnNumber: 13
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("form", {
@@ -2540,7 +2799,7 @@ function AdminPageContent() {
                                                                             children: "Username"
                                                                         }, void 0, false, {
                                                                             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                                            lineNumber: 1095,
+                                                                            lineNumber: 1382,
                                                                             columnNumber: 17
                                                                         }, this),
                                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$input$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Input"], {
@@ -2553,13 +2812,13 @@ function AdminPageContent() {
                                                                             required: true
                                                                         }, void 0, false, {
                                                                             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                                            lineNumber: 1096,
+                                                                            lineNumber: 1383,
                                                                             columnNumber: 17
                                                                         }, this)
                                                                     ]
                                                                 }, void 0, true, {
                                                                     fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                                    lineNumber: 1094,
+                                                                    lineNumber: 1381,
                                                                     columnNumber: 15
                                                                 }, this),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2570,7 +2829,7 @@ function AdminPageContent() {
                                                                             children: "Email"
                                                                         }, void 0, false, {
                                                                             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                                            lineNumber: 1106,
+                                                                            lineNumber: 1393,
                                                                             columnNumber: 17
                                                                         }, this),
                                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$input$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Input"], {
@@ -2584,13 +2843,13 @@ function AdminPageContent() {
                                                                             required: true
                                                                         }, void 0, false, {
                                                                             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                                            lineNumber: 1107,
+                                                                            lineNumber: 1394,
                                                                             columnNumber: 17
                                                                         }, this)
                                                                     ]
                                                                 }, void 0, true, {
                                                                     fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                                    lineNumber: 1105,
+                                                                    lineNumber: 1392,
                                                                     columnNumber: 15
                                                                 }, this),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2601,7 +2860,7 @@ function AdminPageContent() {
                                                                             children: "Password"
                                                                         }, void 0, false, {
                                                                             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                                            lineNumber: 1118,
+                                                                            lineNumber: 1405,
                                                                             columnNumber: 17
                                                                         }, this),
                                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$input$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Input"], {
@@ -2616,13 +2875,13 @@ function AdminPageContent() {
                                                                             minLength: 6
                                                                         }, void 0, false, {
                                                                             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                                            lineNumber: 1119,
+                                                                            lineNumber: 1406,
                                                                             columnNumber: 17
                                                                         }, this)
                                                                     ]
                                                                 }, void 0, true, {
                                                                     fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                                    lineNumber: 1117,
+                                                                    lineNumber: 1404,
                                                                     columnNumber: 15
                                                                 }, this),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2633,7 +2892,7 @@ function AdminPageContent() {
                                                                             children: "Full Name"
                                                                         }, void 0, false, {
                                                                             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                                            lineNumber: 1131,
+                                                                            lineNumber: 1418,
                                                                             columnNumber: 17
                                                                         }, this),
                                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$input$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Input"], {
@@ -2645,13 +2904,13 @@ function AdminPageContent() {
                                                                                 })
                                                                         }, void 0, false, {
                                                                             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                                            lineNumber: 1132,
+                                                                            lineNumber: 1419,
                                                                             columnNumber: 17
                                                                         }, this)
                                                                     ]
                                                                 }, void 0, true, {
                                                                     fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                                    lineNumber: 1130,
+                                                                    lineNumber: 1417,
                                                                     columnNumber: 15
                                                                 }, this),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2662,7 +2921,7 @@ function AdminPageContent() {
                                                                             children: "Role"
                                                                         }, void 0, false, {
                                                                             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                                            lineNumber: 1141,
+                                                                            lineNumber: 1428,
                                                                             columnNumber: 17
                                                                         }, this),
                                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$select$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Select"], {
@@ -2675,12 +2934,12 @@ function AdminPageContent() {
                                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$select$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["SelectTrigger"], {
                                                                                     children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$select$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["SelectValue"], {}, void 0, false, {
                                                                                         fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                                                        lineNumber: 1149,
+                                                                                        lineNumber: 1436,
                                                                                         columnNumber: 21
                                                                                     }, this)
                                                                                 }, void 0, false, {
                                                                                     fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                                                    lineNumber: 1148,
+                                                                                    lineNumber: 1435,
                                                                                     columnNumber: 19
                                                                                 }, this),
                                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$select$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["SelectContent"], {
@@ -2690,7 +2949,7 @@ function AdminPageContent() {
                                                                                             children: "USER"
                                                                                         }, void 0, false, {
                                                                                             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                                                            lineNumber: 1152,
+                                                                                            lineNumber: 1439,
                                                                                             columnNumber: 21
                                                                                         }, this),
                                                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$select$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["SelectItem"], {
@@ -2698,7 +2957,7 @@ function AdminPageContent() {
                                                                                             children: "DEVELOPER"
                                                                                         }, void 0, false, {
                                                                                             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                                                            lineNumber: 1153,
+                                                                                            lineNumber: 1440,
                                                                                             columnNumber: 21
                                                                                         }, this),
                                                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$select$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["SelectItem"], {
@@ -2706,7 +2965,7 @@ function AdminPageContent() {
                                                                                             children: "VIEWER"
                                                                                         }, void 0, false, {
                                                                                             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                                                            lineNumber: 1154,
+                                                                                            lineNumber: 1441,
                                                                                             columnNumber: 21
                                                                                         }, this),
                                                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$select$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["SelectItem"], {
@@ -2714,25 +2973,25 @@ function AdminPageContent() {
                                                                                             children: "ADMIN"
                                                                                         }, void 0, false, {
                                                                                             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                                                            lineNumber: 1155,
+                                                                                            lineNumber: 1442,
                                                                                             columnNumber: 21
                                                                                         }, this)
                                                                                     ]
                                                                                 }, void 0, true, {
                                                                                     fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                                                    lineNumber: 1151,
+                                                                                    lineNumber: 1438,
                                                                                     columnNumber: 19
                                                                                 }, this)
                                                                             ]
                                                                         }, void 0, true, {
                                                                             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                                            lineNumber: 1142,
+                                                                            lineNumber: 1429,
                                                                             columnNumber: 17
                                                                         }, this)
                                                                     ]
                                                                 }, void 0, true, {
                                                                     fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                                    lineNumber: 1140,
+                                                                    lineNumber: 1427,
                                                                     columnNumber: 15
                                                                 }, this),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2743,7 +3002,7 @@ function AdminPageContent() {
                                                                             children: "Enabled"
                                                                         }, void 0, false, {
                                                                             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                                            lineNumber: 1160,
+                                                                            lineNumber: 1447,
                                                                             columnNumber: 17
                                                                         }, this),
                                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$switch$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Switch"], {
@@ -2755,13 +3014,13 @@ function AdminPageContent() {
                                                                                 })
                                                                         }, void 0, false, {
                                                                             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                                            lineNumber: 1161,
+                                                                            lineNumber: 1448,
                                                                             columnNumber: 17
                                                                         }, this)
                                                                     ]
                                                                 }, void 0, true, {
                                                                     fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                                    lineNumber: 1159,
+                                                                    lineNumber: 1446,
                                                                     columnNumber: 15
                                                                 }, this),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2772,7 +3031,7 @@ function AdminPageContent() {
                                                                             children: "2FA Enabled"
                                                                         }, void 0, false, {
                                                                             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                                            lineNumber: 1170,
+                                                                            lineNumber: 1457,
                                                                             columnNumber: 17
                                                                         }, this),
                                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$switch$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Switch"], {
@@ -2784,13 +3043,13 @@ function AdminPageContent() {
                                                                                 })
                                                                         }, void 0, false, {
                                                                             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                                            lineNumber: 1171,
+                                                                            lineNumber: 1458,
                                                                             columnNumber: 17
                                                                         }, this)
                                                                     ]
                                                                 }, void 0, true, {
                                                                     fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                                    lineNumber: 1169,
+                                                                    lineNumber: 1456,
                                                                     columnNumber: 15
                                                                 }, this),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$dialog$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["DialogFooter"], {
@@ -2802,7 +3061,7 @@ function AdminPageContent() {
                                                                             children: "Cancel"
                                                                         }, void 0, false, {
                                                                             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                                            lineNumber: 1180,
+                                                                            lineNumber: 1467,
                                                                             columnNumber: 17
                                                                         }, this),
                                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Button"], {
@@ -2814,7 +3073,7 @@ function AdminPageContent() {
                                                                                         className: "w-4 h-4 mr-2 animate-spin"
                                                                                     }, void 0, false, {
                                                                                         fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                                                        lineNumber: 1186,
+                                                                                        lineNumber: 1473,
                                                                                         columnNumber: 23
                                                                                     }, this),
                                                                                     "Creating..."
@@ -2822,31 +3081,31 @@ function AdminPageContent() {
                                                                             }, void 0, true) : "Create"
                                                                         }, void 0, false, {
                                                                             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                                            lineNumber: 1183,
+                                                                            lineNumber: 1470,
                                                                             columnNumber: 17
                                                                         }, this)
                                                                     ]
                                                                 }, void 0, true, {
                                                                     fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                                    lineNumber: 1179,
+                                                                    lineNumber: 1466,
                                                                     columnNumber: 15
                                                                 }, this)
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                            lineNumber: 1093,
+                                                            lineNumber: 1380,
                                                             columnNumber: 13
                                                         }, this)
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                    lineNumber: 1086,
+                                                    lineNumber: 1373,
                                                     columnNumber: 11
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                            lineNumber: 1079,
+                                            lineNumber: 1366,
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$dialog$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Dialog"], {
@@ -2862,19 +3121,19 @@ function AdminPageContent() {
                                                                 className: "w-4 h-4 mr-2"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                                lineNumber: 1200,
+                                                                lineNumber: 1487,
                                                                 columnNumber: 15
                                                             }, this),
                                                             "Invite User"
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                        lineNumber: 1199,
+                                                        lineNumber: 1486,
                                                         columnNumber: 13
                                                     }, this)
                                                 }, void 0, false, {
                                                     fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                    lineNumber: 1198,
+                                                    lineNumber: 1485,
                                                     columnNumber: 11
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$dialog$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["DialogContent"], {
@@ -2886,20 +3145,20 @@ function AdminPageContent() {
                                                                     children: "Invite New User"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                                    lineNumber: 1206,
+                                                                    lineNumber: 1493,
                                                                     columnNumber: 15
                                                                 }, this),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$dialog$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["DialogDescription"], {
                                                                     children: "Send an invitation email to a new user"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                                    lineNumber: 1207,
+                                                                    lineNumber: 1494,
                                                                     columnNumber: 15
                                                                 }, this)
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                            lineNumber: 1205,
+                                                            lineNumber: 1492,
                                                             columnNumber: 13
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("form", {
@@ -2914,7 +3173,7 @@ function AdminPageContent() {
                                                                             children: "Email Address *"
                                                                         }, void 0, false, {
                                                                             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                                            lineNumber: 1213,
+                                                                            lineNumber: 1500,
                                                                             columnNumber: 17
                                                                         }, this),
                                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$input$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Input"], {
@@ -2929,7 +3188,7 @@ function AdminPageContent() {
                                                                             placeholder: "user@company.com"
                                                                         }, void 0, false, {
                                                                             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                                            lineNumber: 1214,
+                                                                            lineNumber: 1501,
                                                                             columnNumber: 17
                                                                         }, this),
                                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -2937,13 +3196,13 @@ function AdminPageContent() {
                                                                             children: "The user will receive an invitation link"
                                                                         }, void 0, false, {
                                                                             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                                            lineNumber: 1224,
+                                                                            lineNumber: 1511,
                                                                             columnNumber: 17
                                                                         }, this)
                                                                     ]
                                                                 }, void 0, true, {
                                                                     fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                                    lineNumber: 1212,
+                                                                    lineNumber: 1499,
                                                                     columnNumber: 15
                                                                 }, this),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2954,7 +3213,7 @@ function AdminPageContent() {
                                                                             children: "Assign Role *"
                                                                         }, void 0, false, {
                                                                             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                                            lineNumber: 1229,
+                                                                            lineNumber: 1516,
                                                                             columnNumber: 17
                                                                         }, this),
                                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$select$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Select"], {
@@ -2967,12 +3226,12 @@ function AdminPageContent() {
                                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$select$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["SelectTrigger"], {
                                                                                     children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$select$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["SelectValue"], {}, void 0, false, {
                                                                                         fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                                                        lineNumber: 1237,
+                                                                                        lineNumber: 1524,
                                                                                         columnNumber: 21
                                                                                     }, this)
                                                                                 }, void 0, false, {
                                                                                     fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                                                    lineNumber: 1236,
+                                                                                    lineNumber: 1523,
                                                                                     columnNumber: 19
                                                                                 }, this),
                                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$select$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["SelectContent"], {
@@ -2982,7 +3241,7 @@ function AdminPageContent() {
                                                                                             children: "USER - Standard access (Recommended)"
                                                                                         }, void 0, false, {
                                                                                             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                                                            lineNumber: 1240,
+                                                                                            lineNumber: 1527,
                                                                                             columnNumber: 21
                                                                                         }, this),
                                                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$select$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["SelectItem"], {
@@ -2990,7 +3249,7 @@ function AdminPageContent() {
                                                                                             children: "DEVELOPER - Full access except users"
                                                                                         }, void 0, false, {
                                                                                             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                                                            lineNumber: 1241,
+                                                                                            lineNumber: 1528,
                                                                                             columnNumber: 21
                                                                                         }, this),
                                                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$select$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["SelectItem"], {
@@ -2998,7 +3257,7 @@ function AdminPageContent() {
                                                                                             children: "VIEWER - Read-only access"
                                                                                         }, void 0, false, {
                                                                                             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                                                            lineNumber: 1242,
+                                                                                            lineNumber: 1529,
                                                                                             columnNumber: 21
                                                                                         }, this),
                                                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$select$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["SelectItem"], {
@@ -3006,25 +3265,25 @@ function AdminPageContent() {
                                                                                             children: "ADMIN - Full system access"
                                                                                         }, void 0, false, {
                                                                                             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                                                            lineNumber: 1243,
+                                                                                            lineNumber: 1530,
                                                                                             columnNumber: 21
                                                                                         }, this)
                                                                                     ]
                                                                                 }, void 0, true, {
                                                                                     fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                                                    lineNumber: 1239,
+                                                                                    lineNumber: 1526,
                                                                                     columnNumber: 19
                                                                                 }, this)
                                                                             ]
                                                                         }, void 0, true, {
                                                                             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                                            lineNumber: 1230,
+                                                                            lineNumber: 1517,
                                                                             columnNumber: 17
                                                                         }, this)
                                                                     ]
                                                                 }, void 0, true, {
                                                                     fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                                    lineNumber: 1228,
+                                                                    lineNumber: 1515,
                                                                     columnNumber: 15
                                                                 }, this),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -3035,7 +3294,7 @@ function AdminPageContent() {
                                                                             children: "Full Name"
                                                                         }, void 0, false, {
                                                                             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                                            lineNumber: 1248,
+                                                                            lineNumber: 1535,
                                                                             columnNumber: 17
                                                                         }, this),
                                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$input$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Input"], {
@@ -3048,13 +3307,13 @@ function AdminPageContent() {
                                                                             placeholder: "John Doe"
                                                                         }, void 0, false, {
                                                                             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                                            lineNumber: 1249,
+                                                                            lineNumber: 1536,
                                                                             columnNumber: 17
                                                                         }, this)
                                                                     ]
                                                                 }, void 0, true, {
                                                                     fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                                    lineNumber: 1247,
+                                                                    lineNumber: 1534,
                                                                     columnNumber: 15
                                                                 }, this),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -3065,7 +3324,7 @@ function AdminPageContent() {
                                                                             children: "Personal Message (optional)"
                                                                         }, void 0, false, {
                                                                             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                                            lineNumber: 1259,
+                                                                            lineNumber: 1546,
                                                                             columnNumber: 17
                                                                         }, this),
                                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$textarea$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Textarea"], {
@@ -3079,13 +3338,13 @@ function AdminPageContent() {
                                                                             rows: 3
                                                                         }, void 0, false, {
                                                                             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                                            lineNumber: 1260,
+                                                                            lineNumber: 1547,
                                                                             columnNumber: 17
                                                                         }, this)
                                                                     ]
                                                                 }, void 0, true, {
                                                                     fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                                    lineNumber: 1258,
+                                                                    lineNumber: 1545,
                                                                     columnNumber: 15
                                                                 }, this),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$dialog$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["DialogFooter"], {
@@ -3097,7 +3356,7 @@ function AdminPageContent() {
                                                                             children: "Cancel"
                                                                         }, void 0, false, {
                                                                             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                                            lineNumber: 1271,
+                                                                            lineNumber: 1558,
                                                                             columnNumber: 17
                                                                         }, this),
                                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Button"], {
@@ -3109,7 +3368,7 @@ function AdminPageContent() {
                                                                                         className: "w-4 h-4 mr-2 animate-spin"
                                                                                     }, void 0, false, {
                                                                                         fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                                                        lineNumber: 1281,
+                                                                                        lineNumber: 1568,
                                                                                         columnNumber: 23
                                                                                     }, this),
                                                                                     "Sending..."
@@ -3120,7 +3379,7 @@ function AdminPageContent() {
                                                                                         className: "w-4 h-4 mr-2"
                                                                                     }, void 0, false, {
                                                                                         fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                                                        lineNumber: 1286,
+                                                                                        lineNumber: 1573,
                                                                                         columnNumber: 23
                                                                                     }, this),
                                                                                     "Send Invitation"
@@ -3128,42 +3387,42 @@ function AdminPageContent() {
                                                                             }, void 0, true)
                                                                         }, void 0, false, {
                                                                             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                                            lineNumber: 1278,
+                                                                            lineNumber: 1565,
                                                                             columnNumber: 17
                                                                         }, this)
                                                                     ]
                                                                 }, void 0, true, {
                                                                     fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                                    lineNumber: 1270,
+                                                                    lineNumber: 1557,
                                                                     columnNumber: 15
                                                                 }, this)
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                            lineNumber: 1211,
+                                                            lineNumber: 1498,
                                                             columnNumber: 13
                                                         }, this)
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                    lineNumber: 1204,
+                                                    lineNumber: 1491,
                                                     columnNumber: 11
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                            lineNumber: 1197,
+                                            lineNumber: 1484,
                                             columnNumber: 9
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                    lineNumber: 1078,
+                                    lineNumber: 1365,
                                     columnNumber: 13
                                 }, this)
                             }, void 0, false, {
                                 fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                lineNumber: 1077,
+                                lineNumber: 1364,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$card$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Card"], {
@@ -3179,7 +3438,7 @@ function AdminPageContent() {
                                                         className: "w-4 h-4 text-muted-foreground"
                                                     }, void 0, false, {
                                                         fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                        lineNumber: 1303,
+                                                        lineNumber: 1590,
                                                         columnNumber: 15
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$input$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Input"], {
@@ -3189,13 +3448,13 @@ function AdminPageContent() {
                                                         className: "max-w-md"
                                                     }, void 0, false, {
                                                         fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                        lineNumber: 1304,
+                                                        lineNumber: 1591,
                                                         columnNumber: 15
                                                     }, this)
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                lineNumber: 1302,
+                                                lineNumber: 1589,
                                                 columnNumber: 13
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -3211,7 +3470,7 @@ function AdminPageContent() {
                                                                 className: "w-4 h-4 mr-2"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                                lineNumber: 1319,
+                                                                lineNumber: 1606,
                                                                 columnNumber: 19
                                                             }, this),
                                                             "Delete Selected (",
@@ -3220,7 +3479,7 @@ function AdminPageContent() {
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                        lineNumber: 1313,
+                                                        lineNumber: 1600,
                                                         columnNumber: 17
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Button"], {
@@ -3234,36 +3493,36 @@ function AdminPageContent() {
                                                                 className: "w-4 h-4 mr-2"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                                lineNumber: 1330,
+                                                                lineNumber: 1617,
                                                                 columnNumber: 17
                                                             }, this),
                                                             "Delete All"
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                        lineNumber: 1323,
+                                                        lineNumber: 1610,
                                                         columnNumber: 15
                                                     }, this)
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                lineNumber: 1311,
+                                                lineNumber: 1598,
                                                 columnNumber: 13
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                        lineNumber: 1301,
+                                        lineNumber: 1588,
                                         columnNumber: 11
                                     }, this)
                                 }, void 0, false, {
                                     fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                    lineNumber: 1300,
+                                    lineNumber: 1587,
                                     columnNumber: 9
                                 }, this)
                             }, void 0, false, {
                                 fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                lineNumber: 1299,
+                                lineNumber: 1586,
                                 columnNumber: 7
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$card$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Card"], {
@@ -3278,20 +3537,20 @@ function AdminPageContent() {
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                lineNumber: 1341,
+                                                lineNumber: 1628,
                                                 columnNumber: 11
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$card$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["CardDescription"], {
                                                 children: "Manage user accounts and permissions"
                                             }, void 0, false, {
                                                 fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                lineNumber: 1342,
+                                                lineNumber: 1629,
                                                 columnNumber: 11
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                        lineNumber: 1340,
+                                        lineNumber: 1627,
                                         columnNumber: 9
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$card$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["CardContent"], {
@@ -3300,7 +3559,7 @@ function AdminPageContent() {
                                             children: "No users found"
                                         }, void 0, false, {
                                             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                            lineNumber: 1346,
+                                            lineNumber: 1633,
                                             columnNumber: 13
                                         }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$table$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Table"], {
                                             children: [
@@ -3310,98 +3569,118 @@ function AdminPageContent() {
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$table$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["TableHead"], {
                                                                 className: "w-12",
                                                                 children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$checkbox$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Checkbox"], {
-                                                                    checked: selectedUserIds.size > 0 && selectedUserIds.size === users.filter((u)=>!currentUser || u.id !== currentUser.id).length,
+                                                                    checked: (()=>{
+                                                                        const currentUserIsFirstAdmin = currentUser && users.find((u)=>u.id === currentUser.id)?.isFirstAdmin === true;
+                                                                        const selectableUsers = users.filter((u)=>{
+                                                                            const isCurrentUser = currentUser && u.id === currentUser.id;
+                                                                            const isFirstAdmin = u.isFirstAdmin === true;
+                                                                            return !isCurrentUser && (currentUserIsFirstAdmin || !isFirstAdmin);
+                                                                        });
+                                                                        return selectedUserIds.size > 0 && selectedUserIds.size === selectableUsers.length;
+                                                                    })(),
                                                                     onCheckedChange: toggleSelectAll,
-                                                                    disabled: users.filter((u)=>!currentUser || u.id !== currentUser.id).length === 0
+                                                                    disabled: (()=>{
+                                                                        const currentUserIsFirstAdmin = currentUser && users.find((u)=>u.id === currentUser.id)?.isFirstAdmin === true;
+                                                                        const selectableUsers = users.filter((u)=>{
+                                                                            const isCurrentUser = currentUser && u.id === currentUser.id;
+                                                                            const isFirstAdmin = u.isFirstAdmin === true;
+                                                                            return !isCurrentUser && (currentUserIsFirstAdmin || !isFirstAdmin);
+                                                                        });
+                                                                        return selectableUsers.length === 0;
+                                                                    })()
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                                    lineNumber: 1354,
+                                                                    lineNumber: 1641,
                                                                     columnNumber: 21
                                                                 }, this)
                                                             }, void 0, false, {
                                                                 fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                                lineNumber: 1353,
+                                                                lineNumber: 1640,
                                                                 columnNumber: 19
                                                             }, this),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$table$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["TableHead"], {
                                                                 children: "Username"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                                lineNumber: 1360,
+                                                                lineNumber: 1663,
                                                                 columnNumber: 19
                                                             }, this),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$table$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["TableHead"], {
                                                                 children: "Email"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                                lineNumber: 1361,
+                                                                lineNumber: 1664,
                                                                 columnNumber: 19
                                                             }, this),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$table$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["TableHead"], {
                                                                 children: "Full Name"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                                lineNumber: 1362,
+                                                                lineNumber: 1665,
                                                                 columnNumber: 19
                                                             }, this),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$table$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["TableHead"], {
                                                                 children: "Roles"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                                lineNumber: 1363,
+                                                                lineNumber: 1666,
                                                                 columnNumber: 19
                                                             }, this),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$table$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["TableHead"], {
                                                                 children: "Status"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                                lineNumber: 1364,
+                                                                lineNumber: 1667,
                                                                 columnNumber: 19
                                                             }, this),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$table$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["TableHead"], {
                                                                 children: "2FA"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                                lineNumber: 1365,
+                                                                lineNumber: 1668,
                                                                 columnNumber: 19
                                                             }, this),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$table$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["TableHead"], {
                                                                 children: "Actions"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                                lineNumber: 1366,
+                                                                lineNumber: 1669,
                                                                 columnNumber: 19
                                                             }, this)
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                        lineNumber: 1352,
+                                                        lineNumber: 1639,
                                                         columnNumber: 17
                                                     }, this)
                                                 }, void 0, false, {
                                                     fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                    lineNumber: 1351,
+                                                    lineNumber: 1638,
                                                     columnNumber: 15
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$table$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["TableBody"], {
                                                     children: users.map((user)=>{
                                                         const isCurrentUser = currentUser && user.id === currentUser.id;
                                                         const isSelected = selectedUserIds.has(user.id);
+                                                        const isFirstAdmin = user.isFirstAdmin === true;
+                                                        const currentUserIsFirstAdmin = currentUser && users.find((u)=>u.id === currentUser.id)?.isFirstAdmin === true;
+                                                        // Other admins cannot interact with the first admin
+                                                        const canModifyFirstAdmin = !isFirstAdmin || currentUserIsFirstAdmin || isCurrentUser;
                                                         return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$table$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["TableRow"], {
                                                             children: [
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$table$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["TableCell"], {
                                                                     children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$checkbox$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Checkbox"], {
                                                                         checked: isSelected,
                                                                         onCheckedChange: ()=>toggleUserSelection(user.id),
-                                                                        disabled: isCurrentUser
+                                                                        disabled: isCurrentUser || isFirstAdmin && !currentUserIsFirstAdmin
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                                        lineNumber: 1377,
+                                                                        lineNumber: 1685,
                                                                         columnNumber: 25
                                                                     }, this)
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                                    lineNumber: 1376,
+                                                                    lineNumber: 1684,
                                                                     columnNumber: 23
                                                                 }, this),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$table$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["TableCell"], {
@@ -3414,27 +3693,36 @@ function AdminPageContent() {
                                                                             children: "You"
                                                                         }, void 0, false, {
                                                                             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                                            lineNumber: 1386,
+                                                                            lineNumber: 1694,
+                                                                            columnNumber: 27
+                                                                        }, this),
+                                                                        isFirstAdmin && !isCurrentUser && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$badge$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Badge"], {
+                                                                            variant: "secondary",
+                                                                            className: "ml-2 text-xs",
+                                                                            children: "First Admin"
+                                                                        }, void 0, false, {
+                                                                            fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
+                                                                            lineNumber: 1697,
                                                                             columnNumber: 27
                                                                         }, this)
                                                                     ]
                                                                 }, void 0, true, {
                                                                     fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                                    lineNumber: 1383,
+                                                                    lineNumber: 1691,
                                                                     columnNumber: 23
                                                                 }, this),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$table$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["TableCell"], {
                                                                     children: user.email
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                                    lineNumber: 1389,
+                                                                    lineNumber: 1700,
                                                                     columnNumber: 23
                                                                 }, this),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$table$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["TableCell"], {
                                                                     children: user.fullName || "-"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                                    lineNumber: 1390,
+                                                                    lineNumber: 1701,
                                                                     columnNumber: 23
                                                                 }, this),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$table$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["TableCell"], {
@@ -3445,17 +3733,17 @@ function AdminPageContent() {
                                                                                 children: role
                                                                             }, role, false, {
                                                                                 fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                                                lineNumber: 1394,
+                                                                                lineNumber: 1705,
                                                                                 columnNumber: 29
                                                                             }, this))
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                                        lineNumber: 1392,
+                                                                        lineNumber: 1703,
                                                                         columnNumber: 25
                                                                     }, this)
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                                    lineNumber: 1391,
+                                                                    lineNumber: 1702,
                                                                     columnNumber: 23
                                                                 }, this),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$table$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["TableCell"], {
@@ -3464,12 +3752,12 @@ function AdminPageContent() {
                                                                         children: user.enabled ? "Active" : "Disabled"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                                        lineNumber: 1401,
+                                                                        lineNumber: 1712,
                                                                         columnNumber: 25
                                                                     }, this)
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                                    lineNumber: 1400,
+                                                                    lineNumber: 1711,
                                                                     columnNumber: 23
                                                                 }, this),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$table$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["TableCell"], {
@@ -3478,131 +3766,154 @@ function AdminPageContent() {
                                                                         children: user.twoFactorEnabled ? "Enabled" : "Disabled"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                                        lineNumber: 1406,
+                                                                        lineNumber: 1717,
                                                                         columnNumber: 25
                                                                     }, this)
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                                    lineNumber: 1405,
+                                                                    lineNumber: 1716,
                                                                     columnNumber: 23
                                                                 }, this),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$table$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["TableCell"], {
                                                                     children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                                                         className: "flex items-center gap-2",
-                                                                        children: [
-                                                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Button"], {
-                                                                                variant: "ghost",
-                                                                                size: "sm",
-                                                                                onClick: ()=>openEditDialog(user),
-                                                                                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$square$2d$pen$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Edit$3e$__["Edit"], {
-                                                                                    className: "w-4 h-4"
+                                                                        children: canModifyFirstAdmin ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Fragment"], {
+                                                                            children: [
+                                                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Button"], {
+                                                                                    variant: "ghost",
+                                                                                    size: "sm",
+                                                                                    onClick: ()=>openEditDialog(user),
+                                                                                    disabled: !currentUserIsFirstAdmin && isCurrentUser,
+                                                                                    title: isFirstAdmin && !isCurrentUser ? "First admin can only be modified by themselves" : !currentUserIsFirstAdmin && isCurrentUser ? "You cannot modify your own roles. Only the first admin can modify their own roles." : "Edit user",
+                                                                                    children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$square$2d$pen$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Edit$3e$__["Edit"], {
+                                                                                        className: "w-4 h-4"
+                                                                                    }, void 0, false, {
+                                                                                        fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
+                                                                                        lineNumber: 1738,
+                                                                                        columnNumber: 33
+                                                                                    }, this)
                                                                                 }, void 0, false, {
                                                                                     fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                                                    lineNumber: 1417,
-                                                                                    columnNumber: 29
-                                                                                }, this)
-                                                                            }, void 0, false, {
-                                                                                fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                                                lineNumber: 1412,
-                                                                                columnNumber: 27
-                                                                            }, this),
-                                                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Button"], {
-                                                                                variant: "ghost",
-                                                                                size: "sm",
-                                                                                onClick: ()=>{
-                                                                                    setSelectedUser(user);
-                                                                                    setIsPasswordDialogOpen(true);
-                                                                                },
-                                                                                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$lock$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Lock$3e$__["Lock"], {
-                                                                                    className: "w-4 h-4"
-                                                                                }, void 0, false, {
-                                                                                    fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                                                    lineNumber: 1427,
-                                                                                    columnNumber: 29
-                                                                                }, this)
-                                                                            }, void 0, false, {
-                                                                                fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                                                lineNumber: 1419,
-                                                                                columnNumber: 27
-                                                                            }, this),
-                                                                            user.twoFactorEnabled && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Button"], {
-                                                                                variant: "ghost",
-                                                                                size: "sm",
-                                                                                onClick: ()=>handleReset2FA(user.id),
-                                                                                title: "Reset 2FA",
-                                                                                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$shield$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Shield$3e$__["Shield"], {
-                                                                                    className: "w-4 h-4"
-                                                                                }, void 0, false, {
-                                                                                    fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                                                    lineNumber: 1436,
+                                                                                    lineNumber: 1725,
                                                                                     columnNumber: 31
-                                                                                }, this)
-                                                                            }, void 0, false, {
-                                                                                fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                                                lineNumber: 1430,
-                                                                                columnNumber: 29
-                                                                            }, this),
-                                                                            !isCurrentUser && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Button"], {
-                                                                                variant: "ghost",
-                                                                                size: "sm",
-                                                                                onClick: ()=>openDeleteDialog("single", user),
-                                                                                className: "text-destructive hover:text-destructive hover:bg-destructive/10",
-                                                                                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$trash$2d$2$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Trash2$3e$__["Trash2"], {
-                                                                                    className: "w-4 h-4"
+                                                                                }, this),
+                                                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Button"], {
+                                                                                    variant: "ghost",
+                                                                                    size: "sm",
+                                                                                    onClick: ()=>{
+                                                                                        setSelectedUser(user);
+                                                                                        setIsPasswordDialogOpen(true);
+                                                                                    },
+                                                                                    title: "Reset password",
+                                                                                    children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$lock$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Lock$3e$__["Lock"], {
+                                                                                        className: "w-4 h-4"
+                                                                                    }, void 0, false, {
+                                                                                        fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
+                                                                                        lineNumber: 1749,
+                                                                                        columnNumber: 33
+                                                                                    }, this)
                                                                                 }, void 0, false, {
                                                                                     fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                                                    lineNumber: 1446,
+                                                                                    lineNumber: 1740,
                                                                                     columnNumber: 31
+                                                                                }, this),
+                                                                                user.twoFactorEnabled && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Button"], {
+                                                                                    variant: "ghost",
+                                                                                    size: "sm",
+                                                                                    onClick: ()=>handleReset2FA(user.id),
+                                                                                    title: user.canReset2FADirectly === false ? "Request 2FA Reset (3 attempts reached)" : "Reset 2FA",
+                                                                                    children: [
+                                                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$shield$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Shield$3e$__["Shield"], {
+                                                                                            className: "w-4 h-4"
+                                                                                        }, void 0, false, {
+                                                                                            fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
+                                                                                            lineNumber: 1762,
+                                                                                            columnNumber: 35
+                                                                                        }, this),
+                                                                                        user.canReset2FADirectly === false && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                                                            className: "ml-1 text-xs",
+                                                                                            children: "⚠️"
+                                                                                        }, void 0, false, {
+                                                                                            fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
+                                                                                            lineNumber: 1764,
+                                                                                            columnNumber: 37
+                                                                                        }, this)
+                                                                                    ]
+                                                                                }, void 0, true, {
+                                                                                    fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
+                                                                                    lineNumber: 1752,
+                                                                                    columnNumber: 33
+                                                                                }, this),
+                                                                                !isCurrentUser && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Button"], {
+                                                                                    variant: "ghost",
+                                                                                    size: "sm",
+                                                                                    onClick: ()=>openDeleteDialog("single", user),
+                                                                                    className: "text-destructive hover:text-destructive hover:bg-destructive/10",
+                                                                                    title: "Delete user",
+                                                                                    children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$trash$2d$2$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Trash2$3e$__["Trash2"], {
+                                                                                        className: "w-4 h-4"
+                                                                                    }, void 0, false, {
+                                                                                        fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
+                                                                                        lineNumber: 1776,
+                                                                                        columnNumber: 35
+                                                                                    }, this)
+                                                                                }, void 0, false, {
+                                                                                    fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
+                                                                                    lineNumber: 1769,
+                                                                                    columnNumber: 33
                                                                                 }, this)
-                                                                            }, void 0, false, {
-                                                                                fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                                                lineNumber: 1440,
-                                                                                columnNumber: 29
-                                                                            }, this)
-                                                                        ]
-                                                                    }, void 0, true, {
+                                                                            ]
+                                                                        }, void 0, true) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                                            className: "text-xs text-muted-foreground",
+                                                                            children: "Protected"
+                                                                        }, void 0, false, {
+                                                                            fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
+                                                                            lineNumber: 1781,
+                                                                            columnNumber: 29
+                                                                        }, this)
+                                                                    }, void 0, false, {
                                                                         fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                                        lineNumber: 1411,
+                                                                        lineNumber: 1722,
                                                                         columnNumber: 25
                                                                     }, this)
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                                    lineNumber: 1410,
+                                                                    lineNumber: 1721,
                                                                     columnNumber: 23
                                                                 }, this)
                                                             ]
                                                         }, user.id, true, {
                                                             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                            lineNumber: 1375,
+                                                            lineNumber: 1683,
                                                             columnNumber: 21
                                                         }, this);
                                                     })
                                                 }, void 0, false, {
                                                     fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                    lineNumber: 1369,
+                                                    lineNumber: 1672,
                                                     columnNumber: 15
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                            lineNumber: 1350,
+                                            lineNumber: 1637,
                                             columnNumber: 13
                                         }, this)
                                     }, void 0, false, {
                                         fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                        lineNumber: 1344,
+                                        lineNumber: 1631,
                                         columnNumber: 9
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                lineNumber: 1339,
+                                lineNumber: 1626,
                                 columnNumber: 7
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                        lineNumber: 1076,
+                        lineNumber: 1363,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$tabs$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["TabsContent"], {
@@ -3619,7 +3930,7 @@ function AdminPageContent() {
                                                 children: "Role Change Requests"
                                             }, void 0, false, {
                                                 fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                lineNumber: 1464,
+                                                lineNumber: 1800,
                                                 columnNumber: 15
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -3627,13 +3938,13 @@ function AdminPageContent() {
                                                 children: "Review and manage role change requests from users"
                                             }, void 0, false, {
                                                 fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                lineNumber: 1465,
+                                                lineNumber: 1801,
                                                 columnNumber: 15
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                        lineNumber: 1463,
+                                        lineNumber: 1799,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Button"], {
@@ -3645,20 +3956,20 @@ function AdminPageContent() {
                                                 className: `w-4 h-4 mr-2 ${isLoadingRequests ? "animate-spin" : ""}`
                                             }, void 0, false, {
                                                 fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                lineNumber: 1474,
+                                                lineNumber: 1810,
                                                 columnNumber: 15
                                             }, this),
                                             "Refresh"
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                        lineNumber: 1469,
+                                        lineNumber: 1805,
                                         columnNumber: 13
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                lineNumber: 1462,
+                                lineNumber: 1798,
                                 columnNumber: 11
                             }, this),
                             isLoadingRequests ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -3667,12 +3978,12 @@ function AdminPageContent() {
                                     className: "w-8 h-8 animate-spin"
                                 }, void 0, false, {
                                     fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                    lineNumber: 1481,
+                                    lineNumber: 1817,
                                     columnNumber: 15
                                 }, this)
                             }, void 0, false, {
                                 fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                lineNumber: 1480,
+                                lineNumber: 1816,
                                 columnNumber: 13
                             }, this) : roleRequests.length === 0 ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$card$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Card"], {
                                 children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$card$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["CardContent"], {
@@ -3682,17 +3993,17 @@ function AdminPageContent() {
                                         children: "No role requests found"
                                     }, void 0, false, {
                                         fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                        lineNumber: 1486,
+                                        lineNumber: 1822,
                                         columnNumber: 17
                                     }, this)
                                 }, void 0, false, {
                                     fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                    lineNumber: 1485,
+                                    lineNumber: 1821,
                                     columnNumber: 15
                                 }, this)
                             }, void 0, false, {
                                 fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                lineNumber: 1484,
+                                lineNumber: 1820,
                                 columnNumber: 13
                             }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                 className: "space-y-4",
@@ -3713,7 +4024,7 @@ function AdminPageContent() {
                                                                         children: request.username
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                                        lineNumber: 1497,
+                                                                        lineNumber: 1833,
                                                                         columnNumber: 27
                                                                     }, this),
                                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$badge$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Badge"], {
@@ -3721,13 +4032,13 @@ function AdminPageContent() {
                                                                         children: request.status
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                                        lineNumber: 1498,
+                                                                        lineNumber: 1834,
                                                                         columnNumber: 27
                                                                     }, this)
                                                                 ]
                                                             }, void 0, true, {
                                                                 fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                                lineNumber: 1496,
+                                                                lineNumber: 1832,
                                                                 columnNumber: 25
                                                             }, this),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -3735,7 +4046,7 @@ function AdminPageContent() {
                                                                 children: request.email
                                                             }, void 0, false, {
                                                                 fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                                lineNumber: 1510,
+                                                                lineNumber: 1846,
                                                                 columnNumber: 25
                                                             }, this),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -3746,7 +4057,7 @@ function AdminPageContent() {
                                                                         children: "Current:"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                                        lineNumber: 1512,
+                                                                        lineNumber: 1848,
                                                                         columnNumber: 27
                                                                     }, this),
                                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$badge$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Badge"], {
@@ -3754,7 +4065,7 @@ function AdminPageContent() {
                                                                         children: request.currentRole
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                                        lineNumber: 1513,
+                                                                        lineNumber: 1849,
                                                                         columnNumber: 27
                                                                     }, this),
                                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -3762,7 +4073,7 @@ function AdminPageContent() {
                                                                         children: "→"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                                        lineNumber: 1514,
+                                                                        lineNumber: 1850,
                                                                         columnNumber: 27
                                                                     }, this),
                                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -3770,7 +4081,7 @@ function AdminPageContent() {
                                                                         children: "Requested:"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                                        lineNumber: 1515,
+                                                                        lineNumber: 1851,
                                                                         columnNumber: 27
                                                                     }, this),
                                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$badge$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Badge"], {
@@ -3778,13 +4089,13 @@ function AdminPageContent() {
                                                                         children: request.requestedRole
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                                        lineNumber: 1516,
+                                                                        lineNumber: 1852,
                                                                         columnNumber: 27
                                                                     }, this)
                                                                 ]
                                                             }, void 0, true, {
                                                                 fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                                lineNumber: 1511,
+                                                                lineNumber: 1847,
                                                                 columnNumber: 25
                                                             }, this),
                                                             request.reason && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -3795,7 +4106,7 @@ function AdminPageContent() {
                                                                         children: "Reason:"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                                        lineNumber: 1520,
+                                                                        lineNumber: 1856,
                                                                         columnNumber: 29
                                                                     }, this),
                                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -3803,13 +4114,13 @@ function AdminPageContent() {
                                                                         children: request.reason
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                                        lineNumber: 1521,
+                                                                        lineNumber: 1857,
                                                                         columnNumber: 29
                                                                     }, this)
                                                                 ]
                                                             }, void 0, true, {
                                                                 fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                                lineNumber: 1519,
+                                                                lineNumber: 1855,
                                                                 columnNumber: 27
                                                             }, this),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -3822,7 +4133,7 @@ function AdminPageContent() {
                                                                         ]
                                                                     }, void 0, true, {
                                                                         fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                                        lineNumber: 1525,
+                                                                        lineNumber: 1861,
                                                                         columnNumber: 27
                                                                     }, this),
                                                                     request.reviewedAt && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -3832,7 +4143,7 @@ function AdminPageContent() {
                                                                         ]
                                                                     }, void 0, true, {
                                                                         fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                                        lineNumber: 1529,
+                                                                        lineNumber: 1865,
                                                                         columnNumber: 29
                                                                     }, this),
                                                                     request.reviewedBy && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -3842,13 +4153,13 @@ function AdminPageContent() {
                                                                         ]
                                                                     }, void 0, true, {
                                                                         fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                                        lineNumber: 1534,
+                                                                        lineNumber: 1870,
                                                                         columnNumber: 29
                                                                     }, this)
                                                                 ]
                                                             }, void 0, true, {
                                                                 fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                                lineNumber: 1524,
+                                                                lineNumber: 1860,
                                                                 columnNumber: 25
                                                             }, this),
                                                             request.adminNotes && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -3859,7 +4170,7 @@ function AdminPageContent() {
                                                                         children: "Admin Notes:"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                                        lineNumber: 1539,
+                                                                        lineNumber: 1875,
                                                                         columnNumber: 29
                                                                     }, this),
                                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -3867,19 +4178,19 @@ function AdminPageContent() {
                                                                         children: request.adminNotes
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                                        lineNumber: 1540,
+                                                                        lineNumber: 1876,
                                                                         columnNumber: 29
                                                                     }, this)
                                                                 ]
                                                             }, void 0, true, {
                                                                 fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                                lineNumber: 1538,
+                                                                lineNumber: 1874,
                                                                 columnNumber: 27
                                                             }, this)
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                        lineNumber: 1495,
+                                                        lineNumber: 1831,
                                                         columnNumber: 23
                                                     }, this),
                                                     request.status === "PENDING" && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -3908,14 +4219,14 @@ function AdminPageContent() {
                                                                         className: "w-4 h-4 mr-2"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                                        lineNumber: 1565,
+                                                                        lineNumber: 1901,
                                                                         columnNumber: 29
                                                                     }, this),
                                                                     "Approve"
                                                                 ]
                                                             }, void 0, true, {
                                                                 fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                                lineNumber: 1546,
+                                                                lineNumber: 1882,
                                                                 columnNumber: 27
                                                             }, this),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Button"], {
@@ -3941,53 +4252,661 @@ function AdminPageContent() {
                                                                         className: "w-4 h-4 mr-2"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                                        lineNumber: 1587,
+                                                                        lineNumber: 1923,
                                                                         columnNumber: 29
                                                                     }, this),
                                                                     "Deny"
                                                                 ]
                                                             }, void 0, true, {
                                                                 fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                                lineNumber: 1568,
+                                                                lineNumber: 1904,
                                                                 columnNumber: 27
                                                             }, this)
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                        lineNumber: 1545,
+                                                        lineNumber: 1881,
                                                         columnNumber: 25
                                                     }, this)
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                lineNumber: 1494,
+                                                lineNumber: 1830,
                                                 columnNumber: 21
                                             }, this)
                                         }, void 0, false, {
                                             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                            lineNumber: 1493,
+                                            lineNumber: 1829,
                                             columnNumber: 19
                                         }, this)
                                     }, request.id, false, {
                                         fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                        lineNumber: 1492,
+                                        lineNumber: 1828,
                                         columnNumber: 17
                                     }, this))
                             }, void 0, false, {
                                 fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                lineNumber: 1490,
+                                lineNumber: 1826,
                                 columnNumber: 13
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                        lineNumber: 1461,
+                        lineNumber: 1797,
                         columnNumber: 9
+                    }, this),
+                    currentUser && currentUser.isFirstAdmin && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$tabs$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["TabsContent"], {
+                        value: "2fa-reset-requests",
+                        className: "space-y-6",
+                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$card$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Card"], {
+                            children: [
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$card$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["CardHeader"], {
+                                    children: [
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$card$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["CardTitle"], {
+                                            children: "2FA Reset Requests"
+                                        }, void 0, false, {
+                                            fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
+                                            lineNumber: 1941,
+                                            columnNumber: 17
+                                        }, this),
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$card$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["CardDescription"], {
+                                            children: "Review and approve/deny 2FA reset requests from users who have reached the 3-attempt limit"
+                                        }, void 0, false, {
+                                            fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
+                                            lineNumber: 1942,
+                                            columnNumber: 17
+                                        }, this)
+                                    ]
+                                }, void 0, true, {
+                                    fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
+                                    lineNumber: 1940,
+                                    columnNumber: 15
+                                }, this),
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$card$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["CardContent"], {
+                                    children: isLoading2FAResetRequests ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                        className: "flex items-center justify-center py-8",
+                                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$loader$2d$circle$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Loader2$3e$__["Loader2"], {
+                                            className: "w-6 h-6 animate-spin"
+                                        }, void 0, false, {
+                                            fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
+                                            lineNumber: 1949,
+                                            columnNumber: 21
+                                        }, this)
+                                    }, void 0, false, {
+                                        fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
+                                        lineNumber: 1948,
+                                        columnNumber: 19
+                                    }, this) : twoFactorResetRequests.length === 0 ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                        className: "text-center py-8 text-muted-foreground",
+                                        children: "No pending 2FA reset requests"
+                                    }, void 0, false, {
+                                        fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
+                                        lineNumber: 1952,
+                                        columnNumber: 19
+                                    }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                        className: "space-y-4",
+                                        children: twoFactorResetRequests.map((request)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$card$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Card"], {
+                                                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$card$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["CardContent"], {
+                                                    className: "pt-6",
+                                                    children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                        className: "flex items-start justify-between",
+                                                        children: [
+                                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                                className: "space-y-2 flex-1",
+                                                                children: [
+                                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                                        className: "flex items-center gap-2",
+                                                                        children: [
+                                                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$badge$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Badge"], {
+                                                                                variant: "outline",
+                                                                                children: request.username
+                                                                            }, void 0, false, {
+                                                                                fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
+                                                                                lineNumber: 1963,
+                                                                                columnNumber: 33
+                                                                            }, this),
+                                                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                                                className: "text-sm text-muted-foreground",
+                                                                                children: request.email
+                                                                            }, void 0, false, {
+                                                                                fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
+                                                                                lineNumber: 1964,
+                                                                                columnNumber: 33
+                                                                            }, this)
+                                                                        ]
+                                                                    }, void 0, true, {
+                                                                        fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
+                                                                        lineNumber: 1962,
+                                                                        columnNumber: 31
+                                                                    }, this),
+                                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                                        className: "text-sm",
+                                                                        children: [
+                                                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("strong", {
+                                                                                children: "Reason:"
+                                                                            }, void 0, false, {
+                                                                                fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
+                                                                                lineNumber: 1967,
+                                                                                columnNumber: 33
+                                                                            }, this),
+                                                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                                                                className: "mt-1 text-muted-foreground",
+                                                                                children: request.reason
+                                                                            }, void 0, false, {
+                                                                                fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
+                                                                                lineNumber: 1968,
+                                                                                columnNumber: 33
+                                                                            }, this)
+                                                                        ]
+                                                                    }, void 0, true, {
+                                                                        fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
+                                                                        lineNumber: 1966,
+                                                                        columnNumber: 31
+                                                                    }, this),
+                                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                                        className: "text-xs text-muted-foreground",
+                                                                        children: [
+                                                                            "Requested: ",
+                                                                            new Date(request.requestedAt).toLocaleString()
+                                                                        ]
+                                                                    }, void 0, true, {
+                                                                        fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
+                                                                        lineNumber: 1970,
+                                                                        columnNumber: 31
+                                                                    }, this)
+                                                                ]
+                                                            }, void 0, true, {
+                                                                fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
+                                                                lineNumber: 1961,
+                                                                columnNumber: 29
+                                                            }, this),
+                                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                                className: "flex gap-2",
+                                                                children: [
+                                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Button"], {
+                                                                        variant: "default",
+                                                                        size: "sm",
+                                                                        onClick: ()=>{
+                                                                            setSelected2FAResetRequest(request);
+                                                                            setIs2FAResetApproveDialogOpen(true);
+                                                                        },
+                                                                        children: [
+                                                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$circle$2d$check$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__CheckCircle2$3e$__["CheckCircle2"], {
+                                                                                className: "w-4 h-4 mr-2"
+                                                                            }, void 0, false, {
+                                                                                fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
+                                                                                lineNumber: 1983,
+                                                                                columnNumber: 33
+                                                                            }, this),
+                                                                            "Approve"
+                                                                        ]
+                                                                    }, void 0, true, {
+                                                                        fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
+                                                                        lineNumber: 1975,
+                                                                        columnNumber: 31
+                                                                    }, this),
+                                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Button"], {
+                                                                        variant: "destructive",
+                                                                        size: "sm",
+                                                                        onClick: ()=>{
+                                                                            setSelected2FAResetRequest(request);
+                                                                            setIs2FAResetDenyDialogOpen(true);
+                                                                        },
+                                                                        children: [
+                                                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$circle$2d$x$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__XCircle$3e$__["XCircle"], {
+                                                                                className: "w-4 h-4 mr-2"
+                                                                            }, void 0, false, {
+                                                                                fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
+                                                                                lineNumber: 1994,
+                                                                                columnNumber: 33
+                                                                            }, this),
+                                                                            "Deny"
+                                                                        ]
+                                                                    }, void 0, true, {
+                                                                        fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
+                                                                        lineNumber: 1986,
+                                                                        columnNumber: 31
+                                                                    }, this)
+                                                                ]
+                                                            }, void 0, true, {
+                                                                fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
+                                                                lineNumber: 1974,
+                                                                columnNumber: 29
+                                                            }, this)
+                                                        ]
+                                                    }, void 0, true, {
+                                                        fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
+                                                        lineNumber: 1960,
+                                                        columnNumber: 27
+                                                    }, this)
+                                                }, void 0, false, {
+                                                    fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
+                                                    lineNumber: 1959,
+                                                    columnNumber: 25
+                                                }, this)
+                                            }, request.id, false, {
+                                                fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
+                                                lineNumber: 1958,
+                                                columnNumber: 23
+                                            }, this))
+                                    }, void 0, false, {
+                                        fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
+                                        lineNumber: 1956,
+                                        columnNumber: 19
+                                    }, this)
+                                }, void 0, false, {
+                                    fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
+                                    lineNumber: 1946,
+                                    columnNumber: 15
+                                }, this)
+                            ]
+                        }, void 0, true, {
+                            fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
+                            lineNumber: 1939,
+                            columnNumber: 13
+                        }, this)
+                    }, void 0, false, {
+                        fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
+                        lineNumber: 1938,
+                        columnNumber: 11
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                lineNumber: 1059,
+                lineNumber: 1335,
+                columnNumber: 7
+            }, this),
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$dialog$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Dialog"], {
+                open: is2FAResetRequestDialogOpen,
+                onOpenChange: setIs2FAResetRequestDialogOpen,
+                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$dialog$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["DialogContent"], {
+                    children: [
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$dialog$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["DialogHeader"], {
+                            children: [
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$dialog$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["DialogTitle"], {
+                                    children: "Request 2FA Reset"
+                                }, void 0, false, {
+                                    fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
+                                    lineNumber: 2014,
+                                    columnNumber: 13
+                                }, this),
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$dialog$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["DialogDescription"], {
+                                    children: "You have reached the maximum number of direct 2FA reset attempts (3). Please provide a reason for requesting a reset. The first admin will review your request."
+                                }, void 0, false, {
+                                    fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
+                                    lineNumber: 2015,
+                                    columnNumber: 13
+                                }, this)
+                            ]
+                        }, void 0, true, {
+                            fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
+                            lineNumber: 2013,
+                            columnNumber: 11
+                        }, this),
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                            className: "space-y-4",
+                            children: [
+                                userFor2FAReset && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                    className: "space-y-2",
+                                    children: [
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$label$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Label"], {
+                                            children: "User"
+                                        }, void 0, false, {
+                                            fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
+                                            lineNumber: 2022,
+                                            columnNumber: 17
+                                        }, this),
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                            className: "text-sm text-muted-foreground",
+                                            children: [
+                                                userFor2FAReset.username,
+                                                " (",
+                                                userFor2FAReset.email,
+                                                ")"
+                                            ]
+                                        }, void 0, true, {
+                                            fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
+                                            lineNumber: 2023,
+                                            columnNumber: 17
+                                        }, this)
+                                    ]
+                                }, void 0, true, {
+                                    fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
+                                    lineNumber: 2021,
+                                    columnNumber: 15
+                                }, this),
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                    className: "space-y-2",
+                                    children: [
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$label$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Label"], {
+                                            htmlFor: "reset-reason",
+                                            children: "Reason *"
+                                        }, void 0, false, {
+                                            fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
+                                            lineNumber: 2029,
+                                            columnNumber: 15
+                                        }, this),
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$textarea$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Textarea"], {
+                                            id: "reset-reason",
+                                            value: resetRequestReason,
+                                            onChange: (e)=>setResetRequestReason(e.target.value),
+                                            placeholder: "Please explain why you need to reset 2FA (minimum 10 characters)...",
+                                            rows: 4,
+                                            minLength: 10,
+                                            maxLength: 500
+                                        }, void 0, false, {
+                                            fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
+                                            lineNumber: 2030,
+                                            columnNumber: 15
+                                        }, this),
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                            className: "text-xs text-muted-foreground",
+                                            children: [
+                                                resetRequestReason.length,
+                                                "/500 characters (minimum 10 required)"
+                                            ]
+                                        }, void 0, true, {
+                                            fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
+                                            lineNumber: 2039,
+                                            columnNumber: 15
+                                        }, this)
+                                    ]
+                                }, void 0, true, {
+                                    fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
+                                    lineNumber: 2028,
+                                    columnNumber: 13
+                                }, this)
+                            ]
+                        }, void 0, true, {
+                            fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
+                            lineNumber: 2019,
+                            columnNumber: 11
+                        }, this),
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$dialog$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["DialogFooter"], {
+                            children: [
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Button"], {
+                                    variant: "outline",
+                                    onClick: ()=>{
+                                        setIs2FAResetRequestDialogOpen(false);
+                                        setResetRequestReason("");
+                                        setUserFor2FAReset(null);
+                                    },
+                                    children: "Cancel"
+                                }, void 0, false, {
+                                    fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
+                                    lineNumber: 2045,
+                                    columnNumber: 13
+                                }, this),
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Button"], {
+                                    onClick: handleRequest2FAReset,
+                                    disabled: isSubmittingResetRequest || resetRequestReason.trim().length < 10,
+                                    children: isSubmittingResetRequest ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Fragment"], {
+                                        children: [
+                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$loader$2d$circle$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Loader2$3e$__["Loader2"], {
+                                                className: "w-4 h-4 mr-2 animate-spin"
+                                            }, void 0, false, {
+                                                fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
+                                                lineNumber: 2061,
+                                                columnNumber: 19
+                                            }, this),
+                                            "Submitting..."
+                                        ]
+                                    }, void 0, true) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Fragment"], {
+                                        children: [
+                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$mail$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Mail$3e$__["Mail"], {
+                                                className: "w-4 h-4 mr-2"
+                                            }, void 0, false, {
+                                                fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
+                                                lineNumber: 2066,
+                                                columnNumber: 19
+                                            }, this),
+                                            "Submit Request"
+                                        ]
+                                    }, void 0, true)
+                                }, void 0, false, {
+                                    fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
+                                    lineNumber: 2055,
+                                    columnNumber: 13
+                                }, this)
+                            ]
+                        }, void 0, true, {
+                            fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
+                            lineNumber: 2044,
+                            columnNumber: 11
+                        }, this)
+                    ]
+                }, void 0, true, {
+                    fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
+                    lineNumber: 2012,
+                    columnNumber: 9
+                }, this)
+            }, void 0, false, {
+                fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
+                lineNumber: 2011,
+                columnNumber: 7
+            }, this),
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$dialog$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Dialog"], {
+                open: is2FAResetApproveDialogOpen,
+                onOpenChange: setIs2FAResetApproveDialogOpen,
+                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$dialog$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["DialogContent"], {
+                    children: [
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$dialog$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["DialogHeader"], {
+                            children: [
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$dialog$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["DialogTitle"], {
+                                    children: "Approve 2FA Reset Request"
+                                }, void 0, false, {
+                                    fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
+                                    lineNumber: 2079,
+                                    columnNumber: 13
+                                }, this),
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$dialog$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["DialogDescription"], {
+                                    children: [
+                                        "This will reset 2FA for ",
+                                        selected2FAResetRequest?.username,
+                                        " and send them an email notification."
+                                    ]
+                                }, void 0, true, {
+                                    fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
+                                    lineNumber: 2080,
+                                    columnNumber: 13
+                                }, this)
+                            ]
+                        }, void 0, true, {
+                            fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
+                            lineNumber: 2078,
+                            columnNumber: 11
+                        }, this),
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$dialog$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["DialogFooter"], {
+                            children: [
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Button"], {
+                                    variant: "outline",
+                                    onClick: ()=>{
+                                        setIs2FAResetApproveDialogOpen(false);
+                                        setSelected2FAResetRequest(null);
+                                    },
+                                    children: "Cancel"
+                                }, void 0, false, {
+                                    fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
+                                    lineNumber: 2085,
+                                    columnNumber: 13
+                                }, this),
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Button"], {
+                                    onClick: handleApprove2FAReset,
+                                    disabled: isProcessing2FAResetRequest,
+                                    children: isProcessing2FAResetRequest ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Fragment"], {
+                                        children: [
+                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$loader$2d$circle$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Loader2$3e$__["Loader2"], {
+                                                className: "w-4 h-4 mr-2 animate-spin"
+                                            }, void 0, false, {
+                                                fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
+                                                lineNumber: 2100,
+                                                columnNumber: 19
+                                            }, this),
+                                            "Processing..."
+                                        ]
+                                    }, void 0, true) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Fragment"], {
+                                        children: [
+                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$circle$2d$check$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__CheckCircle2$3e$__["CheckCircle2"], {
+                                                className: "w-4 h-4 mr-2"
+                                            }, void 0, false, {
+                                                fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
+                                                lineNumber: 2105,
+                                                columnNumber: 19
+                                            }, this),
+                                            "Approve & Reset 2FA"
+                                        ]
+                                    }, void 0, true)
+                                }, void 0, false, {
+                                    fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
+                                    lineNumber: 2094,
+                                    columnNumber: 13
+                                }, this)
+                            ]
+                        }, void 0, true, {
+                            fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
+                            lineNumber: 2084,
+                            columnNumber: 11
+                        }, this)
+                    ]
+                }, void 0, true, {
+                    fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
+                    lineNumber: 2077,
+                    columnNumber: 9
+                }, this)
+            }, void 0, false, {
+                fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
+                lineNumber: 2076,
+                columnNumber: 7
+            }, this),
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$dialog$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Dialog"], {
+                open: is2FAResetDenyDialogOpen,
+                onOpenChange: setIs2FAResetDenyDialogOpen,
+                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$dialog$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["DialogContent"], {
+                    children: [
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$dialog$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["DialogHeader"], {
+                            children: [
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$dialog$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["DialogTitle"], {
+                                    children: "Deny 2FA Reset Request"
+                                }, void 0, false, {
+                                    fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
+                                    lineNumber: 2118,
+                                    columnNumber: 13
+                                }, this),
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$dialog$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["DialogDescription"], {
+                                    children: [
+                                        "Provide a reason for denying this request. ",
+                                        selected2FAResetRequest?.username,
+                                        " will receive an email notification."
+                                    ]
+                                }, void 0, true, {
+                                    fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
+                                    lineNumber: 2119,
+                                    columnNumber: 13
+                                }, this)
+                            ]
+                        }, void 0, true, {
+                            fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
+                            lineNumber: 2117,
+                            columnNumber: 11
+                        }, this),
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                            className: "space-y-4",
+                            children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                className: "space-y-2",
+                                children: [
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$label$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Label"], {
+                                        htmlFor: "deny-reason",
+                                        children: "Reason *"
+                                    }, void 0, false, {
+                                        fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
+                                        lineNumber: 2125,
+                                        columnNumber: 15
+                                    }, this),
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$textarea$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Textarea"], {
+                                        id: "deny-reason",
+                                        value: deny2FAResetReason,
+                                        onChange: (e)=>setDeny2FAResetReason(e.target.value),
+                                        placeholder: "Please provide a reason for denying this request...",
+                                        rows: 4,
+                                        required: true
+                                    }, void 0, false, {
+                                        fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
+                                        lineNumber: 2126,
+                                        columnNumber: 15
+                                    }, this)
+                                ]
+                            }, void 0, true, {
+                                fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
+                                lineNumber: 2124,
+                                columnNumber: 13
+                            }, this)
+                        }, void 0, false, {
+                            fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
+                            lineNumber: 2123,
+                            columnNumber: 11
+                        }, this),
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$dialog$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["DialogFooter"], {
+                            children: [
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Button"], {
+                                    variant: "outline",
+                                    onClick: ()=>{
+                                        setIs2FAResetDenyDialogOpen(false);
+                                        setDeny2FAResetReason("");
+                                        setSelected2FAResetRequest(null);
+                                    },
+                                    children: "Cancel"
+                                }, void 0, false, {
+                                    fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
+                                    lineNumber: 2137,
+                                    columnNumber: 13
+                                }, this),
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Button"], {
+                                    variant: "destructive",
+                                    onClick: handleDeny2FAReset,
+                                    disabled: isProcessing2FAResetRequest || !deny2FAResetReason.trim(),
+                                    children: isProcessing2FAResetRequest ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Fragment"], {
+                                        children: [
+                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$loader$2d$circle$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Loader2$3e$__["Loader2"], {
+                                                className: "w-4 h-4 mr-2 animate-spin"
+                                            }, void 0, false, {
+                                                fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
+                                                lineNumber: 2154,
+                                                columnNumber: 19
+                                            }, this),
+                                            "Processing..."
+                                        ]
+                                    }, void 0, true) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Fragment"], {
+                                        children: [
+                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$circle$2d$x$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__XCircle$3e$__["XCircle"], {
+                                                className: "w-4 h-4 mr-2"
+                                            }, void 0, false, {
+                                                fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
+                                                lineNumber: 2159,
+                                                columnNumber: 19
+                                            }, this),
+                                            "Deny Request"
+                                        ]
+                                    }, void 0, true)
+                                }, void 0, false, {
+                                    fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
+                                    lineNumber: 2147,
+                                    columnNumber: 13
+                                }, this)
+                            ]
+                        }, void 0, true, {
+                            fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
+                            lineNumber: 2136,
+                            columnNumber: 11
+                        }, this)
+                    ]
+                }, void 0, true, {
+                    fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
+                    lineNumber: 2116,
+                    columnNumber: 9
+                }, this)
+            }, void 0, false, {
+                fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
+                lineNumber: 2115,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$dialog$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Dialog"], {
@@ -4004,139 +4923,258 @@ function AdminPageContent() {
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                    lineNumber: 1605,
+                                    lineNumber: 2172,
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$dialog$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["DialogDescription"], {
                                     children: "Update user roles, status, and 2FA settings"
                                 }, void 0, false, {
                                     fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                    lineNumber: 1606,
+                                    lineNumber: 2173,
                                     columnNumber: 13
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                            lineNumber: 1604,
+                            lineNumber: 2171,
                             columnNumber: 11
                         }, this),
-                        selectedUser && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                            className: "space-y-4",
-                            children: [
-                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                    className: "space-y-2",
-                                    children: [
-                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$label$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Label"], {
-                                            children: "Roles"
-                                        }, void 0, false, {
-                                            fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                            lineNumber: 1613,
-                                            columnNumber: 17
-                                        }, this),
-                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                            className: "flex flex-wrap gap-2",
-                                            children: [
-                                                "USER",
-                                                "DEVELOPER",
-                                                "VIEWER",
-                                                "ADMIN"
-                                            ].map((role)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Button"], {
-                                                    type: "button",
-                                                    variant: editForm.roles.includes(role) ? "default" : "outline",
-                                                    size: "sm",
-                                                    onClick: ()=>{
-                                                        if (editForm.roles.includes(role)) {
-                                                            setEditForm({
-                                                                ...editForm,
-                                                                roles: editForm.roles.filter((r)=>r !== role)
-                                                            });
-                                                        } else {
-                                                            setEditForm({
-                                                                ...editForm,
-                                                                roles: [
-                                                                    ...editForm.roles,
-                                                                    role
-                                                                ]
-                                                            });
-                                                        }
-                                                    },
-                                                    children: role
-                                                }, role, false, {
-                                                    fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                    lineNumber: 1616,
-                                                    columnNumber: 21
-                                                }, this))
-                                        }, void 0, false, {
-                                            fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                            lineNumber: 1614,
-                                            columnNumber: 17
-                                        }, this)
-                                    ]
-                                }, void 0, true, {
-                                    fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                    lineNumber: 1612,
-                                    columnNumber: 15
-                                }, this),
-                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                    className: "flex items-center justify-between",
-                                    children: [
-                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$label$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Label"], {
-                                            children: "Account Enabled"
-                                        }, void 0, false, {
-                                            fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                            lineNumber: 1643,
-                                            columnNumber: 17
-                                        }, this),
-                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$switch$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Switch"], {
-                                            checked: editForm.enabled,
-                                            onCheckedChange: (checked)=>setEditForm({
-                                                    ...editForm,
-                                                    enabled: checked
-                                                })
-                                        }, void 0, false, {
-                                            fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                            lineNumber: 1644,
-                                            columnNumber: 17
-                                        }, this)
-                                    ]
-                                }, void 0, true, {
-                                    fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                    lineNumber: 1642,
-                                    columnNumber: 15
-                                }, this),
-                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                    className: "flex items-center justify-between",
-                                    children: [
-                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$label$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Label"], {
-                                            children: "2FA Enabled"
-                                        }, void 0, false, {
-                                            fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                            lineNumber: 1652,
-                                            columnNumber: 17
-                                        }, this),
-                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$switch$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Switch"], {
-                                            checked: editForm.twoFactorEnabled,
-                                            onCheckedChange: (checked)=>setEditForm({
-                                                    ...editForm,
-                                                    twoFactorEnabled: checked
-                                                })
-                                        }, void 0, false, {
-                                            fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                            lineNumber: 1653,
-                                            columnNumber: 17
-                                        }, this)
-                                    ]
-                                }, void 0, true, {
-                                    fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                    lineNumber: 1651,
-                                    columnNumber: 15
-                                }, this)
-                            ]
-                        }, void 0, true, {
-                            fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                            lineNumber: 1611,
-                            columnNumber: 13
-                        }, this),
+                        selectedUser && (()=>{
+                            const isFirstAdmin = selectedUser.isFirstAdmin === true;
+                            const currentUserIsFirstAdmin = currentUser && users.find((u)=>u.id === currentUser.id)?.isFirstAdmin === true;
+                            const isCurrentUser = currentUser && selectedUser.id === currentUser.id;
+                            const canModifyFirstAdmin = !isFirstAdmin || currentUserIsFirstAdmin || isCurrentUser;
+                            return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                className: "space-y-4",
+                                children: [
+                                    isFirstAdmin && !canModifyFirstAdmin && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$alert$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Alert"], {
+                                        variant: "destructive",
+                                        children: [
+                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$circle$2d$alert$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__AlertCircle$3e$__["AlertCircle"], {
+                                                className: "h-4 w-4"
+                                            }, void 0, false, {
+                                                fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
+                                                lineNumber: 2187,
+                                                columnNumber: 21
+                                            }, this),
+                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$alert$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["AlertDescription"], {
+                                                children: "The first admin can only be modified by themselves. Other admins do not have access to modify the first admin."
+                                            }, void 0, false, {
+                                                fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
+                                                lineNumber: 2188,
+                                                columnNumber: 21
+                                            }, this)
+                                        ]
+                                    }, void 0, true, {
+                                        fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
+                                        lineNumber: 2186,
+                                        columnNumber: 19
+                                    }, this),
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                        className: "space-y-2",
+                                        children: [
+                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$label$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Label"], {
+                                                children: "Roles"
+                                            }, void 0, false, {
+                                                fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
+                                                lineNumber: 2194,
+                                                columnNumber: 19
+                                            }, this),
+                                            isFirstAdmin && !canModifyFirstAdmin && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                                className: "text-xs text-muted-foreground",
+                                                children: "The first admin's roles cannot be modified by other users."
+                                            }, void 0, false, {
+                                                fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
+                                                lineNumber: 2196,
+                                                columnNumber: 21
+                                            }, this),
+                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                className: "flex flex-wrap gap-2",
+                                                children: [
+                                                    "USER",
+                                                    "DEVELOPER",
+                                                    "VIEWER",
+                                                    "ADMIN"
+                                                ].map((role)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Button"], {
+                                                        type: "button",
+                                                        variant: editForm.roles.includes(role) ? "default" : "outline",
+                                                        size: "sm",
+                                                        disabled: isFirstAdmin && !canModifyFirstAdmin,
+                                                        onClick: ()=>{
+                                                            if (isFirstAdmin && !canModifyFirstAdmin) {
+                                                                toast({
+                                                                    title: "Access Denied",
+                                                                    description: "The first admin's roles cannot be modified by other users.",
+                                                                    variant: "destructive"
+                                                                });
+                                                                return;
+                                                            }
+                                                            if (editForm.roles.includes(role)) {
+                                                                setEditForm({
+                                                                    ...editForm,
+                                                                    roles: editForm.roles.filter((r)=>r !== role)
+                                                                });
+                                                            } else {
+                                                                setEditForm({
+                                                                    ...editForm,
+                                                                    roles: [
+                                                                        ...editForm.roles,
+                                                                        role
+                                                                    ]
+                                                                });
+                                                            }
+                                                        },
+                                                        children: role
+                                                    }, role, false, {
+                                                        fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
+                                                        lineNumber: 2202,
+                                                        columnNumber: 23
+                                                    }, this))
+                                            }, void 0, false, {
+                                                fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
+                                                lineNumber: 2200,
+                                                columnNumber: 19
+                                            }, this)
+                                        ]
+                                    }, void 0, true, {
+                                        fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
+                                        lineNumber: 2193,
+                                        columnNumber: 17
+                                    }, this),
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                        className: "flex items-center justify-between",
+                                        children: [
+                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                className: "flex flex-col gap-1",
+                                                children: [
+                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$label$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Label"], {
+                                                        children: "Account Enabled"
+                                                    }, void 0, false, {
+                                                        fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
+                                                        lineNumber: 2239,
+                                                        columnNumber: 19
+                                                    }, this),
+                                                    selectedUser?.isFirstAdmin && currentUser && selectedUser.id === currentUser.id && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                                        className: "text-xs text-muted-foreground",
+                                                        children: "The first admin cannot disable their own account"
+                                                    }, void 0, false, {
+                                                        fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
+                                                        lineNumber: 2241,
+                                                        columnNumber: 21
+                                                    }, this),
+                                                    isFirstAdmin && !canModifyFirstAdmin && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                                        className: "text-xs text-muted-foreground",
+                                                        children: "The first admin's account status cannot be modified by other users"
+                                                    }, void 0, false, {
+                                                        fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
+                                                        lineNumber: 2246,
+                                                        columnNumber: 21
+                                                    }, this)
+                                                ]
+                                            }, void 0, true, {
+                                                fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
+                                                lineNumber: 2238,
+                                                columnNumber: 17
+                                            }, this),
+                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$switch$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Switch"], {
+                                                checked: editForm.enabled,
+                                                disabled: isFirstAdmin && !canModifyFirstAdmin || selectedUser?.isFirstAdmin && currentUser && selectedUser.id === currentUser.id && !editForm.enabled,
+                                                onCheckedChange: (checked)=>{
+                                                    if (isFirstAdmin && !canModifyFirstAdmin) {
+                                                        toast({
+                                                            title: "Access Denied",
+                                                            description: "The first admin's account status cannot be modified by other users.",
+                                                            variant: "destructive"
+                                                        });
+                                                        return;
+                                                    }
+                                                    // Prevent disabling if user is first admin and it's their own account
+                                                    if (!checked && selectedUser?.isFirstAdmin && currentUser && selectedUser.id === currentUser.id) {
+                                                        toast({
+                                                            title: "Cannot Disable Account",
+                                                            description: "The first admin cannot disable their own account. This ensures system security and prevents lockout.",
+                                                            variant: "destructive"
+                                                        });
+                                                        return;
+                                                    }
+                                                    setEditForm({
+                                                        ...editForm,
+                                                        enabled: checked
+                                                    });
+                                                }
+                                            }, void 0, false, {
+                                                fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
+                                                lineNumber: 2251,
+                                                columnNumber: 17
+                                            }, this)
+                                        ]
+                                    }, void 0, true, {
+                                        fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
+                                        lineNumber: 2237,
+                                        columnNumber: 15
+                                    }, this),
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                        className: "flex items-center justify-between",
+                                        children: [
+                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                className: "flex flex-col gap-1",
+                                                children: [
+                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$label$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Label"], {
+                                                        children: "2FA Enabled"
+                                                    }, void 0, false, {
+                                                        fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
+                                                        lineNumber: 2278,
+                                                        columnNumber: 19
+                                                    }, this),
+                                                    isFirstAdmin && !canModifyFirstAdmin && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                                        className: "text-xs text-muted-foreground",
+                                                        children: "The first admin's 2FA settings cannot be modified by other users"
+                                                    }, void 0, false, {
+                                                        fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
+                                                        lineNumber: 2280,
+                                                        columnNumber: 21
+                                                    }, this)
+                                                ]
+                                            }, void 0, true, {
+                                                fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
+                                                lineNumber: 2277,
+                                                columnNumber: 17
+                                            }, this),
+                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$switch$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Switch"], {
+                                                checked: editForm.twoFactorEnabled,
+                                                disabled: isFirstAdmin && !canModifyFirstAdmin,
+                                                onCheckedChange: (checked)=>{
+                                                    if (isFirstAdmin && !canModifyFirstAdmin) {
+                                                        toast({
+                                                            title: "Access Denied",
+                                                            description: "The first admin's 2FA settings cannot be modified by other users.",
+                                                            variant: "destructive"
+                                                        });
+                                                        return;
+                                                    }
+                                                    setEditForm({
+                                                        ...editForm,
+                                                        twoFactorEnabled: checked
+                                                    });
+                                                }
+                                            }, void 0, false, {
+                                                fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
+                                                lineNumber: 2285,
+                                                columnNumber: 17
+                                            }, this)
+                                        ]
+                                    }, void 0, true, {
+                                        fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
+                                        lineNumber: 2276,
+                                        columnNumber: 15
+                                    }, this)
+                                ]
+                            }, void 0, true, {
+                                fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
+                                lineNumber: 2184,
+                                columnNumber: 15
+                            }, this);
+                        })(),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$dialog$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["DialogFooter"], {
                             children: [
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Button"], {
@@ -4145,7 +5183,7 @@ function AdminPageContent() {
                                     children: "Cancel"
                                 }, void 0, false, {
                                     fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                    lineNumber: 1663,
+                                    lineNumber: 2305,
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Button"], {
@@ -4157,7 +5195,7 @@ function AdminPageContent() {
                                                 className: "w-4 h-4 mr-2 animate-spin"
                                             }, void 0, false, {
                                                 fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                lineNumber: 1672,
+                                                lineNumber: 2314,
                                                 columnNumber: 19
                                             }, this),
                                             "Saving..."
@@ -4165,24 +5203,24 @@ function AdminPageContent() {
                                     }, void 0, true) : "Save Changes"
                                 }, void 0, false, {
                                     fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                    lineNumber: 1669,
+                                    lineNumber: 2311,
                                     columnNumber: 13
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                            lineNumber: 1662,
+                            lineNumber: 2304,
                             columnNumber: 11
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                    lineNumber: 1603,
+                    lineNumber: 2170,
                     columnNumber: 9
                 }, this)
             }, void 0, false, {
                 fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                lineNumber: 1602,
+                lineNumber: 2169,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$dialog$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Dialog"], {
@@ -4199,20 +5237,20 @@ function AdminPageContent() {
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                    lineNumber: 1687,
+                                    lineNumber: 2329,
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$dialog$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["DialogDescription"], {
                                     children: "Set a new password for this user"
                                 }, void 0, false, {
                                     fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                    lineNumber: 1688,
+                                    lineNumber: 2330,
                                     columnNumber: 13
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                            lineNumber: 1686,
+                            lineNumber: 2328,
                             columnNumber: 11
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -4225,7 +5263,7 @@ function AdminPageContent() {
                                         children: "New Password"
                                     }, void 0, false, {
                                         fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                        lineNumber: 1694,
+                                        lineNumber: 2336,
                                         columnNumber: 15
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$input$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Input"], {
@@ -4237,18 +5275,18 @@ function AdminPageContent() {
                                         minLength: 6
                                     }, void 0, false, {
                                         fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                        lineNumber: 1695,
+                                        lineNumber: 2337,
                                         columnNumber: 15
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                lineNumber: 1693,
+                                lineNumber: 2335,
                                 columnNumber: 13
                             }, this)
                         }, void 0, false, {
                             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                            lineNumber: 1692,
+                            lineNumber: 2334,
                             columnNumber: 11
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$dialog$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["DialogFooter"], {
@@ -4262,7 +5300,7 @@ function AdminPageContent() {
                                     children: "Cancel"
                                 }, void 0, false, {
                                     fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                    lineNumber: 1706,
+                                    lineNumber: 2348,
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Button"], {
@@ -4274,7 +5312,7 @@ function AdminPageContent() {
                                                 className: "w-4 h-4 mr-2 animate-spin"
                                             }, void 0, false, {
                                                 fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                lineNumber: 1718,
+                                                lineNumber: 2360,
                                                 columnNumber: 19
                                             }, this),
                                             "Resetting..."
@@ -4282,24 +5320,24 @@ function AdminPageContent() {
                                     }, void 0, true) : "Reset Password"
                                 }, void 0, false, {
                                     fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                    lineNumber: 1715,
+                                    lineNumber: 2357,
                                     columnNumber: 13
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                            lineNumber: 1705,
+                            lineNumber: 2347,
                             columnNumber: 11
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                    lineNumber: 1685,
+                    lineNumber: 2327,
                     columnNumber: 9
                 }, this)
             }, void 0, false, {
                 fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                lineNumber: 1684,
+                lineNumber: 2326,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$dialog$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Dialog"], {
@@ -4313,7 +5351,7 @@ function AdminPageContent() {
                                     children: "Approve Role Request"
                                 }, void 0, false, {
                                     fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                    lineNumber: 1733,
+                                    lineNumber: 2375,
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$dialog$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["DialogDescription"], {
@@ -4323,13 +5361,13 @@ function AdminPageContent() {
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                    lineNumber: 1734,
+                                    lineNumber: 2376,
                                     columnNumber: 13
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                            lineNumber: 1732,
+                            lineNumber: 2374,
                             columnNumber: 11
                         }, this),
                         selectedRequest && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -4345,7 +5383,7 @@ function AdminPageContent() {
                                                     children: "User:"
                                                 }, void 0, false, {
                                                     fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                    lineNumber: 1742,
+                                                    lineNumber: 2384,
                                                     columnNumber: 19
                                                 }, this),
                                                 " ",
@@ -4356,7 +5394,7 @@ function AdminPageContent() {
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                            lineNumber: 1741,
+                                            lineNumber: 2383,
                                             columnNumber: 17
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -4366,7 +5404,7 @@ function AdminPageContent() {
                                                     children: "Current Role:"
                                                 }, void 0, false, {
                                                     fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                    lineNumber: 1745,
+                                                    lineNumber: 2387,
                                                     columnNumber: 19
                                                 }, this),
                                                 " ",
@@ -4374,7 +5412,7 @@ function AdminPageContent() {
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                            lineNumber: 1744,
+                                            lineNumber: 2386,
                                             columnNumber: 17
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -4384,7 +5422,7 @@ function AdminPageContent() {
                                                     children: "Requested Role:"
                                                 }, void 0, false, {
                                                     fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                    lineNumber: 1748,
+                                                    lineNumber: 2390,
                                                     columnNumber: 19
                                                 }, this),
                                                 " ",
@@ -4392,13 +5430,13 @@ function AdminPageContent() {
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                            lineNumber: 1747,
+                                            lineNumber: 2389,
                                             columnNumber: 17
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                    lineNumber: 1740,
+                                    lineNumber: 2382,
                                     columnNumber: 15
                                 }, this),
                                 selectedRequest.reason && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -4409,7 +5447,7 @@ function AdminPageContent() {
                                             children: "Reason:"
                                         }, void 0, false, {
                                             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                            lineNumber: 1753,
+                                            lineNumber: 2395,
                                             columnNumber: 19
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -4417,13 +5455,13 @@ function AdminPageContent() {
                                             children: selectedRequest.reason
                                         }, void 0, false, {
                                             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                            lineNumber: 1754,
+                                            lineNumber: 2396,
                                             columnNumber: 19
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                    lineNumber: 1752,
+                                    lineNumber: 2394,
                                     columnNumber: 17
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -4434,7 +5472,7 @@ function AdminPageContent() {
                                             children: "Admin Notes (optional)"
                                         }, void 0, false, {
                                             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                            lineNumber: 1758,
+                                            lineNumber: 2400,
                                             columnNumber: 17
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$textarea$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Textarea"], {
@@ -4445,19 +5483,19 @@ function AdminPageContent() {
                                             rows: 3
                                         }, void 0, false, {
                                             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                            lineNumber: 1759,
+                                            lineNumber: 2401,
                                             columnNumber: 17
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                    lineNumber: 1757,
+                                    lineNumber: 2399,
                                     columnNumber: 15
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                            lineNumber: 1739,
+                            lineNumber: 2381,
                             columnNumber: 13
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$dialog$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["DialogFooter"], {
@@ -4472,7 +5510,7 @@ function AdminPageContent() {
                                     children: "Cancel"
                                 }, void 0, false, {
                                     fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                    lineNumber: 1770,
+                                    lineNumber: 2412,
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Button"], {
@@ -4484,7 +5522,7 @@ function AdminPageContent() {
                                                 className: "w-4 h-4 mr-2 animate-spin"
                                             }, void 0, false, {
                                                 fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                lineNumber: 1783,
+                                                lineNumber: 2425,
                                                 columnNumber: 19
                                             }, this),
                                             "Approving..."
@@ -4495,7 +5533,7 @@ function AdminPageContent() {
                                                 className: "w-4 h-4 mr-2"
                                             }, void 0, false, {
                                                 fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                lineNumber: 1788,
+                                                lineNumber: 2430,
                                                 columnNumber: 19
                                             }, this),
                                             "Approve Request"
@@ -4503,24 +5541,24 @@ function AdminPageContent() {
                                     }, void 0, true)
                                 }, void 0, false, {
                                     fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                    lineNumber: 1780,
+                                    lineNumber: 2422,
                                     columnNumber: 13
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                            lineNumber: 1769,
+                            lineNumber: 2411,
                             columnNumber: 11
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                    lineNumber: 1731,
+                    lineNumber: 2373,
                     columnNumber: 9
                 }, this)
             }, void 0, false, {
                 fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                lineNumber: 1730,
+                lineNumber: 2372,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$dialog$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Dialog"], {
@@ -4534,7 +5572,7 @@ function AdminPageContent() {
                                     children: "Deny Role Request"
                                 }, void 0, false, {
                                     fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                    lineNumber: 1801,
+                                    lineNumber: 2443,
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$dialog$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["DialogDescription"], {
@@ -4544,13 +5582,13 @@ function AdminPageContent() {
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                    lineNumber: 1802,
+                                    lineNumber: 2444,
                                     columnNumber: 13
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                            lineNumber: 1800,
+                            lineNumber: 2442,
                             columnNumber: 11
                         }, this),
                         selectedRequest && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -4566,7 +5604,7 @@ function AdminPageContent() {
                                                     children: "User:"
                                                 }, void 0, false, {
                                                     fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                    lineNumber: 1810,
+                                                    lineNumber: 2452,
                                                     columnNumber: 19
                                                 }, this),
                                                 " ",
@@ -4577,7 +5615,7 @@ function AdminPageContent() {
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                            lineNumber: 1809,
+                                            lineNumber: 2451,
                                             columnNumber: 17
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -4587,7 +5625,7 @@ function AdminPageContent() {
                                                     children: "Requested:"
                                                 }, void 0, false, {
                                                     fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                    lineNumber: 1813,
+                                                    lineNumber: 2455,
                                                     columnNumber: 19
                                                 }, this),
                                                 " ",
@@ -4597,13 +5635,13 @@ function AdminPageContent() {
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                            lineNumber: 1812,
+                                            lineNumber: 2454,
                                             columnNumber: 17
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                    lineNumber: 1808,
+                                    lineNumber: 2450,
                                     columnNumber: 15
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -4614,7 +5652,7 @@ function AdminPageContent() {
                                             children: "Reason for Denial *"
                                         }, void 0, false, {
                                             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                            lineNumber: 1817,
+                                            lineNumber: 2459,
                                             columnNumber: 17
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$textarea$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Textarea"], {
@@ -4626,7 +5664,7 @@ function AdminPageContent() {
                                             required: true
                                         }, void 0, false, {
                                             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                            lineNumber: 1818,
+                                            lineNumber: 2460,
                                             columnNumber: 17
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -4634,19 +5672,19 @@ function AdminPageContent() {
                                             children: "This reason will be shared with the user"
                                         }, void 0, false, {
                                             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                            lineNumber: 1826,
+                                            lineNumber: 2468,
                                             columnNumber: 17
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                    lineNumber: 1816,
+                                    lineNumber: 2458,
                                     columnNumber: 15
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                            lineNumber: 1807,
+                            lineNumber: 2449,
                             columnNumber: 13
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$dialog$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["DialogFooter"], {
@@ -4661,7 +5699,7 @@ function AdminPageContent() {
                                     children: "Cancel"
                                 }, void 0, false, {
                                     fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                    lineNumber: 1833,
+                                    lineNumber: 2475,
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Button"], {
@@ -4674,7 +5712,7 @@ function AdminPageContent() {
                                                 className: "w-4 h-4 mr-2 animate-spin"
                                             }, void 0, false, {
                                                 fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                lineNumber: 1850,
+                                                lineNumber: 2492,
                                                 columnNumber: 19
                                             }, this),
                                             "Denying..."
@@ -4685,7 +5723,7 @@ function AdminPageContent() {
                                                 className: "w-4 h-4 mr-2"
                                             }, void 0, false, {
                                                 fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                lineNumber: 1855,
+                                                lineNumber: 2497,
                                                 columnNumber: 19
                                             }, this),
                                             "Deny Request"
@@ -4693,24 +5731,24 @@ function AdminPageContent() {
                                     }, void 0, true)
                                 }, void 0, false, {
                                     fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                    lineNumber: 1843,
+                                    lineNumber: 2485,
                                     columnNumber: 13
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                            lineNumber: 1832,
+                            lineNumber: 2474,
                             columnNumber: 11
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                    lineNumber: 1799,
+                    lineNumber: 2441,
                     columnNumber: 9
                 }, this)
             }, void 0, false, {
                 fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                lineNumber: 1798,
+                lineNumber: 2440,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$dialog$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Dialog"], {
@@ -4728,7 +5766,7 @@ function AdminPageContent() {
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                    lineNumber: 1868,
+                                    lineNumber: 2510,
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$dialog$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["DialogDescription"], {
@@ -4740,7 +5778,7 @@ function AdminPageContent() {
                                                     children: userToDelete.username
                                                 }, void 0, false, {
                                                     fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                    lineNumber: 1875,
+                                                    lineNumber: 2517,
                                                     columnNumber: 56
                                                 }, this),
                                                 "? This action cannot be undone."
@@ -4759,13 +5797,13 @@ function AdminPageContent() {
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                    lineNumber: 1873,
+                                    lineNumber: 2515,
                                     columnNumber: 13
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                            lineNumber: 1867,
+                            lineNumber: 2509,
                             columnNumber: 11
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$alert$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Alert"], {
@@ -4775,7 +5813,7 @@ function AdminPageContent() {
                                     className: "h-4 w-4"
                                 }, void 0, false, {
                                     fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                    lineNumber: 1886,
+                                    lineNumber: 2528,
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$alert$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["AlertDescription"], {
@@ -4786,13 +5824,13 @@ function AdminPageContent() {
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                    lineNumber: 1887,
+                                    lineNumber: 2529,
                                     columnNumber: 13
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                            lineNumber: 1885,
+                            lineNumber: 2527,
                             columnNumber: 11
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$dialog$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["DialogFooter"], {
@@ -4807,7 +5845,7 @@ function AdminPageContent() {
                                     children: "Cancel"
                                 }, void 0, false, {
                                     fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                    lineNumber: 1894,
+                                    lineNumber: 2536,
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Button"], {
@@ -4828,7 +5866,7 @@ function AdminPageContent() {
                                                 className: "w-4 h-4 mr-2 animate-spin"
                                             }, void 0, false, {
                                                 fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                lineNumber: 1919,
+                                                lineNumber: 2561,
                                                 columnNumber: 19
                                             }, this),
                                             "Deleting..."
@@ -4839,7 +5877,7 @@ function AdminPageContent() {
                                                 className: "w-4 h-4 mr-2"
                                             }, void 0, false, {
                                                 fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                                lineNumber: 1924,
+                                                lineNumber: 2566,
                                                 columnNumber: 19
                                             }, this),
                                             "Delete"
@@ -4847,34 +5885,34 @@ function AdminPageContent() {
                                     }, void 0, true)
                                 }, void 0, false, {
                                     fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                                    lineNumber: 1904,
+                                    lineNumber: 2546,
                                     columnNumber: 13
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                            lineNumber: 1893,
+                            lineNumber: 2535,
                             columnNumber: 11
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                    lineNumber: 1866,
+                    lineNumber: 2508,
                     columnNumber: 9
                 }, this)
             }, void 0, false, {
                 fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-                lineNumber: 1865,
+                lineNumber: 2507,
                 columnNumber: 7
             }, this)
         ]
     }, void 0, true, {
         fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-        lineNumber: 1036,
+        lineNumber: 1312,
         columnNumber: 5
     }, this);
 }
-_s(AdminPageContent, "HSRKuMNmk8W8gn+PhFjWCM3yjSM=", false, function() {
+_s(AdminPageContent, "Rwz5Z7Cz8KF/Ts3paz5lU+VxTp8=", false, function() {
     return [
         __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$navigation$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useRouter"],
         __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$hooks$2f$use$2d$toast$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useToast"]
@@ -4886,12 +5924,12 @@ function AdminPage() {
         requireAdmin: true,
         children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(AdminPageContent, {}, void 0, false, {
             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-            lineNumber: 1939,
+            lineNumber: 2581,
             columnNumber: 7
         }, this)
     }, void 0, false, {
         fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page.tsx",
-        lineNumber: 1938,
+        lineNumber: 2580,
         columnNumber: 5
     }, this);
 }

@@ -19,13 +19,23 @@ import {
   EyeOff,
   Save,
   CheckCircle2,
-  AlertCircle
+  AlertCircle,
+  Mail
 } from "lucide-react"
 import { Alert, AlertDescription } from "@/components/ui/alert"
 import { Badge } from "@/components/ui/badge"
 import { Separator } from "@/components/ui/separator"
 import { InlineVerification } from "@/components/auth/inline-verification"
 import { useUserRoles } from "@/hooks/useUserRoles"
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog"
+import { Textarea } from "@/components/ui/textarea"
 
 interface UserProfile {
   username: string
@@ -47,6 +57,9 @@ interface UserProfile {
   usernameChangeWindowStart?: string
   usernameMaxChanges?: number
   usernameWindowDays?: number
+  canReset2FADirectly?: boolean
+  twoFactorResetCount?: number
+  twoFactorResetWindowStart?: string
 }
 
 interface LoginHistoryEntry {
@@ -90,6 +103,13 @@ export default function ProfilePage() {
   const [is2FARateLimited, setIs2FARateLimited] = useState(false)
   const [next2FAAllowedAt, setNext2FAAllowedAt] = useState<string | null>(null)
   
+  // 2FA Reset Request
+  const [is2FAResetRequestDialogOpen, setIs2FAResetRequestDialogOpen] = useState(false)
+  const [resetRequestReason, setResetRequestReason] = useState("")
+  const [isSubmittingResetRequest, setIsSubmittingResetRequest] = useState(false)
+  const [canReset2FADirectly, setCanReset2FADirectly] = useState(true)
+  const [twoFactorResetCount, setTwoFactorResetCount] = useState<number | undefined>(undefined)
+  
   // Password change verification
   const [showPasswordVerification, setShowPasswordVerification] = useState(false)
   const [pendingPasswordData, setPendingPasswordData] = useState<{
@@ -102,8 +122,22 @@ export default function ProfilePage() {
   const [pendingFullName, setPendingFullName] = useState<string | null>(null)
 
   useEffect(() => {
-    fetchProfile()
-    fetchLoginHistory()
+    const loadData = async () => {
+      setIsLoading(true)
+      await fetchProfile()
+      await fetchLoginHistory()
+      setIsLoading(false)
+    }
+    
+    loadData()
+    
+    // Poll for profile updates every 30 seconds to sync 2FA status after admin approval
+    // Use silent=true to prevent error toasts during polling
+    const interval = setInterval(() => {
+      fetchProfile(true) // Silent polling - don't show errors or redirect
+    }, 30000) // 30 seconds
+    
+    return () => clearInterval(interval)
   }, [])
 
   const getAuthToken = () => {
@@ -111,11 +145,13 @@ export default function ProfilePage() {
     return localStorage.getItem("token")
   }
 
-  const fetchProfile = async () => {
+  const fetchProfile = async (silent = false) => {
     try {
       const token = getAuthToken()
       if (!token) {
-        router.push("/auth")
+        if (!silent) {
+          router.push("/auth")
+        }
         return
       }
 
@@ -127,22 +163,64 @@ export default function ProfilePage() {
 
       if (!response.ok) {
         if (response.status === 401) {
-          router.push("/auth")
+          if (!silent) {
+            router.push("/auth")
+          }
           return
         }
-        throw new Error("Failed to fetch profile")
+        // Don't throw error during silent polling - just log it
+        if (!silent) {
+          const errorText = await response.text().catch(() => "Failed to fetch profile")
+          throw new Error(errorText || "Failed to fetch profile")
+        }
+        console.warn("Failed to fetch profile during polling:", response.status)
+        return
       }
 
-      const data = await response.json()
+      let data
+      try {
+        data = await response.json()
+      } catch (jsonError) {
+        if (!silent) {
+          throw new Error("Invalid response from server")
+        }
+        console.warn("Failed to parse profile response:", jsonError)
+        return
+      }
       const user = data.user || data // Handle both formats
+      
+      // Check if 2FA status changed (e.g., after admin approval)
+      const previous2FAState = twoFactorEnabled
+      const previousToggleCount = profile?.twoFactorToggleCount
+      const new2FAState = user.twoFactorEnabled === true || user.twoFactorEnabled === "true"
+      const newToggleCount = user.twoFactorToggleCount
+      
       setProfile(user)
       setFullName(user.fullName || "")
-      // Ensure 2FA state is properly set - explicitly convert to boolean
-      const twoFAState = user.twoFactorEnabled === true || user.twoFactorEnabled === "true"
-      setTwoFactorEnabled(twoFAState)
+      setTwoFactorEnabled(new2FAState)
+      
+      // Show notification if 2FA was reset by admin
+      // This happens when: toggle count was > 0 and now is 0 (admin reset the rate limit)
+      if (previousToggleCount !== undefined && previousToggleCount > 0 && 
+          (newToggleCount === 0 || newToggleCount === null)) {
+        toast({
+          title: "2FA Reset Approved",
+          description: "Your 2FA has been reset by an administrator. You now have 3 attempts available again. You can toggle 2FA settings.",
+        })
+      }
       
       // Check if user is rate limited (3 changes used in current window)
-      if (user.twoFactorToggleCount !== undefined && user.twoFactorMaxChanges !== undefined && user.twoFactorToggleWindowStart) {
+      // If toggleCount is 0 or null, OR if toggleWindowStart is null, it means the rate limit was reset (e.g., by admin)
+      // This gives the user 3 fresh attempts
+      if (user.twoFactorToggleCount === 0 || 
+          user.twoFactorToggleCount === null || 
+          user.twoFactorToggleWindowStart === null ||
+          user.twoFactorToggleWindowStart === undefined) {
+        // Rate limit was reset - user can toggle again (3 fresh attempts)
+        setIs2FARateLimited(false)
+        setNext2FAAllowedAt(null)
+        console.log("2FA rate limit reset detected - user can toggle again. ToggleCount:", user.twoFactorToggleCount, "WindowStart:", user.twoFactorToggleWindowStart)
+      } else if (user.twoFactorToggleCount !== undefined && user.twoFactorMaxChanges !== undefined && user.twoFactorToggleWindowStart) {
         const windowStart = new Date(user.twoFactorToggleWindowStart)
         const windowDays = user.twoFactorWindowDays || 10
         const windowEnd = new Date(windowStart.getTime() + windowDays * 24 * 60 * 60 * 1000)
@@ -171,46 +249,27 @@ export default function ProfilePage() {
         setNext2FAAllowedAt(null)
       }
       
-      // Check username change rate limiting (3 attempts per 60 days)
-      if (user.usernameChangeCount !== undefined && user.usernameMaxChanges !== undefined && user.usernameChangeWindowStart) {
-        const windowStart = new Date(user.usernameChangeWindowStart)
-        const windowDays = user.usernameWindowDays || 60
-        const windowEnd = new Date(windowStart.getTime() + windowDays * 24 * 60 * 60 * 1000)
-        const now = new Date()
-        
-        // Check if window has expired (more than 60 days have passed)
-        if (now > windowEnd) {
-          // Window expired, reset rate limit
-          setIsUsernameRateLimited(false)
-          setNextUsernameAllowedAt(null)
-        } else {
-          // Window is still active, check if limit reached
-          const isLimited = user.usernameChangeCount >= user.usernameMaxChanges
-          setIsUsernameRateLimited(isLimited)
-          if (isLimited) {
-            // Calculate next allowed time (window start + 60 days)
-            setNextUsernameAllowedAt(windowEnd.toISOString())
-          } else {
-            setNextUsernameAllowedAt(null)
-          }
-        }
-      } else {
-        // No rate limit data, allow changing
-        setIsUsernameRateLimited(false)
-        setNextUsernameAllowedAt(null)
+      // Set loading to false only if not silent (initial load)
+      if (!silent) {
+        setIsLoading(false)
       }
     } catch (error) {
-      console.error("Error fetching profile:", error)
-      toast({
-        title: "Error",
-        description: "Failed to load profile",
-        variant: "destructive",
-      })
-    } finally {
-      setIsLoading(false)
+      // Only show error if not silent polling
+      if (!silent) {
+        console.error("Error fetching profile:", error)
+        setIsLoading(false) // Make sure to set loading to false on error
+        toast({
+          title: "Error",
+          description: error instanceof Error ? error.message : "Failed to fetch profile",
+          variant: "destructive",
+        })
+      } else {
+        // Silent error during polling - just log it
+        console.warn("Error fetching profile during polling:", error)
+      }
     }
   }
-
+  
   const fetchLoginHistory = async () => {
     try {
       const token = getAuthToken()
@@ -231,6 +290,69 @@ export default function ProfilePage() {
     }
   }
 
+  const handleRequest2FAReset = async () => {
+    if (!resetRequestReason.trim()) {
+      toast({
+        title: "Error",
+        description: "Please provide a reason for the 2FA reset request",
+        variant: "destructive",
+      })
+      return
+    }
+
+    if (resetRequestReason.trim().length < 10) {
+      toast({
+        title: "Error",
+        description: "Reason must be at least 10 characters",
+        variant: "destructive",
+      })
+      return
+    }
+
+    setIsSubmittingResetRequest(true)
+
+    try {
+      const token = getAuthToken()
+      if (!token) {
+        router.push("/auth")
+        return
+      }
+
+      const response = await fetch("/api/auth/2fa-reset-request", {
+        method: "POST",
+        headers: {
+          "Authorization": `Bearer ${token}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          reason: resetRequestReason.trim(),
+        }),
+      })
+
+      const data = await response.json()
+
+      if (!response.ok) {
+        throw new Error(data.error || data.message || "Failed to submit 2FA reset request")
+      }
+
+      toast({
+        title: "Success",
+        description: "2FA reset request submitted. The first admin will review your request and you will receive an email notification once it's processed. Your profile will automatically update when approved.",
+      })
+
+      setIs2FAResetRequestDialogOpen(false)
+      setResetRequestReason("")
+      await fetchProfile() // Refresh to get updated state
+    } catch (error: any) {
+      toast({
+        title: "Error",
+        description: error.message || "Failed to submit 2FA reset request",
+        variant: "destructive",
+      })
+    } finally {
+      setIsSubmittingResetRequest(false)
+    }
+  }
 
   const handleUpdateProfile = async (e: React.FormEvent, verificationCode?: string) => {
     e.preventDefault()
@@ -1208,47 +1330,98 @@ export default function ProfilePage() {
                   </AlertDescription>
                 </Alert>
               )}
-              <div className="flex items-center justify-between">
-                <div className="space-y-1">
-                  <div className="flex items-center gap-2">
-                    <Shield className="w-5 h-5" />
-                    <span className="font-medium">2FA Status</span>
-                  </div>
-                  <p className="text-sm text-muted-foreground">
-                    {twoFactorEnabled
-                      ? "Two-factor authentication is enabled"
-                      : "Two-factor authentication is disabled"}
-                  </p>
-                  {typeof profile.twoFactorMaxChanges === "number" && (
-                    <p className="text-xs text-muted-foreground mt-1">
-                      You can change 2FA settings up to{" "}
-                      {profile.twoFactorMaxChanges} times every{" "}
-                      {profile.twoFactorWindowDays ?? 10} days.
-                      {typeof profile.twoFactorToggleCount === "number" && (
-                        <> You have used {profile.twoFactorToggleCount} change
-                        {profile.twoFactorToggleCount === 1 ? "" : "s"} in the current period.</>
-                      )}
+              <div className="space-y-4">
+                <div className="flex items-center justify-between">
+                  <div className="space-y-1">
+                    <div className="flex items-center gap-2">
+                      <Shield className="w-5 h-5" />
+                      <span className="font-medium">2FA Status</span>
+                    </div>
+                    <p className="text-sm text-muted-foreground">
+                      {twoFactorEnabled
+                        ? "Two-factor authentication is enabled"
+                        : "Two-factor authentication is disabled"}
                     </p>
-                  )}
-                  {is2FARateLimited && next2FAAllowedAt && (
-                    <Alert className="mt-2" variant="destructive">
-                      <AlertCircle className="h-4 w-4" />
-                      <AlertDescription className="text-xs">
-                        You have reached the maximum number of 2FA changes (3 attempts). Please wait 10 days before trying again.
+                    {typeof profile.twoFactorMaxChanges === "number" && (
+                      <p className="text-xs text-muted-foreground mt-1">
+                        You can change 2FA settings up to{" "}
+                        {profile.twoFactorMaxChanges} times every{" "}
+                        {profile.twoFactorWindowDays ?? 10} days.
+                        {typeof profile.twoFactorToggleCount === "number" && (
+                          <> You have used {profile.twoFactorToggleCount} change
+                          {profile.twoFactorToggleCount === 1 ? "" : "s"} in the current period.</>
+                        )}
+                      </p>
+                    )}
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <span className="text-sm">
+                      {twoFactorEnabled ? "Enabled" : "Disabled"}
+                    </span>
+                    <Switch
+                      checked={twoFactorEnabled}
+                      onCheckedChange={() => handleToggle2FA()}
+                      disabled={isToggling2FA || isViewer || is2FARateLimited}
+                    />
+                  </div>
+                </div>
+
+                {/* Rate Limit Warning with Reset Request Button */}
+                {is2FARateLimited && next2FAAllowedAt && (
+                  <Alert variant="destructive" className="border-destructive/50">
+                    <AlertCircle className="h-4 w-4" />
+                    <div className="flex-1 space-y-3">
+                      <AlertDescription>
+                        <div className="space-y-2">
+                          <p className="font-medium">
+                            You have reached the maximum number of 2FA changes (3 attempts)
+                          </p>
+                          <p className="text-sm">
+                            Please wait 10 days before trying again, or request admin assistance to reset your 2FA settings.
+                          </p>
+                        </div>
                       </AlertDescription>
-                    </Alert>
-                  )}
-                </div>
-                <div className="flex items-center gap-3">
-                  <span className="text-sm">
-                    {twoFactorEnabled ? "Enabled" : "Disabled"}
-                  </span>
-                  <Switch
-                    checked={twoFactorEnabled}
-                    onCheckedChange={() => handleToggle2FA()}
-                    disabled={isToggling2FA || isViewer || is2FARateLimited}
-                  />
-                </div>
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        className="w-full sm:w-auto border-destructive/50 text-destructive hover:bg-destructive/10 hover:text-destructive"
+                        onClick={() => setIs2FAResetRequestDialogOpen(true)}
+                      >
+                        <Mail className="w-4 h-4 mr-2" />
+                        Request 2FA Reset from Admin
+                      </Button>
+                    </div>
+                  </Alert>
+                )}
+
+                {/* Direct Reset Limit Warning */}
+                {!canReset2FADirectly && twoFactorEnabled && !is2FARateLimited && (
+                  <Alert className="border-blue-200 bg-blue-50 dark:bg-blue-950 dark:border-blue-800">
+                    <AlertCircle className="h-4 w-4 text-blue-600 dark:text-blue-400" />
+                    <div className="flex-1 space-y-3">
+                      <AlertDescription className="text-blue-900 dark:text-blue-100">
+                        <div className="space-y-2">
+                          <p className="font-medium">
+                            Direct 2FA reset limit reached
+                          </p>
+                          <p className="text-sm">
+                            You have reached the maximum number of direct 2FA reset attempts (3). 
+                            If you need to reset your 2FA, you can request admin assistance.
+                          </p>
+                        </div>
+                      </AlertDescription>
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        className="w-full sm:w-auto border-blue-300 text-blue-700 hover:bg-blue-100 dark:border-blue-700 dark:text-blue-300 dark:hover:bg-blue-900"
+                        onClick={() => setIs2FAResetRequestDialogOpen(true)}
+                      >
+                        <Mail className="w-4 h-4 mr-2" />
+                        Request 2FA Reset from Admin
+                      </Button>
+                    </div>
+                  </Alert>
+                )}
               </div>
               {isToggling2FA && (
                 <div className="mt-4 flex items-center gap-2 text-sm text-muted-foreground">
@@ -1274,6 +1447,62 @@ export default function ProfilePage() {
               }}
             />
           )}
+
+          {/* 2FA Reset Request Dialog */}
+          <Dialog open={is2FAResetRequestDialogOpen} onOpenChange={setIs2FAResetRequestDialogOpen}>
+            <DialogContent>
+              <DialogHeader>
+                <DialogTitle>Request 2FA Reset</DialogTitle>
+                <DialogDescription>
+                  You have reached the maximum number of direct 2FA reset attempts (3). Please provide a reason for requesting a reset. The first admin will review your request.
+                </DialogDescription>
+              </DialogHeader>
+              <div className="space-y-4">
+                <div className="space-y-2">
+                  <Label htmlFor="reset-reason">Reason *</Label>
+                  <Textarea
+                    id="reset-reason"
+                    value={resetRequestReason}
+                    onChange={(e) => setResetRequestReason(e.target.value)}
+                    placeholder="Please explain why you need to reset 2FA (minimum 10 characters)..."
+                    rows={4}
+                    minLength={10}
+                    maxLength={500}
+                  />
+                  <p className="text-xs text-muted-foreground">
+                    {resetRequestReason.length}/500 characters (minimum 10 required)
+                  </p>
+                </div>
+              </div>
+              <DialogFooter>
+                <Button
+                  variant="outline"
+                  onClick={() => {
+                    setIs2FAResetRequestDialogOpen(false)
+                    setResetRequestReason("")
+                  }}
+                >
+                  Cancel
+                </Button>
+                <Button
+                  onClick={handleRequest2FAReset}
+                  disabled={isSubmittingResetRequest || resetRequestReason.trim().length < 10}
+                >
+                  {isSubmittingResetRequest ? (
+                    <>
+                      <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                      Submitting...
+                    </>
+                  ) : (
+                    <>
+                      <Mail className="w-4 h-4 mr-2" />
+                      Submit Request
+                    </>
+                  )}
+                </Button>
+              </DialogFooter>
+            </DialogContent>
+          </Dialog>
         </TabsContent>
 
         {/* Login History Tab */}

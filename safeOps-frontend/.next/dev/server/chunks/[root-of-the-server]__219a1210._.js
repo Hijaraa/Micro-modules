@@ -202,7 +202,9 @@ async function createClientApiHeaders(additionalHeaders = {}) {
 
 __turbopack_context__.s([
     "DELETE",
-    ()=>DELETE
+    ()=>DELETE,
+    "PUT",
+    ()=>PUT
 ]);
 var __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$server$2e$js__$5b$app$2d$route$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/node_modules/next/server.js [app-route] (ecmascript)");
 var __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$lib$2f$api$2d$config$2e$ts__$5b$app$2d$route$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/lib/api-config.ts [app-route] (ecmascript)");
@@ -210,6 +212,132 @@ var __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$L
 ;
 ;
 ;
+async function PUT(request, { params }) {
+    try {
+        const authHeader = request.headers.get("Authorization");
+        if (!authHeader || !authHeader.startsWith("Bearer ")) {
+            return __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$server$2e$js__$5b$app$2d$route$5d$__$28$ecmascript$29$__["NextResponse"].json({
+                error: "Authorization token required"
+            }, {
+                status: 401
+            });
+        }
+        const resolvedParams = await Promise.resolve(params);
+        const userId = resolvedParams.id;
+        if (!userId || userId === "undefined") {
+            return __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$server$2e$js__$5b$app$2d$route$5d$__$28$ecmascript$29$__["NextResponse"].json({
+                error: "User ID is required"
+            }, {
+                status: 400
+            });
+        }
+        const token = authHeader.replace("Bearer ", "");
+        const body = await request.json();
+        const action = body.action;
+        if (!action) {
+            return __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$server$2e$js__$5b$app$2d$route$5d$__$28$ecmascript$29$__["NextResponse"].json({
+                error: "Action is required"
+            }, {
+                status: 400
+            });
+        }
+        let backendUrl;
+        let requestBody;
+        switch(action){
+            case "update-roles":
+                if (!body.roles || !Array.isArray(body.roles)) {
+                    return __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$server$2e$js__$5b$app$2d$route$5d$__$28$ecmascript$29$__["NextResponse"].json({
+                        error: "Roles array is required"
+                    }, {
+                        status: 400
+                    });
+                }
+                backendUrl = `${__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$lib$2f$api$2d$config$2e$ts__$5b$app$2d$route$5d$__$28$ecmascript$29$__["API_BASE_URL"]}/api/admin/users/${userId}/roles`;
+                requestBody = {
+                    roles: body.roles
+                };
+                break;
+            case "toggle-enabled":
+                if (typeof body.enabled !== "boolean") {
+                    return __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$server$2e$js__$5b$app$2d$route$5d$__$28$ecmascript$29$__["NextResponse"].json({
+                        error: "Enabled flag is required"
+                    }, {
+                        status: 400
+                    });
+                }
+                backendUrl = `${__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$lib$2f$api$2d$config$2e$ts__$5b$app$2d$route$5d$__$28$ecmascript$29$__["API_BASE_URL"]}/api/admin/users/${userId}/enable`;
+                requestBody = {
+                    enabled: body.enabled
+                };
+                break;
+            case "toggle-2fa":
+                if (typeof body.enabled !== "boolean") {
+                    return __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$server$2e$js__$5b$app$2d$route$5d$__$28$ecmascript$29$__["NextResponse"].json({
+                        error: "Enabled flag is required"
+                    }, {
+                        status: 400
+                    });
+                }
+                backendUrl = `${__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$lib$2f$api$2d$config$2e$ts__$5b$app$2d$route$5d$__$28$ecmascript$29$__["API_BASE_URL"]}/api/admin/users/${userId}/2fa`;
+                requestBody = {
+                    enabled: body.enabled
+                };
+                break;
+            case "reset-password":
+                if (!body.newPassword) {
+                    return __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$server$2e$js__$5b$app$2d$route$5d$__$28$ecmascript$29$__["NextResponse"].json({
+                        error: "New password is required"
+                    }, {
+                        status: 400
+                    });
+                }
+                backendUrl = `${__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$lib$2f$api$2d$config$2e$ts__$5b$app$2d$route$5d$__$28$ecmascript$29$__["API_BASE_URL"]}/api/admin/users/${userId}/password`;
+                requestBody = {
+                    newPassword: body.newPassword
+                };
+                break;
+            case "reset-2fa":
+                backendUrl = `${__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$lib$2f$api$2d$config$2e$ts__$5b$app$2d$route$5d$__$28$ecmascript$29$__["API_BASE_URL"]}/api/admin/users/${userId}/2fa/reset`;
+                requestBody = {};
+                break;
+            default:
+                return __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$server$2e$js__$5b$app$2d$route$5d$__$28$ecmascript$29$__["NextResponse"].json({
+                    error: `Unknown action: ${action}`
+                }, {
+                    status: 400
+                });
+        }
+        console.log(`User update API - Action: ${action}, URL: ${backendUrl}`);
+        const method = action === "reset-2fa" ? "POST" : "PUT";
+        const response = await fetch(backendUrl, {
+            method: method,
+            headers: (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$lib$2f$api$2d$helpers$2e$ts__$5b$app$2d$route$5d$__$28$ecmascript$29$__["createApiHeaders"])(request, {
+                "Authorization": `Bearer ${token}`
+            }),
+            body: method === "POST" && Object.keys(requestBody).length === 0 ? undefined : JSON.stringify(requestBody)
+        });
+        const data = await response.json();
+        if (!response.ok) {
+            return __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$server$2e$js__$5b$app$2d$route$5d$__$28$ecmascript$29$__["NextResponse"].json({
+                error: data.error || data.message || `Failed to ${action}`,
+                details: data
+            }, {
+                status: response.status
+            });
+        }
+        return __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$server$2e$js__$5b$app$2d$route$5d$__$28$ecmascript$29$__["NextResponse"].json(data, {
+            status: 200
+        });
+    } catch (error) {
+        console.error("User update API error:", error);
+        return __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$server$2e$js__$5b$app$2d$route$5d$__$28$ecmascript$29$__["NextResponse"].json({
+            error: "Internal server error",
+            details: error?.message
+        }, {
+            status: 500
+        });
+    }
+}
 async function DELETE(request, { params }) {
     try {
         const authHeader = request.headers.get("Authorization");

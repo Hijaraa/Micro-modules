@@ -191,6 +191,33 @@ type RouteHandlerConfig<Route extends AppRouteHandlerRoutes = AppRouteHandlerRou
   type __Unused = __Check
 }
 
+// Validate ../../../app/api/admin/2fa-reset-requests/[id]/approve/route.ts
+{
+  type __IsExpected<Specific extends RouteHandlerConfig<"/api/admin/2fa-reset-requests/[id]/approve">> = Specific
+  const handler = {} as typeof import("../../../app/api/admin/2fa-reset-requests/[id]/approve/route.js")
+  type __Check = __IsExpected<typeof handler>
+  // @ts-ignore
+  type __Unused = __Check
+}
+
+// Validate ../../../app/api/admin/2fa-reset-requests/[id]/deny/route.ts
+{
+  type __IsExpected<Specific extends RouteHandlerConfig<"/api/admin/2fa-reset-requests/[id]/deny">> = Specific
+  const handler = {} as typeof import("../../../app/api/admin/2fa-reset-requests/[id]/deny/route.js")
+  type __Check = __IsExpected<typeof handler>
+  // @ts-ignore
+  type __Unused = __Check
+}
+
+// Validate ../../../app/api/admin/2fa-reset-requests/route.ts
+{
+  type __IsExpected<Specific extends RouteHandlerConfig<"/api/admin/2fa-reset-requests">> = Specific
+  const handler = {} as typeof import("../../../app/api/admin/2fa-reset-requests/route.js")
+  type __Check = __IsExpected<typeof handler>
+  // @ts-ignore
+  type __Unused = __Check
+}
+
 // Validate ../../../app/api/admin/audit-logs/route.ts
 {
   type __IsExpected<Specific extends RouteHandlerConfig<"/api/admin/audit-logs">> = Specific
@@ -276,6 +303,15 @@ type RouteHandlerConfig<Route extends AppRouteHandlerRoutes = AppRouteHandlerRou
 {
   type __IsExpected<Specific extends RouteHandlerConfig<"/api/admin/users">> = Specific
   const handler = {} as typeof import("../../../app/api/admin/users/route.js")
+  type __Check = __IsExpected<typeof handler>
+  // @ts-ignore
+  type __Unused = __Check
+}
+
+// Validate ../../../app/api/auth/2fa-reset-request/route.ts
+{
+  type __IsExpected<Specific extends RouteHandlerConfig<"/api/auth/2fa-reset-request">> = Specific
+  const handler = {} as typeof import("../../../app/api/auth/2fa-reset-request/route.js")
   type __Check = __IsExpected<typeof handler>
   // @ts-ignore
   type __Unused = __Check

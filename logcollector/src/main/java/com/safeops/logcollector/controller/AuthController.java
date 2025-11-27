@@ -2,11 +2,14 @@ package com.safeops.logcollector.controller;
 
 import com.safeops.logcollector.model.AuditLog;
 import com.safeops.logcollector.model.RoleRequest;
+import com.safeops.logcollector.model.TwoFactorResetRequest;
 import com.safeops.logcollector.model.User;
 import com.safeops.logcollector.model.VerificationCode;
 import com.safeops.logcollector.respository.AuditLogRepository;
 import com.safeops.logcollector.respository.RoleRequestRepository;
+import com.safeops.logcollector.respository.TwoFactorResetRequestRepository;
 import com.safeops.logcollector.respository.UserRepository;
+import com.safeops.logcollector.service.EmailService;
 import com.safeops.logcollector.security.JwtUtil;
 import com.safeops.logcollector.service.AuditService;
 import com.safeops.logcollector.service.UserMigrationService;
@@ -57,11 +60,13 @@ public class AuthController {
     private final UserRepository userRepository;
     private final AuditLogRepository auditLogRepository;
     private final RoleRequestRepository roleRequestRepository;
+    private final TwoFactorResetRequestRepository twoFactorResetRequestRepository;
     private final PasswordEncoder passwordEncoder;
     private final VerificationService verificationService;
     private final UserMigrationService userMigrationService;
     private final UserService userService;
     private final AuditService auditService;
+    private final EmailService emailService;
     private final AuthenticationManager authenticationManager;
     private final UserDetailsService userDetailsService;
     private final JwtUtil jwtUtil;
@@ -495,6 +500,15 @@ public class AuthController {
                     final int MAX_USERNAME_CHANGES_PER_WINDOW = 3;
                     final int USERNAME_WINDOW_DAYS = 60;
                     
+                    // Check if user can reset 2FA directly
+                    boolean canReset2FADirectly = true; // Default to true
+                    try {
+                        canReset2FADirectly = userService.canResetTwoFactorDirectly(user.getId());
+                    } catch (Exception e) {
+                        log.warn("Error checking canReset2FADirectly for user: {}, defaulting to true", user.getUsername(), e);
+                        canReset2FADirectly = true; // Default to allowing reset if check fails
+                    }
+                    
                     return ResponseEntity.ok(UserProfile.builder()
                             .username(user.getUsername())
                             .email(user.getEmail())
@@ -515,6 +529,9 @@ public class AuthController {
                             .usernameChangeWindowStart(user.getUsernameChangeWindowStart())
                             .usernameMaxChanges(MAX_USERNAME_CHANGES_PER_WINDOW)
                             .usernameWindowDays(USERNAME_WINDOW_DAYS)
+                            .canReset2FADirectly(canReset2FADirectly)
+                            .twoFactorResetCount(user.getTwoFactorResetCount())
+                            .twoFactorResetWindowStart(user.getTwoFactorResetWindowStart())
                             .build());
                 })
                 .orElse(ResponseEntity.notFound().build());
@@ -1104,6 +1121,156 @@ public class AuthController {
     }
 
     // ========================================
+    // 🔐 2FA RESET REQUEST
+    // ========================================
+
+    @PostMapping("/2fa-reset-request")
+    @SecurityRequirement(name = "Bearer Authentication")
+    @Operation(
+            summary = "Request 2FA reset",
+            description = "Allows a user to request a 2FA reset. After 3 direct reset attempts, users must request admin approval."
+    )
+    public ResponseEntity<?> request2FAReset(
+            @Valid @RequestBody Request2FAResetRequest request,
+            @AuthenticationPrincipal UserDetails userDetails,
+            HttpServletRequest httpRequest
+    ) {
+        User user = userRepository.findByUsername(userDetails.getUsername())
+                .orElseThrow(() -> new RuntimeException("User not found"));
+
+        // Check if there's already a pending request
+        TwoFactorResetRequest existingRequest = twoFactorResetRequestRepository
+                .findByUserIdAndStatus(user.getId(), TwoFactorResetRequest.Status.PENDING)
+                .orElse(null);
+
+        if (existingRequest != null) {
+            return ResponseEntity.badRequest().body(Map.of(
+                    "error", "Request already pending",
+                    "message", "You already have a pending 2FA reset request. Please wait for admin approval.",
+                    "requestId", existingRequest.getId()
+            ));
+        }
+
+        // Extract IP address and user agent
+        String ipAddress = extractIpAddress(httpRequest);
+        String userAgent = httpRequest.getHeader("User-Agent");
+        if (userAgent == null || userAgent.isEmpty()) {
+            userAgent = "Unknown";
+        }
+
+        // Create new request
+        TwoFactorResetRequest resetRequest = TwoFactorResetRequest.builder()
+                .userId(user.getId())
+                .username(user.getUsername())
+                .email(user.getEmail())
+                .status(TwoFactorResetRequest.Status.PENDING)
+                .reason(request.getReason())
+                .ipAddress(ipAddress)
+                .userAgent(userAgent)
+                .requestedAt(LocalDateTime.now())
+                .build();
+
+        resetRequest = twoFactorResetRequestRepository.save(resetRequest);
+
+        // Find first admin and send email notification
+        User firstAdmin = userService.findFirstAdmin();
+        if (firstAdmin != null) {
+            try {
+                send2FAResetRequestEmail(firstAdmin, user, resetRequest, ipAddress, userAgent);
+            } catch (Exception e) {
+                log.error("Failed to send 2FA reset request email to admin: {}", firstAdmin.getEmail(), e);
+                // Continue even if email fails
+            }
+        } else {
+            log.warn("No first admin found to send 2FA reset request notification for user: {}", user.getUsername());
+        }
+
+        // Log audit
+        auditService.logAction(
+                user.getUsername(),
+                AuditLog.ActionType.TWO_FACTOR_RESET_REQUESTED,
+                String.format("2FA reset requested by user: %s", user.getUsername()),
+                user.getId(),
+                user.getUsername(),
+                Map.of("requestId", resetRequest.getId(), "reason", request.getReason()),
+                httpRequest
+        );
+
+        return ResponseEntity.ok(Map.of(
+                "message", "2FA reset request submitted successfully. The first admin will review your request.",
+                "requestId", resetRequest.getId(),
+                "status", "PENDING"
+        ));
+    }
+
+    /**
+     * Send email to first admin about 2FA reset request
+     */
+    private void send2FAResetRequestEmail(User admin, User requestingUser, TwoFactorResetRequest request, String ipAddress, String userAgent) {
+        String subject = "2FA Reset Request - Action Required";
+        String htmlBody = build2FAResetRequestEmailBody(admin, requestingUser, request, ipAddress, userAgent);
+        emailService.sendHtmlEmail(admin.getEmail(), subject, htmlBody);
+        log.info("2FA reset request email sent to first admin: {} for user: {}", admin.getEmail(), requestingUser.getUsername());
+    }
+
+    /**
+     * Build HTML email body for 2FA reset request notification
+     */
+    private String build2FAResetRequestEmailBody(User admin, User requestingUser, TwoFactorResetRequest request, String ipAddress, String userAgent) {
+        return String.format("""
+            <!DOCTYPE html>
+            <html>
+            <head>
+                <meta charset="UTF-8">
+                <style>
+                    body { font-family: Arial, sans-serif; line-height: 1.6; color: #333; }
+                    .container { max-width: 600px; margin: 0 auto; padding: 20px; }
+                    .header { background: linear-gradient(135deg, #667eea 0%%, #764ba2 100%%); color: white; padding: 30px; text-align: center; border-radius: 8px 8px 0 0; }
+                    .content { background: #f9f9f9; padding: 30px; border-radius: 0 0 8px 8px; }
+                    .button { display: inline-block; padding: 12px 24px; background: #667eea; color: white; text-decoration: none; border-radius: 5px; margin: 20px 0; }
+                    .info-box { background: #e3f2fd; border-left: 4px solid #2196f3; padding: 15px; margin: 20px 0; }
+                </style>
+            </head>
+            <body>
+                <div class="container">
+                    <div class="header">
+                        <h1>2FA Reset Request</h1>
+                    </div>
+                    <div class="content">
+                        <p>Hello %s,</p>
+                        <p>A user has requested a 2FA reset. Please review this request in the admin panel.</p>
+                        <div class="info-box">
+                            <strong>User Details:</strong><br>
+                            Username: %s<br>
+                            Email: %s<br>
+                            Request ID: %s<br>
+                            Requested At: %s<br>
+                            IP Address: %s<br>
+                            User Agent: %s
+                        </div>
+                        <div class="info-box">
+                            <strong>Reason:</strong><br>
+                            %s
+                        </div>
+                        <p>Please review this request in the admin panel and approve or deny it.</p>
+                        <p>Thank you,<br>SafeOps LogMiner System</p>
+                    </div>
+                </div>
+            </body>
+            </html>
+            """,
+            admin.getFullName() != null ? admin.getFullName() : admin.getUsername(),
+            requestingUser.getUsername(),
+            requestingUser.getEmail(),
+            request.getId(),
+            request.getRequestedAt(),
+            ipAddress != null ? ipAddress : "Unknown",
+            userAgent != null ? userAgent : "Unknown",
+            request.getReason() != null ? request.getReason() : "No reason provided"
+        );
+    }
+
+    // ========================================
     // 📋 GET LOGIN HISTORY
     // ========================================
 
@@ -1311,6 +1478,10 @@ public class AuthController {
         private LocalDateTime usernameChangeWindowStart;
         private Integer usernameMaxChanges;
         private Integer usernameWindowDays;
+        // 2FA Reset Request rate limiting info (for UI hints)
+        private Boolean canReset2FADirectly;
+        private Integer twoFactorResetCount;
+        private LocalDateTime twoFactorResetWindowStart;
     }
 
     @Data
@@ -1385,6 +1556,15 @@ public class AuthController {
 
         @Schema(description = "Manager email (optional, for notification)", example = "manager@company.com")
         private String managerEmail;
+    }
+
+    @Data
+    @Schema(description = "Request 2FA reset")
+    public static class Request2FAResetRequest {
+        @NotBlank(message = "Reason is required")
+        @Size(min = 10, max = 500, message = "Reason must be between 10 and 500 characters")
+        @Schema(description = "Reason for requesting 2FA reset", example = "I lost access to my authenticator app and need to reset 2FA")
+        private String reason;
     }
 
     /**

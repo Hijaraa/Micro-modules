@@ -2,9 +2,11 @@ package com.safeops.logcollector.controller;
 
 import com.safeops.logcollector.model.AuditLog;
 import com.safeops.logcollector.model.RoleRequest;
+import com.safeops.logcollector.model.TwoFactorResetRequest;
 import com.safeops.logcollector.model.User;
 import com.safeops.logcollector.respository.AuditLogRepository;
 import com.safeops.logcollector.respository.RoleRequestRepository;
+import com.safeops.logcollector.respository.TwoFactorResetRequestRepository;
 import com.safeops.logcollector.respository.UserRepository;
 import com.safeops.logcollector.service.AuditService;
 import com.safeops.logcollector.service.EmailService;
@@ -54,6 +56,7 @@ public class AdminController {
     private final UserRepository userRepository;
     private final AuditLogRepository auditLogRepository;
     private final RoleRequestRepository roleRequestRepository;
+    private final TwoFactorResetRequestRepository twoFactorResetRequestRepository;
     private final PasswordEncoder passwordEncoder;
     private final UserService userService;
     private final RolePermissionService rolePermissionService;
@@ -81,6 +84,8 @@ public class AdminController {
      * Helper method to convert User to UserSummary
      */
     private UserSummary toUserSummary(User user) {
+        boolean isFirstAdmin = userService.isFirstAdmin(user.getId());
+        boolean canReset2FADirectly = userService.canResetTwoFactorDirectly(user.getId());
         return UserSummary.builder()
                 .id(user.getId())
                 .username(user.getUsername())
@@ -93,6 +98,10 @@ public class AdminController {
                 .createdAt(user.getCreatedAt())
                 .lastLoginAt(user.getLastLoginAt())
                 .emailVerifiedAt(user.getEmailVerifiedAt())
+                .isFirstAdmin(isFirstAdmin)
+                .canReset2FADirectly(canReset2FADirectly)
+                .twoFactorResetCount(user.getTwoFactorResetCount())
+                .twoFactorResetWindowStart(user.getTwoFactorResetWindowStart())
                 .build();
     }
 
@@ -107,18 +116,26 @@ public class AdminController {
     )
     public ResponseEntity<UserSummary> getUserById(@PathVariable String id) {
         return userRepository.findById(id)
-                .map(user -> ResponseEntity.ok(UserSummary.builder()
-                        .id(user.getId())
-                        .username(user.getUsername())
-                        .email(user.getEmail())
-                        .fullName(user.getFullName())
-                        .roles(user.getRoles())
-                        .enabled(user.getEnabled())
-                        .emailVerified(user.getEmailVerified())
-                        .twoFactorEnabled(user.getTwoFactorEnabled())
-                        .createdAt(user.getCreatedAt())
-                        .lastLoginAt(user.getLastLoginAt())
-                        .build()))
+                .map(user -> {
+                    boolean isFirstAdmin = userService.isFirstAdmin(user.getId());
+                    boolean canReset2FADirectly = userService.canResetTwoFactorDirectly(user.getId());
+                    return ResponseEntity.ok(UserSummary.builder()
+                            .id(user.getId())
+                            .username(user.getUsername())
+                            .email(user.getEmail())
+                            .fullName(user.getFullName())
+                            .roles(user.getRoles())
+                            .enabled(user.getEnabled())
+                            .emailVerified(user.getEmailVerified())
+                            .twoFactorEnabled(user.getTwoFactorEnabled())
+                            .createdAt(user.getCreatedAt())
+                            .lastLoginAt(user.getLastLoginAt())
+                            .isFirstAdmin(isFirstAdmin)
+                            .canReset2FADirectly(canReset2FADirectly)
+                            .twoFactorResetCount(user.getTwoFactorResetCount())
+                            .twoFactorResetWindowStart(user.getTwoFactorResetWindowStart())
+                            .build());
+                })
                 .orElse(ResponseEntity.notFound().build());
     }
 
@@ -267,8 +284,8 @@ public class AdminController {
 
     @PostMapping("/users/{id}/2fa/reset")
     @Operation(
-            summary = "Réinitialise le 2FA pour un utilisateur",
-            description = "Permet à un ADMIN de réinitialiser le 2FA si un utilisateur a perdu l'accès."
+            summary = "Réinitialise le 2FA pour un utilisateur (Direct reset - limited to 3 attempts)",
+            description = "Permet à un ADMIN de réinitialiser le 2FA directement. After 3 attempts, user must request admin approval."
     )
     public ResponseEntity<?> resetUser2FA(
             @PathVariable String id,
@@ -282,6 +299,23 @@ public class AdminController {
             return ResponseEntity.notFound().build();
         }
 
+        // Check if user can reset directly (less than 3 attempts)
+        // For admin-initiated resets, we still track attempts but allow it
+        // This is for the direct reset button in admin panel
+        boolean canResetDirectly = userService.canResetTwoFactorDirectly(user.getId());
+        
+        if (!canResetDirectly) {
+            return ResponseEntity.status(429).body(Map.of(
+                    "error", "Too many reset attempts",
+                    "message", "This user has reached the maximum number of direct 2FA reset attempts (3). They must request admin approval through the 2FA reset request system.",
+                    "requiresRequest", true
+            ));
+        }
+
+        // Increment attempt counter
+        userService.incrementTwoFactorResetAttempt(user.getId());
+
+        // Reset 2FA
         userService.resetTwoFactor(id, currentUser.getUsername(), httpRequest);
 
         return ResponseEntity.ok(Map.of(
@@ -422,6 +456,341 @@ public class AdminController {
         }
 
         return ResponseEntity.ok(response);
+    }
+
+    // ========================================
+    // 🔐 2FA RESET REQUESTS (First Admin Only)
+    // ========================================
+
+    @GetMapping("/2fa-reset-requests")
+    @Operation(
+            summary = "Get all pending 2FA reset requests",
+            description = "Returns all pending 2FA reset requests. Only the first admin can access this."
+    )
+    public ResponseEntity<?> get2FAResetRequests(
+            @AuthenticationPrincipal UserDetails currentUser
+    ) {
+        // Verify that current user is the first admin
+        User currentUserEntity = userRepository.findByUsername(currentUser.getUsername())
+                .orElseThrow(() -> new RuntimeException("Current user not found"));
+
+        if (!userService.isFirstAdmin(currentUserEntity.getId())) {
+            return ResponseEntity.status(403).body(Map.of(
+                    "error", "Access denied",
+                    "message", "Only the first admin can view 2FA reset requests."
+            ));
+        }
+
+        List<TwoFactorResetRequest> requests = twoFactorResetRequestRepository
+                .findByStatusOrderByRequestedAtDesc(TwoFactorResetRequest.Status.PENDING);
+
+        List<Map<String, Object>> summaries = requests.stream()
+                .map(request -> {
+                    Map<String, Object> summary = new HashMap<>();
+                    summary.put("id", request.getId());
+                    summary.put("userId", request.getUserId());
+                    summary.put("username", request.getUsername());
+                    summary.put("email", request.getEmail());
+                    summary.put("reason", request.getReason());
+                    summary.put("status", request.getStatus());
+                    summary.put("requestedAt", request.getRequestedAt());
+                    return summary;
+                })
+                .collect(Collectors.toList());
+
+        return ResponseEntity.ok(Map.of(
+                "requests", summaries,
+                "total", summaries.size()
+        ));
+    }
+
+    @PostMapping("/2fa-reset-requests/{id}/approve")
+    @Operation(
+            summary = "Approve a 2FA reset request",
+            description = "Approves a 2FA reset request and resets the user's 2FA. Only the first admin can approve requests."
+    )
+    public ResponseEntity<?> approve2FAResetRequest(
+            @PathVariable String id,
+            @AuthenticationPrincipal UserDetails currentUser,
+            HttpServletRequest httpRequest
+    ) {
+        // Verify that current user is the first admin
+        User currentUserEntity = userRepository.findByUsername(currentUser.getUsername())
+                .orElseThrow(() -> new RuntimeException("Current user not found"));
+
+        if (!userService.isFirstAdmin(currentUserEntity.getId())) {
+            return ResponseEntity.status(403).body(Map.of(
+                    "error", "Access denied",
+                    "message", "Only the first admin can approve 2FA reset requests."
+            ));
+        }
+
+        TwoFactorResetRequest request = twoFactorResetRequestRepository.findById(id)
+                .orElse(null);
+
+        if (request == null) {
+            return ResponseEntity.notFound().build();
+        }
+
+        if (request.getStatus() != TwoFactorResetRequest.Status.PENDING) {
+            return ResponseEntity.badRequest().body(Map.of(
+                    "error", "Request already processed",
+                    "message", "This request has already been processed."
+            ));
+        }
+
+        User user = userRepository.findById(request.getUserId())
+                .orElse(null);
+
+        if (user == null) {
+            return ResponseEntity.badRequest().body(Map.of(
+                    "error", "User not found",
+                    "message", "The user associated with this request no longer exists."
+            ));
+        }
+
+        // Reset 2FA - this will reset toggleCount to 0 and clear the window
+        try {
+            userService.resetTwoFactor(user.getId(), currentUser.getUsername(), httpRequest);
+        } catch (RuntimeException e) {
+            log.error("Failed to reset 2FA for user: {}", user.getUsername(), e);
+            return ResponseEntity.status(500).body(Map.of(
+                    "error", "Failed to reset 2FA",
+                    "message", e.getMessage()
+            ));
+        }
+        
+        // Reload user to verify the reset worked
+        User updatedUser = userRepository.findById(user.getId())
+                .orElse(null);
+        
+        if (updatedUser != null) {
+            // Verify the reset worked
+            if (updatedUser.getTwoFactorToggleCount() != null && updatedUser.getTwoFactorToggleCount() != 0) {
+                log.error("CRITICAL: 2FA toggle count was not reset after approval! User: {}, toggleCount: {}. Attempting direct database update...", 
+                        updatedUser.getUsername(), updatedUser.getTwoFactorToggleCount());
+                // Force reset one more time with explicit null check
+                updatedUser.setTwoFactorToggleCount(0);
+                updatedUser.setTwoFactorToggleWindowStart(null);
+                updatedUser.setTwoFactorResetCount(0);
+                updatedUser.setTwoFactorResetWindowStart(null);
+                updatedUser.setUpdatedAt(LocalDateTime.now());
+                userRepository.save(updatedUser);
+                
+                // Reload again to verify
+                updatedUser = userRepository.findById(user.getId()).orElse(null);
+                if (updatedUser != null && updatedUser.getTwoFactorToggleCount() != null && updatedUser.getTwoFactorToggleCount() != 0) {
+                    log.error("CRITICAL: Force update also failed! User: {}, toggleCount: {}. Manual database update required.", 
+                            updatedUser.getUsername(), updatedUser.getTwoFactorToggleCount());
+                } else {
+                    log.info("Force update successful. User: {}, toggleCount reset to: {}", 
+                            updatedUser != null ? updatedUser.getUsername() : "unknown",
+                            updatedUser != null ? updatedUser.getTwoFactorToggleCount() : "unknown");
+                }
+            } else {
+                log.info("2FA reset verified successfully. User: {}, toggleCount: {}", 
+                        updatedUser.getUsername(), updatedUser.getTwoFactorToggleCount());
+            }
+        }
+
+        // Update request status
+        request.setStatus(TwoFactorResetRequest.Status.APPROVED);
+        request.setReviewedBy(currentUser.getUsername());
+        request.setReviewedAt(LocalDateTime.now());
+        twoFactorResetRequestRepository.save(request);
+
+        // Send email notification to user
+        try {
+            send2FAResetApprovalEmail(user);
+        } catch (Exception e) {
+            log.error("Failed to send 2FA reset approval email to: {}", user.getEmail(), e);
+            // Continue even if email fails
+        }
+
+        return ResponseEntity.ok(Map.of(
+                "message", "2FA reset request approved and 2FA has been reset",
+                "username", user.getUsername(),
+                "requestId", request.getId()
+        ));
+    }
+
+    @PostMapping("/2fa-reset-requests/{id}/deny")
+    @Operation(
+            summary = "Deny a 2FA reset request",
+            description = "Denies a 2FA reset request. Only the first admin can deny requests."
+    )
+    public ResponseEntity<?> deny2FAResetRequest(
+            @PathVariable String id,
+            @Valid @RequestBody Deny2FAResetRequest denyRequest,
+            @AuthenticationPrincipal UserDetails currentUser,
+            HttpServletRequest httpRequest
+    ) {
+        // Verify that current user is the first admin
+        User currentUserEntity = userRepository.findByUsername(currentUser.getUsername())
+                .orElseThrow(() -> new RuntimeException("Current user not found"));
+
+        if (!userService.isFirstAdmin(currentUserEntity.getId())) {
+            return ResponseEntity.status(403).body(Map.of(
+                    "error", "Access denied",
+                    "message", "Only the first admin can deny 2FA reset requests."
+            ));
+        }
+
+        TwoFactorResetRequest request = twoFactorResetRequestRepository.findById(id)
+                .orElse(null);
+
+        if (request == null) {
+            return ResponseEntity.notFound().build();
+        }
+
+        if (request.getStatus() != TwoFactorResetRequest.Status.PENDING) {
+            return ResponseEntity.badRequest().body(Map.of(
+                    "error", "Request already processed",
+                    "message", "This request has already been processed."
+            ));
+        }
+
+        User user = userRepository.findById(request.getUserId())
+                .orElse(null);
+
+        // Update request status
+        request.setStatus(TwoFactorResetRequest.Status.DENIED);
+        request.setReviewedBy(currentUser.getUsername());
+        request.setReviewedAt(LocalDateTime.now());
+        request.setAdminNotes(denyRequest.getReason());
+        twoFactorResetRequestRepository.save(request);
+
+        // Send email notification to user
+        if (user != null) {
+            try {
+                send2FAResetDenialEmail(user, denyRequest.getReason());
+            } catch (Exception e) {
+                log.error("Failed to send 2FA reset denial email to: {}", user.getEmail(), e);
+                // Continue even if email fails
+            }
+        }
+
+        // Log audit
+        auditService.logAction(
+                currentUser.getUsername(),
+                AuditLog.ActionType.TWO_FACTOR_RESET,
+                String.format("2FA reset request denied for user: %s", request.getUsername()),
+                request.getUserId(),
+                request.getUsername(),
+                Map.of("requestId", request.getId(), "reason", denyRequest.getReason()),
+                httpRequest
+        );
+
+        return ResponseEntity.ok(Map.of(
+                "message", "2FA reset request denied",
+                "requestId", request.getId()
+        ));
+    }
+
+    /**
+     * Send email to user when 2FA reset request is denied
+     */
+    private void send2FAResetDenialEmail(User user, String reason) {
+        String subject = "2FA Reset Request Denied";
+        String htmlBody = build2FAResetDenialEmailBody(user, reason);
+        emailService.sendHtmlEmail(user.getEmail(), subject, htmlBody);
+    }
+
+    /**
+     * Build HTML email body for 2FA reset denial notification
+     */
+    private String build2FAResetDenialEmailBody(User user, String reason) {
+        return String.format("""
+            <!DOCTYPE html>
+            <html>
+            <head>
+                <meta charset="UTF-8">
+                <style>
+                    body { font-family: Arial, sans-serif; line-height: 1.6; color: #333; }
+                    .container { max-width: 600px; margin: 0 auto; padding: 20px; }
+                    .header { background: linear-gradient(135deg, #f44336 0%%, #d32f2f 100%%); color: white; padding: 30px; text-align: center; border-radius: 8px 8px 0 0; }
+                    .content { background: #f9f9f9; padding: 30px; border-radius: 0 0 8px 8px; }
+                    .info-box { background: #ffebee; border-left: 4px solid #f44336; padding: 15px; margin: 20px 0; }
+                </style>
+            </head>
+            <body>
+                <div class="container">
+                    <div class="header">
+                        <h1>2FA Reset Request Denied</h1>
+                    </div>
+                    <div class="content">
+                        <p>Hello %s,</p>
+                        <div class="info-box">
+                            <strong>Your 2FA reset request has been denied.</strong>
+                        </div>
+                        <p><strong>Reason:</strong></p>
+                        <p>%s</p>
+                        <p>If you believe this is an error or need further assistance, please contact support.</p>
+                        <p>Thank you,<br>SafeOps LogMiner Team</p>
+                    </div>
+                </div>
+            </body>
+            </html>
+            """,
+            user.getFullName() != null ? user.getFullName() : user.getUsername(),
+            reason != null ? reason : "No reason provided"
+        );
+    }
+
+    /**
+     * Send email to user when 2FA reset is approved
+     */
+    private void send2FAResetApprovalEmail(User user) {
+        String subject = "Your 2FA Has Been Reset";
+        String htmlBody = build2FAResetApprovalEmailBody(user);
+        emailService.sendHtmlEmail(user.getEmail(), subject, htmlBody);
+    }
+
+    /**
+     * Build HTML email body for 2FA reset approval notification
+     */
+    private String build2FAResetApprovalEmailBody(User user) {
+        return String.format("""
+            <!DOCTYPE html>
+            <html>
+            <head>
+                <meta charset="UTF-8">
+                <style>
+                    body { font-family: Arial, sans-serif; line-height: 1.6; color: #333; }
+                    .container { max-width: 600px; margin: 0 auto; padding: 20px; }
+                    .header { background: linear-gradient(135deg, #667eea 0%%, #764ba2 100%%); color: white; padding: 30px; text-align: center; border-radius: 8px 8px 0 0; }
+                    .content { background: #f9f9f9; padding: 30px; border-radius: 0 0 8px 8px; }
+                    .info-box { background: #e8f5e9; border-left: 4px solid #4caf50; padding: 15px; margin: 20px 0; }
+                    .warning-box { background: #fff3cd; border-left: 4px solid #ffc107; padding: 15px; margin: 20px 0; }
+                </style>
+            </head>
+            <body>
+                <div class="container">
+                    <div class="header">
+                        <h1>2FA Reset Approved</h1>
+                    </div>
+                    <div class="content">
+                        <p>Hello %s,</p>
+                        <div class="info-box">
+                            <strong>Your 2FA has been successfully reset.</strong>
+                        </div>
+                        <p>Your two-factor authentication (2FA) has been reset by the administrator. You can now:</p>
+                        <ul>
+                            <li>Log in to your account without 2FA</li>
+                            <li>Set up a new 2FA method from your profile settings</li>
+                        </ul>
+                        <div class="warning-box">
+                            <strong>Security Notice:</strong><br>
+                            If you did not request this reset, please contact support immediately and secure your account.
+                        </div>
+                        <p>Thank you,<br>SafeOps LogMiner Team</p>
+                    </div>
+                </div>
+            </body>
+            </html>
+            """,
+            user.getFullName() != null ? user.getFullName() : user.getUsername()
+        );
     }
 
     // ========================================
@@ -1077,6 +1446,10 @@ public class AdminController {
         private LocalDateTime createdAt;
         private LocalDateTime lastLoginAt;
         private LocalDateTime emailVerifiedAt;
+        private Boolean isFirstAdmin; // Indicates if this user is the first admin (oldest admin by creation date)
+        private Boolean canReset2FADirectly; // Can reset 2FA directly (less than 3 attempts)
+        private Integer twoFactorResetCount; // Number of 2FA reset attempts
+        private LocalDateTime twoFactorResetWindowStart; // Start of reset attempt window
     }
 
     @Data
@@ -1181,6 +1554,12 @@ public class AdminController {
     public static class BulkDeleteRequest {
         @NotNull(message = "User IDs are required")
         private List<String> userIds;
+    }
+
+    @Data
+    public static class Deny2FAResetRequest {
+        @NotBlank(message = "Reason is required")
+        private String reason;
     }
 }
 
