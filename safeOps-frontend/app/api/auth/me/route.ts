@@ -1,5 +1,6 @@
 import { type NextRequest, NextResponse } from "next/server"
 import { API_BASE_URL, API_ENDPOINTS } from "@/lib/api-config"
+import { createApiHeaders } from "@/lib/api-helpers"
 
 /**
  * Get Current User API Route
@@ -29,10 +30,9 @@ export async function GET(request: NextRequest) {
     
     const response = await fetch(backendUrl, {
       method: "GET",
-      headers: {
+      headers: createApiHeaders(request, {
         "Authorization": `Bearer ${token}`,
-        "Content-Type": "application/json",
-      },
+      }),
     })
 
     const data = await response.json()
@@ -45,18 +45,34 @@ export async function GET(request: NextRequest) {
     }
 
     // Transform Spring Boot response to match frontend expectations
-    return NextResponse.json({
-      user: {
-        id: data.username,
-        username: data.username,
-        email: data.email,
-        fullName: data.fullName,
-        roles: data.roles,
-        enabled: data.enabled,
-        createdAt: data.createdAt,
-        lastLoginAt: data.lastLoginAt,
+    // Include all important security fields so UI stays in sync (emailVerified, twoFactorEnabled, 2FA limits, etc.)
+    return NextResponse.json(
+      {
+        user: {
+          // We don't currently expose the DB ID from backend, so use username as a stable identifier if needed
+          id: data.id || data.username,
+          username: data.username,
+          email: data.email,
+          fullName: data.fullName,
+          roles: data.roles,
+          enabled: data.enabled,
+          // Email verification status
+          emailVerified: data.emailVerified,
+          emailVerifiedAt: data.emailVerifiedAt,
+          // 2FA status
+          twoFactorEnabled: data.twoFactorEnabled,
+          twoFactorToggleCount: data.twoFactorToggleCount,
+          twoFactorToggleWindowStart: data.twoFactorToggleWindowStart,
+          twoFactorMaxChanges: data.twoFactorMaxChanges,
+          twoFactorWindowDays: data.twoFactorWindowDays,
+          // Audit timestamps
+          createdAt: data.createdAt,
+          lastLoginAt: data.lastLoginAt,
+          lastLoginIp: data.lastLoginIp,
+        },
       },
-    }, { status: 200 })
+      { status: 200 }
+    )
   } catch (error) {
     console.error("Get current user error:", error)
     return NextResponse.json(

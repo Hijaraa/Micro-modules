@@ -18,8 +18,9 @@ import {
 import { useToast } from "@/hooks/use-toast"
 import { uploadLog } from "@/lib/services/logs.service"
 import type { Platform, LogStatus, UploadRequest } from "@/types/logs.types"
+import { RouteGuard } from "@/components/auth/RouteGuard"
 
-export default function UploadLogPage() {
+function UploadLogPageContent() {
   const router = useRouter()
   const { toast } = useToast()
   const [loading, setLoading] = useState(false)
@@ -314,6 +315,14 @@ export default function UploadLogPage() {
         </CardContent>
       </Card>
     </div>
+  )
+}
+
+export default function UploadLogPage() {
+  return (
+    <RouteGuard requireUpload>
+      <UploadLogPageContent />
+    </RouteGuard>
   )
 }
 

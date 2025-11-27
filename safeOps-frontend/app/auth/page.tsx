@@ -1,6 +1,7 @@
 "use client"
 
-import { useState } from "react"
+import { useState, useEffect } from "react"
+import { useRouter } from "next/navigation"
 import Link from "next/link"
 import { ArrowLeft } from "lucide-react"
 import { AuthLayout } from "@/components/auth/auth-layout"
@@ -12,7 +13,43 @@ import { LanguageSwitcher } from "@/components/language-switcher"
 import { ThemeToggle } from "@/components/theme-toggle"
 
 export default function AuthPage() {
+  const router = useRouter()
   const [activeTab, setActiveTab] = useState("login")
+
+  useEffect(() => {
+    // Check if user has token first - if yes, skip setup check
+    const token = localStorage.getItem("token")
+    if (token) {
+      console.log("Auth page - Token exists, skipping setup check")
+      return
+    }
+    
+    // No token - check if setup is needed
+    const checkSetup = async () => {
+      try {
+        console.log("Auth page - No token, checking setup status")
+        const response = await fetch("/api/setup/check")
+        const data = await response.json()
+        
+        if (data.needsSetup === true) {
+          // Redirect to setup if needed - use hard redirect
+          console.log("Auth page - Setup needed, redirecting to /setup")
+          window.location.href = "/setup"
+        }
+      } catch (error) {
+        console.error("Auth page - Setup check error:", error)
+      }
+    }
+
+    checkSetup()
+  }, [router])
+
+  // Redirect to register page when register tab is selected
+  useEffect(() => {
+    if (activeTab === "register") {
+      router.push("/register")
+    }
+  }, [activeTab, router])
 
   return (
     <AuthLayout>

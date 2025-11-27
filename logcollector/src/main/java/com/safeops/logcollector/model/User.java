@@ -66,6 +66,18 @@ public class User implements UserDetails {
     @Builder.Default
     private Boolean twoFactorEnabled = true;  // 2FA activé par défaut
 
+    // 2FA toggle rate limiting (user self-service)
+    // - twoFactorToggleCount: number of enable/disable operations performed by the user in the current window
+    // - twoFactorToggleWindowStart: start timestamp of the current rate-limit window
+    private Integer twoFactorToggleCount;
+    private LocalDateTime twoFactorToggleWindowStart;
+
+    // Username change rate limiting (user self-service)
+    // - usernameChangeCount: number of username changes performed by the user in the current window
+    // - usernameChangeWindowStart: start timestamp of the current rate-limit window (60 days)
+    private Integer usernameChangeCount;
+    private LocalDateTime usernameChangeWindowStart;
+
     private LocalDateTime createdAt;  // Date de création du compte
     private LocalDateTime updatedAt;  // Dernière modification
     private LocalDateTime lastLoginAt;  // Dernière connexion

@@ -1,5 +1,6 @@
 import { type NextRequest, NextResponse } from "next/server"
 import { API_BASE_URL } from "@/lib/api-config"
+import { createApiHeaders } from "@/lib/api-helpers"
 
 /**
  * Get Login History API Route
@@ -24,10 +25,9 @@ export async function GET(request: NextRequest) {
     
     const response = await fetch(url, {
       method: "GET",
-      headers: {
+      headers: createApiHeaders(request, {
         "Authorization": `Bearer ${token}`,
-        "Content-Type": "application/json",
-      },
+      }),
     })
 
     const data = await response.json()

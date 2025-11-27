@@ -199,6 +199,101 @@ public class UserService {
     }
 
     /**
+     * Met à jour le nom d'utilisateur avec rate limiting
+     * - Maximum 3 changements par fenêtre de 60 jours
+     */
+    @Transactional
+    public void updateUsername(String userId, String newUsername, String performedBy, HttpServletRequest request) {
+        User user = userRepository.findById(userId)
+                .orElseThrow(() -> new RuntimeException("User not found"));
+
+        // Check if new username already exists
+        if (userRepository.existsByUsername(newUsername)) {
+            throw new RuntimeException("Username already exists");
+        }
+
+        String oldUsername = user.getUsername();
+        user.setUsername(newUsername);
+        user.setUpdatedAt(LocalDateTime.now());
+        
+        // Update rate limiting tracking
+        LocalDateTime now = LocalDateTime.now();
+        if (user.getUsernameChangeWindowStart() == null || 
+            user.getUsernameChangeWindowStart().plusDays(60).isBefore(now)) {
+            // New window - reset count
+            user.setUsernameChangeCount(1);
+            user.setUsernameChangeWindowStart(now);
+        } else {
+            // Same window - increment count
+            int currentCount = user.getUsernameChangeCount() != null ? user.getUsernameChangeCount() : 0;
+            user.setUsernameChangeCount(currentCount + 1);
+        }
+        
+        userRepository.save(user);
+
+        auditService.logAction(
+                performedBy,
+                AuditLog.ActionType.USERNAME_CHANGED,
+                String.format("Username changed for user: %s -> %s", oldUsername, newUsername),
+                user.getId(),
+                oldUsername, // Use old username for audit log
+                Map.of("oldUsername", oldUsername, "newUsername", newUsername, "changedBy", performedBy),
+                request
+        );
+
+        log.info("Username updated for user: {} -> {} by {}", oldUsername, newUsername, performedBy);
+    }
+
+    /**
+     * Supprime un utilisateur
+     * Ne peut pas supprimer lui-même
+     */
+    @Transactional
+    public void deleteUser(String userId, String performedBy, HttpServletRequest request) {
+        User user = userRepository.findById(userId)
+                .orElseThrow(() -> new RuntimeException("User not found"));
+
+        // Get current user to check if trying to delete self
+        User currentUser = userRepository.findByUsername(performedBy)
+                .orElseThrow(() -> new RuntimeException("Current user not found"));
+
+        // Prevent self-deletion
+        if (user.getId().equals(currentUser.getId())) {
+            throw new RuntimeException("Cannot delete your own account");
+        }
+
+        // Prevent deleting the last ADMIN
+        if (user.getRoles() != null && user.getRoles().contains(User.Role.ADMIN)) {
+            List<User> allAdmins = userRepository.findAll().stream()
+                    .filter(u -> u.getRoles() != null && u.getRoles().contains(User.Role.ADMIN))
+                    .collect(java.util.stream.Collectors.toList());
+            
+            if (allAdmins.size() <= 1) {
+                throw new RuntimeException("Cannot delete the last ADMIN user. At least one ADMIN must exist.");
+            }
+        }
+
+        String username = user.getUsername();
+        String email = user.getEmail();
+        
+        // Log audit before deletion
+        auditService.logAction(
+                performedBy,
+                AuditLog.ActionType.USER_DELETED,
+                String.format("User deleted: %s (%s)", username, email),
+                user.getId(),
+                username,
+                Map.of("deletedBy", performedBy, "deletedUsername", username, "deletedEmail", email),
+                request
+        );
+
+        // Delete the user
+        userRepository.delete(user);
+
+        log.info("User deleted: {} by {}", username, performedBy);
+    }
+
+    /**
      * Vérifie si un utilisateur peut être modifié par un autre utilisateur
      */
     public boolean canModifyUser(User currentUser, User targetUser) {

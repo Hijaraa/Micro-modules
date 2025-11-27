@@ -1,5 +1,7 @@
 import { type NextRequest, NextResponse } from "next/server"
 import { API_BASE_URL, API_ENDPOINTS } from "@/lib/api-config"
+import { createApiHeaders } from "@/lib/api-helpers"
+import { getPublicIp } from "@/lib/public-ip"
 
 /**
  * Login API Route
@@ -21,14 +23,26 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: "Username and password are required" }, { status: 400 })
     }
 
-    // Call Spring Boot backend
+    // Get public IP address (this works even when accessing via localhost)
+    let publicIp: string
+    try {
+      publicIp = await getPublicIp()
+    } catch (error) {
+      console.warn("Failed to get public IP, using server-extracted IP:", error)
+      publicIp = "unknown"
+    }
+    
+    // Call Spring Boot backend through API Gateway
     const backendUrl = `${API_BASE_URL}${API_ENDPOINTS.LOGIN}`
+    
+    // Create headers with public IP as X-Client-IP (backend will prioritize this)
+    const headers = createApiHeaders(request, {
+      "X-Client-IP": publicIp, // Highest priority header for real IP
+    })
     
     const response = await fetch(backendUrl, {
       method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
+      headers,
       body: JSON.stringify({ 
         username, 
         password,
@@ -53,15 +67,25 @@ export async function POST(request: NextRequest) {
     if (!response.ok) {
       // Handle Spring Boot error response
       // If it's an email verification error, pass through the verification details
-      if (data.requiresVerification || data.error === "Email not verified") {
+      if (data.requiresVerification || data.error === "Email not verified" || data.field === "email") {
         return NextResponse.json({
           error: data.error || "Email not verified",
-          message: data.message,
+          message: data.message || "Please verify your email to continue.",
           requiresVerification: true,
           isOldAccount: data.isOldAccount || false,
           email: data.email,
           codeEndpoint: data.codeEndpoint,
           verifyEndpoint: data.verifyEndpoint,
+        }, { status: response.status })
+      }
+
+      // If it's a verification code error, return it so user can retry
+      if (data.field === "verificationCode" || data.error?.toLowerCase().includes("verification")) {
+        return NextResponse.json({
+          error: data.error || "Invalid verification code",
+          message: data.message || "The verification code is incorrect or has expired.",
+          requiresTwoFactor: true, // Keep showing verification form
+          email: data.email,
         }, { status: response.status })
       }
       

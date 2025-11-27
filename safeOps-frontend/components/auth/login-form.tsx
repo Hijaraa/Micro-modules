@@ -88,7 +88,15 @@ export function LoginForm() {
       }
 
       if (!response.ok) {
-        throw new Error(data.error || data.message || "Invalid credentials")
+        // Check for specific error messages
+        const errorMsg = data.error || data.message || "Invalid credentials"
+        throw new Error(errorMsg)
+      }
+
+      // Check if we have a token
+      if (!data.token) {
+        console.error("Login response missing token:", data)
+        throw new Error("Login successful but no token received. Please try again.")
       }
 
       // Store token
@@ -97,13 +105,17 @@ export function LoginForm() {
         localStorage.setItem("rememberMe", "true")
       }
 
+      console.log("Login successful, token stored, redirecting...")
+
       toast({
         title: "Success",
         description: "Successfully logged in!",
       })
 
-      // Redirect to dashboard logs
-      window.location.href = "/dashboard/logs"
+      // Small delay to show toast, then redirect
+      setTimeout(() => {
+        window.location.href = "/dashboard/logs"
+      }, 500)
     } catch (error) {
       setErrors({ general: error instanceof Error ? error.message : "Login failed" })
       toast({
@@ -151,6 +163,7 @@ export function LoginForm() {
               const loginData = await loginResponse.json()
 
               if (loginResponse.ok && loginData.token) {
+                // Success! Store token and redirect
                 localStorage.setItem("token", loginData.token)
                 if (rememberMe) {
                   localStorage.setItem("rememberMe", "true")
@@ -161,19 +174,23 @@ export function LoginForm() {
                 })
                 // Redirect immediately
                 window.location.href = "/dashboard/logs"
-              } else if (loginData.requiresTwoFactor) {
-                // Still need 2FA - code was invalid
+                return
+              } 
+              
+              // Check if still needs 2FA (invalid code)
+              if (loginData.requiresTwoFactor || loginData.requiresVerification) {
                 setVerificationEmail(loginData.email || verificationEmail)
                 toast({
                   variant: "destructive",
                   title: "Verification Failed",
-                  description: loginData.message || "Invalid verification code. Please try again.",
+                  description: loginData.message || loginData.error || "Invalid verification code. Please try again.",
                 })
                 setIsLoading(false)
-              } else {
-                // Login failed, show error
-                throw new Error(loginData.error || loginData.message || "Login failed")
+                return
               }
+              
+              // Other errors
+              throw new Error(loginData.error || loginData.message || "Login failed")
             } catch (error) {
               setIsLoading(false)
               toast({

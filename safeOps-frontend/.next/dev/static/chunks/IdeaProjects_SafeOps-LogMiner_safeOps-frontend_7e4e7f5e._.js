@@ -824,37 +824,80 @@ function DashboardLayout({ children }) {
     const router = (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$navigation$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useRouter"])();
     const pathname = (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$navigation$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["usePathname"])();
     const [userRoles, setUserRoles] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])([]);
+    const [isInitialized, setIsInitialized] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(false);
     (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useEffect"])({
         "DashboardLayout.useEffect": ()=>{
-            // Check authentication
-            const token = localStorage.getItem("token");
-            if (!token) {
-                router.push("/auth");
+            // Prevent multiple calls
+            if (isInitialized) {
+                console.log("Dashboard layout - Already initialized, skipping");
                 return;
             }
-            // Fetch user roles
-            const fetchUserRoles = {
-                "DashboardLayout.useEffect.fetchUserRoles": async ()=>{
-                    try {
-                        const response = await fetch("/api/auth/me", {
-                            headers: {
-                                "Authorization": `Bearer ${token}`
+            // CRITICAL: Check authentication FIRST - if token exists, NEVER check setup
+            const token = localStorage.getItem("token");
+            console.log("Dashboard layout - 🔍 Initial check - Token:", token ? `EXISTS (${token.length} chars)` : "NOT FOUND");
+            if (token && token.trim().length > 0) {
+                // TOKEN EXISTS - Skip setup check COMPLETELY, just verify token and fetch user info
+                console.log("Dashboard layout - ✅ Token found, SKIPPING setup check, fetching user info");
+                setIsInitialized(true);
+                const fetchUserRoles = {
+                    "DashboardLayout.useEffect.fetchUserRoles": async ()=>{
+                        try {
+                            const response = await fetch("/api/auth/me", {
+                                headers: {
+                                    "Authorization": `Bearer ${token}`
+                                }
+                            });
+                            if (response.ok) {
+                                const data = await response.json();
+                                console.log("Dashboard layout - ✅ User authenticated:", data.user?.username, "Roles:", data.user?.roles);
+                                setUserRoles(data.user?.roles || []);
+                            } else if (response.status === 401 || response.status === 403) {
+                                // Token is invalid - clear it and redirect to auth
+                                console.log("Dashboard layout - ❌ Token invalid, clearing and redirecting to auth");
+                                localStorage.removeItem("token");
+                                setIsInitialized(false);
+                                router.push("/auth");
+                            } else {
+                                console.warn("Dashboard layout - ⚠️ Unexpected response status:", response.status);
                             }
-                        });
-                        if (response.ok) {
-                            const data = await response.json();
-                            setUserRoles(data.user?.roles || []);
+                        } catch (error) {
+                            console.error("Dashboard layout - ❌ Failed to fetch user roles:", error);
+                        // On error, try to continue - might be network issue
+                        }
+                    }
+                }["DashboardLayout.useEffect.fetchUserRoles"];
+                fetchUserRoles();
+                return; // CRITICAL: Exit early, do NOT check setup
+            }
+            // NO TOKEN - check if setup is needed
+            console.log("Dashboard layout - ⚠️ No token found, checking setup status");
+            setIsInitialized(true);
+            const checkSetup = {
+                "DashboardLayout.useEffect.checkSetup": async ()=>{
+                    try {
+                        const setupResponse = await fetch("/api/setup/check");
+                        const setupData = await setupResponse.json();
+                        console.log("Dashboard layout - Setup check result:", setupData);
+                        if (setupResponse.ok && setupData.needsSetup === true) {
+                            console.log("Dashboard layout - Setup needed, redirecting to /setup");
+                            setIsInitialized(false);
+                            router.push("/setup");
+                            return;
                         }
                     } catch (error) {
-                        console.error("Failed to fetch user roles:", error);
+                        console.error("Dashboard layout - Setup check error:", error);
                     }
+                    // No setup needed and no token - redirect to auth
+                    console.log("Dashboard layout - No token and setup complete, redirecting to /auth");
+                    setIsInitialized(false);
+                    router.push("/auth");
                 }
-            }["DashboardLayout.useEffect.fetchUserRoles"];
-            fetchUserRoles();
+            }["DashboardLayout.useEffect.checkSetup"];
+            checkSetup();
         }
     }["DashboardLayout.useEffect"], [
         router
-    ]);
+    ]); // Only depend on router, isInitialized is managed internally
     const isAdmin = userRoles.includes("ADMIN");
     const handleLogout = ()=>{
         localStorage.removeItem("token");
@@ -915,7 +958,7 @@ function DashboardLayout({ children }) {
                                                 children: "SafeOps LogMiner"
                                             }, void 0, false, {
                                                 fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/layout.tsx",
-                                                lineNumber: 110,
+                                                lineNumber: 155,
                                                 columnNumber: 17
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -923,13 +966,13 @@ function DashboardLayout({ children }) {
                                                 children: "Log Collection"
                                             }, void 0, false, {
                                                 fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/layout.tsx",
-                                                lineNumber: 111,
+                                                lineNumber: 156,
                                                 columnNumber: 17
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/layout.tsx",
-                                        lineNumber: 109,
+                                        lineNumber: 154,
                                         columnNumber: 15
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -937,29 +980,29 @@ function DashboardLayout({ children }) {
                                         children: [
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$language$2d$switcher$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["LanguageSwitcher"], {}, void 0, false, {
                                                 fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/layout.tsx",
-                                                lineNumber: 114,
+                                                lineNumber: 159,
                                                 columnNumber: 17
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$theme$2d$toggle$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["ThemeToggle"], {}, void 0, false, {
                                                 fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/layout.tsx",
-                                                lineNumber: 115,
+                                                lineNumber: 160,
                                                 columnNumber: 17
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/layout.tsx",
-                                        lineNumber: 113,
+                                        lineNumber: 158,
                                         columnNumber: 15
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/layout.tsx",
-                                lineNumber: 108,
+                                lineNumber: 153,
                                 columnNumber: 13
                             }, this)
                         }, void 0, false, {
                             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/layout.tsx",
-                            lineNumber: 107,
+                            lineNumber: 152,
                             columnNumber: 11
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("nav", {
@@ -975,20 +1018,20 @@ function DashboardLayout({ children }) {
                                             className: "w-4 h-4"
                                         }, void 0, false, {
                                             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/layout.tsx",
-                                            lineNumber: 136,
+                                            lineNumber: 181,
                                             columnNumber: 19
                                         }, this),
                                         item.title
                                     ]
                                 }, item.href, true, {
                                     fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/layout.tsx",
-                                    lineNumber: 126,
+                                    lineNumber: 171,
                                     columnNumber: 17
                                 }, this);
                             })
                         }, void 0, false, {
                             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/layout.tsx",
-                            lineNumber: 121,
+                            lineNumber: 166,
                             columnNumber: 11
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1002,14 +1045,14 @@ function DashboardLayout({ children }) {
                                             className: "w-4 h-4"
                                         }, void 0, false, {
                                             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/layout.tsx",
-                                            lineNumber: 152,
+                                            lineNumber: 197,
                                             columnNumber: 15
                                         }, this),
                                         "My Account"
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/layout.tsx",
-                                    lineNumber: 145,
+                                    lineNumber: 190,
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Button"], {
@@ -1021,31 +1064,31 @@ function DashboardLayout({ children }) {
                                             className: "w-4 h-4 mr-3"
                                         }, void 0, false, {
                                             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/layout.tsx",
-                                            lineNumber: 160,
+                                            lineNumber: 205,
                                             columnNumber: 15
                                         }, this),
                                         "Logout"
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/layout.tsx",
-                                    lineNumber: 155,
+                                    lineNumber: 200,
                                     columnNumber: 13
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/layout.tsx",
-                            lineNumber: 144,
+                            lineNumber: 189,
                             columnNumber: 11
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/layout.tsx",
-                    lineNumber: 105,
+                    lineNumber: 150,
                     columnNumber: 9
                 }, this)
             }, void 0, false, {
                 fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/layout.tsx",
-                lineNumber: 104,
+                lineNumber: 149,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("main", {
@@ -1055,22 +1098,22 @@ function DashboardLayout({ children }) {
                     children: children
                 }, void 0, false, {
                     fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/layout.tsx",
-                    lineNumber: 169,
+                    lineNumber: 214,
                     columnNumber: 9
                 }, this)
             }, void 0, false, {
                 fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/layout.tsx",
-                lineNumber: 168,
+                lineNumber: 213,
                 columnNumber: 7
             }, this)
         ]
     }, void 0, true, {
         fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/layout.tsx",
-        lineNumber: 102,
+        lineNumber: 147,
         columnNumber: 5
     }, this);
 }
-_s(DashboardLayout, "gyZ8m8bp6+ymbUTOuIL2zB6aoj0=", false, function() {
+_s(DashboardLayout, "w09DBfBBkNeR9IK3msVMuDvZI00=", false, function() {
     return [
         __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$navigation$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useRouter"],
         __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$navigation$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["usePathname"]

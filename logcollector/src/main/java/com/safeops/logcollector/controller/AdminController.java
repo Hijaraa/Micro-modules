@@ -1,10 +1,13 @@
 package com.safeops.logcollector.controller;
 
 import com.safeops.logcollector.model.AuditLog;
+import com.safeops.logcollector.model.RoleRequest;
 import com.safeops.logcollector.model.User;
 import com.safeops.logcollector.respository.AuditLogRepository;
+import com.safeops.logcollector.respository.RoleRequestRepository;
 import com.safeops.logcollector.respository.UserRepository;
 import com.safeops.logcollector.service.AuditService;
+import com.safeops.logcollector.service.EmailService;
 import com.safeops.logcollector.service.RolePermissionService;
 import com.safeops.logcollector.service.UserService;
 import io.swagger.v3.oas.annotations.Operation;
@@ -14,6 +17,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotEmpty;
+import jakarta.validation.constraints.NotNull;
 import lombok.Data;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -25,6 +29,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.bind.annotation.*;
 
 import java.time.LocalDateTime;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
@@ -48,10 +53,12 @@ public class AdminController {
 
     private final UserRepository userRepository;
     private final AuditLogRepository auditLogRepository;
+    private final RoleRequestRepository roleRequestRepository;
     private final PasswordEncoder passwordEncoder;
     private final UserService userService;
     private final RolePermissionService rolePermissionService;
     private final AuditService auditService;
+    private final EmailService emailService;
 
     // ========================================
     // 👥 GET ALL USERS
@@ -284,6 +291,140 @@ public class AdminController {
     }
 
     // ========================================
+    // 🗑️ DELETE USERS
+    // ========================================
+
+    @DeleteMapping("/users/{id}")
+    @Operation(
+            summary = "Delete a user",
+            description = "Deletes a user account. Cannot delete yourself or the last ADMIN."
+    )
+    public ResponseEntity<?> deleteUser(
+            @PathVariable String id,
+            @AuthenticationPrincipal UserDetails currentUser,
+            HttpServletRequest httpRequest
+    ) {
+        User user = userRepository.findById(id)
+                .orElse(null);
+
+        if (user == null) {
+            return ResponseEntity.notFound().build();
+        }
+
+        // Prevent self-deletion
+        if (user.getUsername().equals(currentUser.getUsername())) {
+            return ResponseEntity.badRequest().body(Map.of(
+                    "error", "Cannot delete yourself",
+                    "message", "You cannot delete your own account."
+            ));
+        }
+
+        try {
+            userService.deleteUser(id, currentUser.getUsername(), httpRequest);
+            return ResponseEntity.ok(Map.of(
+                    "message", "User deleted successfully",
+                    "username", user.getUsername()
+            ));
+        } catch (RuntimeException e) {
+            return ResponseEntity.badRequest().body(Map.of(
+                    "error", "Cannot delete user",
+                    "message", e.getMessage()
+            ));
+        }
+    }
+
+    @DeleteMapping("/users/bulk")
+    @Operation(
+            summary = "Delete multiple users",
+            description = "Deletes multiple users at once. Cannot delete yourself or the last ADMIN."
+    )
+    public ResponseEntity<?> deleteUsersBulk(
+            @RequestBody BulkDeleteRequest request,
+            @AuthenticationPrincipal UserDetails currentUser,
+            HttpServletRequest httpRequest
+    ) {
+        if (request.getUserIds() == null || request.getUserIds().isEmpty()) {
+            return ResponseEntity.badRequest().body(Map.of(
+                    "error", "No users specified",
+                    "message", "Please provide at least one user ID to delete."
+            ));
+        }
+
+        List<String> deletedUsers = new java.util.ArrayList<>();
+        List<String> errors = new java.util.ArrayList<>();
+
+        for (String userId : request.getUserIds()) {
+            User user = userRepository.findById(userId).orElse(null);
+            if (user == null) {
+                errors.add("User with ID " + userId + " not found");
+                continue;
+            }
+
+            // Prevent self-deletion
+            if (user.getUsername().equals(currentUser.getUsername())) {
+                errors.add("Cannot delete yourself (" + user.getUsername() + ")");
+                continue;
+            }
+
+            try {
+                userService.deleteUser(userId, currentUser.getUsername(), httpRequest);
+                deletedUsers.add(user.getUsername());
+            } catch (RuntimeException e) {
+                errors.add(user.getUsername() + ": " + e.getMessage());
+            }
+        }
+
+        Map<String, Object> response = new HashMap<>();
+        response.put("deleted", deletedUsers);
+        response.put("deletedCount", deletedUsers.size());
+        if (!errors.isEmpty()) {
+            response.put("errors", errors);
+        }
+
+        return ResponseEntity.ok(response);
+    }
+
+    @DeleteMapping("/users/all")
+    @Operation(
+            summary = "Delete all users except yourself",
+            description = "Deletes all users except the current admin. Cannot delete yourself or the last ADMIN."
+    )
+    public ResponseEntity<?> deleteAllUsers(
+            @AuthenticationPrincipal UserDetails currentUser,
+            HttpServletRequest httpRequest
+    ) {
+        User currentUserEntity = userRepository.findByUsername(currentUser.getUsername())
+                .orElseThrow(() -> new RuntimeException("Current user not found"));
+
+        List<User> allUsers = userRepository.findAll();
+        List<String> deletedUsers = new java.util.ArrayList<>();
+        List<String> errors = new java.util.ArrayList<>();
+
+        for (User user : allUsers) {
+            // Skip self
+            if (user.getId().equals(currentUserEntity.getId())) {
+                continue;
+            }
+
+            try {
+                userService.deleteUser(user.getId(), currentUser.getUsername(), httpRequest);
+                deletedUsers.add(user.getUsername());
+            } catch (RuntimeException e) {
+                errors.add(user.getUsername() + ": " + e.getMessage());
+            }
+        }
+
+        Map<String, Object> response = new HashMap<>();
+        response.put("deleted", deletedUsers);
+        response.put("deletedCount", deletedUsers.size());
+        if (!errors.isEmpty()) {
+            response.put("errors", errors);
+        }
+
+        return ResponseEntity.ok(response);
+    }
+
+    // ========================================
     // 🔍 SEARCH USERS
     // ========================================
 
@@ -446,6 +587,479 @@ public class AdminController {
     }
 
     // ========================================
+    // 📧 USER INVITATION
+    // ========================================
+
+    @PostMapping("/users/invite")
+    @Operation(
+            summary = "Invite a new user",
+            description = "Creates a new user account and sends an invitation email with a temporary password."
+    )
+    public ResponseEntity<?> inviteUser(
+            @Valid @RequestBody InviteUserRequest request,
+            @AuthenticationPrincipal UserDetails currentUser,
+            HttpServletRequest httpRequest
+    ) {
+        // Validate role
+        User.Role role;
+        try {
+            role = User.Role.valueOf(request.getRole().toUpperCase());
+        } catch (IllegalArgumentException e) {
+            return ResponseEntity.badRequest().body(Map.of(
+                    "error", "Invalid role",
+                    "message", "Role must be one of: USER, DEVELOPER, VIEWER, ADMIN"
+            ));
+        }
+
+        // Check if email already exists
+        if (userRepository.existsByEmail(request.getEmail())) {
+            // Find the existing user to provide more context
+            User existingUser = userRepository.findByEmail(request.getEmail()).orElse(null);
+            String existingUsername = existingUser != null ? existingUser.getUsername() : "unknown";
+            String existingRoles = existingUser != null && existingUser.getRoles() != null 
+                    ? existingUser.getRoles().stream()
+                            .map(User.Role::name)
+                            .collect(java.util.stream.Collectors.joining(", "))
+                    : "unknown";
+            
+            return ResponseEntity.badRequest().body(Map.of(
+                    "error", "Email already exists",
+                    "message", String.format(
+                            "A user with the email '%s' already exists in the system. " +
+                            "Username: %s, Role(s): %s. " +
+                            "Please use a different email address or contact the existing user.",
+                            request.getEmail(), existingUsername, existingRoles
+                    ),
+                    "field", "email",
+                    "existingUsername", existingUsername,
+                    "existingRoles", existingRoles
+            ));
+        }
+
+        // Generate temporary password
+        String tempPassword = generateTemporaryPassword();
+        String encodedPassword = passwordEncoder.encode(tempPassword);
+
+        // Generate unique username from email
+        String baseUsername = request.getEmail().split("@")[0];
+        String generatedUsername = baseUsername + "_" + System.currentTimeMillis() % 10000;
+        
+        // Ensure username is unique (very unlikely but check anyway)
+        int attempts = 0;
+        while (userRepository.existsByUsername(generatedUsername) && attempts < 10) {
+            generatedUsername = baseUsername + "_" + (System.currentTimeMillis() % 100000) + "_" + attempts;
+            attempts++;
+        }
+        
+        if (userRepository.existsByUsername(generatedUsername)) {
+            log.error("Failed to generate unique username for email: {}", request.getEmail());
+            return ResponseEntity.status(500).body(Map.of(
+                    "error", "Failed to create user",
+                    "message", "Unable to generate a unique username. Please try again or contact support."
+            ));
+        }
+
+        // Create the user
+        // For invited users: email is considered verified since admin invited them via email
+        LocalDateTime now = LocalDateTime.now();
+        User newUser = User.builder()
+                .username(generatedUsername)
+                .email(request.getEmail())
+                .password(encodedPassword)
+                .fullName(request.getFullName() != null ? request.getFullName() : "")
+                .roles(List.of(role))
+                .enabled(true)
+                .emailVerified(true) // Email is verified for invited users (admin sent invitation to this email)
+                .emailVerifiedAt(now) // Set verification timestamp
+                .twoFactorEnabled(false) // Will be set up on first login
+                .accountNonExpired(true)
+                .accountNonLocked(true)
+                .credentialsNonExpired(true)
+                .createdAt(now)
+                .updatedAt(now)
+                .build();
+
+        userRepository.save(newUser);
+
+        // Send invitation email
+        try {
+            sendInvitationEmail(newUser, tempPassword, request.getPersonalMessage(), role);
+        } catch (Exception e) {
+            log.error("Failed to send invitation email to: {}", request.getEmail(), e);
+            // Continue even if email fails - user can still be created
+        }
+
+        // Log audit
+        auditService.logAction(
+                currentUser.getUsername(),
+                AuditLog.ActionType.USER_CREATED,
+                String.format("User invited with role %s: %s", role, newUser.getEmail()),
+                newUser.getId(),
+                newUser.getUsername(),
+                Map.of("role", role.name(), "invitedBy", currentUser.getUsername(), "invitation", true),
+                httpRequest
+        );
+
+        log.info("User invited by {}: {} with role {}", currentUser.getUsername(), newUser.getEmail(), role);
+
+        return ResponseEntity.ok(Map.of(
+                "message", "User invitation sent successfully",
+                "email", newUser.getEmail(),
+                "role", role.name(),
+                "id", newUser.getId(),
+                "username", newUser.getUsername(),
+                "note", "Invitation email sent with temporary password"
+        ));
+    }
+
+    /**
+     * Generate a temporary password for invited users
+     */
+    private String generateTemporaryPassword() {
+        String chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*";
+        java.util.Random random = new java.util.Random();
+        StringBuilder password = new StringBuilder();
+        for (int i = 0; i < 12; i++) {
+            password.append(chars.charAt(random.nextInt(chars.length())));
+        }
+        return password.toString();
+    }
+
+    /**
+     * Send invitation email to new user
+     */
+    private void sendInvitationEmail(User user, String tempPassword, String personalMessage, User.Role role) {
+        try {
+            String subject = "You've been invited to SafeOps LogMiner";
+            String htmlBody = buildInvitationEmailBody(user, tempPassword, personalMessage, role);
+            
+            // Send the email using EmailService
+            emailService.sendHtmlEmail(user.getEmail(), subject, htmlBody);
+            
+            log.info("✓ Invitation email sent successfully to: {} with temp password: {}", user.getEmail(), tempPassword);
+        } catch (Exception e) {
+            log.error("✗ Error sending invitation email to: {}", user.getEmail(), e);
+            throw new RuntimeException("Failed to send invitation email: " + e.getMessage(), e);
+        }
+    }
+
+    /**
+     * Build invitation email HTML body
+     */
+    private String buildInvitationEmailBody(User user, String tempPassword, String personalMessage, User.Role role) {
+        String greeting = user.getFullName() != null && !user.getFullName().trim().isEmpty() 
+                ? "Hi " + user.getFullName() + "," 
+                : "Hi,";
+        
+        String roleDescription = switch (role) {
+            case ADMIN -> "Administrator (Full system access)";
+            case DEVELOPER -> "Developer (Full access except user management)";
+            case USER -> "User (Standard access)";
+            case VIEWER -> "Viewer (Read-only access)";
+        };
+        
+        return """
+            <!DOCTYPE html>
+            <html lang="en">
+            <head>
+                <meta charset="UTF-8">
+                <meta name="viewport" content="width=device-width, initial-scale=1.0">
+                <title>You've been invited to SafeOps LogMiner</title>
+            </head>
+            <body style="margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; background-color: #f5f5f5;">
+                <table role="presentation" style="width: 100%%; border-collapse: collapse; background-color: #f5f5f5; padding: 20px;">
+                    <tr>
+                        <td align="center" style="padding: 40px 0;">
+                            <table role="presentation" style="width: 100%%; max-width: 600px; background-color: #ffffff; border-radius: 12px; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); overflow: hidden;">
+                                <!-- Header -->
+                                <tr>
+                                    <td style="background: linear-gradient(135deg, #667eea 0%%, #764ba2 100%%); padding: 40px 30px; text-align: center;">
+                                        <h1 style="margin: 0; color: #ffffff; font-size: 28px; font-weight: 600; letter-spacing: -0.5px;">
+                                            You've been invited!
+                                        </h1>
+                                    </td>
+                                </tr>
+                                
+                                <!-- Content -->
+                                <tr>
+                                    <td style="padding: 40px 30px;">
+                                        <p style="margin: 0 0 20px 0; color: #333333; font-size: 16px; line-height: 1.6;">
+                                            %s
+                                        </p>
+                                        %s
+                                        <p style="margin: 20px 0; color: #333333; font-size: 16px; line-height: 1.6;">
+                                            You've been invited to join <strong>SafeOps LogMiner</strong> as a <strong>%s</strong> (%s).
+                                        </p>
+                                        
+                                        <!-- Credentials Box -->
+                                        <div style="background: linear-gradient(135deg, #667eea 0%%, #764ba2 100%%); border-radius: 12px; padding: 30px; text-align: center; margin: 30px 0;">
+                                            <p style="margin: 0 0 15px 0; color: #ffffff; font-size: 14px; font-weight: 500; text-transform: uppercase; letter-spacing: 1px;">
+                                                Your Login Credentials
+                                            </p>
+                                            <div style="background-color: rgba(255, 255, 255, 0.2); border-radius: 8px; padding: 20px; margin: 15px 0;">
+                                                <p style="margin: 0 0 10px 0; color: #ffffff; font-size: 12px; font-weight: 500; text-transform: uppercase; letter-spacing: 1px;">
+                                                    Username
+                                                </p>
+                                                <p style="margin: 0 0 20px 0; color: #ffffff; font-size: 18px; font-weight: 600; font-family: 'Courier New', monospace;">
+                                                    %s
+                                                </p>
+                                                <p style="margin: 0 0 10px 0; color: #ffffff; font-size: 12px; font-weight: 500; text-transform: uppercase; letter-spacing: 1px;">
+                                                    Temporary Password
+                                                </p>
+                                                <p style="margin: 0; color: #ffffff; font-size: 18px; font-weight: 600; font-family: 'Courier New', monospace;">
+                                                    %s
+                                                </p>
+                                            </div>
+                                        </div>
+                                        
+                                        <!-- Action Button -->
+                                        <div style="text-align: center; margin: 30px 0;">
+                                            <a href="http://localhost:3000/auth" style="display: inline-block; background: linear-gradient(135deg, #667eea 0%%, #764ba2 100%%); color: #ffffff; text-decoration: none; padding: 14px 32px; border-radius: 8px; font-weight: 600; font-size: 16px; box-shadow: 0 4px 6px rgba(102, 126, 234, 0.3);">
+                                                Log in to SafeOps
+                                            </a>
+                                        </div>
+                                        
+                                        <!-- Info Box -->
+                                        <div style="background-color: #f8f9fa; border-left: 4px solid #667eea; padding: 15px 20px; margin: 30px 0; border-radius: 4px;">
+                                            <p style="margin: 0; color: #666666; font-size: 14px; line-height: 1.6;">
+                                                <strong style="color: #333333;">✅ Your account is ready!</strong><br>
+                                                Your email has been verified by the administrator. You can log in immediately with the credentials above.<br><br>
+                                                <strong style="color: #333333;">🔒 Security Notice:</strong><br>
+                                                Please change your temporary password immediately after your first login. 
+                                                For security reasons, please do not share your credentials with anyone.
+                                            </p>
+                                        </div>
+                                    </td>
+                                </tr>
+                                
+                                <!-- Footer -->
+                                <tr>
+                                    <td style="background-color: #f8f9fa; padding: 20px 30px; text-align: center; border-top: 1px solid #e9ecef;">
+                                        <p style="margin: 0; color: #999999; font-size: 12px; line-height: 1.6;">
+                                            This is an automated invitation from <strong>SafeOps LogMiner</strong><br>
+                                            Please do not reply to this email.
+                                        </p>
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+                </table>
+            </body>
+            </html>
+            """.formatted(
+                greeting,
+                personalMessage != null && !personalMessage.trim().isEmpty() 
+                    ? "<p style=\"margin: 20px 0; color: #333333; font-size: 16px; line-height: 1.6; font-style: italic; padding: 15px; background-color: #f8f9fa; border-left: 4px solid #667eea; border-radius: 4px;\">" + personalMessage + "</p>" 
+                    : "",
+                role.name(),
+                roleDescription,
+                user.getUsername(),
+                tempPassword
+            );
+    }
+
+    // ========================================
+    // 📋 ROLE REQUEST MANAGEMENT
+    // ========================================
+
+    @GetMapping("/role-requests")
+    @Operation(
+            summary = "List all role requests",
+            description = "Returns all role change requests, optionally filtered by status."
+    )
+    public ResponseEntity<List<RoleRequestSummary>> getRoleRequests(
+            @RequestParam(required = false) String status
+    ) {
+        List<RoleRequest> requests;
+        
+        if (status != null && !status.trim().isEmpty()) {
+            try {
+                RoleRequest.Status requestStatus = RoleRequest.Status.valueOf(status.toUpperCase());
+                requests = roleRequestRepository.findByStatusOrderByRequestedAtDesc(requestStatus);
+            } catch (IllegalArgumentException e) {
+                requests = roleRequestRepository.findAll();
+            }
+        } else {
+            requests = roleRequestRepository.findAll();
+        }
+
+        List<RoleRequestSummary> summaries = requests.stream()
+                .map(this::toRoleRequestSummary)
+                .collect(Collectors.toList());
+
+        return ResponseEntity.ok(summaries);
+    }
+
+    @GetMapping("/role-requests/pending")
+    @Operation(
+            summary = "Get pending role requests count",
+            description = "Returns the count of pending role requests for dashboard notifications."
+    )
+    public ResponseEntity<Map<String, Object>> getPendingRoleRequestsCount() {
+        long count = roleRequestRepository.countByStatus(RoleRequest.Status.PENDING);
+        return ResponseEntity.ok(Map.of(
+                "count", count,
+                "hasPending", count > 0
+        ));
+    }
+
+    @GetMapping("/role-requests/{id}")
+    @Operation(
+            summary = "Get role request by ID",
+            description = "Returns details of a specific role request."
+    )
+    public ResponseEntity<RoleRequestSummary> getRoleRequestById(@PathVariable String id) {
+        return roleRequestRepository.findById(id)
+                .map(request -> ResponseEntity.ok(toRoleRequestSummary(request)))
+                .orElse(ResponseEntity.notFound().build());
+    }
+
+    @PostMapping("/role-requests/{id}/approve")
+    @Operation(
+            summary = "Approve a role request",
+            description = "Approves a role change request and updates the user's role."
+    )
+    public ResponseEntity<?> approveRoleRequest(
+            @PathVariable String id,
+            @Valid @RequestBody(required = false) ApproveRoleRequestRequest request,
+            @AuthenticationPrincipal UserDetails currentUser,
+            HttpServletRequest httpRequest
+    ) {
+        RoleRequest roleRequest = roleRequestRepository.findById(id)
+                .orElse(null);
+
+        if (roleRequest == null) {
+            return ResponseEntity.notFound().build();
+        }
+
+        if (roleRequest.getStatus() != RoleRequest.Status.PENDING) {
+            return ResponseEntity.badRequest().body(Map.of(
+                    "error", "Request already processed",
+                    "message", "This role request has already been " + roleRequest.getStatus().name().toLowerCase() + "."
+            ));
+        }
+
+        User user = userRepository.findById(roleRequest.getUserId())
+                .orElse(null);
+
+        if (user == null) {
+            return ResponseEntity.badRequest().body(Map.of("error", "User not found"));
+        }
+
+        // Update user role
+        userService.updateRoles(
+                user.getId(),
+                List.of(roleRequest.getRequestedRole()),
+                currentUser.getUsername(),
+                httpRequest
+        );
+
+        // Update role request
+        roleRequest.setStatus(RoleRequest.Status.APPROVED);
+        roleRequest.setReviewedBy(currentUser.getUsername());
+        roleRequest.setReviewedAt(LocalDateTime.now());
+        if (request != null && request.getAdminNotes() != null) {
+            roleRequest.setAdminNotes(request.getAdminNotes());
+        }
+        roleRequestRepository.save(roleRequest);
+
+        log.info("Role request approved: {} -> {} for user {}", 
+                roleRequest.getCurrentRole(), 
+                roleRequest.getRequestedRole(), 
+                user.getUsername());
+
+        return ResponseEntity.ok(Map.of(
+                "message", "Role request approved successfully",
+                "userId", user.getId(),
+                "username", user.getUsername(),
+                "newRole", roleRequest.getRequestedRole().name()
+        ));
+    }
+
+    @PostMapping("/role-requests/{id}/deny")
+    @Operation(
+            summary = "Deny a role request",
+            description = "Denies a role change request."
+    )
+    public ResponseEntity<?> denyRoleRequest(
+            @PathVariable String id,
+            @Valid @RequestBody DenyRoleRequestRequest request,
+            @AuthenticationPrincipal UserDetails currentUser,
+            HttpServletRequest httpRequest
+    ) {
+        RoleRequest roleRequest = roleRequestRepository.findById(id)
+                .orElse(null);
+
+        if (roleRequest == null) {
+            return ResponseEntity.notFound().build();
+        }
+
+        if (roleRequest.getStatus() != RoleRequest.Status.PENDING) {
+            return ResponseEntity.badRequest().body(Map.of(
+                    "error", "Request already processed",
+                    "message", "This role request has already been " + roleRequest.getStatus().name().toLowerCase() + "."
+            ));
+        }
+
+        // Update role request
+        roleRequest.setStatus(RoleRequest.Status.DENIED);
+        roleRequest.setReviewedBy(currentUser.getUsername());
+        roleRequest.setReviewedAt(LocalDateTime.now());
+        roleRequest.setAdminNotes(request.getReason());
+        roleRequestRepository.save(roleRequest);
+
+        // Log audit
+        auditService.logAction(
+                currentUser.getUsername(),
+                AuditLog.ActionType.ROLE_UPDATED,
+                String.format("Role request denied for user: %s (requested: %s)", 
+                        roleRequest.getUsername(), 
+                        roleRequest.getRequestedRole()),
+                roleRequest.getUserId(),
+                roleRequest.getUsername(),
+                Map.of(
+                        "requestedRole", roleRequest.getRequestedRole().name(),
+                        "currentRole", roleRequest.getCurrentRole().name(),
+                        "denialReason", request.getReason()
+                ),
+                httpRequest
+        );
+
+        log.info("Role request denied: {} -> {} for user {}", 
+                roleRequest.getCurrentRole(), 
+                roleRequest.getRequestedRole(), 
+                roleRequest.getUsername());
+
+        return ResponseEntity.ok(Map.of(
+                "message", "Role request denied",
+                "userId", roleRequest.getUserId(),
+                "username", roleRequest.getUsername()
+        ));
+    }
+
+    /**
+     * Helper method to convert RoleRequest to RoleRequestSummary
+     */
+    private RoleRequestSummary toRoleRequestSummary(RoleRequest request) {
+        return RoleRequestSummary.builder()
+                .id(request.getId())
+                .userId(request.getUserId())
+                .username(request.getUsername())
+                .email(request.getEmail())
+                .currentRole(request.getCurrentRole())
+                .requestedRole(request.getRequestedRole())
+                .status(request.getStatus())
+                .reason(request.getReason())
+                .managerEmail(request.getManagerEmail())
+                .adminNotes(request.getAdminNotes())
+                .reviewedBy(request.getReviewedBy())
+                .requestedAt(request.getRequestedAt())
+                .reviewedAt(request.getReviewedAt())
+                .build();
+    }
+
+    // ========================================
     // 📊 DTOs
     // ========================================
 
@@ -473,7 +1087,7 @@ public class AdminController {
 
     @Data
     public static class ToggleEnabledRequest {
-        @NotBlank
+        @NotNull(message = "Enabled flag is required")
         private Boolean enabled;
     }
 
@@ -504,7 +1118,8 @@ public class AdminController {
 
     @Data
     public static class Toggle2FARequest {
-        @NotBlank
+        // Use @NotNull for Boolean instead of @NotBlank (which is for Strings)
+        @NotNull(message = "Enabled flag is required")
         private Boolean enabled;
     }
 
@@ -519,6 +1134,53 @@ public class AdminController {
         private String description;
         private LocalDateTime timestamp;
         private Map<String, Object> details;
+    }
+
+    @Data
+    @lombok.Builder
+    public static class RoleRequestSummary {
+        private String id;
+        private String userId;
+        private String username;
+        private String email;
+        private User.Role currentRole;
+        private User.Role requestedRole;
+        private RoleRequest.Status status;
+        private String reason;
+        private String managerEmail;
+        private String adminNotes;
+        private String reviewedBy;
+        private LocalDateTime requestedAt;
+        private LocalDateTime reviewedAt;
+    }
+
+    @Data
+    public static class ApproveRoleRequestRequest {
+        private String adminNotes;
+    }
+
+    @Data
+    public static class DenyRoleRequestRequest {
+        @NotBlank(message = "Reason is required")
+        private String reason;
+    }
+
+    @Data
+    public static class InviteUserRequest {
+        @NotBlank(message = "Email is required")
+        private String email;
+
+        @NotBlank(message = "Role is required")
+        private String role; // USER, DEVELOPER, VIEWER, or ADMIN
+
+        private String fullName;
+        private String personalMessage; // Optional personal message for invitation email
+    }
+
+    @Data
+    public static class BulkDeleteRequest {
+        @NotNull(message = "User IDs are required")
+        private List<String> userIds;
     }
 }
 

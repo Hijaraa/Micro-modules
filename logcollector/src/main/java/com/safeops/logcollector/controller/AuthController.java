@@ -1,9 +1,11 @@
 package com.safeops.logcollector.controller;
 
 import com.safeops.logcollector.model.AuditLog;
+import com.safeops.logcollector.model.RoleRequest;
 import com.safeops.logcollector.model.User;
 import com.safeops.logcollector.model.VerificationCode;
 import com.safeops.logcollector.respository.AuditLogRepository;
+import com.safeops.logcollector.respository.RoleRequestRepository;
 import com.safeops.logcollector.respository.UserRepository;
 import com.safeops.logcollector.security.JwtUtil;
 import com.safeops.logcollector.service.AuditService;
@@ -54,6 +56,7 @@ public class AuthController {
 
     private final UserRepository userRepository;
     private final AuditLogRepository auditLogRepository;
+    private final RoleRequestRepository roleRequestRepository;
     private final PasswordEncoder passwordEncoder;
     private final VerificationService verificationService;
     private final UserMigrationService userMigrationService;
@@ -76,7 +79,7 @@ public class AuthController {
     @PostMapping("/register")
     @Operation(
             summary = "Register a new user",
-            description = "Creates a new user account with USER role. Email verification is required."
+            description = "Creates a new user account with selected role (DEVELOPER, USER, or VIEWER). Email verification is required. 2FA is enabled by default."
     )
     public ResponseEntity<?> register(@Valid @RequestBody RegisterRequest request) {
         try {
@@ -96,16 +99,36 @@ public class AuthController {
                 ));
             }
 
-            // Create user with USER role (default)
+            // Validate and parse role
+            User.Role selectedRole = User.Role.USER; // Default to USER
+            if (request.getRole() != null && !request.getRole().isEmpty()) {
+                try {
+                    selectedRole = User.Role.valueOf(request.getRole().toUpperCase());
+                    // Only allow DEVELOPER, USER, or VIEWER (not ADMIN)
+                    if (selectedRole == User.Role.ADMIN) {
+                        return ResponseEntity.badRequest().body(Map.of(
+                                "error", "Invalid role",
+                                "message", "ADMIN role cannot be assigned during registration. Contact an administrator."
+                        ));
+                    }
+                } catch (IllegalArgumentException e) {
+                    return ResponseEntity.badRequest().body(Map.of(
+                            "error", "Invalid role",
+                            "message", "Role must be one of: DEVELOPER, USER, VIEWER"
+                    ));
+                }
+            }
+
+            // Create user with selected role
             User user = User.builder()
                     .username(request.getUsername())
                     .email(request.getEmail())
                     .password(passwordEncoder.encode(request.getPassword()))
                     .fullName(request.getFullName())
-                    .roles(List.of(User.Role.USER)) // Always USER role for new registrations
+                    .roles(List.of(selectedRole))
                     .enabled(true)
                     .emailVerified(false) // Must verify email
-                    .twoFactorEnabled(twoFactorRequired)
+                    .twoFactorEnabled(true) // Default 2FA enabled - user can disable after accessing their space
                     .accountNonExpired(true)
                     .accountNonLocked(true)
                     .credentialsNonExpired(true)
@@ -465,6 +488,12 @@ public class AuthController {
                     if (!loginLogs.isEmpty() && loginLogs.get(0).getIpAddress() != null) {
                         lastLoginIp = loginLogs.get(0).getIpAddress();
                     }
+
+                    final int MAX_2FA_CHANGES_PER_WINDOW = 3;
+                    final int WINDOW_DAYS = 10;
+                    
+                    final int MAX_USERNAME_CHANGES_PER_WINDOW = 3;
+                    final int USERNAME_WINDOW_DAYS = 60;
                     
                     return ResponseEntity.ok(UserProfile.builder()
                             .username(user.getUsername())
@@ -478,6 +507,14 @@ public class AuthController {
                             .lastLoginAt(user.getLastLoginAt())
                             .lastLoginIp(lastLoginIp)
                             .twoFactorEnabled(user.getTwoFactorEnabled())
+                            .twoFactorToggleCount(user.getTwoFactorToggleCount())
+                            .twoFactorToggleWindowStart(user.getTwoFactorToggleWindowStart())
+                            .twoFactorMaxChanges(MAX_2FA_CHANGES_PER_WINDOW)
+                            .twoFactorWindowDays(WINDOW_DAYS)
+                            .usernameChangeCount(user.getUsernameChangeCount())
+                            .usernameChangeWindowStart(user.getUsernameChangeWindowStart())
+                            .usernameMaxChanges(MAX_USERNAME_CHANGES_PER_WINDOW)
+                            .usernameWindowDays(USERNAME_WINDOW_DAYS)
                             .build());
                 })
                 .orElse(ResponseEntity.notFound().build());
@@ -550,6 +587,156 @@ public class AuthController {
                 "message", "Profile updated successfully",
                 "fullName", request.getFullName()
         ));
+    }
+
+    // ========================================
+    // 👤 CHANGE USERNAME
+    // ========================================
+
+    @PutMapping("/me/username")
+    @SecurityRequirement(name = "Bearer Authentication")
+    @Operation(
+            summary = "Change username",
+            description = "Allows a user to change their username. Maximum 3 changes per 60 days. Requires email verification code."
+    )
+    public ResponseEntity<?> changeUsername(
+            @Valid @RequestBody ChangeUsernameRequest request,
+            @AuthenticationPrincipal UserDetails userDetails,
+            HttpServletRequest httpRequest
+    ) {
+        User user = userRepository.findByUsername(userDetails.getUsername())
+                .orElseThrow(() -> new RuntimeException("User not found"));
+
+        // Check rate limiting (3 attempts per 60 days)
+        final int MAX_USERNAME_CHANGES_PER_WINDOW = 3;
+        final int WINDOW_DAYS = 60;
+
+        LocalDateTime now = LocalDateTime.now();
+        LocalDateTime windowStart = user.getUsernameChangeWindowStart();
+        int currentCount = user.getUsernameChangeCount() != null ? user.getUsernameChangeCount() : 0;
+
+        // Check if we're in a new window (60 days have passed)
+        if (windowStart == null || windowStart.plusDays(WINDOW_DAYS).isBefore(now)) {
+            // New window - reset count
+            user.setUsernameChangeCount(0);
+            user.setUsernameChangeWindowStart(now);
+            windowStart = now;
+            currentCount = 0;
+        }
+
+        // Check if rate limit is exceeded
+        if (currentCount >= MAX_USERNAME_CHANGES_PER_WINDOW) {
+            LocalDateTime nextAllowedAt = windowStart.plusDays(WINDOW_DAYS);
+            long daysRemaining = java.time.temporal.ChronoUnit.DAYS.between(now, nextAllowedAt);
+            
+            return ResponseEntity.status(429).body(Map.of(
+                    "error", "Username change rate limit exceeded",
+                    "message", String.format(
+                            "You have reached the maximum of %d username changes per %d days. " +
+                            "You can change your username again in %d day(s).",
+                            MAX_USERNAME_CHANGES_PER_WINDOW, WINDOW_DAYS, daysRemaining
+                    ),
+                    "rateLimited", true,
+                    "maxChanges", MAX_USERNAME_CHANGES_PER_WINDOW,
+                    "windowDays", WINDOW_DAYS,
+                    "currentCount", currentCount,
+                    "nextAllowedAt", nextAllowedAt.toString(),
+                    "daysRemaining", daysRemaining
+            ));
+        }
+
+        // Validate new username
+        if (request.getNewUsername() == null || request.getNewUsername().trim().isEmpty()) {
+            return ResponseEntity.badRequest().body(Map.of(
+                    "error", "New username is required",
+                    "field", "newUsername"
+            ));
+        }
+
+        String newUsername = request.getNewUsername().trim();
+
+        // Check username length
+        if (newUsername.length() < 3 || newUsername.length() > 30) {
+            return ResponseEntity.badRequest().body(Map.of(
+                    "error", "Username must be between 3 and 30 characters",
+                    "field", "newUsername"
+            ));
+        }
+
+        // Check if new username is the same as current
+        if (newUsername.equalsIgnoreCase(user.getUsername())) {
+            return ResponseEntity.badRequest().body(Map.of(
+                    "error", "New username must be different from current username",
+                    "field", "newUsername"
+            ));
+        }
+
+        // Check if username already exists
+        if (userRepository.existsByUsername(newUsername)) {
+            return ResponseEntity.badRequest().body(Map.of(
+                    "error", "Username already exists",
+                    "field", "newUsername"
+            ));
+        }
+
+        // If verification code is not provided, send one
+        if (request.getVerificationCode() == null || request.getVerificationCode().isEmpty()) {
+            try {
+                verificationService.generateAndSendCode(
+                        user.getEmail(), 
+                        VerificationCode.CodeType.ACCOUNT_CHANGE
+                );
+                return ResponseEntity.ok(Map.of(
+                        "requiresVerification", true,
+                        "message", "Verification code sent to your email. Please enter the code to confirm username change.",
+                        "email", user.getEmail()
+                ));
+            } catch (RuntimeException e) {
+                return ResponseEntity.ok(Map.of(
+                        "requiresVerification", true,
+                        "rateLimited", true,
+                        "message", e.getMessage()
+                ));
+            } catch (Exception e) {
+                log.error("Failed to send verification code: {}", e.getMessage(), e);
+                return ResponseEntity.status(500).body(Map.of(
+                        "error", "Failed to send verification code",
+                        "message", "Could not send verification code. Please try again later."
+                ));
+            }
+        }
+
+        // Verify the code
+        boolean isValid = verificationService.verifyCode(
+                user.getEmail(),
+                request.getVerificationCode(),
+                VerificationCode.CodeType.ACCOUNT_CHANGE
+        );
+
+        if (!isValid) {
+            return ResponseEntity.badRequest().body(Map.of(
+                    "error", "Invalid verification code",
+                    "message", "The verification code is incorrect or has expired. Please try again.",
+                    "field", "verificationCode"
+            ));
+        }
+
+        // Code is valid, proceed with username change
+        try {
+            userService.updateUsername(user.getId(), newUsername, user.getUsername(), httpRequest);
+            
+            // Return success with updated username
+            return ResponseEntity.ok(Map.of(
+                    "message", "Username changed successfully. Please log in again with your new username.",
+                    "newUsername", newUsername,
+                    "requiresReauth", true
+            ));
+        } catch (RuntimeException e) {
+            return ResponseEntity.badRequest().body(Map.of(
+                    "error", e.getMessage(),
+                    "field", "newUsername"
+            ));
+        }
     }
 
     // ========================================
@@ -644,7 +831,13 @@ public class AuthController {
     @SecurityRequirement(name = "Bearer Authentication")
     @Operation(
             summary = "Toggle 2FA",
-            description = "Allows a user to enable or disable their own 2FA. Requires email verification code."
+            description = """
+                    Allows a user to enable or disable their own 2FA.
+                    
+                    **Security Rules:**
+                    - **Disabling 2FA**: No verification code required (allows immediate sign-in without code)
+                    - **Enabling 2FA**: Requires email verification code for security
+                    """
     )
     public ResponseEntity<?> toggleMy2FA(
             @Valid @RequestBody Toggle2FARequest request,
@@ -654,6 +847,74 @@ public class AuthController {
         User user = userRepository.findByUsername(userDetails.getUsername())
                 .orElseThrow(() -> new RuntimeException("User not found"));
 
+        // SECURITY: Allow disabling 2FA without verification code (so user can sign in directly)
+        // But require verification code when ENABLING 2FA (for security)
+        if (request.getEnabled() == null) {
+            return ResponseEntity.badRequest().body(Map.of(
+                    "error", "Enabled field is required",
+                    "message", "Please specify whether to enable or disable 2FA"
+            ));
+        }
+
+        // ========================================
+        // 🔐 RATE LIMIT: LIMIT NUMBER OF 2FA CHANGES
+        // ========================================
+        // Business rule:
+        // - A user can change 2FA state (enable/disable) at most 3 times within a 10-day window.
+        // - After reaching the limit, they must wait until the window expires to change again.
+        final int MAX_2FA_CHANGES_PER_WINDOW = 3;
+        final int WINDOW_DAYS = 10;
+
+        LocalDateTime now = LocalDateTime.now();
+        LocalDateTime windowStart = user.getTwoFactorToggleWindowStart();
+        Integer toggleCount = user.getTwoFactorToggleCount();
+
+        // Initialize or reset window if expired
+        if (windowStart == null || windowStart.isBefore(now.minusDays(WINDOW_DAYS))) {
+            windowStart = now;
+            toggleCount = 0;
+            user.setTwoFactorToggleWindowStart(windowStart);
+            user.setTwoFactorToggleCount(toggleCount);
+        }
+
+        // If user already reached the limit within the current window, block further changes
+        if (toggleCount != null && toggleCount >= MAX_2FA_CHANGES_PER_WINDOW) {
+            LocalDateTime nextAllowedAt = windowStart.plusDays(WINDOW_DAYS);
+            return ResponseEntity.status(429).body(Map.of(
+                    "error", "Too many 2FA changes",
+                    "message", String.format(
+                            "You have reached the maximum number of 2FA changes. You can change 2FA again after %s.",
+                            nextAllowedAt
+                    ),
+                    "nextAllowedAt", nextAllowedAt,
+                    "maxChanges", MAX_2FA_CHANGES_PER_WINDOW,
+                    "windowDays", WINDOW_DAYS
+            ));
+        }
+
+        // We'll increment the counter only when the state actually changes, after a successful toggle.
+
+        // If DISABLING 2FA: No verification code required
+        if (!request.getEnabled()) {
+            log.info("User {} disabling 2FA without verification code (allowed for immediate sign-in)", user.getUsername());
+            userService.toggleTwoFactor(user.getId(), false, user.getUsername(), httpRequest);
+            
+            // Refresh user to get updated 2FA status
+            user = userRepository.findById(user.getId())
+                    .orElseThrow(() -> new RuntimeException("User not found"));
+
+            // Increment toggle count in current window
+            user.setTwoFactorToggleCount((toggleCount != null ? toggleCount : 0) + 1);
+            user.setTwoFactorToggleWindowStart(windowStart);
+            userRepository.save(user);
+
+            return ResponseEntity.ok(Map.of(
+                    "message", "2FA disabled successfully. You can now sign in without a verification code.",
+                    "twoFactorEnabled", false
+            ));
+        }
+
+        // If ENABLING 2FA: Require verification code for security
         // If verification code is not provided, send one
         if (request.getVerificationCode() == null || request.getVerificationCode().isEmpty()) {
             try {
@@ -663,7 +924,7 @@ public class AuthController {
                 );
                 return ResponseEntity.ok(Map.of(
                         "requiresVerification", true,
-                        "message", "Verification code sent to your email. Please enter the code to confirm this change.",
+                        "message", "Verification code sent to your email. Please enter the code to enable 2FA.",
                         "email", user.getEmail()
                 ));
             } catch (RuntimeException e) {
@@ -696,16 +957,149 @@ public class AuthController {
             ));
         }
 
-        // Code is valid, proceed with 2FA toggle
-        userService.toggleTwoFactor(user.getId(), request.getEnabled(), user.getUsername(), httpRequest);
+        // Code is valid, proceed with enabling 2FA
+        userService.toggleTwoFactor(user.getId(), true, user.getUsername(), httpRequest);
 
         // Refresh user to get updated 2FA status
         user = userRepository.findById(user.getId())
                 .orElseThrow(() -> new RuntimeException("User not found"));
 
+        // Increment toggle count in current window
+        user.setTwoFactorToggleCount((toggleCount != null ? toggleCount : 0) + 1);
+        user.setTwoFactorToggleWindowStart(windowStart);
+        userRepository.save(user);
+
         return ResponseEntity.ok(Map.of(
-                "message", "2FA " + (request.getEnabled() ? "enabled" : "disabled") + " successfully",
-                "twoFactorEnabled", user.getTwoFactorEnabled()
+                "message", "2FA enabled successfully",
+                "twoFactorEnabled", true
+        ));
+    }
+
+    // ========================================
+    // 📋 ROLE REQUEST (USER ENDPOINT)
+    // ========================================
+
+    @PostMapping("/role-request")
+    @SecurityRequirement(name = "Bearer Authentication")
+    @Operation(
+            summary = "Request a role change",
+            description = "Allows a user to request a role change. The request will be reviewed by administrators."
+    )
+    public ResponseEntity<?> requestRoleChange(
+            @Valid @RequestBody RequestRoleChangeRequest request,
+            @AuthenticationPrincipal UserDetails userDetails,
+            HttpServletRequest httpRequest
+    ) {
+        User user = userRepository.findByUsername(userDetails.getUsername())
+                .orElseThrow(() -> new RuntimeException("User not found"));
+
+        // Validate requested role
+        User.Role requestedRole;
+        try {
+            requestedRole = User.Role.valueOf(request.getRequestedRole().toUpperCase());
+        } catch (IllegalArgumentException e) {
+            return ResponseEntity.badRequest().body(Map.of(
+                    "error", "Invalid role",
+                    "message", "Role must be one of: USER, DEVELOPER, VIEWER, ADMIN"
+            ));
+        }
+
+        // Check if user already has this role
+        if (user.getRoles() != null && user.getRoles().contains(requestedRole)) {
+            return ResponseEntity.badRequest().body(Map.of(
+                    "error", "Already has role",
+                    "message", "You already have the " + requestedRole.name() + " role."
+            ));
+        }
+
+        // Check if there's already a pending request for this role
+        User.Role currentRole = user.getRoles() != null && !user.getRoles().isEmpty() 
+                ? user.getRoles().get(0) 
+                : User.Role.USER;
+
+        roleRequestRepository.findByUserIdAndRequestedRoleAndStatus(
+                user.getId(), 
+                requestedRole, 
+                RoleRequest.Status.PENDING
+        ).ifPresent(existingRequest -> {
+            throw new RuntimeException("You already have a pending request for " + requestedRole.name() + " role.");
+        });
+
+        // Create role request
+        RoleRequest roleRequest = RoleRequest.builder()
+                .userId(user.getId())
+                .username(user.getUsername())
+                .email(user.getEmail())
+                .currentRole(currentRole)
+                .requestedRole(requestedRole)
+                .status(RoleRequest.Status.PENDING)
+                .reason(request.getReason())
+                .managerEmail(request.getManagerEmail())
+                .requestedAt(LocalDateTime.now())
+                .build();
+
+        roleRequestRepository.save(roleRequest);
+
+        // Log audit
+        auditService.logAction(
+                user.getUsername(),
+                AuditLog.ActionType.ROLE_UPDATED,
+                String.format("Role change requested: %s -> %s", currentRole, requestedRole),
+                user.getId(),
+                user.getUsername(),
+                Map.of(
+                        "currentRole", currentRole.name(),
+                        "requestedRole", requestedRole.name(),
+                        "reason", request.getReason()
+                ),
+                httpRequest
+        );
+
+        log.info("Role request created: {} -> {} for user {}", 
+                currentRole, requestedRole, user.getUsername());
+
+        return ResponseEntity.ok(Map.of(
+                "message", "Role change request submitted successfully",
+                "requestId", roleRequest.getId(),
+                "currentRole", currentRole.name(),
+                "requestedRole", requestedRole.name(),
+                "status", "PENDING",
+                "note", "Your request will be reviewed by administrators."
+        ));
+    }
+
+    @GetMapping("/role-requests/my")
+    @SecurityRequirement(name = "Bearer Authentication")
+    @Operation(
+            summary = "Get my role requests",
+            description = "Returns all role change requests made by the current user."
+    )
+    public ResponseEntity<?> getMyRoleRequests(
+            @AuthenticationPrincipal UserDetails userDetails
+    ) {
+        User user = userRepository.findByUsername(userDetails.getUsername())
+                .orElseThrow(() -> new RuntimeException("User not found"));
+
+        List<RoleRequest> requests = roleRequestRepository.findByUserIdOrderByRequestedAtDesc(user.getId());
+
+        List<Map<String, Object>> summaries = requests.stream()
+                .map(request -> {
+                    Map<String, Object> summary = new HashMap<>();
+                    summary.put("id", request.getId());
+                    summary.put("currentRole", request.getCurrentRole());
+                    summary.put("requestedRole", request.getRequestedRole());
+                    summary.put("status", request.getStatus());
+                    summary.put("reason", request.getReason());
+                    summary.put("adminNotes", request.getAdminNotes());
+                    summary.put("requestedAt", request.getRequestedAt());
+                    summary.put("reviewedAt", request.getReviewedAt());
+                    return summary;
+                })
+                .collect(java.util.stream.Collectors.toList());
+
+        return ResponseEntity.ok(Map.of(
+                "requests", summaries,
+                "total", summaries.size()
         ));
     }
 
@@ -836,6 +1230,9 @@ public class AuthController {
 
         @Schema(description = "Full name", example = "John Doe")
         private String fullName;
+
+        @Schema(description = "Role (DEVELOPER, USER, or VIEWER). Defaults to USER if not provided.", example = "DEVELOPER")
+        private String role;
     }
 
     @Data
@@ -904,6 +1301,16 @@ public class AuthController {
         private LocalDateTime lastLoginAt;
         private String lastLoginIp;
         private Boolean twoFactorEnabled;
+        // 2FA toggle rate limiting info (for UI hints)
+        private Integer twoFactorToggleCount;
+        private LocalDateTime twoFactorToggleWindowStart;
+        private Integer twoFactorMaxChanges;
+        private Integer twoFactorWindowDays;
+        // Username change rate limiting info (for UI hints)
+        private Integer usernameChangeCount;
+        private LocalDateTime usernameChangeWindowStart;
+        private Integer usernameMaxChanges;
+        private Integer usernameWindowDays;
     }
 
     @Data
@@ -943,6 +1350,18 @@ public class AuthController {
     }
 
     @Data
+    @Schema(description = "Change username request")
+    public static class ChangeUsernameRequest {
+        @NotBlank(message = "New username is required")
+        @Size(min = 3, max = 30, message = "Username must be between 3 and 30 characters")
+        @Schema(description = "New username", example = "newusername")
+        private String newUsername;
+
+        @Schema(description = "6-digit verification code", example = "123456")
+        private String verificationCode;
+    }
+
+    @Data
     @Schema(description = "Toggle 2FA request")
     public static class Toggle2FARequest {
         @NotNull(message = "Enabled field is required")
@@ -953,21 +1372,99 @@ public class AuthController {
         private String verificationCode;
     }
 
+    @Data
+    @Schema(description = "Request role change")
+    public static class RequestRoleChangeRequest {
+        @NotBlank(message = "Requested role is required")
+        @Schema(description = "Requested role", example = "DEVELOPER")
+        private String requestedRole;
+
+        @NotBlank(message = "Reason is required")
+        @Schema(description = "Reason for role change request", example = "Need webhook access for CI/CD setup")
+        private String reason;
+
+        @Schema(description = "Manager email (optional, for notification)", example = "manager@company.com")
+        private String managerEmail;
+    }
+
     /**
      * Extract IP address from request
+     * Handles X-Forwarded-For, X-Real-IP, and direct remote address
+     * Normalizes IPv6 localhost to IPv4 for better readability
      */
     private String extractIpAddress(HttpServletRequest request) {
         if (request == null) {
             return "unknown";
         }
 
-        String ip = request.getHeader("X-Forwarded-For");
-        if (ip == null || ip.isEmpty() || "unknown".equalsIgnoreCase(ip)) {
-            ip = request.getHeader("X-Real-IP");
+        String ip = null;
+
+        // Priority 1: X-Client-IP (highest priority - sent by client/frontend with public IP)
+        // This is used when the client detects its own public IP and sends it
+        String clientIp = request.getHeader("X-Client-IP");
+        if (clientIp != null && !clientIp.isEmpty() && !"unknown".equalsIgnoreCase(clientIp)) {
+            ip = clientIp.trim();
+            log.debug("Extracted IP from X-Client-IP header: {}", ip);
         }
+
+        // Priority 2: X-Forwarded-For (most common in proxied environments)
+        if (ip == null || ip.isEmpty() || "unknown".equalsIgnoreCase(ip)) {
+            String forwardedFor = request.getHeader("X-Forwarded-For");
+            if (forwardedFor != null && !forwardedFor.isEmpty() && !"unknown".equalsIgnoreCase(forwardedFor)) {
+                // X-Forwarded-For can contain multiple IPs: "client, proxy1, proxy2"
+                // Take the first one (original client IP)
+                if (forwardedFor.contains(",")) {
+                    ip = forwardedFor.split(",")[0].trim();
+                } else {
+                    ip = forwardedFor.trim();
+                }
+                log.debug("Extracted IP from X-Forwarded-For header: {}", ip);
+            }
+        }
+
+        // Priority 3: X-Real-IP
+        if (ip == null || ip.isEmpty() || "unknown".equalsIgnoreCase(ip)) {
+            String realIp = request.getHeader("X-Real-IP");
+            if (realIp != null && !realIp.isEmpty() && !"unknown".equalsIgnoreCase(realIp)) {
+                ip = realIp.trim();
+                log.debug("Extracted IP from X-Real-IP header: {}", ip);
+            }
+        }
+
+        // Priority 4: Fall back to remote address
         if (ip == null || ip.isEmpty() || "unknown".equalsIgnoreCase(ip)) {
             ip = request.getRemoteAddr();
+            log.debug("Extracted IP from remote address: {}", ip);
         }
-        return ip != null ? ip : "unknown";
+
+        // Normalize IPv6 localhost to IPv4 for better readability
+        if (ip != null) {
+            ip = normalizeLocalhost(ip);
+        }
+
+        log.info("Final extracted IP address: {}", ip);
+        return ip != null && !ip.isEmpty() ? ip : "unknown";
+    }
+
+    /**
+     * Normalize localhost addresses for better readability
+     * Converts IPv6 localhost (0:0:0:0:0:0:0:1 or ::1) to IPv4 (127.0.0.1)
+     */
+    private String normalizeLocalhost(String ip) {
+        if (ip == null) {
+            return ip;
+        }
+        
+        // Normalize IPv6 localhost variants to IPv4
+        if (ip.equals("0:0:0:0:0:0:0:1") || ip.equals("::1") || ip.equals("[::1]")) {
+            return "127.0.0.1";
+        }
+        
+        // Remove brackets from IPv6 addresses if present
+        if (ip.startsWith("[") && ip.endsWith("]")) {
+            return ip.substring(1, ip.length() - 1);
+        }
+        
+        return ip;
     }
 }

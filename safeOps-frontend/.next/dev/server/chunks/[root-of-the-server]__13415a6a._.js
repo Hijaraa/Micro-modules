@@ -50,6 +50,7 @@ module.exports = mod;
  * API Gateway Configuration
  * Base URL: http://localhost:9090
  */ // API Gateway Base URL
+// Gateway runs on port 9090, which forwards to the actual API on port 9091
 __turbopack_context__.s([
     "API_BASE_URL",
     ()=>API_BASE_URL,
@@ -135,15 +136,26 @@ async function POST(request) {
         if (!response.ok) {
             // Handle Spring Boot error response
             // If it's an email verification error, pass through the verification details
-            if (data.requiresVerification || data.error === "Email not verified") {
+            if (data.requiresVerification || data.error === "Email not verified" || data.field === "email") {
                 return __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$server$2e$js__$5b$app$2d$route$5d$__$28$ecmascript$29$__["NextResponse"].json({
                     error: data.error || "Email not verified",
-                    message: data.message,
+                    message: data.message || "Please verify your email to continue.",
                     requiresVerification: true,
                     isOldAccount: data.isOldAccount || false,
                     email: data.email,
                     codeEndpoint: data.codeEndpoint,
                     verifyEndpoint: data.verifyEndpoint
+                }, {
+                    status: response.status
+                });
+            }
+            // If it's a verification code error, return it so user can retry
+            if (data.field === "verificationCode" || data.error?.toLowerCase().includes("verification")) {
+                return __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$server$2e$js__$5b$app$2d$route$5d$__$28$ecmascript$29$__["NextResponse"].json({
+                    error: data.error || "Invalid verification code",
+                    message: data.message || "The verification code is incorrect or has expired.",
+                    requiresTwoFactor: true,
+                    email: data.email
                 }, {
                     status: response.status
                 });

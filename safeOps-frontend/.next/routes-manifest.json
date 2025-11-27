@@ -21,6 +21,30 @@
   },
   "dynamicRoutes": [
     {
+      "page": "/api/admin/role-requests/[id]/approve",
+      "regex": "^/api/admin/role\\-requests/([^/]+?)/approve(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/api/admin/role\\-requests/(?<nxtPid>[^/]+?)/approve(?:/)?$"
+    },
+    {
+      "page": "/api/admin/role-requests/[id]/deny",
+      "regex": "^/api/admin/role\\-requests/([^/]+?)/deny(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/api/admin/role\\-requests/(?<nxtPid>[^/]+?)/deny(?:/)?$"
+    },
+    {
+      "page": "/api/admin/users/[id]",
+      "regex": "^/api/admin/users/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/api/admin/users/(?<nxtPid>[^/]+?)(?:/)?$"
+    },
+    {
       "page": "/dashboard/logs/[id]",
       "regex": "^/dashboard/logs/([^/]+?)(?:/)?$",
       "routeKeys": {
@@ -57,6 +81,36 @@
       "namedRegex": "^/_not\\-found(?:/)?$"
     },
     {
+      "page": "/api/admin/audit-logs",
+      "regex": "^/api/admin/audit\\-logs(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/admin/audit\\-logs(?:/)?$"
+    },
+    {
+      "page": "/api/admin/role-requests",
+      "regex": "^/api/admin/role\\-requests(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/admin/role\\-requests(?:/)?$"
+    },
+    {
+      "page": "/api/admin/role-requests/pending",
+      "regex": "^/api/admin/role\\-requests/pending(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/admin/role\\-requests/pending(?:/)?$"
+    },
+    {
+      "page": "/api/admin/users",
+      "regex": "^/api/admin/users(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/admin/users(?:/)?$"
+    },
+    {
+      "page": "/api/admin/users/invite",
+      "regex": "^/api/admin/users/invite(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/admin/users/invite(?:/)?$"
+    },
+    {
       "page": "/api/auth/login",
       "regex": "^/api/auth/login(?:/)?$",
       "routeKeys": {},
@@ -67,6 +121,30 @@
       "regex": "^/api/auth/me(?:/)?$",
       "routeKeys": {},
       "namedRegex": "^/api/auth/me(?:/)?$"
+    },
+    {
+      "page": "/api/auth/me/2fa",
+      "regex": "^/api/auth/me/2fa(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/auth/me/2fa(?:/)?$"
+    },
+    {
+      "page": "/api/auth/me/login-history",
+      "regex": "^/api/auth/me/login\\-history(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/auth/me/login\\-history(?:/)?$"
+    },
+    {
+      "page": "/api/auth/me/password",
+      "regex": "^/api/auth/me/password(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/auth/me/password(?:/)?$"
+    },
+    {
+      "page": "/api/auth/me/profile",
+      "regex": "^/api/auth/me/profile(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/auth/me/profile(?:/)?$"
     },
     {
       "page": "/api/auth/refresh",
@@ -81,6 +159,42 @@
       "namedRegex": "^/api/auth/register(?:/)?$"
     },
     {
+      "page": "/api/auth/resend-verification",
+      "regex": "^/api/auth/resend\\-verification(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/auth/resend\\-verification(?:/)?$"
+    },
+    {
+      "page": "/api/auth/role-request",
+      "regex": "^/api/auth/role\\-request(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/auth/role\\-request(?:/)?$"
+    },
+    {
+      "page": "/api/auth/role-requests/my",
+      "regex": "^/api/auth/role\\-requests/my(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/auth/role\\-requests/my(?:/)?$"
+    },
+    {
+      "page": "/api/auth/verify-email",
+      "regex": "^/api/auth/verify\\-email(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/auth/verify\\-email(?:/)?$"
+    },
+    {
+      "page": "/api/setup/check",
+      "regex": "^/api/setup/check(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/setup/check(?:/)?$"
+    },
+    {
+      "page": "/api/setup/create-admin",
+      "regex": "^/api/setup/create\\-admin(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/setup/create\\-admin(?:/)?$"
+    },
+    {
       "page": "/auth",
       "regex": "^/auth(?:/)?$",
       "routeKeys": {},
@@ -91,6 +205,12 @@
       "regex": "^/dashboard(?:/)?$",
       "routeKeys": {},
       "namedRegex": "^/dashboard(?:/)?$"
+    },
+    {
+      "page": "/dashboard/admin",
+      "regex": "^/dashboard/admin(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/dashboard/admin(?:/)?$"
     },
     {
       "page": "/dashboard/logs",
@@ -117,6 +237,12 @@
       "namedRegex": "^/dashboard/logs/upload(?:/)?$"
     },
     {
+      "page": "/dashboard/profile",
+      "regex": "^/dashboard/profile(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/dashboard/profile(?:/)?$"
+    },
+    {
       "page": "/dashboard/webhooks",
       "regex": "^/dashboard/webhooks(?:/)?$",
       "routeKeys": {},
@@ -127,6 +253,12 @@
       "regex": "^/dashboard/webhooks/events(?:/)?$",
       "routeKeys": {},
       "namedRegex": "^/dashboard/webhooks/events(?:/)?$"
+    },
+    {
+      "page": "/setup",
+      "regex": "^/setup(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/setup(?:/)?$"
     }
   ],
   "dataRoutes": [],

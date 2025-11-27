@@ -90,6 +90,7 @@ public class AuditLog {
         USER_CREATED,
         USER_UPDATED,
         USER_DELETED,
+        USERNAME_CHANGED,
 
         // Security events
         PERMISSION_DENIED,

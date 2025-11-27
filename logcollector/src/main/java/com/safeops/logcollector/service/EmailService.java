@@ -233,5 +233,57 @@ public class EmailService {
             </html>
             """.formatted(title, title, message, code, footer, appName);
     }
+
+    /**
+     * Send a custom HTML email
+     *
+     * @param to      Email du destinataire
+     * @param subject Subject of the email
+     * @param htmlBody HTML body of the email
+     */
+    public void sendHtmlEmail(String to, String subject, String htmlBody) {
+        String fromEmail = getFromEmail();
+        
+        // Valider l'email du destinataire
+        if (!isValidEmail(to)) {
+            log.error("✗ Invalid recipient email address: {}", to);
+            throw new IllegalArgumentException("Invalid recipient email address: " + to);
+        }
+        
+        try {
+            log.debug("Attempting to send HTML email to: {} from: {}", to, fromEmail);
+            
+            MimeMessage message = mailSender.createMimeMessage();
+            MimeMessageHelper helper = new MimeMessageHelper(message, true, "UTF-8");
+            
+            helper.setFrom(fromEmail);
+            helper.setTo(to);
+            helper.setSubject(subject);
+            helper.setText(htmlBody, true); // true = HTML content
+
+            mailSender.send(message);
+            log.info("✓ HTML email sent successfully to: {} (subject: {})", to, subject);
+
+        } catch (MessagingException e) {
+            log.error("✗ Mail messaging error. Invalid email format. From: {}, To: {}", fromEmail, to, e);
+            log.warn("EMAIL CONFIGURATION ERROR - Failed to send email to: {} (subject: {})", to, subject);
+            log.warn("Please configure a valid 'app.mail.from' email address in application.yaml");
+            throw new RuntimeException("Failed to send email: " + e.getMessage(), e);
+        } catch (org.springframework.mail.MailAuthenticationException e) {
+            log.error("✗ Mail authentication failed. Check mail.username and mail.password in application.yaml", e);
+            log.warn("EMAIL AUTHENTICATION ERROR - Failed to send email to: {} (subject: {})", to, subject);
+            log.warn("Please configure mail.username and mail.password in application.yaml");
+            throw new RuntimeException("Failed to send email: " + e.getMessage(), e);
+        } catch (org.springframework.mail.MailSendException e) {
+            log.error("✗ Failed to send email to: {}. Check mail.host and mail.port in application.yaml", to, e);
+            log.warn("EMAIL SEND ERROR - Failed to send email to: {} (subject: {})", to, subject);
+            log.warn("Please check mail.host, mail.port, and network connectivity");
+            throw new RuntimeException("Failed to send email: " + e.getMessage(), e);
+        } catch (Exception e) {
+            log.error("✗ Unexpected error sending email to: {}", to, e);
+            log.warn("EMAIL ERROR - Failed to send email to: {} (subject: {})", to, subject);
+            throw new RuntimeException("Failed to send email: " + e.getMessage(), e);
+        }
+    }
 }
 

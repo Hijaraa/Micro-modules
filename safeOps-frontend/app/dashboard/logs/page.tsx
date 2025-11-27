@@ -27,10 +27,12 @@ import { PlatformIcon, getPlatformName } from "@/components/logs/PlatformIcon"
 import { StatusBadge } from "@/components/logs/StatusBadge"
 import { getLogs, deleteLog, type LogResponse } from "@/lib/services/logs.service"
 import type { LogFilters as LogFiltersType, PaginationParams } from "@/types/logs.types"
+import { useUserRoles } from "@/hooks/useUserRoles"
 
 export default function LogsListPage() {
   const router = useRouter()
   const { toast } = useToast()
+  const { canCollect, canDelete, isViewer } = useUserRoles()
   const [logs, setLogs] = useState<LogResponse[]>([])
   const [loading, setLoading] = useState(true)
   const [filters, setFilters] = useState<LogFiltersType>({})
@@ -117,13 +119,17 @@ export default function LogsListPage() {
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-3xl font-bold text-foreground">Logs</h1>
-          <p className="text-muted-foreground mt-1">View and manage collected logs</p>
+          <p className="text-muted-foreground mt-1">
+            {isViewer ? "View collected logs (Read-only)" : "View and manage collected logs"}
+          </p>
         </div>
-        <Link href="/dashboard/logs/collect">
-          <Button className="bg-primary text-primary-foreground shadow hover:opacity-90">
-            Collect Logs
-          </Button>
-        </Link>
+        {canCollect && (
+          <Link href="/dashboard/logs/collect">
+            <Button className="bg-primary text-primary-foreground shadow hover:opacity-90">
+              Collect Logs
+            </Button>
+          </Link>
+        )}
       </div>
 
       {/* Filters */}
@@ -144,11 +150,13 @@ export default function LogsListPage() {
         ) : logs.length === 0 ? (
           <div className="p-12 text-center">
             <p className="text-muted-foreground">No logs found</p>
-            <Link href="/dashboard/logs/collect">
-              <Button variant="outline" className="mt-4">
-                Collect Your First Log
-              </Button>
-            </Link>
+            {canCollect && (
+              <Link href="/dashboard/logs/collect">
+                <Button variant="outline" className="mt-4">
+                  Collect Your First Log
+                </Button>
+              </Link>
+            )}
           </div>
         ) : (
           <>
@@ -208,14 +216,16 @@ export default function LogsListPage() {
                             <Eye className="w-4 h-4" />
                           </Button>
                         </Link>
-                        <Button
-                          variant="ghost"
-                          size="sm"
-                          className="h-8 w-8 p-0 text-destructive hover:text-destructive/80"
-                          onClick={() => handleDelete(log.id)}
-                        >
-                          <Trash2 className="w-4 h-4" />
-                        </Button>
+                        {canDelete && (
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            className="h-8 w-8 p-0 text-destructive hover:text-destructive/80"
+                            onClick={() => handleDelete(log.id)}
+                          >
+                            <Trash2 className="w-4 h-4" />
+                          </Button>
+                        )}
                       </div>
                     </TableCell>
                   </TableRow>

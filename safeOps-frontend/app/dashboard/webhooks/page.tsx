@@ -17,8 +17,9 @@ import {
   type WebhookConfig,
   type WebhookUrls,
 } from "@/lib/services/webhook-config.service"
+import { RouteGuard } from "@/components/auth/RouteGuard"
 
-export default function WebhooksPage() {
+function WebhooksPageContent() {
   const router = useRouter()
   const { toast } = useToast()
   const [config, setConfig] = useState<WebhookConfig | null>(null)
@@ -402,5 +403,13 @@ export default function WebhooksPage() {
         </CardContent>
       </Card>
     </div>
+  )
+}
+
+export default function WebhooksPage() {
+  return (
+    <RouteGuard requireWebhooks>
+      <WebhooksPageContent />
+    </RouteGuard>
   )
 }

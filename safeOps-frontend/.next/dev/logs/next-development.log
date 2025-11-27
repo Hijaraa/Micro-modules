@@ -1,114 +1,313 @@
-[00:00:01.465] Server  LOG      ✓ Ready in 884ms
-[00:00:12.902] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[00:00:13.314] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
-[00:00:13.314] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/","route":"/"}
-[00:00:13.314] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/ color: rgb(120, 120, 120) color: inherit {"dp":"/","o":"http://localhost:3000/","r":"","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764075635606}
-[00:00:16.218] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/auth color: rgb(120, 120, 120) color: inherit {"dp":"/auth","o":"http://localhost:3000/auth","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764075638495}
-[00:10:32.132] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[00:10:32.370] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
-[00:10:32.370] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/dashboard/logs","route":"/dashboard/logs"}
-[00:10:32.370] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/logs color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/logs","o":"http://localhost:3000/dashboard/logs","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764076254666}
-[00:10:41.434] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/logs/stats color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/logs/stats","o":"http://localhost:3000/dashboard/logs/stats","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764076263731}
-[00:10:56.635] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/logs/upload color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/logs/upload","o":"http://localhost:3000/dashboard/logs/upload","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764076278904}
-[00:17:39.582] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/webhooks color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/webhooks","o":"http://localhost:3000/dashboard/webhooks","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764076681871}
-[00:17:41.339] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/webhooks/events color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/webhooks/events","o":"http://localhost:3000/dashboard/webhooks/events","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764076683578}
-[00:18:04.089] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/webhooks/events/692487361834f545a36b2935 color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/webhooks/events/[id]","o":"http://localhost:3000/dashboard/webhooks/events/692487361834f545a36b2935","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764076706375}
-[00:18:29.393] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/webhooks/events color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/webhooks/events","o":"http://localhost:3000/dashboard/webhooks/events","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764076731616}
-[00:18:35.794] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[00:18:36.124] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
-[00:18:36.124] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/dashboard/webhooks/events","route":"/dashboard/webhooks/events"}
-[00:18:36.124] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/webhooks/events color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/webhooks/events","o":"http://localhost:3000/dashboard/webhooks/events","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764076738418}
-[00:18:40.181] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[00:18:40.381] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
-[00:18:40.381] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/dashboard/webhooks/events","route":"/dashboard/webhooks/events"}
-[00:18:40.381] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/webhooks/events color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/webhooks/events","o":"http://localhost:3000/dashboard/webhooks/events","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764076742674}
-[00:19:00.712] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/logs/collect color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/logs/collect","o":"http://localhost:3000/dashboard/logs/collect","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764076762992}
-[00:19:01.430] Browser WARN    Jenkins jobs endpoint not available, returning empty array
-[00:19:01.540] Browser WARN    Jenkins jobs endpoint not available, returning empty array
-[00:19:01.854] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/logs color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/logs","o":"http://localhost:3000/dashboard/logs","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764076764120}
-[00:20:45.546] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/auth color: rgb(120, 120, 120) color: inherit {"dp":"/auth","o":"http://localhost:3000/auth","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764076867836}
-[00:20:50.525] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[00:20:50.687] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
-[00:20:50.687] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/","route":"/"}
-[00:20:50.687] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/ color: rgb(120, 120, 120) color: inherit {"dp":"/","o":"http://localhost:3000/","r":"","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764076872983}
-[00:21:49.926] Server  LOG      ✓ Compiled in 361ms
-[00:22:10.459] Server  LOG      ✓ Compiled in 255ms
-[00:22:18.814] Server  LOG      ✓ Compiled in 148ms
-[00:22:22.785] Server  LOG      ✓ Compiled in 188ms
-[00:22:30.440] Server  LOG      ✓ Compiled in 128ms
-[00:22:33.974] Server  LOG      ✓ Compiled in 150ms
-[00:22:37.218] Server  LOG      ✓ Compiled in 116ms
-[00:22:40.771] Server  LOG      ✓ Compiled in 184ms
-[00:22:44.847] Server  LOG      ✓ Compiled in 113ms
-[00:22:48.447] Server  LOG      ✓ Compiled in 110ms
-[00:22:51.955] Server  LOG      ✓ Compiled in 161ms
-[00:22:56.347] Server  LOG      ✓ Compiled in 134ms
-[00:23:00.405] Server  LOG      ✓ Compiled in 168ms
-[00:23:04.071] Server  LOG      ✓ Compiled in 152ms
-[00:23:20.198] Server  LOG      ✓ Compiled in 177ms
-[00:23:23.664] Server  LOG      ✓ Compiled in 163ms
-[00:23:28.158] Server  LOG      ✓ Compiled in 140ms
-[00:23:31.672] Server  LOG      ✓ Compiled in 104ms
-[00:23:35.157] Server  LOG      ✓ Compiled in 133ms
-[00:23:38.640] Server  LOG      ✓ Compiled in 114ms
-[00:23:41.081] Server  LOG      ✓ Compiled in 109ms
-[00:23:43.385] Server  LOG      ✓ Compiled in 127ms
-[00:23:45.455] Server  LOG      ✓ Compiled in 117ms
-[00:23:47.680] Server  LOG      ✓ Compiled in 101ms
-[00:23:50.631] Server  LOG      ✓ Compiled in 113ms
-[00:24:19.482] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[00:24:19.755] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
-[00:24:19.755] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/","route":"/"}
-[00:24:19.755] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/ color: rgb(120, 120, 120) color: inherit {"dp":"/","o":"http://localhost:3000/","r":"","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764077082054}
-[00:24:53.395] Browser WARN    Detected `scroll-behavior: smooth` on the `<html>` element. To disable smooth scrolling during route transitions, add `data-scroll-behavior="smooth"` to your <html> element. Learn more: https://nextjs.org/docs/messages/missing-data-scroll-behavior
-[00:24:53.395] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/auth color: rgb(120, 120, 120) color: inherit {"dp":"/auth","o":"http://localhost:3000/auth","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764077115676}
-[00:25:03.572] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[00:25:03.831] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
-[00:25:03.831] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/dashboard/logs","route":"/dashboard/logs"}
-[00:25:03.831] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/logs color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/logs","o":"http://localhost:3000/dashboard/logs","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764077126123}
-[00:25:06.257] Browser WARN    Detected `scroll-behavior: smooth` on the `<html>` element. To disable smooth scrolling during route transitions, add `data-scroll-behavior="smooth"` to your <html> element. Learn more: https://nextjs.org/docs/messages/missing-data-scroll-behavior
-[00:25:06.257] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/webhooks color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/webhooks","o":"http://localhost:3000/dashboard/webhooks","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764077128540}
-[00:25:24.973] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/logs color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/logs","o":"http://localhost:3000/dashboard/logs","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764077147237}
-[00:31:10.080] Server  LOG      ✓ Compiled in 348ms
-[00:35:26.078] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/auth color: rgb(120, 120, 120) color: inherit {"dp":"/auth","o":"http://localhost:3000/auth","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764077748364}
-[00:35:32.249] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[00:35:32.468] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
-[00:35:32.468] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/auth","route":"/auth"}
-[00:35:32.468] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/auth color: rgb(120, 120, 120) color: inherit {"dp":"/auth","o":"http://localhost:3000/auth","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764077754761}
-[00:54:18.751] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[00:54:18.982] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
-[00:54:18.982] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/dashboard/logs","route":"/dashboard/logs"}
-[00:54:18.982] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/logs color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/logs","o":"http://localhost:3000/dashboard/logs","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764078881271}
-[00:54:35.892] Browser WARN    Detected `scroll-behavior: smooth` on the `<html>` element. To disable smooth scrolling during route transitions, add `data-scroll-behavior="smooth"` to your <html> element. Learn more: https://nextjs.org/docs/messages/missing-data-scroll-behavior
-[00:54:35.892] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/auth color: rgb(120, 120, 120) color: inherit {"dp":"/auth","o":"http://localhost:3000/auth","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764078898172}
-[00:55:52.635] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[00:55:52.888] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
-[00:55:52.888] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/dashboard/logs","route":"/dashboard/logs"}
-[00:55:52.888] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/logs color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/logs","o":"http://localhost:3000/dashboard/logs","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764078975173}
-[00:56:41.199] Browser WARN    Detected `scroll-behavior: smooth` on the `<html>` element. To disable smooth scrolling during route transitions, add `data-scroll-behavior="smooth"` to your <html> element. Learn more: https://nextjs.org/docs/messages/missing-data-scroll-behavior
-[00:56:41.199] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/auth color: rgb(120, 120, 120) color: inherit {"dp":"/auth","o":"http://localhost:3000/auth","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764079023476}
-[00:57:51.781] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[00:57:52.061] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
-[00:57:52.061] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/","route":"/"}
-[00:57:52.061] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/ color: rgb(120, 120, 120) color: inherit {"dp":"/","o":"http://localhost:3000/","r":"","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764079094348}
-[01:00:39.772] Browser WARN    Detected `scroll-behavior: smooth` on the `<html>` element. To disable smooth scrolling during route transitions, add `data-scroll-behavior="smooth"` to your <html> element. Learn more: https://nextjs.org/docs/messages/missing-data-scroll-behavior
-[01:00:39.772] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/auth color: rgb(120, 120, 120) color: inherit {"dp":"/auth","o":"http://localhost:3000/auth","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764079262054}
-[01:19:33.695] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[01:19:33.958] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
-[01:19:33.958] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/dashboard/logs","route":"/dashboard/logs"}
-[01:19:33.958] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/logs color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/logs","o":"http://localhost:3000/dashboard/logs","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764080396247}
-[01:23:40.434] Browser WARN    Detected `scroll-behavior: smooth` on the `<html>` element. To disable smooth scrolling during route transitions, add `data-scroll-behavior="smooth"` to your <html> element. Learn more: https://nextjs.org/docs/messages/missing-data-scroll-behavior
-[01:23:40.434] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/auth color: rgb(120, 120, 120) color: inherit {"dp":"/auth","o":"http://localhost:3000/auth","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764080642712}
-[01:24:27.864] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[01:24:28.010] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
-[01:24:28.010] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/dashboard/logs","route":"/dashboard/logs"}
-[01:24:28.010] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/logs color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/logs","o":"http://localhost:3000/dashboard/logs","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764080690366}
-[01:24:28.207] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[01:24:28.393] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
-[01:24:28.393] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/auth","route":"/auth"}
-[01:24:28.393] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/auth color: rgb(120, 120, 120) color: inherit {"dp":"/auth","o":"http://localhost:3000/auth","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764080690681}
-[01:26:47.143] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[01:26:47.254] Browser ERROR   A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:
+[00:00:01.766] Server  WARN     ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead. Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+[00:00:01.986] Server  LOG      ✓ Ready in 1443ms
+[00:00:17.571] Server  LOG      ○ Compiling / ...
+[00:00:18.249] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:00:18.611] Browser LOG     Landing page - Token exists, skipping setup check
+[00:00:18.732] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
+[00:00:18.732] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/","route":"/"}
+[00:00:18.732] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/ color: rgb(120, 120, 120) color: inherit {"dp":"/","o":"http://localhost:3000/","r":"","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764247734904}
+[00:01:28.751] Browser WARN    Detected `scroll-behavior: smooth` on the `<html>` element. To disable smooth scrolling during route transitions, add `data-scroll-behavior="smooth"` to your <html> element. Learn more: https://nextjs.org/docs/messages/missing-data-scroll-behavior
+[00:01:28.752] Browser LOG     Auth page - Token exists, skipping setup check
+[00:01:28.752] Browser LOG     Auth page - Token exists, skipping setup check
+[00:01:28.752] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/auth color: rgb(120, 120, 120) color: inherit {"dp":"/auth","o":"http://localhost:3000/auth","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764247804907}
+[00:01:34.388] Server  ERROR   C:\Users\CODE212 Student\IdeaProjects\SafeOps-LogMiner\safeOps-frontend\.next\dev\server\chunks\[root-of-the-server]__671c0211._.js: Invalid source map. Only conformant source maps can be used to find the original code. Cause: Error: sourceMapURL could not be parsed
+[00:01:34.409] Server  ERROR   C:\Users\CODE212 Student\IdeaProjects\SafeOps-LogMiner\safeOps-frontend\node_modules\next\dist\compiled\next-server\app-route-turbo.runtime.dev.js: Invalid source map. Only conformant source maps can be used to find the original code. Cause: Error: sourceMapURL could not be parsed
+[00:01:34.422] Server  ERROR   C:\Users\CODE212 Student\IdeaProjects\SafeOps-LogMiner\safeOps-frontend\.next\dev\server\chunks\9da12_next_bd56c440._.js: Invalid source map. Only conformant source maps can be used to find the original code. Cause: Error: sourceMapURL could not be parsed
+[00:01:34.427] Server  ERROR   C:\Users\CODE212 Student\IdeaProjects\SafeOps-LogMiner\safeOps-frontend\node_modules\next\dist\server\base-server.js: Invalid source map. Only conformant source maps can be used to find the original code. Cause: Error: sourceMapURL could not be parsed
+[00:01:34.430] Server  ERROR   C:\Users\CODE212 Student\IdeaProjects\SafeOps-LogMiner\safeOps-frontend\node_modules\next\dist\server\next-server.js: Invalid source map. Only conformant source maps can be used to find the original code. Cause: Error: sourceMapURL could not be parsed
+[00:01:34.433] Server  ERROR   C:\Users\CODE212 Student\IdeaProjects\SafeOps-LogMiner\safeOps-frontend\node_modules\next\dist\server\dev\next-dev-server.js: Invalid source map. Only conformant source maps can be used to find the original code. Cause: Error: sourceMapURL could not be parsed
+[00:01:34.435] Server  ERROR   C:\Users\CODE212 Student\IdeaProjects\SafeOps-LogMiner\safeOps-frontend\node_modules\next\dist\trace\trace.js: Invalid source map. Only conformant source maps can be used to find the original code. Cause: Error: sourceMapURL could not be parsed
+[00:01:34.436] Server  ERROR   C:\Users\CODE212 Student\IdeaProjects\SafeOps-LogMiner\safeOps-frontend\node_modules\next\dist\server\lib\router-server.js: Invalid source map. Only conformant source maps can be used to find the original code. Cause: Error: sourceMapURL could not be parsed
+[00:01:34.437] Server  ERROR   C:\Users\CODE212 Student\IdeaProjects\SafeOps-LogMiner\safeOps-frontend\node_modules\next\dist\server\lib\start-server.js: Invalid source map. Only conformant source maps can be used to find the original code. Cause: Error: sourceMapURL could not be parsed
+[00:01:34.441] Server  ERROR   Login error: TypeError: fetch failed
+[00:02:25.988] Server  LOG      ✓ Compiled in 1277ms
+[00:02:31.045] Browser LOG     Login successful, token stored, redirecting...
+[00:02:32.609] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:02:32.872] Browser LOG     Dashboard layout - 🔍 Initial check - Token: EXISTS (202 chars)
+[00:02:32.872] Browser LOG     Dashboard layout - ✅ Token found, SKIPPING setup check
+[00:02:32.872] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
+[00:02:32.872] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/dashboard/logs","route":"/dashboard/logs"}
+[00:02:32.872] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/logs color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/logs","o":"http://localhost:3000/dashboard/logs","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764247869044}
+[00:02:36.758] Browser WARN    Detected `scroll-behavior: smooth` on the `<html>` element. To disable smooth scrolling during route transitions, add `data-scroll-behavior="smooth"` to your <html> element. Learn more: https://nextjs.org/docs/messages/missing-data-scroll-behavior
+[00:02:36.758] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/profile color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/profile","o":"http://localhost:3000/dashboard/profile","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764247872881}
+[00:11:01.860] Browser LOG     Auth page - No token, checking setup status
+[00:11:01.860] Browser LOG     Auth page - No token, checking setup status
+[00:11:01.860] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/auth color: rgb(120, 120, 120) color: inherit {"dp":"/auth","o":"http://localhost:3000/auth","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764248378017}
+[00:11:02.279] Server  ERROR   Setup check failed with status: 403
+[00:11:02.318] Server  ERROR   Setup check failed with status: 403
+[00:11:09.559] Browser LOG     Login successful, token stored, redirecting...
+[00:11:10.192] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:11:10.415] Browser LOG     Dashboard layout - 🔍 Initial check - Token: EXISTS (198 chars)
+[00:11:10.415] Browser LOG     Dashboard layout - ✅ Token found, SKIPPING setup check
+[00:11:10.415] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
+[00:11:10.415] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/dashboard/logs","route":"/dashboard/logs"}
+[00:11:10.415] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/logs color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/logs","o":"http://localhost:3000/dashboard/logs","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764248386585}
+[00:11:11.977] Browser WARN    Detected `scroll-behavior: smooth` on the `<html>` element. To disable smooth scrolling during route transitions, add `data-scroll-behavior="smooth"` to your <html> element. Learn more: https://nextjs.org/docs/messages/missing-data-scroll-behavior
+[00:11:11.977] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/profile color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/profile","o":"http://localhost:3000/dashboard/profile","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764248388146}
+[00:15:26.035] Server  ERROR   Setup check failed with status: 403
+[00:15:26.066] Server  ERROR   Setup check failed with status: 403
+[00:15:26.101] Browser LOG     Auth page - No token, checking setup status
+[00:15:26.101] Browser LOG     Auth page - No token, checking setup status
+[00:15:26.101] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/auth color: rgb(120, 120, 120) color: inherit {"dp":"/auth","o":"http://localhost:3000/auth","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764248642252}
+[00:15:31.740] Browser LOG     Login successful, token stored, redirecting...
+[00:15:32.401] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:15:32.552] Browser LOG     Dashboard layout - 🔍 Initial check - Token: EXISTS (202 chars)
+[00:15:32.552] Browser LOG     Dashboard layout - ✅ Token found, SKIPPING setup check
+[00:15:32.664] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
+[00:15:32.664] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/dashboard/logs","route":"/dashboard/logs"}
+[00:15:32.664] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/logs color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/logs","o":"http://localhost:3000/dashboard/logs","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764248648836}
+[00:15:34.621] Browser WARN    Detected `scroll-behavior: smooth` on the `<html>` element. To disable smooth scrolling during route transitions, add `data-scroll-behavior="smooth"` to your <html> element. Learn more: https://nextjs.org/docs/messages/missing-data-scroll-behavior
+[00:15:34.621] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/profile color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/profile","o":"http://localhost:3000/dashboard/profile","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764248650767}
+[00:15:59.047] Server  ERROR   Setup check failed with status: 403
+[00:15:59.081] Server  ERROR   Setup check failed with status: 403
+[00:15:59.109] Browser LOG     Auth page - No token, checking setup status
+[00:15:59.109] Browser LOG     Auth page - No token, checking setup status
+[00:15:59.109] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/auth color: rgb(120, 120, 120) color: inherit {"dp":"/auth","o":"http://localhost:3000/auth","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764248675270}
+[00:16:19.721] Server  LOG      ✓ Compiled in 313ms
+[00:16:20.092] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:16:20.254] Browser LOG     Dashboard layout - 🔍 Initial check - Token: EXISTS (198 chars)
+[00:16:20.254] Browser LOG     Dashboard layout - ✅ Token found, SKIPPING setup check
+[00:16:20.370] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
+[00:16:20.370] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/dashboard/logs","route":"/dashboard/logs"}
+[00:16:20.370] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/logs color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/logs","o":"http://localhost:3000/dashboard/logs","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764248696542}
+[00:16:23.247] Browser WARN    Detected `scroll-behavior: smooth` on the `<html>` element. To disable smooth scrolling during route transitions, add `data-scroll-behavior="smooth"` to your <html> element. Learn more: https://nextjs.org/docs/messages/missing-data-scroll-behavior
+[00:16:23.247] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/admin color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/admin","o":"http://localhost:3000/dashboard/admin","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764248699347}
+[00:16:23.247] Browser LOG     fetchUsers - Fetching from: /api/admin/users
+[00:16:23.247] Browser LOG     fetchUsers - Token exists: true
+[00:16:23.247] Browser LOG     fetchUsers - Fetching from: /api/admin/users
+[00:16:23.247] Browser LOG     fetchUsers - Token exists: true
+[00:16:23.354] Server  LOG     Admin users API - Fetching from gateway: "http://localhost:9090/api/admin/users"
+[00:16:23.356] Server  LOG     Admin users API - API_BASE_URL: "http://localhost:9090"
+[00:16:23.416] Server  LOG     Admin users API - Response status: 200
+[00:16:23.419] Server  LOG     Admin users API - Response ok: true
+[00:16:23.423] Server  LOG     Admin users API - Response headers: {}
+[00:16:23.426] Server  LOG     Admin users API - Response data: [{...},{...}]
+[00:16:23.441] Server  LOG     Admin users API - Fetching from gateway: "http://localhost:9090/api/admin/users"
+[00:16:23.442] Server  LOG     Admin users API - API_BASE_URL: "http://localhost:9090"
+[00:16:23.484] Server  LOG     Admin users API - Response status: 200
+[00:16:23.484] Server  LOG     Admin users API - Response ok: true
+[00:16:23.485] Server  LOG     Admin users API - Response headers: {}
+[00:16:23.489] Server  LOG     Admin users API - Response data: [{...},{...}]
+[00:16:23.600] Browser LOG     fetchUsers - Response status: 200
+[00:16:23.600] Browser LOG     fetchUsers - Response ok: true
+[00:16:23.600] Browser LOG     fetchUsers - Success, received users: 2
+[00:16:23.600] Browser LOG     fetchUsers - Response status: 200
+[00:16:23.600] Browser LOG     fetchUsers - Response ok: true
+[00:16:23.600] Browser LOG     fetchUsers - Success, received users: 2
+[00:16:30.868] Server  ERROR   C:\Users\CODE212 Student\IdeaProjects\SafeOps-LogMiner\safeOps-frontend\node_modules\next\dist\compiled\next-server\app-route-turbo.runtime.dev.js: Invalid source map. Only conformant source maps can be used to find the original code. Cause: Error: sourceMapURL could not be parsed
+[00:16:30.871] Server  ERROR   C:\Users\CODE212 Student\IdeaProjects\SafeOps-LogMiner\safeOps-frontend\.next\dev\server\chunks\[root-of-the-server]__dc132576._.js: Invalid source map. Only conformant source maps can be used to find the original code. Cause: Error: sourceMapURL could not be parsed
+[00:16:30.897] Server  ERROR   C:\Users\CODE212 Student\IdeaProjects\SafeOps-LogMiner\safeOps-frontend\.next\dev\server\chunks\9da12_next_40565ef4._.js: Invalid source map. Only conformant source maps can be used to find the original code. Cause: Error: sourceMapURL could not be parsed
+[00:16:30.899] Server  ERROR   C:\Users\CODE212 Student\IdeaProjects\SafeOps-LogMiner\safeOps-frontend\node_modules\next\dist\server\base-server.js: Invalid source map. Only conformant source maps can be used to find the original code. Cause: Error: sourceMapURL could not be parsed
+[00:16:30.901] Server  ERROR   C:\Users\CODE212 Student\IdeaProjects\SafeOps-LogMiner\safeOps-frontend\node_modules\next\dist\server\next-server.js: Invalid source map. Only conformant source maps can be used to find the original code. Cause: Error: sourceMapURL could not be parsed
+[00:16:30.902] Server  ERROR   C:\Users\CODE212 Student\IdeaProjects\SafeOps-LogMiner\safeOps-frontend\node_modules\next\dist\server\dev\next-dev-server.js: Invalid source map. Only conformant source maps can be used to find the original code. Cause: Error: sourceMapURL could not be parsed
+[00:16:30.903] Server  ERROR   C:\Users\CODE212 Student\IdeaProjects\SafeOps-LogMiner\safeOps-frontend\node_modules\next\dist\trace\trace.js: Invalid source map. Only conformant source maps can be used to find the original code. Cause: Error: sourceMapURL could not be parsed
+[00:16:30.904] Server  ERROR   C:\Users\CODE212 Student\IdeaProjects\SafeOps-LogMiner\safeOps-frontend\node_modules\next\dist\server\lib\router-server.js: Invalid source map. Only conformant source maps can be used to find the original code. Cause: Error: sourceMapURL could not be parsed
+[00:16:30.905] Server  ERROR   C:\Users\CODE212 Student\IdeaProjects\SafeOps-LogMiner\safeOps-frontend\node_modules\next\dist\server\lib\start-server.js: Invalid source map. Only conformant source maps can be used to find the original code. Cause: Error: sourceMapURL could not be parsed
+[00:16:30.907] Server  WARN    Error: Route "/api/admin/users/[id]" used `params.id`. `params` is a Promise and must be unwrapped with `await` or `React.use()` before accessing its properties. Learn more: https://nextjs.org/docs/messages/sync-dynamic-apis
+[00:16:30.913] Server  ERROR   C:\Users\CODE212 Student\IdeaProjects\SafeOps-LogMiner\safeOps-frontend\node_modules\next\dist\compiled\next-server\app-route-turbo.runtime.dev.js: Invalid source map. Only conformant source maps can be used to find the original code. Cause: Error: sourceMapURL could not be parsed
+[00:16:30.913] Server  ERROR   C:\Users\CODE212 Student\IdeaProjects\SafeOps-LogMiner\safeOps-frontend\.next\dev\server\chunks\[root-of-the-server]__dc132576._.js: Invalid source map. Only conformant source maps can be used to find the original code. Cause: Error: sourceMapURL could not be parsed
+[00:16:30.914] Server  ERROR   C:\Users\CODE212 Student\IdeaProjects\SafeOps-LogMiner\safeOps-frontend\.next\dev\server\chunks\9da12_next_40565ef4._.js: Invalid source map. Only conformant source maps can be used to find the original code. Cause: Error: sourceMapURL could not be parsed
+[00:16:30.915] Server  ERROR   C:\Users\CODE212 Student\IdeaProjects\SafeOps-LogMiner\safeOps-frontend\node_modules\next\dist\server\base-server.js: Invalid source map. Only conformant source maps can be used to find the original code. Cause: Error: sourceMapURL could not be parsed
+[00:16:30.916] Server  ERROR   C:\Users\CODE212 Student\IdeaProjects\SafeOps-LogMiner\safeOps-frontend\node_modules\next\dist\server\next-server.js: Invalid source map. Only conformant source maps can be used to find the original code. Cause: Error: sourceMapURL could not be parsed
+[00:16:30.917] Server  ERROR   C:\Users\CODE212 Student\IdeaProjects\SafeOps-LogMiner\safeOps-frontend\node_modules\next\dist\server\dev\next-dev-server.js: Invalid source map. Only conformant source maps can be used to find the original code. Cause: Error: sourceMapURL could not be parsed
+[00:16:30.917] Server  ERROR   C:\Users\CODE212 Student\IdeaProjects\SafeOps-LogMiner\safeOps-frontend\node_modules\next\dist\trace\trace.js: Invalid source map. Only conformant source maps can be used to find the original code. Cause: Error: sourceMapURL could not be parsed
+[00:16:30.918] Server  ERROR   C:\Users\CODE212 Student\IdeaProjects\SafeOps-LogMiner\safeOps-frontend\node_modules\next\dist\server\lib\router-server.js: Invalid source map. Only conformant source maps can be used to find the original code. Cause: Error: sourceMapURL could not be parsed
+[00:16:30.919] Server  ERROR   C:\Users\CODE212 Student\IdeaProjects\SafeOps-LogMiner\safeOps-frontend\node_modules\next\dist\server\lib\start-server.js: Invalid source map. Only conformant source maps can be used to find the original code. Cause: Error: sourceMapURL could not be parsed
+[00:16:30.919] Server  WARN    Error: Route "/api/admin/users/[id]" used `params.id`. `params` is a Promise and must be unwrapped with `await` or `React.use()` before accessing its properties. Learn more: https://nextjs.org/docs/messages/sync-dynamic-apis
+[00:16:31.062] Server  ERROR   Admin user reset 2FA error: SyntaxError: Unexpected end of JSON input
+[00:16:31.095] Server  ERROR   Admin user reset 2FA error: SyntaxError: Unexpected end of JSON input
+[00:16:31.756] Server  ERROR   C:\Users\CODE212 Student\IdeaProjects\SafeOps-LogMiner\safeOps-frontend\node_modules\next\dist\compiled\next-server\app-route-turbo.runtime.dev.js: Invalid source map. Only conformant source maps can be used to find the original code. Cause: Error: sourceMapURL could not be parsed
+[00:16:31.757] Server  ERROR   C:\Users\CODE212 Student\IdeaProjects\SafeOps-LogMiner\safeOps-frontend\.next\dev\server\chunks\[root-of-the-server]__dc132576._.js: Invalid source map. Only conformant source maps can be used to find the original code. Cause: Error: sourceMapURL could not be parsed
+[00:16:31.759] Server  ERROR   C:\Users\CODE212 Student\IdeaProjects\SafeOps-LogMiner\safeOps-frontend\.next\dev\server\chunks\9da12_next_40565ef4._.js: Invalid source map. Only conformant source maps can be used to find the original code. Cause: Error: sourceMapURL could not be parsed
+[00:16:31.760] Server  ERROR   C:\Users\CODE212 Student\IdeaProjects\SafeOps-LogMiner\safeOps-frontend\node_modules\next\dist\server\base-server.js: Invalid source map. Only conformant source maps can be used to find the original code. Cause: Error: sourceMapURL could not be parsed
+[00:16:31.760] Server  ERROR   C:\Users\CODE212 Student\IdeaProjects\SafeOps-LogMiner\safeOps-frontend\node_modules\next\dist\server\next-server.js: Invalid source map. Only conformant source maps can be used to find the original code. Cause: Error: sourceMapURL could not be parsed
+[00:16:31.761] Server  ERROR   C:\Users\CODE212 Student\IdeaProjects\SafeOps-LogMiner\safeOps-frontend\node_modules\next\dist\server\dev\next-dev-server.js: Invalid source map. Only conformant source maps can be used to find the original code. Cause: Error: sourceMapURL could not be parsed
+[00:16:31.761] Server  ERROR   C:\Users\CODE212 Student\IdeaProjects\SafeOps-LogMiner\safeOps-frontend\node_modules\next\dist\trace\trace.js: Invalid source map. Only conformant source maps can be used to find the original code. Cause: Error: sourceMapURL could not be parsed
+[00:16:31.762] Server  ERROR   C:\Users\CODE212 Student\IdeaProjects\SafeOps-LogMiner\safeOps-frontend\node_modules\next\dist\server\lib\router-server.js: Invalid source map. Only conformant source maps can be used to find the original code. Cause: Error: sourceMapURL could not be parsed
+[00:16:31.763] Server  ERROR   C:\Users\CODE212 Student\IdeaProjects\SafeOps-LogMiner\safeOps-frontend\node_modules\next\dist\server\lib\start-server.js: Invalid source map. Only conformant source maps can be used to find the original code. Cause: Error: sourceMapURL could not be parsed
+[00:16:31.763] Server  WARN    Error: Route "/api/admin/users/[id]" used `params.id`. `params` is a Promise and must be unwrapped with `await` or `React.use()` before accessing its properties. Learn more: https://nextjs.org/docs/messages/sync-dynamic-apis
+[00:16:31.865] Server  ERROR   Admin user reset 2FA error: SyntaxError: Unexpected end of JSON input
+[00:16:35.571] Browser LOG     openEditDialog - User object: {"createdAt":"2025-11-26T13:20:07.189","email":"salaheddinemchich@gmail.com","emailVerified":true,"emailVerifiedAt":"2025-11-26T13:20:07.189","enabled":true,"fullName":"SALAHEDDINE MCHICH","id":"6926f0779381356c38e78490","lastLoginAt":"2025-11-27T14:04:56.061","roles":["ADMIN"],"twoFactorEnabled":true,"username":"admin"}
+[00:16:35.571] Browser LOG     openEditDialog - User ID: 6926f0779381356c38e78490
+[00:16:48.912] Server  LOG     Admin users API - Fetching from gateway: "http://localhost:9090/api/admin/users"
+[00:16:48.914] Server  LOG     Admin users API - API_BASE_URL: "http://localhost:9090"
+[00:16:48.961] Server  LOG     Admin users API - Response status: 200
+[00:16:48.962] Server  LOG     Admin users API - Response ok: true
+[00:16:48.963] Server  LOG     Admin users API - Response headers: {}
+[00:16:48.964] Server  LOG     Admin users API - Response data: [{...},{...}]
+[00:16:49.038] Server  LOG     Role requests API - Fetching from gateway: "http://localhost:9090/api/admin/role-requests"
+[00:16:49.079] Server  LOG     Role requests API - Response data: [{...},{...}]
+[00:16:49.080] Server  LOG     Role requests API - First request ID: "6926f4134ca13a173baaa379"
+[00:16:49.083] Browser LOG     fetchUsers - Fetching from: /api/admin/users
+[00:16:49.083] Browser LOG     fetchUsers - Token exists: true
+[00:16:49.083] Browser LOG     fetchUsers - Response status: 200
+[00:16:49.083] Browser LOG     fetchUsers - Response ok: true
+[00:16:49.083] Browser LOG     fetchUsers - Success, received users: 2
+[00:16:49.188] Browser LOG     fetchRoleRequests - Received data: [{"adminNotes":"good","currentRole":"USER","email":"heciw46874@bipochub.com","id":"6926f4134ca13a173baaa379","managerEmail":"","reason":"pp","requestedAt":"2025-11-26T13:35:31.183","requestedRole":"DEVELOPER","reviewedAt":"2025-11-26T13:54:16.194","reviewedBy":"admin","status":"APPROVED","userId":"6926f3ce4ca13a173baaa374","username":"SOSO"},{"adminNotes":null,"currentRole":"VIEWER","email":"heciw46874@bipochub.com","id":"692835de24abde44021da5cb","managerEmail":"","reason":"zzzzz","requestedAt":"2025-11-27T12:28:30.412","requestedRole":"DEVELOPER","reviewedAt":"2025-11-27T12:28:52.785","reviewedBy":"admin","status":"APPROVED","userId":"6926f3ce4ca13a173baaa374","username":"SOSO"}]
+[00:16:49.188] Browser LOG     fetchRoleRequests - First request ID: 6926f4134ca13a173baaa379
+[00:16:49.705] Server  LOG     Admin users API - Fetching from gateway: "http://localhost:9090/api/admin/users"
+[00:16:49.706] Server  LOG     Admin users API - API_BASE_URL: "http://localhost:9090"
+[00:16:49.731] Server  LOG     Admin users API - Response status: 200
+[00:16:49.731] Server  LOG     Admin users API - Response ok: true
+[00:16:49.732] Server  LOG     Admin users API - Response headers: {}
+[00:16:49.733] Server  LOG     Admin users API - Response data: [{...},{...}]
+[00:16:49.838] Browser LOG     fetchUsers - Fetching from: /api/admin/users
+[00:16:49.838] Browser LOG     fetchUsers - Token exists: true
+[00:16:49.838] Browser LOG     fetchUsers - Response status: 200
+[00:16:49.838] Browser LOG     fetchUsers - Response ok: true
+[00:16:49.838] Browser LOG     fetchUsers - Success, received users: 2
+[00:19:43.234] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/profile color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/profile","o":"http://localhost:3000/dashboard/profile","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764248899397}
+[00:20:17.078] Server  ERROR   Setup check failed with status: 403
+[00:20:17.120] Server  ERROR   Setup check failed with status: 403
+[00:20:17.129] Browser LOG     Auth page - No token, checking setup status
+[00:20:17.129] Browser LOG     Auth page - No token, checking setup status
+[00:20:17.129] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/auth color: rgb(120, 120, 120) color: inherit {"dp":"/auth","o":"http://localhost:3000/auth","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764248933288}
+[00:20:49.631] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:20:49.873] Browser LOG     Dashboard layout - 🔍 Initial check - Token: EXISTS (204 chars)
+[00:20:49.873] Browser LOG     Dashboard layout - ✅ Token found, SKIPPING setup check
+[00:20:49.873] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
+[00:20:49.873] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/dashboard/logs","route":"/dashboard/logs"}
+[00:20:49.873] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/logs color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/logs","o":"http://localhost:3000/dashboard/logs","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764248966045}
+[00:20:51.075] Browser WARN    Detected `scroll-behavior: smooth` on the `<html>` element. To disable smooth scrolling during route transitions, add `data-scroll-behavior="smooth"` to your <html> element. Learn more: https://nextjs.org/docs/messages/missing-data-scroll-behavior
+[00:20:51.075] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/profile color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/profile","o":"http://localhost:3000/dashboard/profile","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764248967218}
+[00:21:12.085] Server  LOG     Admin users API - Fetching from gateway: "http://localhost:9090/api/admin/users"
+[00:21:12.086] Server  LOG     Admin users API - API_BASE_URL: "http://localhost:9090"
+[00:21:12.144] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/admin color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/admin","o":"http://localhost:3000/dashboard/admin","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764248988224}
+[00:21:12.144] Browser LOG     fetchUsers - Fetching from: /api/admin/users
+[00:21:12.144] Browser LOG     fetchUsers - Token exists: true
+[00:21:12.144] Browser LOG     fetchUsers - Fetching from: /api/admin/users
+[00:21:12.144] Browser LOG     fetchUsers - Token exists: true
+[00:21:12.193] Server  LOG     Admin users API - Response status: 200
+[00:21:12.194] Server  LOG     Admin users API - Response ok: true
+[00:21:12.195] Server  LOG     Admin users API - Response headers: {}
+[00:21:12.198] Server  LOG     Admin users API - Response data: [{...},{...}]
+[00:21:12.221] Server  LOG     Admin users API - Fetching from gateway: "http://localhost:9090/api/admin/users"
+[00:21:12.222] Server  LOG     Admin users API - API_BASE_URL: "http://localhost:9090"
+[00:21:12.279] Server  LOG     Admin users API - Response status: 200
+[00:21:12.280] Server  LOG     Admin users API - Response ok: true
+[00:21:12.281] Server  LOG     Admin users API - Response headers: {}
+[00:21:12.283] Server  LOG     Admin users API - Response data: [{...},{...}]
+[00:21:12.392] Browser LOG     fetchUsers - Response status: 200
+[00:21:12.392] Browser LOG     fetchUsers - Response ok: true
+[00:21:12.392] Browser LOG     fetchUsers - Success, received users: 2
+[00:21:12.392] Browser LOG     fetchUsers - Response status: 200
+[00:21:12.392] Browser LOG     fetchUsers - Response ok: true
+[00:21:12.392] Browser LOG     fetchUsers - Success, received users: 2
+[00:21:13.635] Browser LOG     openEditDialog - User object: {"createdAt":"2025-11-26T13:20:07.189","email":"salaheddinemchich@gmail.com","emailVerified":true,"emailVerifiedAt":"2025-11-26T13:20:07.189","enabled":true,"fullName":"SALAHEDDINE MCHICH","id":"6926f0779381356c38e78490","lastLoginAt":"2025-11-27T14:09:25.506","roles":["ADMIN"],"twoFactorEnabled":true,"username":"adminadmin"}
+[00:21:13.635] Browser LOG     openEditDialog - User ID: 6926f0779381356c38e78490
+[00:21:15.665] Server  LOG     Admin user update - User ID: "6926f0779381356c38e78490"
+[00:21:15.665] Server  LOG     Admin user update - Action: "update-roles"
+[00:21:15.666] Server  LOG     Admin user update - Payload: {}
+[00:21:15.666] Server  LOG     Admin user update - Calling gateway: "http://localhost:9090/api/admin/users/6926f0779381356c38e78490/roles"
+[00:21:15.719] Browser LOG     handleUpdateUser - Updating user with ID: 6926f0779381356c38e78490
+[00:21:15.719] Browser LOG     handleUpdateUser - Full user object: {"createdAt":"2025-11-26T13:20:07.189","email":"salaheddinemchich@gmail.com","emailVerified":true,"emailVerifiedAt":"2025-11-26T13:20:07.189","enabled":true,"fullName":"SALAHEDDINE MCHICH","id":"6926f0779381356c38e78490","lastLoginAt":"2025-11-27T14:09:25.506","roles":["ADMIN"],"twoFactorEnabled":true,"username":"adminadmin"}
+[00:21:15.719] Browser LOG     handleUpdateUser - Updating roles via: /api/admin/users/6926f0779381356c38e78490
+[00:21:15.743] Server  LOG     Admin user update - User ID: "6926f0779381356c38e78490"
+[00:21:15.744] Server  LOG     Admin user update - Action: "toggle-2fa"
+[00:21:15.744] Server  LOG     Admin user update - Payload: {}
+[00:21:15.745] Server  LOG     Admin user update - Calling gateway: "http://localhost:9090/api/admin/users/6926f0779381356c38e78490/2fa"
+[00:21:15.797] Server  LOG     Admin users API - Fetching from gateway: "http://localhost:9090/api/admin/users"
+[00:21:15.798] Server  LOG     Admin users API - API_BASE_URL: "http://localhost:9090"
+[00:21:15.824] Server  LOG     Admin users API - Response status: 200
+[00:21:15.825] Server  LOG     Admin users API - Response ok: true
+[00:21:15.826] Server  LOG     Admin users API - Response headers: {}
+[00:21:15.827] Server  LOG     Admin users API - Response data: [{...},{...}]
+[00:21:15.938] Browser LOG     handleUpdateUser - Updating 2FA via: /api/admin/users/6926f0779381356c38e78490
+[00:21:15.938] Browser LOG     fetchUsers - Fetching from: /api/admin/users
+[00:21:15.938] Browser LOG     fetchUsers - Token exists: true
+[00:21:15.938] Browser LOG     fetchUsers - Response status: 200
+[00:21:15.938] Browser LOG     fetchUsers - Response ok: true
+[00:21:15.938] Browser LOG     fetchUsers - Success, received users: 2
+[00:21:17.299] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/profile color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/profile","o":"http://localhost:3000/dashboard/profile","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764248993466}
+[00:21:22.380] Server  LOG     Admin users API - Fetching from gateway: "http://localhost:9090/api/admin/users"
+[00:21:22.380] Server  LOG     Admin users API - API_BASE_URL: "http://localhost:9090"
+[00:21:22.413] Server  LOG     Admin users API - Response status: 200
+[00:21:22.414] Server  LOG     Admin users API - Response ok: true
+[00:21:22.415] Server  LOG     Admin users API - Response headers: {}
+[00:21:22.422] Server  LOG     Admin users API - Response data: [{...},{...}]
+[00:21:22.440] Server  LOG     Admin users API - Fetching from gateway: "http://localhost:9090/api/admin/users"
+[00:21:22.440] Server  LOG     Admin users API - API_BASE_URL: "http://localhost:9090"
+[00:21:22.475] Server  LOG     Admin users API - Response status: 200
+[00:21:22.475] Server  LOG     Admin users API - Response ok: true
+[00:21:22.476] Server  LOG     Admin users API - Response headers: {}
+[00:21:22.478] Server  LOG     Admin users API - Response data: [{...},{...}]
+[00:21:22.584] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/admin color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/admin","o":"http://localhost:3000/dashboard/admin","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764248998593}
+[00:21:22.584] Browser LOG     fetchUsers - Fetching from: /api/admin/users
+[00:21:22.584] Browser LOG     fetchUsers - Token exists: true
+[00:21:22.584] Browser LOG     fetchUsers - Fetching from: /api/admin/users
+[00:21:22.584] Browser LOG     fetchUsers - Token exists: true
+[00:21:22.584] Browser LOG     fetchUsers - Response status: 200
+[00:21:22.584] Browser LOG     fetchUsers - Response ok: true
+[00:21:22.584] Browser LOG     fetchUsers - Success, received users: 2
+[00:21:22.584] Browser LOG     fetchUsers - Response status: 200
+[00:21:22.584] Browser LOG     fetchUsers - Response ok: true
+[00:21:22.584] Browser LOG     fetchUsers - Success, received users: 2
+[00:24:19.823] Server  LOG      ✓ Compiled in 264ms
+[00:25:48.408] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:25:48.603] Browser LOG     Dashboard layout - 🔍 Initial check - Token: EXISTS (204 chars)
+[00:25:48.603] Browser LOG     Dashboard layout - ✅ Token found, SKIPPING setup check
+[00:25:48.603] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
+[00:25:48.603] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/dashboard/admin","route":"/dashboard/admin"}
+[00:25:48.603] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/admin color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/admin","o":"http://localhost:3000/dashboard/admin","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764249264764}
+[00:25:48.912] Server  LOG     Admin users API - Fetching from gateway: "http://localhost:9090/api/admin/users"
+[00:25:48.913] Server  LOG     Admin users API - API_BASE_URL: "http://localhost:9090"
+[00:25:49.009] Browser LOG     fetchUsers - Fetching from: /api/admin/users
+[00:25:49.009] Browser LOG     fetchUsers - Token exists: true
+[00:25:49.009] Browser LOG     fetchUsers - Fetching from: /api/admin/users
+[00:25:49.009] Browser LOG     fetchUsers - Token exists: true
+[00:25:49.090] Server  LOG     Admin users API - Response status: 200
+[00:25:49.091] Server  LOG     Admin users API - Response ok: true
+[00:25:49.092] Server  LOG     Admin users API - Response headers: {}
+[00:25:49.094] Server  LOG     Admin users API - Response data: [{...},{...}]
+[00:25:49.106] Server  LOG     Admin users API - Fetching from gateway: "http://localhost:9090/api/admin/users"
+[00:25:49.106] Server  LOG     Admin users API - API_BASE_URL: "http://localhost:9090"
+[00:25:49.142] Server  LOG     Admin users API - Response status: 200
+[00:25:49.143] Server  LOG     Admin users API - Response ok: true
+[00:25:49.143] Server  LOG     Admin users API - Response headers: {}
+[00:25:49.147] Server  LOG     Admin users API - Response data: [{...},{...}]
+[00:25:49.257] Browser LOG     fetchUsers - Response status: 200
+[00:25:49.257] Browser LOG     fetchUsers - Response ok: true
+[00:25:49.257] Browser LOG     fetchUsers - Success, received users: 2
+[00:25:49.257] Browser LOG     fetchUsers - Response status: 200
+[00:25:49.257] Browser LOG     fetchUsers - Response ok: true
+[00:25:49.257] Browser LOG     fetchUsers - Success, received users: 2
+[00:26:43.328] Server  LOG     Admin users API - Fetching from gateway: "http://localhost:9090/api/admin/users"
+[00:26:43.328] Server  LOG     Admin users API - API_BASE_URL: "http://localhost:9090"
+[00:26:43.366] Server  LOG     Admin users API - Response status: 200
+[00:26:43.367] Server  LOG     Admin users API - Response ok: true
+[00:26:43.369] Server  LOG     Admin users API - Response headers: {}
+[00:26:43.370] Server  LOG     Admin users API - Response data: [{...},{...},{...}]
+[00:26:43.488] Browser LOG     fetchUsers - Fetching from: /api/admin/users
+[00:26:43.488] Browser LOG     fetchUsers - Token exists: true
+[00:26:43.488] Browser LOG     fetchUsers - Response status: 200
+[00:26:43.488] Browser LOG     fetchUsers - Response ok: true
+[00:26:43.488] Browser LOG     fetchUsers - Success, received users: 3
+[00:27:32.659] Browser LOG     openEditDialog - User object: {"createdAt":"2025-11-27T14:15:19.557","email":"pixaxis876@cexch.com","emailVerified":false,"emailVerifiedAt":null,"enabled":true,"fullName":"Salaheddine MCHICH","id":"69284ee7802b6b4bb3aaf805","lastLoginAt":null,"roles":["USER"],"twoFactorEnabled":false,"username":"pixaxis876_9550"}
+[00:27:32.659] Browser LOG     openEditDialog - User ID: 69284ee7802b6b4bb3aaf805
+[00:30:43.051] Browser LOG     openEditDialog - User object: {"createdAt":"2025-11-27T14:15:19.557","email":"pixaxis876@cexch.com","emailVerified":false,"emailVerifiedAt":null,"enabled":true,"fullName":"Salaheddine MCHICH","id":"69284ee7802b6b4bb3aaf805","lastLoginAt":null,"roles":["USER"],"twoFactorEnabled":false,"username":"pixaxis876_9550"}
+[00:30:43.051] Browser LOG     openEditDialog - User ID: 69284ee7802b6b4bb3aaf805
+[00:30:54.267] Browser LOG     openEditDialog - User object: {"createdAt":"2025-11-27T14:15:19.557","email":"pixaxis876@cexch.com","emailVerified":false,"emailVerifiedAt":null,"enabled":true,"fullName":"Salaheddine MCHICH","id":"69284ee7802b6b4bb3aaf805","lastLoginAt":null,"roles":["USER"],"twoFactorEnabled":false,"username":"pixaxis876_9550"}
+[00:30:54.267] Browser LOG     openEditDialog - User ID: 69284ee7802b6b4bb3aaf805
+[00:32:27.333] Server  LOG     Admin users API - Fetching from gateway: "http://localhost:9090/api/admin/users"
+[00:32:27.333] Server  LOG     Admin users API - API_BASE_URL: "http://localhost:9090"
+[00:32:27.386] Server  LOG     Admin users API - Response status: 200
+[00:32:27.387] Server  LOG     Admin users API - Response ok: true
+[00:32:27.388] Server  LOG     Admin users API - Response headers: {}
+[00:32:27.389] Server  LOG     Admin users API - Response data: [{...},{...},{...},{...}]
+[00:32:27.495] Browser LOG     fetchUsers - Fetching from: /api/admin/users
+[00:32:27.495] Browser LOG     fetchUsers - Token exists: true
+[00:32:27.495] Browser LOG     fetchUsers - Response status: 200
+[00:32:27.495] Browser LOG     fetchUsers - Response ok: true
+[00:32:27.495] Browser LOG     fetchUsers - Success, received users: 4
+[00:32:53.095] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:32:53.234] Server  ERROR   Setup check failed with status: 403
+[00:32:53.281] Browser LOG     Auth page - No token, checking setup status
+[00:32:53.616] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
+[00:32:53.616] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/auth","route":"/auth"}
+[00:32:53.616] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/auth color: rgb(120, 120, 120) color: inherit {"dp":"/auth","o":"http://localhost:3000/auth","r":"","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764249689779}
+[00:32:59.353] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:32:59.730] Server  ERROR   Setup check failed with status: 403
+[00:32:59.968] Browser ERROR   A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:
 
 - A server/client branch `if (typeof window !== 'undefined')`.
 - Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
@@ -121,510 +320,297 @@ It can also happen if the client has a browser extension installed which messes 
 %s%s https://react.dev/link/hydration-mismatch 
 
   ...
-    <div className="grid grid-...">
-      ...
-        <SelectCollectionProvider scope={undefined}>
-          <SelectCollectionProviderProvider scope={undefined} itemMap={Map} collectionRef={{current:null}}>
-            <SelectProvider scope={undefined} onNativeOptionAdd={function Select.useCallback} ...>
-              <SelectTrigger id="platform" className="bg-muted/4...">
-                <SelectTrigger data-slot="select-tri..." data-size="default" className={"data-[pl..."} id="platform">
-                  <PopperAnchor asChild={true} __scopePopper={{Popper:[...]}}>
-                    <Primitive.div asChild={true} ref={function}>
-                      <Slot ref={function}>
-                        <SlotClone ref={function}>
-                          <Primitive.button type="button" role="combobox" aria-controls="radix-_R_h..." ...>
-                            <button
-                              type="button"
-                              role="combobox"
-+                             aria-controls="radix-_R_hl5esneitqlb_"
--                             aria-controls="radix-_R_26klritqitqlb_"
-                              aria-expanded={false}
-                              aria-required={undefined}
-                              aria-autocomplete="none"
-                              dir="ltr"
-                              data-state="closed"
-                              disabled={false}
-                              data-disabled={undefined}
-                              data-placeholder={undefined}
-                              data-slot="select-trigger"
-                              data-size="default"
-                              className={"data-[placeholder]:text-muted-foreground [&_svg:not([class*='text-'])]:text..."}
-                              id="platform"
-                              onClick={function handleEvent}
-                              onPointerDown={function handleEvent}
-                              onKeyDown={function handleEvent}
-                              ref={function}
-                            >
-              ...
-        ...
-      ...
-        <SelectCollectionProvider scope={undefined}>
-          <SelectCollectionProviderProvider scope={undefined} itemMap={Map} collectionRef={{current:null}}>
-            <SelectProvider scope={undefined} onNativeOptionAdd={function Select.useCallback} ...>
-              <SelectTrigger id="status" className="bg-muted/4...">
-                <SelectTrigger data-slot="select-tri..." data-size="default" className={"data-[pl..."} id="status">
-                  <PopperAnchor asChild={true} __scopePopper={{Popper:[...]}}>
-                    <Primitive.div asChild={true} ref={function}>
-                      <Slot ref={function}>
-                        <SlotClone ref={function}>
-                          <Primitive.button type="button" role="combobox" aria-controls="radix-_R_i..." ...>
-                            <button
-                              type="button"
-                              role="combobox"
-+                             aria-controls="radix-_R_il5esneitqlb_"
--                             aria-controls="radix-_R_2aklritqitqlb_"
-                              aria-expanded={false}
-                              aria-required={undefined}
-                              aria-autocomplete="none"
-                              dir="ltr"
-                              data-state="closed"
-                              disabled={false}
-                              data-disabled={undefined}
-                              data-placeholder={undefined}
-                              data-slot="select-trigger"
-                              data-size="default"
-                              className={"data-[placeholder]:text-muted-foreground [&_svg:not([class*='text-'])]:text..."}
-                              id="status"
-                              onClick={function handleEvent}
-                              onPointerDown={function handleEvent}
-                              onKeyDown={function handleEvent}
-                              ref={function}
-                            >
-              ...
-        ...
-      ...
+    <HotReload globalError={[...]} webSocket={WebSocket} staticIndicatorState={{pathname:null, ...}}>
+      <AppDevOverlayErrorBoundary globalError={[...]}>
+        <ReplaySsrOnlyErrors>
+        <DevRootHTTPAccessFallbackBoundary>
+          <HTTPAccessFallbackBoundary notFound={<NotAllowedRootHTTPFallbackError>}>
+            <HTTPAccessFallbackErrorBoundary pathname="/auth" notFound={<NotAllowedRootHTTPFallbackError>} ...>
+              <RedirectBoundary>
+                <RedirectErrorBoundary router={{...}}>
+                  <Head>
+                  <__next_root_layout_boundary__>
+                    <SegmentViewNode type="layout" pagePath="/IdeaProje...">
+                      <SegmentTrieNode>
+                      <link>
+                      <script>
+                      <script>
+                      <RootLayout>
+                        <html lang="en" suppressHydrationWarning={true}>
+                          <body
+                            className="font-sans antialiased"
+-                           data-new-gr-c-s-check-loaded="14.1129.0"
+-                           data-gr-ext-installed=""
+                          >
+                  ...
 
-[01:26:47.492] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[01:26:47.661] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
-[01:26:47.662] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/auth","route":"/auth"}
-[01:26:47.662] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/auth color: rgb(120, 120, 120) color: inherit {"dp":"/auth","o":"http://localhost:3000/auth","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764080829960}
-[01:31:21.291] Server  LOG      ✓ Compiled in 212ms
-[01:31:30.356] Server  LOG      ✓ Compiled in 112ms
-[01:31:33.490] Server  LOG      ✓ Compiled in 115ms
-[01:31:37.728] Server  LOG      ✓ Compiled in 146ms
-[01:31:43.012] Server  LOG      ✓ Compiled in 444ms
-[01:32:05.083] Server  LOG      ✓ Compiled in 93ms
-[01:32:09.770] Server  LOG      ✓ Compiled in 95ms
-[01:32:15.324] Server  LOG      ✓ Compiled in 89ms
-[01:32:20.373] Server  LOG      ✓ Compiled in 139ms
-[01:32:50.196] Server  LOG      ✓ Compiled in 93ms
-[01:32:52.511] Server  LOG      ✓ Compiled in 98ms
-[01:36:21.693] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[01:36:21.924] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
-[01:36:21.924] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/dashboard/logs","route":"/dashboard/logs"}
-[01:36:21.924] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/logs color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/logs","o":"http://localhost:3000/dashboard/logs","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764081404213}
-[01:37:07.540] Browser WARN    Detected `scroll-behavior: smooth` on the `<html>` element. To disable smooth scrolling during route transitions, add `data-scroll-behavior="smooth"` to your <html> element. Learn more: https://nextjs.org/docs/messages/missing-data-scroll-behavior
-[01:37:07.540] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/auth color: rgb(120, 120, 120) color: inherit {"dp":"/auth","o":"http://localhost:3000/auth","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764081449824}
-[01:39:48.652] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[01:39:48.817] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
-[01:39:48.817] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/auth","route":"/auth"}
-[01:39:48.817] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/auth?tab=login color: rgb(120, 120, 120) color: inherit {"dp":"/auth","o":"http://localhost:3000/auth?tab=login","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764081611113}
-[01:40:04.077] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[01:40:04.174] Browser ERROR   A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:
-
-- A server/client branch `if (typeof window !== 'undefined')`.
-- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
-- Date formatting in a user's locale which doesn't match the server.
-- External changing data without sending a snapshot of it along with the HTML.
-- Invalid HTML tag nesting.
-
-It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
-
-%s%s https://react.dev/link/hydration-mismatch 
-
-  ...
-    <div className="grid grid-...">
-      ...
-        <SelectCollectionProvider scope={undefined}>
-          <SelectCollectionProviderProvider scope={undefined} itemMap={Map} collectionRef={{current:null}}>
-            <SelectProvider scope={undefined} onNativeOptionAdd={function Select.useCallback} ...>
-              <SelectTrigger id="platform" className="bg-muted/4...">
-                <SelectTrigger data-slot="select-tri..." data-size="default" className={"data-[pl..."} id="platform">
-                  <PopperAnchor asChild={true} __scopePopper={{Popper:[...]}}>
-                    <Primitive.div asChild={true} ref={function}>
-                      <Slot ref={function}>
-                        <SlotClone ref={function}>
-                          <Primitive.button type="button" role="combobox" aria-controls="radix-_R_h..." ...>
-                            <button
-                              type="button"
-                              role="combobox"
-+                             aria-controls="radix-_R_hl5esneitqlb_"
--                             aria-controls="radix-_R_26klritqitqlb_"
-                              aria-expanded={false}
-                              aria-required={undefined}
-                              aria-autocomplete="none"
-                              dir="ltr"
-                              data-state="closed"
-                              disabled={false}
-                              data-disabled={undefined}
-                              data-placeholder={undefined}
-                              data-slot="select-trigger"
-                              data-size="default"
-                              className={"data-[placeholder]:text-muted-foreground [&_svg:not([class*='text-'])]:text..."}
-                              id="platform"
-                              onClick={function handleEvent}
-                              onPointerDown={function handleEvent}
-                              onKeyDown={function handleEvent}
-                              ref={function}
-                            >
-              ...
-        ...
-      ...
-        <SelectCollectionProvider scope={undefined}>
-          <SelectCollectionProviderProvider scope={undefined} itemMap={Map} collectionRef={{current:null}}>
-            <SelectProvider scope={undefined} onNativeOptionAdd={function Select.useCallback} ...>
-              <SelectTrigger id="status" className="bg-muted/4...">
-                <SelectTrigger data-slot="select-tri..." data-size="default" className={"data-[pl..."} id="status">
-                  <PopperAnchor asChild={true} __scopePopper={{Popper:[...]}}>
-                    <Primitive.div asChild={true} ref={function}>
-                      <Slot ref={function}>
-                        <SlotClone ref={function}>
-                          <Primitive.button type="button" role="combobox" aria-controls="radix-_R_i..." ...>
-                            <button
-                              type="button"
-                              role="combobox"
-+                             aria-controls="radix-_R_il5esneitqlb_"
--                             aria-controls="radix-_R_2aklritqitqlb_"
-                              aria-expanded={false}
-                              aria-required={undefined}
-                              aria-autocomplete="none"
-                              dir="ltr"
-                              data-state="closed"
-                              disabled={false}
-                              data-disabled={undefined}
-                              data-placeholder={undefined}
-                              data-slot="select-trigger"
-                              data-size="default"
-                              className={"data-[placeholder]:text-muted-foreground [&_svg:not([class*='text-'])]:text..."}
-                              id="status"
-                              onClick={function handleEvent}
-                              onPointerDown={function handleEvent}
-                              onKeyDown={function handleEvent}
-                              ref={function}
-                            >
-              ...
-        ...
-      ...
-
-[01:40:04.333] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[01:40:04.497] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
-[01:40:04.497] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/auth","route":"/auth"}
-[01:40:04.497] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/auth color: rgb(120, 120, 120) color: inherit {"dp":"/auth","o":"http://localhost:3000/auth","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764081626788}
-[01:44:55.194] Server  LOG      ✓ Compiled in 191ms
-[01:44:58.151] Server  LOG      ✓ Compiled in 135ms
-[01:45:05.453] Server  LOG      ✓ Compiled in 189ms
-[01:45:16.125] Server  LOG      ✓ Compiled in 185ms
-[01:45:23.351] Server  LOG      ✓ Compiled in 254ms
-[01:45:26.253] Server  LOG      ✓ Compiled in 103ms
-[01:45:41.983] Server  LOG      ✓ Compiled in 101ms
-[01:45:49.556] Server  LOG      ✓ Compiled in 94ms
-[01:46:23.179] Server  LOG      ✓ Compiled in 116ms
-[01:46:46.786] Server  LOG      ✓ Compiled in 160ms
-[01:46:51.136] Server  LOG      ✓ Compiled in 99ms
-[01:47:06.062] Server  LOG      ✓ Compiled in 119ms
-[01:48:43.652] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[01:48:43.950] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
-[01:48:43.950] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/","route":"/"}
-[01:48:43.950] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/ color: rgb(120, 120, 120) color: inherit {"dp":"/","o":"http://localhost:3000/","r":"","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764082146238}
-[01:48:47.757] Browser WARN    Detected `scroll-behavior: smooth` on the `<html>` element. To disable smooth scrolling during route transitions, add `data-scroll-behavior="smooth"` to your <html> element. Learn more: https://nextjs.org/docs/messages/missing-data-scroll-behavior
-[01:48:47.757] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/auth color: rgb(120, 120, 120) color: inherit {"dp":"/auth","o":"http://localhost:3000/auth","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764082150040}
-[01:53:14.464] Server  LOG      ✓ Compiled in 233ms
-[01:53:15.633] Server  LOG      ✓ Compiled in 146ms
-[01:53:20.743] Server  LOG      ✓ Compiled in 124ms
-[01:53:33.212] Server  LOG      ✓ Compiled in 192ms
-[01:53:46.333] Server  LOG      ✓ Compiled in 341ms
-[01:53:58.986] Server  LOG      ✓ Compiled in 105ms
-[01:53:59.419] Browser ERROR   uncaughtError: ReferenceError: Button is not defined
-[01:54:07.781] Server  WARN     ⚠ Fast Refresh had to perform a full reload due to a runtime error.
-[01:54:08.116] Server  LOG      ✓ Compiled in 111ms
-[01:54:08.252] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[01:54:09.410] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
-[01:54:09.410] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/auth","route":"/auth"}
-[01:54:09.410] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/auth color: rgb(120, 120, 120) color: inherit {"dp":"/auth","o":"http://localhost:3000/auth","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764082470777}
-[01:57:13.134] Server  LOG      ✓ Compiled in 114ms
-[01:57:13.934] Server  LOG      ✓ Compiled in 139ms
-[01:57:21.823] Server  LOG      ✓ Compiled in 102ms
-[01:58:38.935] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[01:58:39.058] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
-[01:58:39.058] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/","route":"/"}
-[01:58:39.058] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/ color: rgb(120, 120, 120) color: inherit {"dp":"/","o":"http://localhost:3000/","r":"","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764082741346}
-[01:58:41.339] Browser WARN    Detected `scroll-behavior: smooth` on the `<html>` element. To disable smooth scrolling during route transitions, add `data-scroll-behavior="smooth"` to your <html> element. Learn more: https://nextjs.org/docs/messages/missing-data-scroll-behavior
-[01:58:41.339] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/auth color: rgb(120, 120, 120) color: inherit {"dp":"/auth","o":"http://localhost:3000/auth","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764082743629}
-[02:01:19.212] Server  LOG      ✓ Compiled in 104ms
-[02:01:32.505] Server  LOG      ✓ Compiled in 130ms
-[02:01:35.688] Server  LOG      ✓ Compiled in 110ms
-[02:01:50.616] Server  LOG      ✓ Compiled in 142ms
-[02:01:54.398] Server  LOG      ✓ Compiled in 102ms
-[02:02:12.369] Server  LOG      ✓ Compiled in 136ms
-[02:03:15.681] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[02:03:16.052] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
-[02:03:16.052] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/","route":"/"}
-[02:03:16.052] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/ color: rgb(120, 120, 120) color: inherit {"dp":"/","o":"http://localhost:3000/","r":"","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764083018344}
-[02:03:17.627] Browser WARN    Detected `scroll-behavior: smooth` on the `<html>` element. To disable smooth scrolling during route transitions, add `data-scroll-behavior="smooth"` to your <html> element. Learn more: https://nextjs.org/docs/messages/missing-data-scroll-behavior
-[02:03:17.627] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/auth color: rgb(120, 120, 120) color: inherit {"dp":"/auth","o":"http://localhost:3000/auth","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764083019914}
-[02:03:42.248] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[02:03:42.476] Browser ERROR   A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:
-
-- A server/client branch `if (typeof window !== 'undefined')`.
-- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
-- Date formatting in a user's locale which doesn't match the server.
-- External changing data without sending a snapshot of it along with the HTML.
-- Invalid HTML tag nesting.
-
-It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
-
-%s%s https://react.dev/link/hydration-mismatch 
-
-  ...
-    <div className="grid grid-...">
-      ...
-        <SelectCollectionProvider scope={undefined}>
-          <SelectCollectionProviderProvider scope={undefined} itemMap={Map} collectionRef={{current:null}}>
-            <SelectProvider scope={undefined} onNativeOptionAdd={function Select.useCallback} ...>
-              <SelectTrigger id="platform" className="bg-muted/4...">
-                <SelectTrigger data-slot="select-tri..." data-size="default" className={"data-[pl..."} id="platform">
-                  <PopperAnchor asChild={true} __scopePopper={{Popper:[...]}}>
-                    <Primitive.div asChild={true} ref={function}>
-                      <Slot ref={function}>
-                        <SlotClone ref={function}>
-                          <Primitive.button type="button" role="combobox" aria-controls="radix-_R_h..." ...>
-                            <button
-                              type="button"
-                              role="combobox"
-+                             aria-controls="radix-_R_hl5esneitqlb_"
--                             aria-controls="radix-_R_26klritqitqlb_"
-                              aria-expanded={false}
-                              aria-required={undefined}
-                              aria-autocomplete="none"
-                              dir="ltr"
-                              data-state="closed"
-                              disabled={false}
-                              data-disabled={undefined}
-                              data-placeholder={undefined}
-                              data-slot="select-trigger"
-                              data-size="default"
-                              className={"data-[placeholder]:text-muted-foreground [&_svg:not([class*='text-'])]:text..."}
-                              id="platform"
-                              onClick={function handleEvent}
-                              onPointerDown={function handleEvent}
-                              onKeyDown={function handleEvent}
-                              ref={function}
-                            >
-              ...
-        ...
-      ...
-        <SelectCollectionProvider scope={undefined}>
-          <SelectCollectionProviderProvider scope={undefined} itemMap={Map} collectionRef={{current:null}}>
-            <SelectProvider scope={undefined} onNativeOptionAdd={function Select.useCallback} ...>
-              <SelectTrigger id="status" className="bg-muted/4...">
-                <SelectTrigger data-slot="select-tri..." data-size="default" className={"data-[pl..."} id="status">
-                  <PopperAnchor asChild={true} __scopePopper={{Popper:[...]}}>
-                    <Primitive.div asChild={true} ref={function}>
-                      <Slot ref={function}>
-                        <SlotClone ref={function}>
-                          <Primitive.button type="button" role="combobox" aria-controls="radix-_R_i..." ...>
-                            <button
-                              type="button"
-                              role="combobox"
-+                             aria-controls="radix-_R_il5esneitqlb_"
--                             aria-controls="radix-_R_2aklritqitqlb_"
-                              aria-expanded={false}
-                              aria-required={undefined}
-                              aria-autocomplete="none"
-                              dir="ltr"
-                              data-state="closed"
-                              disabled={false}
-                              data-disabled={undefined}
-                              data-placeholder={undefined}
-                              data-slot="select-trigger"
-                              data-size="default"
-                              className={"data-[placeholder]:text-muted-foreground [&_svg:not([class*='text-'])]:text..."}
-                              id="status"
-                              onClick={function handleEvent}
-                              onPointerDown={function handleEvent}
-                              onKeyDown={function handleEvent}
-                              ref={function}
-                            >
-              ...
-        ...
-      ...
-
-[02:03:42.476] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
-[02:03:42.476] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/dashboard/logs","route":"/dashboard/logs"}
-[02:03:42.476] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/logs color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/logs","o":"http://localhost:3000/dashboard/logs","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764083044765}
-[02:04:11.752] Server  LOG      ✓ Compiled in 118ms
-[02:04:22.210] Server  LOG      ✓ Compiled in 120ms
-[02:05:37.574] Browser WARN    Detected `scroll-behavior: smooth` on the `<html>` element. To disable smooth scrolling during route transitions, add `data-scroll-behavior="smooth"` to your <html> element. Learn more: https://nextjs.org/docs/messages/missing-data-scroll-behavior
-[02:05:37.574] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/auth color: rgb(120, 120, 120) color: inherit {"dp":"/auth","o":"http://localhost:3000/auth","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764083159863}
-[02:05:57.695] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[02:05:57.907] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
-[02:05:57.907] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/dashboard/logs","route":"/dashboard/logs"}
-[02:05:57.907] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/logs color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/logs","o":"http://localhost:3000/dashboard/logs","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764083180193}
-[02:06:00.694] Browser WARN    Detected `scroll-behavior: smooth` on the `<html>` element. To disable smooth scrolling during route transitions, add `data-scroll-behavior="smooth"` to your <html> element. Learn more: https://nextjs.org/docs/messages/missing-data-scroll-behavior
-[02:06:00.694] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/webhooks color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/webhooks","o":"http://localhost:3000/dashboard/webhooks","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764083182979}
-[02:06:03.340] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/logs color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/logs","o":"http://localhost:3000/dashboard/logs","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764083185613}
-[02:18:02.318] Server  LOG      ✓ Compiled in 343ms
-[02:20:12.061] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[02:20:12.329] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
-[02:20:12.329] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/dashboard/logs","route":"/dashboard/logs"}
-[02:20:12.329] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/logs color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/logs","o":"http://localhost:3000/dashboard/logs","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764084034628}
-[02:20:17.326] Browser WARN    Detected `scroll-behavior: smooth` on the `<html>` element. To disable smooth scrolling during route transitions, add `data-scroll-behavior="smooth"` to your <html> element. Learn more: https://nextjs.org/docs/messages/missing-data-scroll-behavior
-[02:20:17.326] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/logs/collect color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/logs/collect","o":"http://localhost:3000/dashboard/logs/collect","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764084039572}
-[02:20:17.326] Browser WARN    Jenkins jobs endpoint not available, returning empty array
-[02:20:17.326] Browser WARN    Jenkins jobs endpoint not available, returning empty array
-[02:20:18.318] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/logs color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/logs","o":"http://localhost:3000/dashboard/logs","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764084040586}
-[02:20:20.853] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/auth color: rgb(120, 120, 120) color: inherit {"dp":"/auth","o":"http://localhost:3000/auth","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764084043145}
-[02:24:01.233] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[02:24:01.606] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
-[02:24:01.606] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/","route":"/"}
-[02:24:01.606] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/ color: rgb(120, 120, 120) color: inherit {"dp":"/","o":"http://localhost:3000/","r":"","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764084263903}
-[02:24:31.081] Browser WARN    Detected `scroll-behavior: smooth` on the `<html>` element. To disable smooth scrolling during route transitions, add `data-scroll-behavior="smooth"` to your <html> element. Learn more: https://nextjs.org/docs/messages/missing-data-scroll-behavior
-[02:24:31.081] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/auth color: rgb(120, 120, 120) color: inherit {"dp":"/auth","o":"http://localhost:3000/auth","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764084293364}
-[02:24:56.631] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[02:24:56.837] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
-[02:24:56.837] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/dashboard/logs","route":"/dashboard/logs"}
-[02:24:56.837] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/logs color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/logs","o":"http://localhost:3000/dashboard/logs","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764084319131}
-[02:25:09.148] Browser WARN    Detected `scroll-behavior: smooth` on the `<html>` element. To disable smooth scrolling during route transitions, add `data-scroll-behavior="smooth"` to your <html> element. Learn more: https://nextjs.org/docs/messages/missing-data-scroll-behavior
-[02:25:09.148] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/logs/collect color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/logs/collect","o":"http://localhost:3000/dashboard/logs/collect","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764084331356}
-[02:25:09.148] Browser WARN    Jenkins jobs endpoint not available, returning empty array
-[02:25:09.148] Browser WARN    Jenkins jobs endpoint not available, returning empty array
-[02:25:10.362] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/logs/stats color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/logs/stats","o":"http://localhost:3000/dashboard/logs/stats","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764084332655}
-[02:25:13.418] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/logs/upload color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/logs/upload","o":"http://localhost:3000/dashboard/logs/upload","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764084335692}
-[02:25:14.555] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/webhooks color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/webhooks","o":"http://localhost:3000/dashboard/webhooks","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764084336804}
-[02:25:31.646] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/auth color: rgb(120, 120, 120) color: inherit {"dp":"/auth","o":"http://localhost:3000/auth","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764084353934}
-[02:26:22.515] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[02:26:22.676] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
-[02:26:22.676] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/auth","route":"/auth"}
-[02:26:22.676] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/auth?tab=login color: rgb(120, 120, 120) color: inherit {"dp":"/auth","o":"http://localhost:3000/auth?tab=login","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764084404975}
-[02:26:40.522] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[02:26:40.773] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
-[02:26:40.773] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/dashboard/logs","route":"/dashboard/logs"}
-[02:26:40.773] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/logs color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/logs","o":"http://localhost:3000/dashboard/logs","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764084423064}
-[02:26:43.693] Browser WARN    Detected `scroll-behavior: smooth` on the `<html>` element. To disable smooth scrolling during route transitions, add `data-scroll-behavior="smooth"` to your <html> element. Learn more: https://nextjs.org/docs/messages/missing-data-scroll-behavior
-[02:26:43.693] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/webhooks color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/webhooks","o":"http://localhost:3000/dashboard/webhooks","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764084425981}
-[02:27:24.978] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/logs/upload color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/logs/upload","o":"http://localhost:3000/dashboard/logs/upload","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764084467242}
-[02:27:25.497] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/webhooks color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/webhooks","o":"http://localhost:3000/dashboard/webhooks","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764084467795}
-[02:27:30.483] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/logs color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/logs","o":"http://localhost:3000/dashboard/logs","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764084472747}
-[02:31:38.251] Server  LOG      ✓ Compiled in 332ms
-[02:31:40.508] Server  LOG      ✓ Compiled in 217ms
-[02:31:43.737] Server  LOG      ✓ Compiled in 495ms
-[02:31:44.106] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[02:31:45.415] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
-[02:31:45.415] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/dashboard/logs","route":"/dashboard/logs"}
-[02:31:45.415] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/logs color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/logs","o":"http://localhost:3000/dashboard/logs","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764084726926}
-[02:31:47.144] Server  LOG      ✓ Compiled in 293ms
-[02:31:47.650] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[02:31:48.410] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
-[02:31:48.410] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/dashboard/logs","route":"/dashboard/logs"}
-[02:31:48.411] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/logs color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/logs","o":"http://localhost:3000/dashboard/logs","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764084730282}
-[02:32:30.786] Server  LOG      ✓ Compiled in 129ms
-[02:37:24.446] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[02:37:24.608] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
-[02:37:24.608] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/setup","route":"/setup"}
-[02:37:24.608] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/setup color: rgb(120, 120, 120) color: inherit {"dp":"/setup","o":"http://localhost:3000/setup","r":"","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764085066883}
-[02:37:25.050] Browser WARN    Detected `scroll-behavior: smooth` on the `<html>` element. To disable smooth scrolling during route transitions, add `data-scroll-behavior="smooth"` to your <html> element. Learn more: https://nextjs.org/docs/messages/missing-data-scroll-behavior
-[02:37:25.050] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/auth color: rgb(120, 120, 120) color: inherit {"dp":"/auth","o":"http://localhost:3000/auth","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764085067337}
-[02:38:06.638] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[02:38:06.763] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
-[02:38:06.763] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/setup/admin","route":"/setup/admin"}
-[02:38:06.763] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/setup/admin color: rgb(120, 120, 120) color: inherit {"dp":"/setup/admin","o":"http://localhost:3000/setup/admin","r":"","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764085109056}
-[02:38:16.990] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[02:38:17.224] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
-[02:38:17.224] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/setup","route":"/setup"}
-[02:38:17.224] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/setup color: rgb(120, 120, 120) color: inherit {"dp":"/setup","o":"http://localhost:3000/setup","r":"","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764085119404}
-[02:38:17.224] Browser WARN    Detected `scroll-behavior: smooth` on the `<html>` element. To disable smooth scrolling during route transitions, add `data-scroll-behavior="smooth"` to your <html> element. Learn more: https://nextjs.org/docs/messages/missing-data-scroll-behavior
-[02:38:17.224] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/auth color: rgb(120, 120, 120) color: inherit {"dp":"/auth","o":"http://localhost:3000/auth","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764085119505}
-[02:38:32.322] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[02:38:32.492] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
-[02:38:32.492] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/auth","route":"/auth"}
-[02:38:32.492] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/auth color: rgb(120, 120, 120) color: inherit {"dp":"/auth","o":"http://localhost:3000/auth","r":"","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764085134782}
-[02:38:36.043] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[02:38:36.295] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
-[02:38:36.295] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/setup","route":"/setup"}
-[02:38:36.295] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/setup color: rgb(120, 120, 120) color: inherit {"dp":"/setup","o":"http://localhost:3000/setup","r":"","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764085138464}
-[02:38:36.295] Browser WARN    Detected `scroll-behavior: smooth` on the `<html>` element. To disable smooth scrolling during route transitions, add `data-scroll-behavior="smooth"` to your <html> element. Learn more: https://nextjs.org/docs/messages/missing-data-scroll-behavior
-[02:38:36.295] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/auth color: rgb(120, 120, 120) color: inherit {"dp":"/auth","o":"http://localhost:3000/auth","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764085138577}
-[02:39:24.408] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[02:39:24.586] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
-[02:39:24.586] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/auth","route":"/auth"}
-[02:39:24.586] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/auth?tab=login color: rgb(120, 120, 120) color: inherit {"dp":"/auth","o":"http://localhost:3000/auth?tab=login","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764085186876}
-[02:40:05.731] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[02:40:05.953] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
-[02:40:05.953] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/dashboard/logs","route":"/dashboard/logs"}
-[02:40:05.953] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/logs color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/logs","o":"http://localhost:3000/dashboard/logs","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764085228250}
-[02:40:09.492] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[02:40:09.634] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
-[02:40:09.634] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/dashboard/profile","route":"/dashboard/profile"}
-[02:40:09.634] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/profile color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/profile","o":"http://localhost:3000/dashboard/profile","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764085231920}
-[02:44:38.122] Server  LOG      ✓ Compiled in 475ms
-[02:45:35.681] Browser WARN    Detected `scroll-behavior: smooth` on the `<html>` element. To disable smooth scrolling during route transitions, add `data-scroll-behavior="smooth"` to your <html> element. Learn more: https://nextjs.org/docs/messages/missing-data-scroll-behavior
-[02:45:35.681] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/webhooks color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/webhooks","o":"http://localhost:3000/dashboard/webhooks","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764085557973}
-[02:45:38.568] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/profile color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/profile","o":"http://localhost:3000/dashboard/profile","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764085560865}
-[02:46:57.229] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/auth color: rgb(120, 120, 120) color: inherit {"dp":"/auth","o":"http://localhost:3000/auth","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764085639512}
-[02:47:42.414] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[02:47:42.656] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
-[02:47:42.656] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/dashboard/logs","route":"/dashboard/logs"}
-[02:47:42.656] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/logs color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/logs","o":"http://localhost:3000/dashboard/logs","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764085684945}
-[02:47:45.661] Browser WARN    Detected `scroll-behavior: smooth` on the `<html>` element. To disable smooth scrolling during route transitions, add `data-scroll-behavior="smooth"` to your <html> element. Learn more: https://nextjs.org/docs/messages/missing-data-scroll-behavior
-[02:47:45.661] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/profile color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/profile","o":"http://localhost:3000/dashboard/profile","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764085687954}
-[02:48:44.102] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/auth color: rgb(120, 120, 120) color: inherit {"dp":"/auth","o":"http://localhost:3000/auth","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764085746392}
-[02:51:09.010] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[02:51:09.191] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
-[02:51:09.191] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/setup","route":"/setup"}
-[02:51:09.191] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/setup color: rgb(120, 120, 120) color: inherit {"dp":"/setup","o":"http://localhost:3000/setup","r":"","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764085891490}
-[02:51:09.413] Browser WARN    Detected `scroll-behavior: smooth` on the `<html>` element. To disable smooth scrolling during route transitions, add `data-scroll-behavior="smooth"` to your <html> element. Learn more: https://nextjs.org/docs/messages/missing-data-scroll-behavior
-[02:51:09.413] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/auth color: rgb(120, 120, 120) color: inherit {"dp":"/auth","o":"http://localhost:3000/auth","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764085891689}
-[03:01:06.959] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[03:01:08.156] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
-[03:01:08.156] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/","route":"/"}
-[03:01:08.156] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/ color: rgb(120, 120, 120) color: inherit {"dp":"/","o":"http://localhost:3000/","r":"","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764086489794}
-[03:01:18.221] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[03:01:18.458] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
-[03:01:18.458] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/","route":"/"}
-[03:01:18.458] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/ color: rgb(120, 120, 120) color: inherit {"dp":"/","o":"http://localhost:3000/","r":"","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764086500756}
-[03:01:18.811] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[03:01:19.056] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
-[03:01:19.057] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/","route":"/"}
-[03:01:19.057] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/ color: rgb(120, 120, 120) color: inherit {"dp":"/","o":"http://localhost:3000/","r":"","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764086501350}
-[03:01:22.686] Browser WARN    Detected `scroll-behavior: smooth` on the `<html>` element. To disable smooth scrolling during route transitions, add `data-scroll-behavior="smooth"` to your <html> element. Learn more: https://nextjs.org/docs/messages/missing-data-scroll-behavior
-[03:01:22.686] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/auth color: rgb(120, 120, 120) color: inherit {"dp":"/auth","o":"http://localhost:3000/auth","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764086504977}
-[03:01:27.700] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[03:01:27.700] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
-[03:01:27.700] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/setup","route":"/setup"}
-[03:01:27.700] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/setup color: rgb(120, 120, 120) color: inherit {"dp":"/setup","o":"http://localhost:3000/setup","r":"","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764086509718}
-[03:01:27.700] Browser WARN    Detected `scroll-behavior: smooth` on the `<html>` element. To disable smooth scrolling during route transitions, add `data-scroll-behavior="smooth"` to your <html> element. Learn more: https://nextjs.org/docs/messages/missing-data-scroll-behavior
-[03:01:27.700] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/auth color: rgb(120, 120, 120) color: inherit {"dp":"/auth","o":"http://localhost:3000/auth","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764086510046}
-[03:01:59.633] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[03:01:59.817] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
-[03:01:59.817] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/auth","route":"/auth"}
-[03:01:59.817] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/auth?tab=login color: rgb(120, 120, 120) color: inherit {"dp":"/auth","o":"http://localhost:3000/auth?tab=login","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764086542116}
-[03:02:19.564] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[03:02:19.790] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
-[03:02:19.790] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/dashboard/logs","route":"/dashboard/logs"}
-[03:02:19.790] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/logs color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/logs","o":"http://localhost:3000/dashboard/logs","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764086562086}
-[03:02:22.921] Browser WARN    Detected `scroll-behavior: smooth` on the `<html>` element. To disable smooth scrolling during route transitions, add `data-scroll-behavior="smooth"` to your <html> element. Learn more: https://nextjs.org/docs/messages/missing-data-scroll-behavior
-[03:02:22.921] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/profile color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/profile","o":"http://localhost:3000/dashboard/profile","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764086565189}
-[03:05:41.587] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/auth color: rgb(120, 120, 120) color: inherit {"dp":"/auth","o":"http://localhost:3000/auth","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764086763877}
-[03:06:04.831] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[03:06:05.085] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
-[03:06:05.085] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/dashboard/logs","route":"/dashboard/logs"}
-[03:06:05.085] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/logs color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/logs","o":"http://localhost:3000/dashboard/logs","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764086787378}
-[03:06:07.140] Browser WARN    Detected `scroll-behavior: smooth` on the `<html>` element. To disable smooth scrolling during route transitions, add `data-scroll-behavior="smooth"` to your <html> element. Learn more: https://nextjs.org/docs/messages/missing-data-scroll-behavior
-[03:06:07.140] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/profile color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/profile","o":"http://localhost:3000/dashboard/profile","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764086789434}
-[03:08:41.381] Server  LOG      ✓ Compiled in 226ms
-[03:08:44.469] Server  LOG      ✓ Compiled in 169ms
-[03:09:24.381] Server  LOG      ✓ Compiled in 188ms
-[03:12:15.413] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[03:12:15.413] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
-[03:12:15.413] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/dashboard/profile","route":"/dashboard/profile"}
-[03:12:15.413] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/profile color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/profile","o":"http://localhost:3000/dashboard/profile","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764087157482}
-[03:17:27.677] Browser WARN    Detected `scroll-behavior: smooth` on the `<html>` element. To disable smooth scrolling during route transitions, add `data-scroll-behavior="smooth"` to your <html> element. Learn more: https://nextjs.org/docs/messages/missing-data-scroll-behavior
-[03:17:27.677] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/auth color: rgb(120, 120, 120) color: inherit {"dp":"/auth","o":"http://localhost:3000/auth","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764087469959}
-[03:18:35.165] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[03:18:35.403] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
-[03:18:35.403] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/dashboard/logs","route":"/dashboard/logs"}
-[03:18:35.403] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/logs color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/logs","o":"http://localhost:3000/dashboard/logs","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764087537701}
-[03:18:36.727] Browser WARN    Detected `scroll-behavior: smooth` on the `<html>` element. To disable smooth scrolling during route transitions, add `data-scroll-behavior="smooth"` to your <html> element. Learn more: https://nextjs.org/docs/messages/missing-data-scroll-behavior
-[03:18:36.727] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/profile color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/profile","o":"http://localhost:3000/dashboard/profile","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764087539024}
-[03:21:51.220] Server  LOG      ✓ Compiled in 211ms
-[03:22:45.393] Server  LOG      ✓ Compiled in 154ms
+[00:32:59.968] Browser LOG     Auth page - No token, checking setup status
+[00:32:59.968] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
+[00:32:59.968] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/auth","route":"/auth"}
+[00:32:59.968] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/auth color: rgb(120, 120, 120) color: inherit {"dp":"/auth","o":"http://localhost:3000/auth","r":"","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764249696038}
+[00:39:17.888] Server  LOG      ✓ Compiled in 611ms
+[00:39:26.233] Server  LOG      ✓ Compiled in 795ms
+[00:40:13.076] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:40:13.322] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
+[00:40:13.322] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/","route":"/"}
+[00:40:13.322] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/ color: rgb(120, 120, 120) color: inherit {"dp":"/","o":"http://localhost:3000/","r":"","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764250129488}
+[00:40:33.623] Browser WARN    Detected `scroll-behavior: smooth` on the `<html>` element. To disable smooth scrolling during route transitions, add `data-scroll-behavior="smooth"` to your <html> element. Learn more: https://nextjs.org/docs/messages/missing-data-scroll-behavior
+[00:40:33.623] Browser LOG     Auth page - Token exists, skipping setup check
+[00:40:33.623] Browser LOG     Auth page - Token exists, skipping setup check
+[00:40:33.623] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/auth color: rgb(120, 120, 120) color: inherit {"dp":"/auth","o":"http://localhost:3000/auth","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764250149775}
+[00:40:44.448] Browser LOG     Login successful, token stored, redirecting...
+[00:40:45.039] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:40:45.241] Browser LOG     Dashboard layout - 🔍 Initial check - Token: EXISTS (204 chars)
+[00:40:45.241] Browser LOG     Dashboard layout - ✅ Token found, SKIPPING setup check
+[00:40:45.241] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
+[00:40:45.241] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/dashboard/logs","route":"/dashboard/logs"}
+[00:40:45.241] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/logs color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/logs","o":"http://localhost:3000/dashboard/logs","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764250161413}
+[00:40:48.171] Server  LOG     Admin users API - Fetching from gateway: "http://localhost:9090/api/admin/users"
+[00:40:48.171] Server  LOG     Admin users API - API_BASE_URL: "http://localhost:9090"
+[00:40:48.222] Server  LOG     Admin users API - Response status: 200
+[00:40:48.222] Server  LOG     Admin users API - Response ok: true
+[00:40:48.223] Server  LOG     Admin users API - Response headers: {}
+[00:40:48.224] Server  LOG     Admin users API - Response data: [{...},{...},{...},{...}]
+[00:40:48.239] Server  LOG     Admin users API - Fetching from gateway: "http://localhost:9090/api/admin/users"
+[00:40:48.240] Server  LOG     Admin users API - API_BASE_URL: "http://localhost:9090"
+[00:40:48.270] Server  LOG     Admin users API - Response status: 200
+[00:40:48.270] Server  LOG     Admin users API - Response ok: true
+[00:40:48.271] Server  LOG     Admin users API - Response headers: {}
+[00:40:48.272] Server  LOG     Admin users API - Response data: [{...},{...},{...},{...}]
+[00:40:48.385] Browser WARN    Detected `scroll-behavior: smooth` on the `<html>` element. To disable smooth scrolling during route transitions, add `data-scroll-behavior="smooth"` to your <html> element. Learn more: https://nextjs.org/docs/messages/missing-data-scroll-behavior
+[00:40:48.385] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/admin color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/admin","o":"http://localhost:3000/dashboard/admin","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764250164359}
+[00:40:48.385] Browser LOG     fetchUsers - Fetching from: /api/admin/users
+[00:40:48.385] Browser LOG     fetchUsers - Token exists: true
+[00:40:48.385] Browser LOG     fetchUsers - Fetching from: /api/admin/users
+[00:40:48.385] Browser LOG     fetchUsers - Token exists: true
+[00:40:48.385] Browser LOG     fetchUsers - Response status: 200
+[00:40:48.385] Browser LOG     fetchUsers - Response ok: true
+[00:40:48.385] Browser LOG     fetchUsers - Success, received users: 4
+[00:40:48.385] Browser LOG     fetchUsers - Response status: 200
+[00:40:48.385] Browser LOG     fetchUsers - Response ok: true
+[00:40:48.385] Browser LOG     fetchUsers - Success, received users: 4
+[00:43:14.211] Server  LOG      ✓ Compiled in 389ms
+[00:43:14.221] Server  LOG     Admin users API - Fetching from gateway: "http://localhost:9090/api/admin/users"
+[00:43:14.222] Server  LOG     Admin users API - API_BASE_URL: "http://localhost:9090"
+[00:43:14.341] Server  LOG     Admin users API - Response status: 200
+[00:43:14.341] Server  LOG     Admin users API - Response ok: true
+[00:43:14.342] Server  LOG     Admin users API - Response headers: {}
+[00:43:14.344] Server  LOG     Admin users API - Response data: [{...},{...},{...},{...}]
+[00:43:14.549] Browser LOG     fetchUsers - Fetching from: /api/admin/users
+[00:43:14.549] Browser LOG     fetchUsers - Token exists: true
+[00:43:14.549] Browser LOG     fetchUsers - Response status: 200
+[00:43:14.549] Browser LOG     fetchUsers - Response ok: true
+[00:43:14.549] Browser LOG     fetchUsers - Success, received users: 4
+[00:43:17.872] Server  LOG      ✓ Compiled in 164ms
+[00:43:51.242] Server  LOG      ✓ Compiled in 212ms
+[00:44:00.956] Server  LOG      ✓ Compiled in 190ms
+[00:44:35.190] Server  LOG      ✓ Compiled in 281ms
+[00:44:57.070] Server  LOG      ✓ Compiled in 236ms
+[00:45:15.875] Server  LOG      ✓ Compiled in 168ms
+[00:46:07.423] Server  LOG      ✓ Compiled in 174ms
+[00:46:11.564] Server  LOG      ✓ Compiled in 181ms
+[00:46:11.619] Server  LOG     Admin users API - Fetching from gateway: "http://localhost:9090/api/admin/users"
+[00:46:11.620] Server  LOG     Admin users API - API_BASE_URL: "http://localhost:9090"
+[00:46:11.705] Server  LOG     Admin users API - Response status: 200
+[00:46:11.707] Server  LOG     Admin users API - Response ok: true
+[00:46:11.708] Server  LOG     Admin users API - Response headers: {}
+[00:46:11.711] Server  LOG     Admin users API - Response data: [{...},{...},{...},{...}]
+[00:46:12.555] Browser LOG     fetchUsers - Fetching from: /api/admin/users
+[00:46:12.555] Browser LOG     fetchUsers - Token exists: true
+[00:46:12.555] Browser LOG     fetchUsers - Response status: 200
+[00:46:12.555] Browser LOG     fetchUsers - Response ok: true
+[00:46:12.555] Browser LOG     fetchUsers - Success, received users: 4
+[00:46:24.963] Server  LOG      ✓ Compiled in 135ms
+[00:47:43.953] Server  LOG     Admin users API - Fetching from gateway: "http://localhost:9090/api/admin/users"
+[00:47:43.954] Server  LOG     Admin users API - API_BASE_URL: "http://localhost:9090"
+[00:47:44.016] Server  LOG     Admin users API - Response status: 200
+[00:47:44.016] Server  LOG     Admin users API - Response ok: true
+[00:47:44.017] Server  LOG     Admin users API - Response headers: {}
+[00:47:44.018] Server  LOG     Admin users API - Response data: [{...}]
+[00:47:44.129] Browser LOG     fetchUsers - Fetching from: /api/admin/users
+[00:47:44.129] Browser LOG     fetchUsers - Token exists: true
+[00:47:44.129] Browser LOG     fetchUsers - Response status: 200
+[00:47:44.129] Browser LOG     fetchUsers - Response ok: true
+[00:47:44.129] Browser LOG     fetchUsers - Success, received users: 1
+[00:47:47.264] Server  ERROR   Setup check failed with status: 403
+[00:47:47.296] Server  ERROR   Setup check failed with status: 403
+[00:47:47.314] Browser LOG     Auth page - No token, checking setup status
+[00:47:47.314] Browser LOG     Auth page - No token, checking setup status
+[00:47:47.314] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/auth color: rgb(120, 120, 120) color: inherit {"dp":"/auth","o":"http://localhost:3000/auth","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764250583479}
+[00:48:20.150] Browser LOG     Login successful, token stored, redirecting...
+[00:48:20.982] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:48:21.156] Browser LOG     Dashboard layout - 🔍 Initial check - Token: EXISTS (204 chars)
+[00:48:21.156] Browser LOG     Dashboard layout - ✅ Token found, SKIPPING setup check
+[00:48:21.302] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
+[00:48:21.303] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/dashboard/logs","route":"/dashboard/logs"}
+[00:48:21.303] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/logs color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/logs","o":"http://localhost:3000/dashboard/logs","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764250617465}
+[00:48:22.831] Server  LOG     Admin users API - Fetching from gateway: "http://localhost:9090/api/admin/users"
+[00:48:22.831] Server  LOG     Admin users API - API_BASE_URL: "http://localhost:9090"
+[00:48:22.873] Server  LOG     Admin users API - Response status: 200
+[00:48:22.874] Server  LOG     Admin users API - Response ok: true
+[00:48:22.875] Server  LOG     Admin users API - Response headers: {}
+[00:48:22.876] Server  LOG     Admin users API - Response data: [{...}]
+[00:48:22.888] Server  LOG     Admin users API - Fetching from gateway: "http://localhost:9090/api/admin/users"
+[00:48:22.889] Server  LOG     Admin users API - API_BASE_URL: "http://localhost:9090"
+[00:48:22.921] Server  LOG     Admin users API - Response status: 200
+[00:48:22.922] Server  LOG     Admin users API - Response ok: true
+[00:48:22.922] Server  LOG     Admin users API - Response headers: {}
+[00:48:22.924] Server  LOG     Admin users API - Response data: [{...}]
+[00:48:23.034] Browser WARN    Detected `scroll-behavior: smooth` on the `<html>` element. To disable smooth scrolling during route transitions, add `data-scroll-behavior="smooth"` to your <html> element. Learn more: https://nextjs.org/docs/messages/missing-data-scroll-behavior
+[00:48:23.034] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/admin color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/admin","o":"http://localhost:3000/dashboard/admin","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764250619036}
+[00:48:23.034] Browser LOG     fetchUsers - Fetching from: /api/admin/users
+[00:48:23.034] Browser LOG     fetchUsers - Token exists: true
+[00:48:23.034] Browser LOG     fetchUsers - Fetching from: /api/admin/users
+[00:48:23.034] Browser LOG     fetchUsers - Token exists: true
+[00:48:23.034] Browser LOG     fetchUsers - Response status: 200
+[00:48:23.034] Browser LOG     fetchUsers - Response ok: true
+[00:48:23.034] Browser LOG     fetchUsers - Success, received users: 1
+[00:48:23.034] Browser LOG     fetchUsers - Response status: 200
+[00:48:23.034] Browser LOG     fetchUsers - Response ok: true
+[00:48:23.034] Browser LOG     fetchUsers - Success, received users: 1
+[00:49:15.605] Server  LOG     Admin users API - Fetching from gateway: "http://localhost:9090/api/admin/users"
+[00:49:15.606] Server  LOG     Admin users API - API_BASE_URL: "http://localhost:9090"
+[00:49:15.633] Server  LOG     Admin users API - Response status: 200
+[00:49:15.634] Server  LOG     Admin users API - Response ok: true
+[00:49:15.635] Server  LOG     Admin users API - Response headers: {}
+[00:49:15.636] Server  LOG     Admin users API - Response data: [{...},{...}]
+[00:49:15.747] Browser LOG     fetchUsers - Fetching from: /api/admin/users
+[00:49:15.747] Browser LOG     fetchUsers - Token exists: true
+[00:49:15.747] Browser LOG     fetchUsers - Response status: 200
+[00:49:15.747] Browser LOG     fetchUsers - Response ok: true
+[00:49:15.747] Browser LOG     fetchUsers - Success, received users: 2
+[00:49:29.177] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:49:29.550] Browser LOG     Auth page - Token exists, skipping setup check
+[00:49:29.550] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
+[00:49:29.550] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/auth","route":"/auth"}
+[00:49:29.550] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/auth color: rgb(120, 120, 120) color: inherit {"dp":"/auth","o":"http://localhost:3000/auth","r":"","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764250685675}
+[00:49:40.243] Browser LOG     Login successful, token stored, redirecting...
+[00:49:40.830] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:49:41.083] Browser LOG     Dashboard layout - 🔍 Initial check - Token: EXISTS (208 chars)
+[00:49:41.083] Browser LOG     Dashboard layout - ✅ Token found, SKIPPING setup check
+[00:49:41.083] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
+[00:49:41.083] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/dashboard/logs","route":"/dashboard/logs"}
+[00:49:41.083] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/logs color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/logs","o":"http://localhost:3000/dashboard/logs","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764250697241}
+[00:49:46.473] Browser WARN    Detected `scroll-behavior: smooth` on the `<html>` element. To disable smooth scrolling during route transitions, add `data-scroll-behavior="smooth"` to your <html> element. Learn more: https://nextjs.org/docs/messages/missing-data-scroll-behavior
+[00:49:46.473] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/profile color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/profile","o":"http://localhost:3000/dashboard/profile","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764250702643}
+[00:50:35.818] Server  LOG     Admin users API - Fetching from gateway: "http://localhost:9090/api/admin/users/search?query=q"
+[00:50:35.825] Server  LOG     Admin users API - API_BASE_URL: "http://localhost:9090"
+[00:50:35.915] Server  LOG     Admin users API - Fetching from gateway: "http://localhost:9090/api/admin/users/search?query=qs"
+[00:50:35.920] Server  LOG     Admin users API - API_BASE_URL: "http://localhost:9090"
+[00:50:35.929] Server  LOG     Admin users API - Response status: 403
+[00:50:35.930] Server  LOG     Admin users API - Response ok: false
+[00:50:35.930] Server  LOG     Admin users API - Response headers: {}
+[00:50:35.932] Server  ERROR   Admin users API - Error response: {}
+[00:50:35.985] Server  LOG     Admin users API - Response status: 403
+[00:50:35.988] Server  LOG     Admin users API - Response ok: false
+[00:50:35.989] Server  LOG     Admin users API - Response headers: {}
+[00:50:35.993] Server  ERROR   Admin users API - Error response: {}
+[00:50:36.144] Server  LOG     Admin users API - Fetching from gateway: "http://localhost:9090/api/admin/users/search?query=qsq"
+[00:50:36.145] Server  LOG     Admin users API - API_BASE_URL: "http://localhost:9090"
+[00:50:36.175] Server  LOG     Admin users API - Response status: 403
+[00:50:36.176] Server  LOG     Admin users API - Response ok: false
+[00:50:36.177] Server  LOG     Admin users API - Response headers: {}
+[00:50:36.178] Server  ERROR   Admin users API - Error response: {}
+[00:50:36.299] Browser LOG     fetchUsers - Fetching from: /api/admin/users?query=q
+[00:50:36.299] Browser LOG     fetchUsers - Token exists: true
+[00:50:36.299] Browser LOG     fetchUsers - Fetching from: /api/admin/users?query=qs
+[00:50:36.299] Browser LOG     fetchUsers - Token exists: true
+[00:50:36.299] Browser LOG     fetchUsers - Response status: 403
+[00:50:36.299] Browser LOG     fetchUsers - Response ok: false
+[00:50:36.299] Browser ERROR   fetchUsers - Error response: {"error":"Forbidden"}
+[00:50:36.299] Browser ERROR   fetchUsers - Response status: 403
+[00:50:36.299] Browser ERROR   fetchUsers - Response statusText: Forbidden
+[00:50:36.299] Browser LOG     fetchUsers - Response status: 403
+[00:50:36.299] Browser LOG     fetchUsers - Response ok: false
+[00:50:36.299] Browser ERROR   fetchUsers - Error response: {"error":"Forbidden"}
+[00:50:36.299] Browser ERROR   fetchUsers - Response status: 403
+[00:50:36.299] Browser ERROR   fetchUsers - Response statusText: Forbidden
+[00:50:36.299] Browser LOG     fetchUsers - Fetching from: /api/admin/users?query=qsq
+[00:50:36.299] Browser LOG     fetchUsers - Token exists: true
+[00:50:36.299] Browser LOG     fetchUsers - Response status: 403
+[00:50:36.299] Browser LOG     fetchUsers - Response ok: false
+[00:50:36.299] Browser ERROR   fetchUsers - Error response: {"error":"Forbidden"}
+[00:50:36.299] Browser ERROR   fetchUsers - Response status: 403
+[00:50:36.299] Browser ERROR   fetchUsers - Response statusText: Forbidden
+[00:50:37.014] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard","o":"http://localhost:3000/dashboard","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764250753080}
+[00:50:37.014] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/logs color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/logs","o":"http://localhost:3000/dashboard/logs","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764250753158}
+[00:50:39.886] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/profile color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/profile","o":"http://localhost:3000/dashboard/profile","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764250756043}
+[00:52:36.630] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:52:36.812] Browser LOG     Dashboard layout - 🔍 Initial check - Token: EXISTS (208 chars)
+[00:52:36.812] Browser LOG     Dashboard layout - ✅ Token found, SKIPPING setup check
+[00:52:36.812] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
+[00:52:36.812] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/dashboard/profile","route":"/dashboard/profile"}
+[00:52:36.812] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/profile color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/profile","o":"http://localhost:3000/dashboard/profile","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764250872983}
+[00:52:44.455] Server  ERROR   Setup check failed with status: 403
+[00:52:44.479] Server  ERROR   Setup check failed with status: 403
+[00:52:44.540] Browser LOG     Auth page - No token, checking setup status
+[00:52:44.540] Browser LOG     Auth page - No token, checking setup status
+[00:52:44.540] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/auth color: rgb(120, 120, 120) color: inherit {"dp":"/auth","o":"http://localhost:3000/auth","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764250880698}
+[00:52:55.666] Browser LOG     Login successful, token stored, redirecting...
+[00:52:56.270] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:52:56.413] Browser LOG     Dashboard layout - 🔍 Initial check - Token: EXISTS (204 chars)
+[00:52:56.413] Browser LOG     Dashboard layout - ✅ Token found, SKIPPING setup check
+[00:52:56.517] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
+[00:52:56.517] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/dashboard/logs","route":"/dashboard/logs"}
+[00:52:56.517] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/logs color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/logs","o":"http://localhost:3000/dashboard/logs","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764250892687}
+[00:52:58.387] Server  LOG     Admin users API - Fetching from gateway: "http://localhost:9090/api/admin/users"
+[00:52:58.387] Server  LOG     Admin users API - API_BASE_URL: "http://localhost:9090"
+[00:52:58.411] Server  LOG     Admin users API - Response status: 200
+[00:52:58.412] Server  LOG     Admin users API - Response ok: true
+[00:52:58.412] Server  LOG     Admin users API - Response headers: {}
+[00:52:58.414] Server  LOG     Admin users API - Response data: [{...},{...}]
+[00:52:58.426] Server  LOG     Admin users API - Fetching from gateway: "http://localhost:9090/api/admin/users"
+[00:52:58.427] Server  LOG     Admin users API - API_BASE_URL: "http://localhost:9090"
+[00:52:58.449] Server  LOG     Admin users API - Response status: 200
+[00:52:58.449] Server  LOG     Admin users API - Response ok: true
+[00:52:58.450] Server  LOG     Admin users API - Response headers: {}
+[00:52:58.452] Server  LOG     Admin users API - Response data: [{...},{...}]
+[00:52:58.568] Browser WARN    Detected `scroll-behavior: smooth` on the `<html>` element. To disable smooth scrolling during route transitions, add `data-scroll-behavior="smooth"` to your <html> element. Learn more: https://nextjs.org/docs/messages/missing-data-scroll-behavior
+[00:52:58.568] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/admin color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/admin","o":"http://localhost:3000/dashboard/admin","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764250894549}
+[00:52:58.568] Browser LOG     fetchUsers - Fetching from: /api/admin/users
+[00:52:58.568] Browser LOG     fetchUsers - Token exists: true
+[00:52:58.568] Browser LOG     fetchUsers - Fetching from: /api/admin/users
+[00:52:58.568] Browser LOG     fetchUsers - Token exists: true
+[00:52:58.568] Browser LOG     fetchUsers - Response status: 200
+[00:52:58.568] Browser LOG     fetchUsers - Response ok: true
+[00:52:58.568] Browser LOG     fetchUsers - Success, received users: 2
+[00:52:58.568] Browser LOG     fetchUsers - Response status: 200
+[00:52:58.568] Browser LOG     fetchUsers - Response ok: true
+[00:52:58.568] Browser LOG     fetchUsers - Success, received users: 2
+[00:53:00.887] Browser LOG     openEditDialog - User object: {"createdAt":"2025-11-26T13:20:07.189","email":"salaheddinemchich@gmail.com","emailVerified":true,"emailVerifiedAt":"2025-11-26T13:20:07.189","enabled":true,"fullName":"SALAHEDDINE MCHICH","id":"6926f0779381356c38e78490","lastLoginAt":"2025-11-27T14:41:31.825","roles":["ADMIN"],"twoFactorEnabled":false,"username":"adminadmin"}
+[00:53:00.887] Browser LOG     openEditDialog - User ID: 6926f0779381356c38e78490
+[00:53:06.487] Browser LOG     openEditDialog - User object: {"createdAt":"2025-11-27T14:37:50.272","email":"mafovo7373@cexch.com","emailVerified":true,"emailVerifiedAt":"2025-11-27T14:37:50.272","enabled":true,"fullName":"Jhon Dea","id":"6928542e38686922007aba51","lastLoginAt":"2025-11-27T14:38:16.394","roles":["USER"],"twoFactorEnabled":true,"username":"mafovo7373_265"}
+[00:53:06.487] Browser LOG     openEditDialog - User ID: 6928542e38686922007aba51
+[00:53:25.543] Server  LOG     Admin users API - Fetching from gateway: "http://localhost:9090/api/admin/users"
+[00:53:25.544] Server  LOG     Admin users API - API_BASE_URL: "http://localhost:9090"
+[00:53:25.581] Server  LOG     Role requests API - Fetching from gateway: "http://localhost:9090/api/admin/role-requests"
+[00:53:25.612] Server  LOG     Admin users API - Response status: 200
+[00:53:25.613] Server  LOG     Admin users API - Response ok: true
+[00:53:25.613] Server  LOG     Admin users API - Response headers: {}
+[00:53:25.614] Server  LOG     Admin users API - Response data: [{...},{...}]
+[00:53:25.630] Server  LOG     Role requests API - Response data: [{...},{...}]
+[00:53:25.630] Server  LOG     Role requests API - First request ID: "6926f4134ca13a173baaa379"
+[00:53:25.745] Browser LOG     fetchUsers - Fetching from: /api/admin/users
+[00:53:25.745] Browser LOG     fetchUsers - Token exists: true
+[00:53:25.745] Browser LOG     fetchUsers - Response status: 200
+[00:53:25.745] Browser LOG     fetchUsers - Response ok: true
+[00:53:25.745] Browser LOG     fetchUsers - Success, received users: 2
+[00:53:25.745] Browser LOG     fetchRoleRequests - Received data: [{"adminNotes":"good","currentRole":"USER","email":"heciw46874@bipochub.com","id":"6926f4134ca13a173baaa379","managerEmail":"","reason":"pp","requestedAt":"2025-11-26T13:35:31.183","requestedRole":"DEVELOPER","reviewedAt":"2025-11-26T13:54:16.194","reviewedBy":"admin","status":"APPROVED","userId":"6926f3ce4ca13a173baaa374","username":"SOSO"},{"adminNotes":null,"currentRole":"VIEWER","email":"heciw46874@bipochub.com","id":"692835de24abde44021da5cb","managerEmail":"","reason":"zzzzz","requestedAt":"2025-11-27T12:28:30.412","requestedRole":"DEVELOPER","reviewedAt":"2025-11-27T12:28:52.785","reviewedBy":"admin","status":"APPROVED","userId":"6926f3ce4ca13a173baaa374","username":"SOSO"}]
+[00:53:25.745] Browser LOG     fetchRoleRequests - First request ID: 6926f4134ca13a173baaa379
+[00:53:30.050] Server  LOG     Role requests API - Fetching from gateway: "http://localhost:9090/api/admin/role-requests"
+[00:53:30.073] Server  LOG     Role requests API - Response data: [{...},{...}]
+[00:53:30.074] Server  LOG     Role requests API - First request ID: "6926f4134ca13a173baaa379"
+[00:53:30.178] Browser LOG     fetchRoleRequests - Received data: [{"adminNotes":"good","currentRole":"USER","email":"heciw46874@bipochub.com","id":"6926f4134ca13a173baaa379","managerEmail":"","reason":"pp","requestedAt":"2025-11-26T13:35:31.183","requestedRole":"DEVELOPER","reviewedAt":"2025-11-26T13:54:16.194","reviewedBy":"admin","status":"APPROVED","userId":"6926f3ce4ca13a173baaa374","username":"SOSO"},{"adminNotes":null,"currentRole":"VIEWER","email":"heciw46874@bipochub.com","id":"692835de24abde44021da5cb","managerEmail":"","reason":"zzzzz","requestedAt":"2025-11-27T12:28:30.412","requestedRole":"DEVELOPER","reviewedAt":"2025-11-27T12:28:52.785","reviewedBy":"admin","status":"APPROVED","userId":"6926f3ce4ca13a173baaa374","username":"SOSO"}]
+[00:53:30.178] Browser LOG     fetchRoleRequests - First request ID: 6926f4134ca13a173baaa379
+[00:53:32.219] Server  LOG     Admin users API - Fetching from gateway: "http://localhost:9090/api/admin/users"
+[00:53:32.220] Server  LOG     Admin users API - API_BASE_URL: "http://localhost:9090"
+[00:53:32.244] Server  LOG     Admin users API - Response status: 200
+[00:53:32.244] Server  LOG     Admin users API - Response ok: true
+[00:53:32.245] Server  LOG     Admin users API - Response headers: {}
+[00:53:32.247] Server  LOG     Admin users API - Response data: [{...},{...}]
+[00:53:32.353] Browser LOG     fetchUsers - Fetching from: /api/admin/users
+[00:53:32.353] Browser LOG     fetchUsers - Token exists: true
+[00:53:32.353] Browser LOG     fetchUsers - Response status: 200
+[00:53:32.353] Browser LOG     fetchUsers - Response ok: true
+[00:53:32.353] Browser LOG     fetchUsers - Success, received users: 2
+[00:53:34.249] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/webhooks color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/webhooks","o":"http://localhost:3000/dashboard/webhooks","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764250930378}

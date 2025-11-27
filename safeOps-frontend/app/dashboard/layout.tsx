@@ -17,6 +17,7 @@ import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 import { ThemeToggle } from "@/components/theme-toggle"
 import { LanguageSwitcher } from "@/components/language-switcher"
+import { useUserRoles } from "@/hooks/useUserRoles"
 
 export default function DashboardLayout({
   children,
@@ -25,69 +26,103 @@ export default function DashboardLayout({
 }) {
   const router = useRouter()
   const pathname = usePathname()
-  const [userRoles, setUserRoles] = useState<string[]>([])
+  const { 
+    isAdmin, 
+    canUpload, 
+    canCollect, 
+    canConfigureWebhooks,
+    loading: rolesLoading 
+  } = useUserRoles()
+  const [isInitialized, setIsInitialized] = useState(false)
 
   useEffect(() => {
-    // Check authentication
-    const token = localStorage.getItem("token")
-    if (!token) {
-      router.push("/auth")
+    // Prevent multiple calls
+    if (isInitialized) {
+      console.log("Dashboard layout - Already initialized, skipping")
       return
     }
 
-    // Fetch user roles
-    const fetchUserRoles = async () => {
-      try {
-        const response = await fetch("/api/auth/me", {
-        headers: {
-          "Authorization": `Bearer ${token}`,
-        },
-      })
-        if (response.ok) {
-          const data = await response.json()
-          setUserRoles(data.user?.roles || [])
-        }
-      } catch (error) {
-        console.error("Failed to fetch user roles:", error)
-      }
+    // CRITICAL: Check authentication FIRST - if token exists, NEVER check setup
+    const token = localStorage.getItem("token")
+    console.log("Dashboard layout - 🔍 Initial check - Token:", token ? `EXISTS (${token.length} chars)` : "NOT FOUND")
+    
+    if (token && token.trim().length > 0) {
+      // TOKEN EXISTS - Skip setup check COMPLETELY
+      console.log("Dashboard layout - ✅ Token found, SKIPPING setup check")
+      setIsInitialized(true)
+      return // CRITICAL: Exit early, do NOT check setup
     }
 
-    fetchUserRoles()
-  }, [router])
-
-  const isAdmin = userRoles.includes("ADMIN")
+    // NO TOKEN - check if setup is needed
+    console.log("Dashboard layout - ⚠️ No token found, checking setup status")
+    setIsInitialized(true)
+    
+    const checkSetup = async () => {
+      try {
+        const setupResponse = await fetch("/api/setup/check")
+        const setupData = await setupResponse.json()
+        console.log("Dashboard layout - Setup check result:", setupData)
+        
+        if (setupResponse.ok && setupData.needsSetup === true) {
+          console.log("Dashboard layout - Setup needed, redirecting to /setup")
+          setIsInitialized(false)
+          router.push("/setup")
+          return
+        }
+      } catch (error) {
+        console.error("Dashboard layout - Setup check error:", error)
+      }
+      // No setup needed and no token - redirect to auth
+      console.log("Dashboard layout - No token and setup complete, redirecting to /auth")
+      setIsInitialized(false)
+      router.push("/auth")
+    }
+    checkSetup()
+  }, [router]) // Only depend on router, isInitialized is managed internally
 
   const handleLogout = () => {
     localStorage.removeItem("token")
     router.push("/auth")
   }
 
+  // Build navigation items based on user permissions
   const navItems = [
     {
       title: "Logs",
       href: "/dashboard/logs",
       icon: FileText,
-    },
-    {
-      title: "Collect",
-      href: "/dashboard/logs/collect",
-      icon: PlusCircle,
+      // Everyone can view logs
     },
     {
       title: "Statistics",
       href: "/dashboard/logs/stats",
       icon: BarChart3,
+      // Everyone can view statistics
     },
-    {
-      title: "Upload",
-      href: "/dashboard/logs/upload",
-      icon: Upload,
-    },
-    {
-      title: "Webhooks",
-      href: "/dashboard/webhooks",
-      icon: LayoutDashboard,
-    },
+    // Collect - Only DEVELOPER and ADMIN
+    ...(canCollect ? [
+      {
+        title: "Collect",
+        href: "/dashboard/logs/collect",
+        icon: PlusCircle,
+      },
+    ] : []),
+    // Upload - Everyone except VIEWER
+    ...(canUpload ? [
+      {
+        title: "Upload",
+        href: "/dashboard/logs/upload",
+        icon: Upload,
+      },
+    ] : []),
+    // Webhooks - Only DEVELOPER and ADMIN
+    ...(canConfigureWebhooks ? [
+      {
+        title: "Webhooks",
+        href: "/dashboard/webhooks",
+        icon: LayoutDashboard,
+      },
+    ] : []),
     // Admin-only items
     ...(isAdmin ? [
       {

@@ -50,6 +50,7 @@ module.exports = mod;
  * API Gateway Configuration
  * Base URL: http://localhost:9090
  */ // API Gateway Base URL
+// Gateway runs on port 9090, which forwards to the actual API on port 9091
 __turbopack_context__.s([
     "API_BASE_URL",
     ()=>API_BASE_URL,
@@ -125,16 +126,29 @@ async function GET(request) {
             });
         }
         // Transform Spring Boot response to match frontend expectations
+        // Include all important security fields so UI stays in sync (emailVerified, twoFactorEnabled, 2FA limits, etc.)
         return __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$server$2e$js__$5b$app$2d$route$5d$__$28$ecmascript$29$__["NextResponse"].json({
             user: {
-                id: data.username,
+                // We don't currently expose the DB ID from backend, so use username as a stable identifier if needed
+                id: data.id || data.username,
                 username: data.username,
                 email: data.email,
                 fullName: data.fullName,
                 roles: data.roles,
                 enabled: data.enabled,
+                // Email verification status
+                emailVerified: data.emailVerified,
+                emailVerifiedAt: data.emailVerifiedAt,
+                // 2FA status
+                twoFactorEnabled: data.twoFactorEnabled,
+                twoFactorToggleCount: data.twoFactorToggleCount,
+                twoFactorToggleWindowStart: data.twoFactorToggleWindowStart,
+                twoFactorMaxChanges: data.twoFactorMaxChanges,
+                twoFactorWindowDays: data.twoFactorWindowDays,
+                // Audit timestamps
                 createdAt: data.createdAt,
-                lastLoginAt: data.lastLoginAt
+                lastLoginAt: data.lastLoginAt,
+                lastLoginIp: data.lastLoginIp
             }
         }, {
             status: 200

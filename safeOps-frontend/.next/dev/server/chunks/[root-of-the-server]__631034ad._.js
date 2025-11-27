@@ -50,6 +50,7 @@ module.exports = mod;
  * API Gateway Configuration
  * Base URL: http://localhost:9090
  */ // API Gateway Base URL
+// Gateway runs on port 9090, which forwards to the actual API on port 9091
 __turbopack_context__.s([
     "API_BASE_URL",
     ()=>API_BASE_URL,

@@ -33,6 +33,7 @@ import {
   SelectValue,
 } from "@/components/ui/select"
 import { useToast } from "@/hooks/use-toast"
+import { RouteGuard } from "@/components/auth/RouteGuard"
 import {
   Users,
   Plus,
@@ -44,7 +45,16 @@ import {
   Trash2,
   Eye,
   EyeOff,
+  Mail,
+  CheckCircle2,
+  XCircle,
+  AlertCircle,
+  UserPlus,
 } from "lucide-react"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { Textarea } from "@/components/ui/textarea"
+import { Alert, AlertDescription } from "@/components/ui/alert"
+import { Checkbox } from "@/components/ui/checkbox"
 
 interface User {
   id: string
@@ -59,13 +69,34 @@ interface User {
   lastLoginAt: string | null
 }
 
-export default function AdminPage() {
+interface RoleRequest {
+  id: string
+  userId: string
+  username: string
+  email: string
+  currentRole: string
+  requestedRole: string
+  status: "PENDING" | "APPROVED" | "DENIED" | "CANCELLED"
+  reason: string
+  managerEmail?: string
+  adminNotes?: string
+  reviewedBy?: string
+  requestedAt: string
+  reviewedAt?: string
+}
+
+function AdminPageContent() {
   const router = useRouter()
   const { toast } = useToast()
   const [users, setUsers] = useState<User[]>([])
+  const [roleRequests, setRoleRequests] = useState<RoleRequest[]>([])
+  const [pendingCount, setPendingCount] = useState(0)
   const [isLoading, setIsLoading] = useState(true)
+  const [isLoadingRequests, setIsLoadingRequests] = useState(false)
   const [searchQuery, setSearchQuery] = useState("")
   const [selectedUser, setSelectedUser] = useState<User | null>(null)
+  const [selectedRequest, setSelectedRequest] = useState<RoleRequest | null>(null)
+  const [activeTab, setActiveTab] = useState("users")
   
   // Create user dialog
   const [isCreateDialogOpen, setIsCreateDialogOpen] = useState(false)
@@ -94,9 +125,84 @@ export default function AdminPage() {
   const [newPassword, setNewPassword] = useState("")
   const [isResettingPassword, setIsResettingPassword] = useState(false)
 
+  // Invite user dialog
+  const [isInviteDialogOpen, setIsInviteDialogOpen] = useState(false)
+  const [inviteForm, setInviteForm] = useState({
+    email: "",
+    role: "USER",
+    fullName: "",
+    personalMessage: "",
+  })
+  const [isInviting, setIsInviting] = useState(false)
+
+  // Role request dialogs
+  const [isApproveDialogOpen, setIsApproveDialogOpen] = useState(false)
+  const [isDenyDialogOpen, setIsDenyDialogOpen] = useState(false)
+  const [approveNotes, setApproveNotes] = useState("")
+  const [denyReason, setDenyReason] = useState("")
+  const [isProcessingRequest, setIsProcessingRequest] = useState(false)
+
+  // Delete user functionality
+  const [selectedUserIds, setSelectedUserIds] = useState<Set<string>>(new Set())
+  const [currentUser, setCurrentUser] = useState<User | null>(null)
+  const [isDeleting, setIsDeleting] = useState(false)
+  const [deleteDialogOpen, setDeleteDialogOpen] = useState(false)
+  const [deleteMode, setDeleteMode] = useState<"single" | "bulk" | "all">("single")
+  const [userToDelete, setUserToDelete] = useState<User | null>(null)
+
   useEffect(() => {
     fetchUsers()
-  }, [searchQuery])
+    fetchPendingCount()
+    if (activeTab === "requests") {
+      fetchRoleRequests()
+    }
+  }, [searchQuery, activeTab])
+
+  // Fetch current user after users are loaded
+  useEffect(() => {
+    if (users.length > 0 && !currentUser) {
+      fetchCurrentUser()
+    }
+  }, [users.length])
+
+  const fetchCurrentUser = async () => {
+    try {
+      const token = getAuthToken()
+      if (!token) return
+
+      const response = await fetch("/api/auth/me", {
+        headers: {
+          "Authorization": `Bearer ${token}`,
+        },
+      })
+
+      if (response.ok) {
+        const data = await response.json()
+        const user = data.user || data
+        // Find the current user from the users list to get the correct ID format
+        const currentUserFromList = users.find(u => u.username === user.username || u.email === user.email)
+        if (currentUserFromList) {
+          setCurrentUser(currentUserFromList)
+        } else {
+          // If not found in list, use the user from API (might have different ID format)
+          setCurrentUser({
+            id: user.id || user.username,
+            username: user.username,
+            email: user.email,
+            fullName: user.fullName || "",
+            roles: user.roles || [],
+            enabled: user.enabled !== false,
+            emailVerified: user.emailVerified !== false,
+            twoFactorEnabled: user.twoFactorEnabled !== false,
+            createdAt: user.createdAt || "",
+            lastLoginAt: user.lastLoginAt || null,
+          })
+        }
+      }
+    } catch (error) {
+      console.error("Error fetching current user:", error)
+    }
+  }
 
   const getAuthToken = () => {
     if (typeof window === "undefined") return null
@@ -107,6 +213,7 @@ export default function AdminPage() {
     try {
       const token = getAuthToken()
       if (!token) {
+        console.error("fetchUsers - No token found")
         router.push("/auth")
         return
       }
@@ -115,32 +222,67 @@ export default function AdminPage() {
         ? `/api/admin/users?query=${encodeURIComponent(searchQuery)}`
         : "/api/admin/users"
 
+      console.log("fetchUsers - Fetching from:", url)
+      console.log("fetchUsers - Token exists:", !!token)
+
       const response = await fetch(url, {
         headers: {
           "Authorization": `Bearer ${token}`,
         },
       })
 
+      console.log("fetchUsers - Response status:", response.status)
+      console.log("fetchUsers - Response ok:", response.ok)
+
       if (!response.ok) {
+        let errorData: any = {}
+        const contentType = response.headers.get("content-type")
+        
+        if (contentType && contentType.includes("application/json")) {
+          try {
+            errorData = await response.json()
+          } catch (e) {
+            console.error("fetchUsers - Failed to parse error JSON:", e)
+            errorData = { error: `HTTP ${response.status}: ${response.statusText}` }
+          }
+        } else {
+          const text = await response.text().catch(() => "")
+          console.error("fetchUsers - Non-JSON error response:", text)
+          errorData = { error: text || `HTTP ${response.status}: ${response.statusText}` }
+        }
+        
+        console.error("fetchUsers - Error response:", errorData)
+        console.error("fetchUsers - Response status:", response.status)
+        console.error("fetchUsers - Response statusText:", response.statusText)
+        
         if (response.status === 401 || response.status === 403) {
           toast({
             title: "Access Denied",
-            description: "You don't have permission to access this page",
+            description: errorData.error || errorData.message || "You don't have permission to access this page",
             variant: "destructive",
           })
           router.push("/dashboard")
           return
         }
-        throw new Error("Failed to fetch users")
+        throw new Error(errorData.error || errorData.message || `Failed to fetch users (${response.status})`)
+      }
+
+      const contentType = response.headers.get("content-type")
+      if (!contentType || !contentType.includes("application/json")) {
+        const text = await response.text()
+        console.error("fetchUsers - Non-JSON success response:", text)
+        throw new Error("Server returned non-JSON response")
       }
 
       const data = await response.json()
+      console.log("fetchUsers - Success, received users:", data?.length || 0)
       setUsers(data)
-    } catch (error) {
-      console.error("Error fetching users:", error)
+    } catch (error: any) {
+      console.error("fetchUsers - Exception:", error)
+      console.error("fetchUsers - Error message:", error?.message)
       toast({
         title: "Error",
-        description: "Failed to load users",
+        description: error?.message || "Failed to load users. Please check the console for details.",
         variant: "destructive",
       })
     } finally {
@@ -199,6 +341,17 @@ export default function AdminPage() {
   }
 
   const openEditDialog = (user: User) => {
+    console.log("openEditDialog - User object:", user)
+    console.log("openEditDialog - User ID:", user.id)
+    if (!user.id) {
+      console.error("openEditDialog - User missing ID!", user)
+      toast({
+        title: "Error",
+        description: "User ID is missing. Please refresh the page.",
+        variant: "destructive",
+      })
+      return
+    }
     setSelectedUser(user)
     setEditForm({
       roles: user.roles || [],
@@ -209,7 +362,27 @@ export default function AdminPage() {
   }
 
   const handleUpdateUser = async () => {
-    if (!selectedUser) return
+    if (!selectedUser) {
+      toast({
+        title: "Error",
+        description: "No user selected",
+        variant: "destructive",
+      })
+      return
+    }
+
+    if (!selectedUser.id) {
+      console.error("handleUpdateUser - selectedUser.id is undefined:", selectedUser)
+      toast({
+        title: "Error",
+        description: "User ID is missing. Please refresh and try again.",
+        variant: "destructive",
+      })
+      return
+    }
+
+    console.log("handleUpdateUser - Updating user with ID:", selectedUser.id)
+    console.log("handleUpdateUser - Full user object:", selectedUser)
 
     setIsSaving(true)
 
@@ -218,7 +391,9 @@ export default function AdminPage() {
       if (!token) return
 
       // Update roles
-      const rolesResponse = await fetch(`/api/admin/users/${selectedUser.id}`, {
+      const rolesUrl = `/api/admin/users/${selectedUser.id}`
+      console.log("handleUpdateUser - Updating roles via:", rolesUrl)
+      const rolesResponse = await fetch(rolesUrl, {
         method: "PUT",
         headers: {
           "Authorization": `Bearer ${token}`,
@@ -237,7 +412,9 @@ export default function AdminPage() {
 
       // Update enabled status
       if (editForm.enabled !== selectedUser.enabled) {
-        await fetch(`/api/admin/users/${selectedUser.id}`, {
+        const enableUrl = `/api/admin/users/${selectedUser.id}`
+        console.log("handleUpdateUser - Updating enabled status via:", enableUrl)
+        const enableResponse = await fetch(enableUrl, {
           method: "PUT",
           headers: {
             "Authorization": `Bearer ${token}`,
@@ -248,11 +425,17 @@ export default function AdminPage() {
             enabled: editForm.enabled,
           }),
         })
+        if (!enableResponse.ok) {
+          const errorData = await enableResponse.json()
+          throw new Error(errorData.error || "Failed to update enabled status")
+        }
       }
 
       // Update 2FA
       if (editForm.twoFactorEnabled !== selectedUser.twoFactorEnabled) {
-        await fetch(`/api/admin/users/${selectedUser.id}`, {
+        const twoFaUrl = `/api/admin/users/${selectedUser.id}`
+        console.log("handleUpdateUser - Updating 2FA via:", twoFaUrl)
+        const twoFaResponse = await fetch(twoFaUrl, {
           method: "PUT",
           headers: {
             "Authorization": `Bearer ${token}`,
@@ -263,6 +446,10 @@ export default function AdminPage() {
             enabled: editForm.twoFactorEnabled,
           }),
         })
+        if (!twoFaResponse.ok) {
+          const errorData = await twoFaResponse.json()
+          throw new Error(errorData.error || "Failed to update 2FA")
+        }
       }
 
       toast({
@@ -346,6 +533,279 @@ export default function AdminPage() {
     }
   }
 
+  const fetchPendingCount = async () => {
+    try {
+      const token = getAuthToken()
+      if (!token) return
+
+      const response = await fetch("/api/admin/role-requests/pending", {
+        headers: {
+          "Authorization": `Bearer ${token}`,
+        },
+      })
+
+      if (response.ok) {
+        const data = await response.json()
+        setPendingCount(data.count || 0)
+      }
+    } catch (error) {
+      console.error("Error fetching pending count:", error)
+    }
+  }
+
+  const fetchRoleRequests = async () => {
+    setIsLoadingRequests(true)
+    try {
+      const token = getAuthToken()
+      if (!token) return
+
+      const response = await fetch("/api/admin/role-requests", {
+        headers: {
+          "Authorization": `Bearer ${token}`,
+        },
+      })
+
+      if (response.ok) {
+        const data = await response.json()
+        console.log("fetchRoleRequests - Received data:", data)
+        console.log("fetchRoleRequests - First request ID:", data[0]?.id)
+        // Ensure all requests have IDs
+        const requestsWithIds = data.map((req: any) => {
+          if (!req.id) {
+            console.warn("fetchRoleRequests - Request missing ID:", req)
+          }
+          return req
+        })
+        setRoleRequests(requestsWithIds)
+      }
+    } catch (error) {
+      console.error("Error fetching role requests:", error)
+      toast({
+        title: "Error",
+        description: "Failed to load role requests",
+        variant: "destructive",
+      })
+    } finally {
+      setIsLoadingRequests(false)
+    }
+  }
+
+  const handleInviteUser = async (e: React.FormEvent) => {
+    e.preventDefault()
+    
+    // Basic validation
+    if (!inviteForm.email || !inviteForm.email.trim()) {
+      toast({
+        title: "Validation Error",
+        description: "Email address is required",
+        variant: "destructive",
+      })
+      return
+    }
+
+    // Validate email format
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+    if (!emailRegex.test(inviteForm.email.trim())) {
+      toast({
+        title: "Validation Error",
+        description: "Please enter a valid email address",
+        variant: "destructive",
+      })
+      return
+    }
+
+    setIsInviting(true)
+
+    try {
+      const token = getAuthToken()
+      if (!token) return
+
+      const response = await fetch("/api/admin/users/invite", {
+        method: "POST",
+        headers: {
+          "Authorization": `Bearer ${token}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(inviteForm),
+      })
+
+      const data = await response.json()
+
+      if (!response.ok) {
+        // Show detailed error message from backend
+        const errorMessage = data.message || data.error || "Failed to invite user"
+        toast({
+          title: data.error || "Error",
+          description: errorMessage,
+          variant: "destructive",
+          duration: 6000, // Show longer for important errors
+        })
+        return
+      }
+
+      toast({
+        title: "Success",
+        description: `Invitation sent to ${inviteForm.email}`,
+      })
+
+      setIsInviteDialogOpen(false)
+      setInviteForm({
+        email: "",
+        role: "USER",
+        fullName: "",
+        personalMessage: "",
+      })
+      fetchUsers()
+    } catch (error: any) {
+      toast({
+        title: "Error",
+        description: error.message || "Failed to invite user. Please try again.",
+        variant: "destructive",
+        duration: 6000,
+      })
+    } finally {
+      setIsInviting(false)
+    }
+  }
+
+  const handleApproveRequest = async () => {
+    if (!selectedRequest) {
+      toast({
+        title: "Error",
+        description: "No request selected",
+        variant: "destructive",
+      })
+      return
+    }
+
+    if (!selectedRequest.id) {
+      console.error("handleApproveRequest - selectedRequest.id is undefined:", selectedRequest)
+      toast({
+        title: "Error",
+        description: "Request ID is missing. Please refresh and try again.",
+        variant: "destructive",
+      })
+      return
+    }
+
+    console.log("handleApproveRequest - Approving request with ID:", selectedRequest.id)
+    console.log("handleApproveRequest - Full request object:", selectedRequest)
+
+    setIsProcessingRequest(true)
+    try {
+      const token = getAuthToken()
+      if (!token) return
+
+      const url = `/api/admin/role-requests/${selectedRequest.id}/approve`
+      console.log("handleApproveRequest - Calling URL:", url)
+
+      const response = await fetch(url, {
+        method: "POST",
+        headers: {
+          "Authorization": `Bearer ${token}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          adminNotes: approveNotes || undefined,
+        }),
+      })
+
+      const data = await response.json()
+
+      if (!response.ok) {
+        throw new Error(data.error || "Failed to approve request")
+      }
+
+      toast({
+        title: "Success",
+        description: "Role request approved successfully",
+      })
+
+      setIsApproveDialogOpen(false)
+      setApproveNotes("")
+      setSelectedRequest(null)
+      fetchRoleRequests()
+      fetchPendingCount()
+      fetchUsers()
+    } catch (error: any) {
+      toast({
+        title: "Error",
+        description: error.message || "Failed to approve request",
+        variant: "destructive",
+      })
+    } finally {
+      setIsProcessingRequest(false)
+    }
+  }
+
+  const handleDenyRequest = async () => {
+    if (!selectedRequest || !denyReason.trim()) {
+      toast({
+        title: "Error",
+        description: "Please provide a reason for denial",
+        variant: "destructive",
+      })
+      return
+    }
+
+    if (!selectedRequest.id) {
+      console.error("handleDenyRequest - selectedRequest.id is undefined:", selectedRequest)
+      toast({
+        title: "Error",
+        description: "Request ID is missing. Please refresh and try again.",
+        variant: "destructive",
+      })
+      return
+    }
+
+    console.log("handleDenyRequest - Denying request with ID:", selectedRequest.id)
+
+    setIsProcessingRequest(true)
+    try {
+      const token = getAuthToken()
+      if (!token) return
+
+      const url = `/api/admin/role-requests/${selectedRequest.id}/deny`
+      console.log("handleDenyRequest - Calling URL:", url)
+
+      const response = await fetch(url, {
+        method: "POST",
+        headers: {
+          "Authorization": `Bearer ${token}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          reason: denyReason,
+        }),
+      })
+
+      const data = await response.json()
+
+      if (!response.ok) {
+        throw new Error(data.error || "Failed to deny request")
+      }
+
+      toast({
+        title: "Success",
+        description: "Role request denied",
+      })
+
+      setIsDenyDialogOpen(false)
+      setDenyReason("")
+      setSelectedRequest(null)
+      fetchRoleRequests()
+      fetchPendingCount()
+    } catch (error: any) {
+      toast({
+        title: "Error",
+        description: error.message || "Failed to deny request",
+        variant: "destructive",
+      })
+    } finally {
+      setIsProcessingRequest(false)
+    }
+  }
+
   const handleReset2FA = async (userId: string) => {
     try {
       const token = getAuthToken()
@@ -382,6 +842,188 @@ export default function AdminPage() {
     }
   }
 
+  // Delete user handlers
+  const handleDeleteUser = async () => {
+    if (!userToDelete) return
+
+    setIsDeleting(true)
+    try {
+      const token = getAuthToken()
+      if (!token) return
+
+      const response = await fetch(`/api/admin/users/${userToDelete.id}`, {
+        method: "DELETE",
+        headers: {
+          "Authorization": `Bearer ${token}`,
+        },
+      })
+
+      const data = await response.json()
+
+      if (!response.ok) {
+        throw new Error(data.message || data.error || "Failed to delete user")
+      }
+
+      toast({
+        title: "Success",
+        description: `User ${userToDelete.username} deleted successfully`,
+      })
+
+      setDeleteDialogOpen(false)
+      setUserToDelete(null)
+      setSelectedUserIds(new Set())
+      fetchUsers()
+    } catch (error: any) {
+      toast({
+        title: "Error",
+        description: error.message || "Failed to delete user",
+        variant: "destructive",
+      })
+    } finally {
+      setIsDeleting(false)
+    }
+  }
+
+  const handleBulkDelete = async () => {
+    if (selectedUserIds.size === 0) {
+      toast({
+        title: "Error",
+        description: "Please select at least one user to delete",
+        variant: "destructive",
+      })
+      return
+    }
+
+    setIsDeleting(true)
+    try {
+      const token = getAuthToken()
+      if (!token) return
+
+      const response = await fetch("/api/admin/users/bulk", {
+        method: "DELETE",
+        headers: {
+          "Authorization": `Bearer ${token}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          userIds: Array.from(selectedUserIds),
+        }),
+      })
+
+      const data = await response.json()
+
+      if (!response.ok) {
+        throw new Error(data.message || data.error || "Failed to delete users")
+      }
+
+      const deletedCount = data.deletedCount || 0
+      const errors = data.errors || []
+
+      if (errors.length > 0) {
+        toast({
+          title: "Partial Success",
+          description: `Deleted ${deletedCount} user(s). Some errors: ${errors.join(", ")}`,
+          variant: "default",
+        })
+      } else {
+        toast({
+          title: "Success",
+          description: `Successfully deleted ${deletedCount} user(s)`,
+        })
+      }
+
+      setDeleteDialogOpen(false)
+      setSelectedUserIds(new Set())
+      fetchUsers()
+    } catch (error: any) {
+      toast({
+        title: "Error",
+        description: error.message || "Failed to delete users",
+        variant: "destructive",
+      })
+    } finally {
+      setIsDeleting(false)
+    }
+  }
+
+  const handleDeleteAll = async () => {
+    setIsDeleting(true)
+    try {
+      const token = getAuthToken()
+      if (!token) return
+
+      const response = await fetch("/api/admin/users/all", {
+        method: "DELETE",
+        headers: {
+          "Authorization": `Bearer ${token}`,
+        },
+      })
+
+      const data = await response.json()
+
+      if (!response.ok) {
+        throw new Error(data.message || data.error || "Failed to delete users")
+      }
+
+      const deletedCount = data.deletedCount || 0
+      const errors = data.errors || []
+
+      if (errors.length > 0) {
+        toast({
+          title: "Partial Success",
+          description: `Deleted ${deletedCount} user(s). Some errors: ${errors.join(", ")}`,
+          variant: "default",
+        })
+      } else {
+        toast({
+          title: "Success",
+          description: `Successfully deleted ${deletedCount} user(s)`,
+        })
+      }
+
+      setDeleteDialogOpen(false)
+      setSelectedUserIds(new Set())
+      fetchUsers()
+    } catch (error: any) {
+      toast({
+        title: "Error",
+        description: error.message || "Failed to delete users",
+        variant: "destructive",
+      })
+    } finally {
+      setIsDeleting(false)
+    }
+  }
+
+  const toggleUserSelection = (userId: string) => {
+    const newSelection = new Set(selectedUserIds)
+    if (newSelection.has(userId)) {
+      newSelection.delete(userId)
+    } else {
+      newSelection.add(userId)
+    }
+    setSelectedUserIds(newSelection)
+  }
+
+  const toggleSelectAll = () => {
+    if (selectedUserIds.size === users.length) {
+      setSelectedUserIds(new Set())
+    } else {
+      const allIds = users
+        .filter(user => !currentUser || user.id !== currentUser.id)
+        .map(user => user.id)
+      setSelectedUserIds(new Set(allIds))
+    }
+  }
+
+  const openDeleteDialog = (mode: "single" | "bulk" | "all", user?: User) => {
+    setDeleteMode(mode)
+    if (mode === "single" && user) {
+      setUserToDelete(user)
+    }
+    setDeleteDialogOpen(true)
+  }
+
   if (isLoading) {
     return (
       <div className="flex items-center justify-center min-h-[400px]">
@@ -397,7 +1039,44 @@ export default function AdminPage() {
           <h1 className="text-3xl font-bold">Account Management</h1>
           <p className="text-muted-foreground">Manage users, roles, and permissions</p>
         </div>
-        <Dialog open={isCreateDialogOpen} onOpenChange={setIsCreateDialogOpen}>
+        {pendingCount > 0 && activeTab === "users" && (
+          <Alert className="bg-amber-50 dark:bg-amber-950/20 border-amber-200 dark:border-amber-800 max-w-md">
+            <AlertCircle className="h-4 w-4 text-amber-600 dark:text-amber-400" />
+            <AlertDescription className="text-amber-800 dark:text-amber-200">
+              <strong>{pendingCount} pending role request{pendingCount !== 1 ? "s" : ""}</strong>
+              <Button
+                variant="link"
+                className="p-0 h-auto ml-2 text-amber-800 dark:text-amber-200"
+                onClick={() => setActiveTab("requests")}
+              >
+                View Requests
+              </Button>
+            </AlertDescription>
+          </Alert>
+        )}
+      </div>
+
+      <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-4">
+        <TabsList>
+          <TabsTrigger value="users">
+            <Users className="w-4 h-4 mr-2" />
+            Users
+          </TabsTrigger>
+          <TabsTrigger value="requests">
+            <Shield className="w-4 h-4 mr-2" />
+            Role Requests
+            {pendingCount > 0 && (
+              <Badge variant="destructive" className="ml-2">
+                {pendingCount}
+              </Badge>
+            )}
+          </TabsTrigger>
+        </TabsList>
+
+        <TabsContent value="users" className="space-y-6">
+          <div className="flex items-center justify-between">
+            <div className="flex gap-2">
+              <Dialog open={isCreateDialogOpen} onOpenChange={setIsCreateDialogOpen}>
           <DialogTrigger asChild>
             <Button>
               <Plus className="w-4 h-4 mr-2" />
@@ -515,19 +1194,143 @@ export default function AdminPage() {
             </form>
           </DialogContent>
         </Dialog>
-      </div>
+        <Dialog open={isInviteDialogOpen} onOpenChange={setIsInviteDialogOpen}>
+          <DialogTrigger asChild>
+            <Button variant="outline">
+              <UserPlus className="w-4 h-4 mr-2" />
+              Invite User
+            </Button>
+          </DialogTrigger>
+          <DialogContent className="max-w-md">
+            <DialogHeader>
+              <DialogTitle>Invite New User</DialogTitle>
+              <DialogDescription>
+                Send an invitation email to a new user
+              </DialogDescription>
+            </DialogHeader>
+            <form onSubmit={handleInviteUser} className="space-y-4">
+              <div className="space-y-2">
+                <Label htmlFor="invite-email">Email Address *</Label>
+                <Input
+                  id="invite-email"
+                  type="email"
+                  value={inviteForm.email}
+                  onChange={(e) =>
+                    setInviteForm({ ...inviteForm, email: e.target.value })
+                  }
+                  required
+                  placeholder="user@company.com"
+                />
+                <p className="text-xs text-muted-foreground">
+                  The user will receive an invitation link
+                </p>
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="invite-role">Assign Role *</Label>
+                <Select
+                  value={inviteForm.role}
+                  onValueChange={(value) =>
+                    setInviteForm({ ...inviteForm, role: value })
+                  }
+                >
+                  <SelectTrigger>
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="USER">USER - Standard access (Recommended)</SelectItem>
+                    <SelectItem value="DEVELOPER">DEVELOPER - Full access except users</SelectItem>
+                    <SelectItem value="VIEWER">VIEWER - Read-only access</SelectItem>
+                    <SelectItem value="ADMIN">ADMIN - Full system access</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="invite-fullName">Full Name</Label>
+                <Input
+                  id="invite-fullName"
+                  value={inviteForm.fullName}
+                  onChange={(e) =>
+                    setInviteForm({ ...inviteForm, fullName: e.target.value })
+                  }
+                  placeholder="John Doe"
+                />
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="invite-message">Personal Message (optional)</Label>
+                <Textarea
+                  id="invite-message"
+                  value={inviteForm.personalMessage}
+                  onChange={(e) =>
+                    setInviteForm({ ...inviteForm, personalMessage: e.target.value })
+                  }
+                  placeholder="This will be included in the invitation email"
+                  rows={3}
+                />
+              </div>
+              <DialogFooter>
+                <Button
+                  type="button"
+                  variant="outline"
+                  onClick={() => setIsInviteDialogOpen(false)}
+                >
+                  Cancel
+                </Button>
+                <Button type="submit" disabled={isInviting}>
+                  {isInviting ? (
+                    <>
+                      <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                      Sending...
+                    </>
+                  ) : (
+                    <>
+                      <Mail className="w-4 h-4 mr-2" />
+                      Send Invitation
+                    </>
+                  )}
+                </Button>
+              </DialogFooter>
+            </form>
+          </DialogContent>
+        </Dialog>
+            </div>
+          </div>
 
-      {/* Search */}
+      {/* Search and Bulk Actions */}
       <Card>
         <CardContent className="pt-6">
-          <div className="flex items-center gap-2">
-            <Search className="w-4 h-4 text-muted-foreground" />
-            <Input
-              placeholder="Search users by username, email, or name..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              className="max-w-md"
-            />
+          <div className="flex items-center justify-between gap-4">
+            <div className="flex items-center gap-2 flex-1">
+              <Search className="w-4 h-4 text-muted-foreground" />
+              <Input
+                placeholder="Search users by username, email, or name..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="max-w-md"
+              />
+            </div>
+            <div className="flex items-center gap-2">
+              {selectedUserIds.size > 0 && (
+                <Button
+                  variant="destructive"
+                  size="sm"
+                  onClick={() => openDeleteDialog("bulk")}
+                  disabled={isDeleting}
+                >
+                  <Trash2 className="w-4 h-4 mr-2" />
+                  Delete Selected ({selectedUserIds.size})
+                </Button>
+              )}
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => openDeleteDialog("all")}
+                disabled={isDeleting || users.length === 0 || (currentUser && users.length === 1)}
+                title={currentUser && users.length === 1 ? "Cannot delete all users (you are the only user)" : "Delete all users except yourself"}
+              >
+                <Trash2 className="w-4 h-4 mr-2" />
+                Delete All
+              </Button>
+            </div>
           </div>
         </CardContent>
       </Card>
@@ -547,6 +1350,13 @@ export default function AdminPage() {
             <Table>
               <TableHeader>
                 <TableRow>
+                  <TableHead className="w-12">
+                    <Checkbox
+                      checked={selectedUserIds.size > 0 && selectedUserIds.size === users.filter(u => !currentUser || u.id !== currentUser.id).length}
+                      onCheckedChange={toggleSelectAll}
+                      disabled={users.filter(u => !currentUser || u.id !== currentUser.id).length === 0}
+                    />
+                  </TableHead>
                   <TableHead>Username</TableHead>
                   <TableHead>Email</TableHead>
                   <TableHead>Full Name</TableHead>
@@ -557,68 +1367,236 @@ export default function AdminPage() {
                 </TableRow>
               </TableHeader>
               <TableBody>
-                {users.map((user) => (
-                  <TableRow key={user.id}>
-                    <TableCell className="font-medium">{user.username}</TableCell>
-                    <TableCell>{user.email}</TableCell>
-                    <TableCell>{user.fullName || "-"}</TableCell>
-                    <TableCell>
-                      <div className="flex gap-1">
-                        {user.roles?.map((role) => (
-                          <Badge key={role} variant="secondary">
-                            {role}
-                          </Badge>
-                        ))}
-                      </div>
-                    </TableCell>
-                    <TableCell>
-                      <Badge variant={user.enabled ? "default" : "destructive"}>
-                        {user.enabled ? "Active" : "Disabled"}
-                      </Badge>
-                    </TableCell>
-                    <TableCell>
-                      <Badge variant={user.twoFactorEnabled ? "default" : "outline"}>
-                        {user.twoFactorEnabled ? "Enabled" : "Disabled"}
-                      </Badge>
-                    </TableCell>
-                    <TableCell>
-                      <div className="flex items-center gap-2">
-                        <Button
-                          variant="ghost"
-                          size="sm"
-                          onClick={() => openEditDialog(user)}
-                        >
-                          <Edit className="w-4 h-4" />
-                        </Button>
-                        <Button
-                          variant="ghost"
-                          size="sm"
-                          onClick={() => {
-                            setSelectedUser(user)
-                            setIsPasswordDialogOpen(true)
-                          }}
-                        >
-                          <Lock className="w-4 h-4" />
-                        </Button>
-                        {user.twoFactorEnabled && (
+                {users.map((user) => {
+                  const isCurrentUser = currentUser && user.id === currentUser.id
+                  const isSelected = selectedUserIds.has(user.id)
+                  
+                  return (
+                    <TableRow key={user.id}>
+                      <TableCell>
+                        <Checkbox
+                          checked={isSelected}
+                          onCheckedChange={() => toggleUserSelection(user.id)}
+                          disabled={isCurrentUser}
+                        />
+                      </TableCell>
+                      <TableCell className="font-medium">
+                        {user.username}
+                        {isCurrentUser && (
+                          <Badge variant="outline" className="ml-2 text-xs">You</Badge>
+                        )}
+                      </TableCell>
+                      <TableCell>{user.email}</TableCell>
+                      <TableCell>{user.fullName || "-"}</TableCell>
+                      <TableCell>
+                        <div className="flex gap-1">
+                          {user.roles?.map((role) => (
+                            <Badge key={role} variant="secondary">
+                              {role}
+                            </Badge>
+                          ))}
+                        </div>
+                      </TableCell>
+                      <TableCell>
+                        <Badge variant={user.enabled ? "default" : "destructive"}>
+                          {user.enabled ? "Active" : "Disabled"}
+                        </Badge>
+                      </TableCell>
+                      <TableCell>
+                        <Badge variant={user.twoFactorEnabled ? "default" : "outline"}>
+                          {user.twoFactorEnabled ? "Enabled" : "Disabled"}
+                        </Badge>
+                      </TableCell>
+                      <TableCell>
+                        <div className="flex items-center gap-2">
                           <Button
                             variant="ghost"
                             size="sm"
-                            onClick={() => handleReset2FA(user.id)}
-                            title="Reset 2FA"
+                            onClick={() => openEditDialog(user)}
                           >
-                            <Shield className="w-4 h-4" />
+                            <Edit className="w-4 h-4" />
                           </Button>
-                        )}
-                      </div>
-                    </TableCell>
-                  </TableRow>
-                ))}
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            onClick={() => {
+                              setSelectedUser(user)
+                              setIsPasswordDialogOpen(true)
+                            }}
+                          >
+                            <Lock className="w-4 h-4" />
+                          </Button>
+                          {user.twoFactorEnabled && (
+                            <Button
+                              variant="ghost"
+                              size="sm"
+                              onClick={() => handleReset2FA(user.id)}
+                              title="Reset 2FA"
+                            >
+                              <Shield className="w-4 h-4" />
+                            </Button>
+                          )}
+                          {!isCurrentUser && (
+                            <Button
+                              variant="ghost"
+                              size="sm"
+                              onClick={() => openDeleteDialog("single", user)}
+                              className="text-destructive hover:text-destructive hover:bg-destructive/10"
+                            >
+                              <Trash2 className="w-4 h-4" />
+                            </Button>
+                          )}
+                        </div>
+                      </TableCell>
+                    </TableRow>
+                  )
+                })}
               </TableBody>
             </Table>
           )}
         </CardContent>
       </Card>
+        </TabsContent>
+
+        <TabsContent value="requests" className="space-y-6">
+          <div className="flex items-center justify-between">
+            <div>
+              <h2 className="text-2xl font-bold">Role Change Requests</h2>
+              <p className="text-muted-foreground">
+                Review and manage role change requests from users
+              </p>
+            </div>
+            <Button
+              variant="outline"
+              onClick={fetchRoleRequests}
+              disabled={isLoadingRequests}
+            >
+              <Loader2 className={`w-4 h-4 mr-2 ${isLoadingRequests ? "animate-spin" : ""}`} />
+              Refresh
+            </Button>
+          </div>
+
+          {isLoadingRequests ? (
+            <div className="flex items-center justify-center py-12">
+              <Loader2 className="w-8 h-8 animate-spin" />
+            </div>
+          ) : roleRequests.length === 0 ? (
+            <Card>
+              <CardContent className="py-12 text-center">
+                <p className="text-muted-foreground">No role requests found</p>
+              </CardContent>
+            </Card>
+          ) : (
+            <div className="space-y-4">
+              {roleRequests.map((request) => (
+                <Card key={request.id}>
+                  <CardContent className="pt-6">
+                    <div className="flex items-start justify-between">
+                      <div className="space-y-2 flex-1">
+                        <div className="flex items-center gap-2">
+                          <h3 className="font-semibold">{request.username}</h3>
+                          <Badge
+                            variant={
+                              request.status === "PENDING"
+                                ? "default"
+                                : request.status === "APPROVED"
+                                ? "default"
+                                : "destructive"
+                            }
+                          >
+                            {request.status}
+                          </Badge>
+                        </div>
+                        <p className="text-sm text-muted-foreground">{request.email}</p>
+                        <div className="flex items-center gap-2 text-sm">
+                          <span className="font-medium">Current:</span>
+                          <Badge variant="outline">{request.currentRole}</Badge>
+                          <span className="mx-2">→</span>
+                          <span className="font-medium">Requested:</span>
+                          <Badge variant="secondary">{request.requestedRole}</Badge>
+                        </div>
+                        {request.reason && (
+                          <div className="mt-2 p-3 bg-muted rounded-lg">
+                            <p className="text-sm font-medium mb-1">Reason:</p>
+                            <p className="text-sm text-muted-foreground">{request.reason}</p>
+                          </div>
+                        )}
+                        <div className="flex items-center gap-4 text-xs text-muted-foreground">
+                          <span>
+                            Requested: {new Date(request.requestedAt).toLocaleString()}
+                          </span>
+                          {request.reviewedAt && (
+                            <span>
+                              Reviewed: {new Date(request.reviewedAt).toLocaleString()}
+                            </span>
+                          )}
+                          {request.reviewedBy && (
+                            <span>By: {request.reviewedBy}</span>
+                          )}
+                        </div>
+                        {request.adminNotes && (
+                          <div className="mt-2 p-3 bg-blue-50 dark:bg-blue-950/20 rounded-lg">
+                            <p className="text-sm font-medium mb-1">Admin Notes:</p>
+                            <p className="text-sm">{request.adminNotes}</p>
+                          </div>
+                        )}
+                      </div>
+                      {request.status === "PENDING" && (
+                        <div className="flex gap-2">
+                          <Button
+                            variant="default"
+                            size="sm"
+                            onClick={() => {
+                              console.log("Approve button clicked - Request object:", request)
+                              console.log("Approve button clicked - Request ID:", request.id)
+                              if (!request.id) {
+                                console.error("Approve button - Request missing ID!", request)
+                                toast({
+                                  title: "Error",
+                                  description: "Request ID is missing. Please refresh the page.",
+                                  variant: "destructive",
+                                })
+                                return
+                              }
+                              setSelectedRequest(request)
+                              setIsApproveDialogOpen(true)
+                            }}
+                          >
+                            <CheckCircle2 className="w-4 h-4 mr-2" />
+                            Approve
+                          </Button>
+                          <Button
+                            variant="destructive"
+                            size="sm"
+                            onClick={() => {
+                              console.log("Deny button clicked - Request object:", request)
+                              console.log("Deny button clicked - Request ID:", request.id)
+                              if (!request.id) {
+                                console.error("Deny button - Request missing ID!", request)
+                                toast({
+                                  title: "Error",
+                                  description: "Request ID is missing. Please refresh the page.",
+                                  variant: "destructive",
+                                })
+                                return
+                              }
+                              setSelectedRequest(request)
+                              setIsDenyDialogOpen(true)
+                            }}
+                          >
+                            <XCircle className="w-4 h-4 mr-2" />
+                            Deny
+                          </Button>
+                        </div>
+                      )}
+                    </div>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          )}
+        </TabsContent>
+      </Tabs>
 
       {/* Edit User Dialog */}
       <Dialog open={isEditDialogOpen} onOpenChange={setIsEditDialogOpen}>
@@ -747,7 +1725,219 @@ export default function AdminPage() {
           </DialogFooter>
         </DialogContent>
       </Dialog>
+
+      {/* Approve Request Dialog */}
+      <Dialog open={isApproveDialogOpen} onOpenChange={setIsApproveDialogOpen}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Approve Role Request</DialogTitle>
+            <DialogDescription>
+              Approve the role change request for {selectedRequest?.username}
+            </DialogDescription>
+          </DialogHeader>
+          {selectedRequest && (
+            <div className="space-y-4">
+              <div className="p-4 bg-muted rounded-lg space-y-2">
+                <p className="text-sm">
+                  <strong>User:</strong> {selectedRequest.username} ({selectedRequest.email})
+                </p>
+                <p className="text-sm">
+                  <strong>Current Role:</strong> {selectedRequest.currentRole}
+                </p>
+                <p className="text-sm">
+                  <strong>Requested Role:</strong> {selectedRequest.requestedRole}
+                </p>
+              </div>
+              {selectedRequest.reason && (
+                <div className="p-4 bg-muted rounded-lg">
+                  <p className="text-sm font-medium mb-2">Reason:</p>
+                  <p className="text-sm text-muted-foreground">{selectedRequest.reason}</p>
+                </div>
+              )}
+              <div className="space-y-2">
+                <Label htmlFor="approve-notes">Admin Notes (optional)</Label>
+                <Textarea
+                  id="approve-notes"
+                  value={approveNotes}
+                  onChange={(e) => setApproveNotes(e.target.value)}
+                  placeholder="Add any notes about this approval..."
+                  rows={3}
+                />
+              </div>
+            </div>
+          )}
+          <DialogFooter>
+            <Button
+              variant="outline"
+              onClick={() => {
+                setIsApproveDialogOpen(false)
+                setApproveNotes("")
+                setSelectedRequest(null)
+              }}
+            >
+              Cancel
+            </Button>
+            <Button onClick={handleApproveRequest} disabled={isProcessingRequest}>
+              {isProcessingRequest ? (
+                <>
+                  <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                  Approving...
+                </>
+              ) : (
+                <>
+                  <CheckCircle2 className="w-4 h-4 mr-2" />
+                  Approve Request
+                </>
+              )}
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+
+      {/* Deny Request Dialog */}
+      <Dialog open={isDenyDialogOpen} onOpenChange={setIsDenyDialogOpen}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Deny Role Request</DialogTitle>
+            <DialogDescription>
+              Deny the role change request for {selectedRequest?.username}
+            </DialogDescription>
+          </DialogHeader>
+          {selectedRequest && (
+            <div className="space-y-4">
+              <div className="p-4 bg-muted rounded-lg space-y-2">
+                <p className="text-sm">
+                  <strong>User:</strong> {selectedRequest.username} ({selectedRequest.email})
+                </p>
+                <p className="text-sm">
+                  <strong>Requested:</strong> {selectedRequest.currentRole} → {selectedRequest.requestedRole}
+                </p>
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="deny-reason">Reason for Denial *</Label>
+                <Textarea
+                  id="deny-reason"
+                  value={denyReason}
+                  onChange={(e) => setDenyReason(e.target.value)}
+                  placeholder="Please provide a reason for denying this request..."
+                  rows={4}
+                  required
+                />
+                <p className="text-xs text-muted-foreground">
+                  This reason will be shared with the user
+                </p>
+              </div>
+            </div>
+          )}
+          <DialogFooter>
+            <Button
+              variant="outline"
+              onClick={() => {
+                setIsDenyDialogOpen(false)
+                setDenyReason("")
+                setSelectedRequest(null)
+              }}
+            >
+              Cancel
+            </Button>
+            <Button
+              onClick={handleDenyRequest}
+              disabled={isProcessingRequest || !denyReason.trim()}
+              variant="destructive"
+            >
+              {isProcessingRequest ? (
+                <>
+                  <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                  Denying...
+                </>
+              ) : (
+                <>
+                  <XCircle className="w-4 h-4 mr-2" />
+                  Deny Request
+                </>
+              )}
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+
+      {/* Delete Confirmation Dialog */}
+      <Dialog open={deleteDialogOpen} onOpenChange={setDeleteDialogOpen}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>
+              {deleteMode === "single" && "Delete User"}
+              {deleteMode === "bulk" && "Delete Selected Users"}
+              {deleteMode === "all" && "Delete All Users"}
+            </DialogTitle>
+            <DialogDescription>
+              {deleteMode === "single" && userToDelete && (
+                <>Are you sure you want to delete user <strong>{userToDelete.username}</strong>? This action cannot be undone.</>
+              )}
+              {deleteMode === "bulk" && (
+                <>Are you sure you want to delete {selectedUserIds.size} selected user(s)? This action cannot be undone.</>
+              )}
+              {deleteMode === "all" && (
+                <>Are you sure you want to delete all users except yourself? This action cannot be undone. You will not be able to delete yourself.</>
+              )}
+            </DialogDescription>
+          </DialogHeader>
+          <Alert className="mt-4">
+            <AlertCircle className="h-4 w-4" />
+            <AlertDescription>
+              {deleteMode === "single" && "This will permanently delete the user account and all associated data."}
+              {deleteMode === "bulk" && "This will permanently delete all selected user accounts and their associated data."}
+              {deleteMode === "all" && "This will permanently delete all user accounts except your own. You cannot delete yourself."}
+            </AlertDescription>
+          </Alert>
+          <DialogFooter>
+            <Button
+              variant="outline"
+              onClick={() => {
+                setDeleteDialogOpen(false)
+                setUserToDelete(null)
+              }}
+              disabled={isDeleting}
+            >
+              Cancel
+            </Button>
+            <Button
+              variant="destructive"
+              onClick={() => {
+                if (deleteMode === "single") {
+                  handleDeleteUser()
+                } else if (deleteMode === "bulk") {
+                  handleBulkDelete()
+                } else {
+                  handleDeleteAll()
+                }
+              }}
+              disabled={isDeleting}
+            >
+              {isDeleting ? (
+                <>
+                  <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                  Deleting...
+                </>
+              ) : (
+                <>
+                  <Trash2 className="w-4 h-4 mr-2" />
+                  Delete
+                </>
+              )}
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </div>
+  )
+}
+
+export default function AdminPage() {
+  return (
+    <RouteGuard requireAdmin>
+      <AdminPageContent />
+    </RouteGuard>
   )
 }
 

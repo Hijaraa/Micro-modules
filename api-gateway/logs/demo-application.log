@@ -1,93 +1,31 @@
-2025-11-24 11:05:10.603 [main] INFO com.safeops.api_gateway.ApiGatewayApplicationTests - Starting ApiGatewayApplicationTests using Java 21.0.9 with PID 31928 (started by CODE212 Student in C:\Users\CODE212 Student\IdeaProjects\SafeOps-LogMiner\api-gateway)
-2025-11-24 11:05:10.605 [main] INFO com.safeops.api_gateway.ApiGatewayApplicationTests - No active profile set, falling back to 1 default profile: "default"
-2025-11-24 11:05:12.136 [main] INFO org.springframework.data.repository.config.RepositoryConfigurationDelegate - Multiple Spring Data modules found, entering strict repository configuration mode
-2025-11-24 11:05:12.140 [main] INFO org.springframework.data.repository.config.RepositoryConfigurationDelegate - Bootstrapping Spring Data Redis repositories in DEFAULT mode.
-2025-11-24 11:05:12.176 [main] INFO org.springframework.data.repository.config.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 19 ms. Found 0 Redis repository interfaces.
-2025-11-24 11:05:12.414 [main] INFO org.springframework.cloud.context.scope.GenericScope - BeanFactory id=f9d7be4d-18c4-3d72-9047-d08f48177b98
-2025-11-24 11:05:12.867 [main] INFO org.springframework.boot.autoconfigure.security.reactive.ReactiveUserDetailsServiceAutoConfiguration - 
+2025-11-27 09:51:14.354 [main] INFO com.safeops.api_gateway.ApiGatewayApplicationTests - Starting ApiGatewayApplicationTests using Java 21.0.9 with PID 22172 (started by CODE212 Student in C:\Users\CODE212 Student\IdeaProjects\SafeOps-LogMiner\api-gateway)
+2025-11-27 09:51:14.374 [main] INFO com.safeops.api_gateway.ApiGatewayApplicationTests - No active profile set, falling back to 1 default profile: "default"
+2025-11-27 09:51:15.863 [main] INFO org.springframework.data.repository.config.RepositoryConfigurationDelegate - Multiple Spring Data modules found, entering strict repository configuration mode
+2025-11-27 09:51:15.869 [main] INFO org.springframework.data.repository.config.RepositoryConfigurationDelegate - Bootstrapping Spring Data Redis repositories in DEFAULT mode.
+2025-11-27 09:51:15.903 [main] INFO org.springframework.data.repository.config.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 14 ms. Found 0 Redis repository interfaces.
+2025-11-27 09:51:16.144 [main] INFO org.springframework.cloud.context.scope.GenericScope - BeanFactory id=f9d7be4d-18c4-3d72-9047-d08f48177b98
+2025-11-27 09:51:16.574 [main] INFO org.springframework.boot.autoconfigure.security.reactive.ReactiveUserDetailsServiceAutoConfiguration - 
 
-Using generated security password: bb126a5c-2e99-48ba-a849-a23aeada3ee2
+Using generated security password: f9ded022-4495-4cd5-b560-c3eb6ec6ac62
 
-2025-11-24 11:05:14.272 [main] INFO org.springframework.cloud.gateway.route.RouteDefinitionRouteLocator - Loaded RoutePredicateFactory [After]
-2025-11-24 11:05:14.272 [main] INFO org.springframework.cloud.gateway.route.RouteDefinitionRouteLocator - Loaded RoutePredicateFactory [Before]
-2025-11-24 11:05:14.272 [main] INFO org.springframework.cloud.gateway.route.RouteDefinitionRouteLocator - Loaded RoutePredicateFactory [Between]
-2025-11-24 11:05:14.272 [main] INFO org.springframework.cloud.gateway.route.RouteDefinitionRouteLocator - Loaded RoutePredicateFactory [Cookie]
-2025-11-24 11:05:14.272 [main] INFO org.springframework.cloud.gateway.route.RouteDefinitionRouteLocator - Loaded RoutePredicateFactory [Header]
-2025-11-24 11:05:14.272 [main] INFO org.springframework.cloud.gateway.route.RouteDefinitionRouteLocator - Loaded RoutePredicateFactory [Host]
-2025-11-24 11:05:14.272 [main] INFO org.springframework.cloud.gateway.route.RouteDefinitionRouteLocator - Loaded RoutePredicateFactory [Method]
-2025-11-24 11:05:14.272 [main] INFO org.springframework.cloud.gateway.route.RouteDefinitionRouteLocator - Loaded RoutePredicateFactory [Path]
-2025-11-24 11:05:14.272 [main] INFO org.springframework.cloud.gateway.route.RouteDefinitionRouteLocator - Loaded RoutePredicateFactory [Query]
-2025-11-24 11:05:14.272 [main] INFO org.springframework.cloud.gateway.route.RouteDefinitionRouteLocator - Loaded RoutePredicateFactory [ReadBody]
-2025-11-24 11:05:14.272 [main] INFO org.springframework.cloud.gateway.route.RouteDefinitionRouteLocator - Loaded RoutePredicateFactory [RemoteAddr]
-2025-11-24 11:05:14.272 [main] INFO org.springframework.cloud.gateway.route.RouteDefinitionRouteLocator - Loaded RoutePredicateFactory [XForwardedRemoteAddr]
-2025-11-24 11:05:14.273 [main] INFO org.springframework.cloud.gateway.route.RouteDefinitionRouteLocator - Loaded RoutePredicateFactory [Weight]
-2025-11-24 11:05:14.273 [main] INFO org.springframework.cloud.gateway.route.RouteDefinitionRouteLocator - Loaded RoutePredicateFactory [CloudFoundryRouteService]
-2025-11-24 11:05:14.387 [main] DEBUG org.springframework.web.reactive.handler.SimpleUrlHandlerMapping - Patterns [/webjars/**, /**] in 'resourceHandlerMapping'
-2025-11-24 11:05:14.574 [main] INFO org.springframework.boot.actuate.endpoint.web.EndpointLinksResolver - Exposing 3 endpoints beneath base path '/actuator'
-2025-11-24 11:05:14.657 [main] DEBUG org.springframework.web.reactive.result.method.annotation.ControllerMethodResolver - ControllerAdvice beans: 0 @ModelAttribute, 0 @InitBinder, 1 @ExceptionHandler
-2025-11-24 11:05:14.702 [main] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - enableLoggingRequestDetails='false': form data and headers will be masked to prevent unsafe logging of potentially sensitive data
-2025-11-24 11:05:14.946 [main] DEBUG org.springframework.scheduling.concurrent.ThreadPoolTaskExecutor - Initializing ExecutorService 'applicationTaskExecutor'
-2025-11-24 11:05:15.224 [main] INFO com.safeops.api_gateway.ApiGatewayApplicationTests - Started ApiGatewayApplicationTests in 5.159 seconds (process running for 6.804)
-2025-11-24 11:05:16.202 [SpringApplicationShutdownHook] DEBUG org.springframework.scheduling.concurrent.ThreadPoolTaskExecutor - Shutting down ExecutorService 'applicationTaskExecutor'
-2025-11-25 13:50:33.993 [main] INFO com.safeops.api_gateway.ApiGatewayApplicationTests - Starting ApiGatewayApplicationTests using Java 21.0.9 with PID 14244 (started by CODE212 Student in C:\Users\CODE212 Student\IdeaProjects\SafeOps-LogMiner\api-gateway)
-2025-11-25 13:50:33.995 [main] INFO com.safeops.api_gateway.ApiGatewayApplicationTests - No active profile set, falling back to 1 default profile: "default"
-2025-11-25 13:50:35.478 [main] INFO org.springframework.data.repository.config.RepositoryConfigurationDelegate - Multiple Spring Data modules found, entering strict repository configuration mode
-2025-11-25 13:50:35.481 [main] INFO org.springframework.data.repository.config.RepositoryConfigurationDelegate - Bootstrapping Spring Data Redis repositories in DEFAULT mode.
-2025-11-25 13:50:35.516 [main] INFO org.springframework.data.repository.config.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 16 ms. Found 0 Redis repository interfaces.
-2025-11-25 13:50:35.784 [main] INFO org.springframework.cloud.context.scope.GenericScope - BeanFactory id=f9d7be4d-18c4-3d72-9047-d08f48177b98
-2025-11-25 13:50:36.282 [main] INFO org.springframework.boot.autoconfigure.security.reactive.ReactiveUserDetailsServiceAutoConfiguration - 
-
-Using generated security password: 5ca1479b-7272-415d-8176-8cbd780e4309
-
-2025-11-25 13:50:37.782 [main] INFO org.springframework.cloud.gateway.route.RouteDefinitionRouteLocator - Loaded RoutePredicateFactory [After]
-2025-11-25 13:50:37.782 [main] INFO org.springframework.cloud.gateway.route.RouteDefinitionRouteLocator - Loaded RoutePredicateFactory [Before]
-2025-11-25 13:50:37.782 [main] INFO org.springframework.cloud.gateway.route.RouteDefinitionRouteLocator - Loaded RoutePredicateFactory [Between]
-2025-11-25 13:50:37.782 [main] INFO org.springframework.cloud.gateway.route.RouteDefinitionRouteLocator - Loaded RoutePredicateFactory [Cookie]
-2025-11-25 13:50:37.782 [main] INFO org.springframework.cloud.gateway.route.RouteDefinitionRouteLocator - Loaded RoutePredicateFactory [Header]
-2025-11-25 13:50:37.782 [main] INFO org.springframework.cloud.gateway.route.RouteDefinitionRouteLocator - Loaded RoutePredicateFactory [Host]
-2025-11-25 13:50:37.782 [main] INFO org.springframework.cloud.gateway.route.RouteDefinitionRouteLocator - Loaded RoutePredicateFactory [Method]
-2025-11-25 13:50:37.782 [main] INFO org.springframework.cloud.gateway.route.RouteDefinitionRouteLocator - Loaded RoutePredicateFactory [Path]
-2025-11-25 13:50:37.782 [main] INFO org.springframework.cloud.gateway.route.RouteDefinitionRouteLocator - Loaded RoutePredicateFactory [Query]
-2025-11-25 13:50:37.782 [main] INFO org.springframework.cloud.gateway.route.RouteDefinitionRouteLocator - Loaded RoutePredicateFactory [ReadBody]
-2025-11-25 13:50:37.782 [main] INFO org.springframework.cloud.gateway.route.RouteDefinitionRouteLocator - Loaded RoutePredicateFactory [RemoteAddr]
-2025-11-25 13:50:37.782 [main] INFO org.springframework.cloud.gateway.route.RouteDefinitionRouteLocator - Loaded RoutePredicateFactory [XForwardedRemoteAddr]
-2025-11-25 13:50:37.782 [main] INFO org.springframework.cloud.gateway.route.RouteDefinitionRouteLocator - Loaded RoutePredicateFactory [Weight]
-2025-11-25 13:50:37.782 [main] INFO org.springframework.cloud.gateway.route.RouteDefinitionRouteLocator - Loaded RoutePredicateFactory [CloudFoundryRouteService]
-2025-11-25 13:50:37.896 [main] DEBUG org.springframework.web.reactive.handler.SimpleUrlHandlerMapping - Patterns [/webjars/**, /**] in 'resourceHandlerMapping'
-2025-11-25 13:50:38.085 [main] INFO org.springframework.boot.actuate.endpoint.web.EndpointLinksResolver - Exposing 3 endpoints beneath base path '/actuator'
-2025-11-25 13:50:38.150 [main] DEBUG org.springframework.web.reactive.result.method.annotation.ControllerMethodResolver - ControllerAdvice beans: 0 @ModelAttribute, 0 @InitBinder, 1 @ExceptionHandler
-2025-11-25 13:50:38.189 [main] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - enableLoggingRequestDetails='false': form data and headers will be masked to prevent unsafe logging of potentially sensitive data
-2025-11-25 13:50:38.467 [main] DEBUG org.springframework.scheduling.concurrent.ThreadPoolTaskExecutor - Initializing ExecutorService 'applicationTaskExecutor'
-2025-11-25 13:50:38.726 [main] INFO com.safeops.api_gateway.ApiGatewayApplicationTests - Started ApiGatewayApplicationTests in 5.288 seconds (process running for 6.788)
-2025-11-25 13:50:39.731 [SpringApplicationShutdownHook] DEBUG org.springframework.scheduling.concurrent.ThreadPoolTaskExecutor - Shutting down ExecutorService 'applicationTaskExecutor'
-2025-11-25 16:23:08.587 [main] INFO com.safeops.api_gateway.ApiGatewayApplicationTests - Starting ApiGatewayApplicationTests using Java 21.0.9 with PID 25492 (started by CODE212 Student in C:\Users\CODE212 Student\IdeaProjects\SafeOps-LogMiner\api-gateway)
-2025-11-25 16:23:08.593 [main] INFO com.safeops.api_gateway.ApiGatewayApplicationTests - No active profile set, falling back to 1 default profile: "default"
-2025-11-25 16:23:09.970 [main] INFO org.springframework.data.repository.config.RepositoryConfigurationDelegate - Multiple Spring Data modules found, entering strict repository configuration mode
-2025-11-25 16:23:09.974 [main] INFO org.springframework.data.repository.config.RepositoryConfigurationDelegate - Bootstrapping Spring Data Redis repositories in DEFAULT mode.
-2025-11-25 16:23:10.003 [main] INFO org.springframework.data.repository.config.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 16 ms. Found 0 Redis repository interfaces.
-2025-11-25 16:23:10.224 [main] INFO org.springframework.cloud.context.scope.GenericScope - BeanFactory id=f9d7be4d-18c4-3d72-9047-d08f48177b98
-2025-11-25 16:23:10.665 [main] INFO org.springframework.boot.autoconfigure.security.reactive.ReactiveUserDetailsServiceAutoConfiguration - 
-
-Using generated security password: eaf442eb-9e0e-441d-9a41-727b3c477c5f
-
-2025-11-25 16:23:12.123 [main] INFO org.springframework.cloud.gateway.route.RouteDefinitionRouteLocator - Loaded RoutePredicateFactory [After]
-2025-11-25 16:23:12.124 [main] INFO org.springframework.cloud.gateway.route.RouteDefinitionRouteLocator - Loaded RoutePredicateFactory [Before]
-2025-11-25 16:23:12.124 [main] INFO org.springframework.cloud.gateway.route.RouteDefinitionRouteLocator - Loaded RoutePredicateFactory [Between]
-2025-11-25 16:23:12.124 [main] INFO org.springframework.cloud.gateway.route.RouteDefinitionRouteLocator - Loaded RoutePredicateFactory [Cookie]
-2025-11-25 16:23:12.124 [main] INFO org.springframework.cloud.gateway.route.RouteDefinitionRouteLocator - Loaded RoutePredicateFactory [Header]
-2025-11-25 16:23:12.124 [main] INFO org.springframework.cloud.gateway.route.RouteDefinitionRouteLocator - Loaded RoutePredicateFactory [Host]
-2025-11-25 16:23:12.124 [main] INFO org.springframework.cloud.gateway.route.RouteDefinitionRouteLocator - Loaded RoutePredicateFactory [Method]
-2025-11-25 16:23:12.124 [main] INFO org.springframework.cloud.gateway.route.RouteDefinitionRouteLocator - Loaded RoutePredicateFactory [Path]
-2025-11-25 16:23:12.125 [main] INFO org.springframework.cloud.gateway.route.RouteDefinitionRouteLocator - Loaded RoutePredicateFactory [Query]
-2025-11-25 16:23:12.125 [main] INFO org.springframework.cloud.gateway.route.RouteDefinitionRouteLocator - Loaded RoutePredicateFactory [ReadBody]
-2025-11-25 16:23:12.125 [main] INFO org.springframework.cloud.gateway.route.RouteDefinitionRouteLocator - Loaded RoutePredicateFactory [RemoteAddr]
-2025-11-25 16:23:12.125 [main] INFO org.springframework.cloud.gateway.route.RouteDefinitionRouteLocator - Loaded RoutePredicateFactory [XForwardedRemoteAddr]
-2025-11-25 16:23:12.125 [main] INFO org.springframework.cloud.gateway.route.RouteDefinitionRouteLocator - Loaded RoutePredicateFactory [Weight]
-2025-11-25 16:23:12.125 [main] INFO org.springframework.cloud.gateway.route.RouteDefinitionRouteLocator - Loaded RoutePredicateFactory [CloudFoundryRouteService]
-2025-11-25 16:23:12.226 [main] DEBUG org.springframework.web.reactive.handler.SimpleUrlHandlerMapping - Patterns [/webjars/**, /**] in 'resourceHandlerMapping'
-2025-11-25 16:23:12.392 [main] INFO org.springframework.boot.actuate.endpoint.web.EndpointLinksResolver - Exposing 3 endpoints beneath base path '/actuator'
-2025-11-25 16:23:12.447 [main] DEBUG org.springframework.web.reactive.result.method.annotation.ControllerMethodResolver - ControllerAdvice beans: 0 @ModelAttribute, 0 @InitBinder, 1 @ExceptionHandler
-2025-11-25 16:23:12.486 [main] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - enableLoggingRequestDetails='false': form data and headers will be masked to prevent unsafe logging of potentially sensitive data
-2025-11-25 16:23:12.700 [main] DEBUG org.springframework.scheduling.concurrent.ThreadPoolTaskExecutor - Initializing ExecutorService 'applicationTaskExecutor'
-2025-11-25 16:23:12.925 [main] INFO com.safeops.api_gateway.ApiGatewayApplicationTests - Started ApiGatewayApplicationTests in 4.862 seconds (process running for 6.4)
-2025-11-25 16:23:13.829 [SpringApplicationShutdownHook] DEBUG org.springframework.scheduling.concurrent.ThreadPoolTaskExecutor - Shutting down ExecutorService 'applicationTaskExecutor'
+2025-11-27 09:51:17.963 [main] INFO org.springframework.cloud.gateway.route.RouteDefinitionRouteLocator - Loaded RoutePredicateFactory [After]
+2025-11-27 09:51:17.963 [main] INFO org.springframework.cloud.gateway.route.RouteDefinitionRouteLocator - Loaded RoutePredicateFactory [Before]
+2025-11-27 09:51:17.963 [main] INFO org.springframework.cloud.gateway.route.RouteDefinitionRouteLocator - Loaded RoutePredicateFactory [Between]
+2025-11-27 09:51:17.963 [main] INFO org.springframework.cloud.gateway.route.RouteDefinitionRouteLocator - Loaded RoutePredicateFactory [Cookie]
+2025-11-27 09:51:17.963 [main] INFO org.springframework.cloud.gateway.route.RouteDefinitionRouteLocator - Loaded RoutePredicateFactory [Header]
+2025-11-27 09:51:17.963 [main] INFO org.springframework.cloud.gateway.route.RouteDefinitionRouteLocator - Loaded RoutePredicateFactory [Host]
+2025-11-27 09:51:17.963 [main] INFO org.springframework.cloud.gateway.route.RouteDefinitionRouteLocator - Loaded RoutePredicateFactory [Method]
+2025-11-27 09:51:17.963 [main] INFO org.springframework.cloud.gateway.route.RouteDefinitionRouteLocator - Loaded RoutePredicateFactory [Path]
+2025-11-27 09:51:17.963 [main] INFO org.springframework.cloud.gateway.route.RouteDefinitionRouteLocator - Loaded RoutePredicateFactory [Query]
+2025-11-27 09:51:17.963 [main] INFO org.springframework.cloud.gateway.route.RouteDefinitionRouteLocator - Loaded RoutePredicateFactory [ReadBody]
+2025-11-27 09:51:17.963 [main] INFO org.springframework.cloud.gateway.route.RouteDefinitionRouteLocator - Loaded RoutePredicateFactory [RemoteAddr]
+2025-11-27 09:51:17.963 [main] INFO org.springframework.cloud.gateway.route.RouteDefinitionRouteLocator - Loaded RoutePredicateFactory [XForwardedRemoteAddr]
+2025-11-27 09:51:17.963 [main] INFO org.springframework.cloud.gateway.route.RouteDefinitionRouteLocator - Loaded RoutePredicateFactory [Weight]
+2025-11-27 09:51:17.963 [main] INFO org.springframework.cloud.gateway.route.RouteDefinitionRouteLocator - Loaded RoutePredicateFactory [CloudFoundryRouteService]
+2025-11-27 09:51:18.089 [main] DEBUG org.springframework.web.reactive.handler.SimpleUrlHandlerMapping - Patterns [/webjars/**, /**] in 'resourceHandlerMapping'
+2025-11-27 09:51:18.244 [main] INFO org.springframework.boot.actuate.endpoint.web.EndpointLinksResolver - Exposing 3 endpoints beneath base path '/actuator'
+2025-11-27 09:51:18.318 [main] DEBUG org.springframework.web.reactive.result.method.annotation.ControllerMethodResolver - ControllerAdvice beans: 0 @ModelAttribute, 0 @InitBinder, 1 @ExceptionHandler
+2025-11-27 09:51:18.353 [main] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - enableLoggingRequestDetails='false': form data and headers will be masked to prevent unsafe logging of potentially sensitive data
+2025-11-27 09:51:18.619 [main] DEBUG org.springframework.scheduling.concurrent.ThreadPoolTaskExecutor - Initializing ExecutorService 'applicationTaskExecutor'
+2025-11-27 09:51:18.914 [main] INFO com.safeops.api_gateway.ApiGatewayApplicationTests - Started ApiGatewayApplicationTests in 5.108 seconds (process running for 6.57)
+2025-11-27 09:51:19.904 [SpringApplicationShutdownHook] DEBUG org.springframework.scheduling.concurrent.ThreadPoolTaskExecutor - Shutting down ExecutorService 'applicationTaskExecutor'

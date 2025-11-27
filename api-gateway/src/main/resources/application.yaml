@@ -13,6 +13,7 @@ spring:
       # Configuration globale
       default-filters:
         - DedupeResponseHeader=Access-Control-Allow-Credentials Access-Control-Allow-Origin
+        - name: ClientIp  # Forward real client IP to downstream services
       
       # CORS Configuration
       globalcors:
@@ -34,7 +35,17 @@ spring:
       # ==========================================
       routes:
         # ========================================
-        #     ROUTE 1: AUTHENTICATION (PUBLIC)
+        #     ROUTE 1: SETUP (PUBLIC - Initial admin creation)
+        # ========================================
+        - id: setup-service
+          uri: http://localhost:9091  # LogCollector
+          predicates:
+            - Path=/api/setup/**
+          filters:
+            - RewritePath=/api/setup/(?<segment>.*), /api/setup/${segment}
+        
+        # ========================================
+        #     ROUTE 2: AUTHENTICATION (PUBLIC)
         # ========================================
         - id: auth-service
           uri: http://localhost:9091  # LogCollector qui gère l'auth
@@ -44,7 +55,18 @@ spring:
             - RewritePath=/api/auth/(?<segment>.*), /api/auth/${segment}
         
         # ========================================
-        #     ROUTE 2: WEBHOOKS (PUBLIC)
+        #     ROUTE 2.5: ADMIN (PROTÉGÉ)
+        # ========================================
+        - id: admin-service
+          uri: http://localhost:9091  # LogCollector
+          predicates:
+            - Path=/api/admin/**
+          filters:
+            - RewritePath=/api/admin/(?<segment>.*), /api/admin/${segment}
+            - name: JwtAuthentication  # Filtre JWT custom
+        
+        # ========================================
+        #     ROUTE 3: WEBHOOKS (PUBLIC)
         # ========================================
         - id: webhooks-service
           uri: http://localhost:9091  # LogCollector
@@ -54,7 +76,7 @@ spring:
             - RewritePath=/api/webhooks/(?<segment>.*), /api/webhooks/${segment}
         
         # ========================================
-        #     ROUTE 3: LOGS (PROTÉGÉ)
+        #     ROUTE 4: LOGS (PROTÉGÉ)
         # ========================================
         - id: logs-service
           uri: http://localhost:9091  # LogCollector
@@ -65,7 +87,7 @@ spring:
             - name: JwtAuthentication  # Filtre JWT custom
         
         # ========================================
-        #     ROUTE 4: LOG PARSER (PROTÉGÉ)
+        #     ROUTE 5: LOG PARSER (PROTÉGÉ)
         # ========================================
         - id: parser-service
           uri: http://localhost:8082  # LogParser
@@ -76,7 +98,7 @@ spring:
             - name: JwtAuthentication
         
         # ========================================
-        #     ROUTE 5: VULNERABILITY DETECTOR (PROTÉGÉ)
+        #     ROUTE 6: VULNERABILITY DETECTOR (PROTÉGÉ)
         # ========================================
         - id: vuln-service
           uri: http://localhost:8083  # VulnDetector
@@ -87,7 +109,7 @@ spring:
             - name: JwtAuthentication
         
         # ========================================
-        #     ROUTE 6: REPORTS (PROTÉGÉ)
+        #     ROUTE 7: REPORTS (PROTÉGÉ)
         # ========================================
         - id: reports-service
           uri: http://localhost:8084  # ReportGenerator
@@ -98,7 +120,7 @@ spring:
             - name: JwtAuthentication
         
         # ========================================
-        #     ROUTE 7: ANOMALY DETECTION (PROTÉGÉ)
+        #     ROUTE 8: ANOMALY DETECTION (PROTÉGÉ)
         # ========================================
         - id: anomaly-service
           uri: http://localhost:8085  # AnomalyDetector

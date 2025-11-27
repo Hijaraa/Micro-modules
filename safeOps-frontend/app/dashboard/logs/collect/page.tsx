@@ -24,8 +24,9 @@ import {
   getJenkinsJobs,
 } from "@/lib/services/logs.service"
 import type { JenkinsJob } from "@/types/logs.types"
+import { RouteGuard } from "@/components/auth/RouteGuard"
 
-export default function CollectLogsPage() {
+function CollectLogsPageContent() {
   const router = useRouter()
   const { toast } = useToast()
   const [loading, setLoading] = useState(false)
@@ -580,6 +581,14 @@ export default function CollectLogsPage() {
         </TabsContent>
       </Tabs>
     </div>
+  )
+}
+
+export default function CollectLogsPage() {
+  return (
+    <RouteGuard requireCollect>
+      <CollectLogsPageContent />
+    </RouteGuard>
   )
 }
 

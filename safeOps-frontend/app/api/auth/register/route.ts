@@ -1,5 +1,6 @@
 import { type NextRequest, NextResponse } from "next/server"
 import { API_BASE_URL, API_ENDPOINTS } from "@/lib/api-config"
+import { createApiHeaders } from "@/lib/api-helpers"
 
 /**
  * Register API Route
@@ -17,7 +18,7 @@ import { API_BASE_URL, API_ENDPOINTS } from "@/lib/api-config"
 
 export async function POST(request: NextRequest) {
   try {
-    const { username, email, fullName, password } = await request.json()
+    const { username, email, fullName, password, role } = await request.json()
 
     // Basic validation (Spring Boot will also validate)
     if (!username || !email || !fullName || !password) {
@@ -32,14 +33,13 @@ export async function POST(request: NextRequest) {
     
     const response = await fetch(backendUrl, {
       method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
+      headers: createApiHeaders(request),
       body: JSON.stringify({ 
         username, 
         email, 
         fullName, 
-        password 
+        password,
+        role: role || "USER" // Default to USER if not provided
       }),
     })
 
@@ -63,9 +63,7 @@ export async function POST(request: NextRequest) {
       try {
         const loginResponse = await fetch(`${API_BASE_URL}${API_ENDPOINTS.LOGIN}`, {
           method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
+          headers: createApiHeaders(request),
           body: JSON.stringify({ username, password }),
         })
 

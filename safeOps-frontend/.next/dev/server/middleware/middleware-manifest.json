@@ -1,0 +1,31 @@
+{
+  "sorted_middleware": [],
+  "middleware": {
+    "/": {
+      "files": [
+        "server/edge/chunks/IdeaProjects_SafeOps-LogMiner_safeOps-frontend_3646841e._.js",
+        "server/edge/chunks/[root-of-the-server]__263af54d._.js",
+        "server/edge/chunks/turbopack-IdeaProjects_SafeOps-LogMiner_safeOps-frontend_edge-wrapper_3623e163.js"
+      ],
+      "name": "middleware",
+      "page": "/",
+      "matchers": [
+        {
+          "regexp": "/:nextData(_next/data/[^/]{1,})?/((?!api|_next/static|_next/image|favicon.ico|.*\\..*).*){(\\\\.json)}?",
+          "originalSource": "/((?!api|_next/static|_next/image|favicon.ico|.*\\..*).*)"
+        }
+      ],
+      "wasm": [],
+      "assets": [],
+      "env": {
+        "__NEXT_BUILD_ID": "development",
+        "NEXT_SERVER_ACTIONS_ENCRYPTION_KEY": "yNFjzGU/Ha3FpZUBdSJUxMqQD2hBcyY/DBhhOJKExh8=",
+        "__NEXT_PREVIEW_MODE_ID": "0ca52de52995a40a086d21f623f62c76",
+        "__NEXT_PREVIEW_MODE_ENCRYPTION_KEY": "09e5726103b53dc9e0a4731ec5b5494ae2540428aee585fe2e47c01d87da73a0",
+        "__NEXT_PREVIEW_MODE_SIGNING_KEY": "8a1c8119b00646cb47960f921f08d2927856172a97aa487db2ecc70ae0300ae2"
+      }
+    }
+  },
+  "instrumentation": null,
+  "functions": {}
+}

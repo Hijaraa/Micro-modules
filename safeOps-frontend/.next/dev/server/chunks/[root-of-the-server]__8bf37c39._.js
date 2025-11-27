@@ -50,6 +50,7 @@ module.exports = mod;
  * API Gateway Configuration
  * Base URL: http://localhost:9090
  */ // API Gateway Base URL
+// Gateway runs on port 9090, which forwards to the actual API on port 9091
 __turbopack_context__.s([
     "API_BASE_URL",
     ()=>API_BASE_URL,
@@ -101,20 +102,58 @@ async function GET(request) {
             method: "GET",
             headers: {
                 "Content-Type": "application/json"
-            }
+            },
+            cache: "no-store"
         });
+        // If backend is not available, assume setup is needed (safer default)
+        if (!response.ok) {
+            console.error("Setup check failed with status:", response.status);
+            // If 429 or 403, return the error
+            if (response.status === 429 || response.status === 403) {
+                const data = await response.json().catch(()=>({}));
+                return __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$server$2e$js__$5b$app$2d$route$5d$__$28$ecmascript$29$__["NextResponse"].json({
+                    needsSetup: false,
+                    error: data.error || "Access denied",
+                    rateLimited: response.status === 429
+                }, {
+                    status: response.status
+                });
+            }
+            // For other errors, assume setup is needed (safer for first-time setup)
+            return __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$server$2e$js__$5b$app$2d$route$5d$__$28$ecmascript$29$__["NextResponse"].json({
+                needsSetup: true,
+                error: "Could not verify setup status"
+            }, {
+                status: 200
+            });
+        }
         const data = await response.json();
-        return __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$server$2e$js__$5b$app$2d$route$5d$__$28$ecmascript$29$__["NextResponse"].json(data, {
-            status: response.status
+        // Ensure needsSetup is a boolean
+        const needsSetup = data.needsSetup === true;
+        return __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$server$2e$js__$5b$app$2d$route$5d$__$28$ecmascript$29$__["NextResponse"].json({
+            needsSetup,
+            adminCount: data.adminCount || 0,
+            message: data.message,
+            ...data.error && {
+                error: data.error
+            },
+            ...data.rateLimited && {
+                rateLimited: data.rateLimited
+            }
+        }, {
+            status: 200
         });
     } catch (error) {
         console.error("Setup check error:", error);
+        // On error, assume setup is needed (safer default for first-time setup)
         return __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$server$2e$js__$5b$app$2d$route$5d$__$28$ecmascript$29$__["NextResponse"].json({
-            error: "Internal server error",
-            needsSetup: false
+            needsSetup: true,
+            error: "Could not connect to backend. Assuming setup is needed.",
+            message: "Please ensure the backend is running."
         }, {
-            status: 500
-        });
+            status: 200
+        } // Return 200 so frontend can handle it
+        );
     }
 }
 }),
