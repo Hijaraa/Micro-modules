@@ -287,8 +287,13 @@ export function LoginForm() {
 
         <Button
           type="submit"
-          disabled={isLoading}
-          className="w-full bg-primary text-primary-foreground hover:opacity-90 font-medium transition-all duration-200"
+          disabled={
+            isLoading || 
+            !username.trim() || 
+            !password.trim() || 
+            username.length < 3
+          }
+          className="w-full bg-primary text-primary-foreground hover:opacity-90 font-medium transition-all duration-200 disabled:opacity-50"
         >
           {isLoading ? (
             <span className="flex items-center gap-2">

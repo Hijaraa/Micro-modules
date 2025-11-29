@@ -116,9 +116,20 @@ public class WebhookController {
             @RequestHeader("X-Gitlab-Event") String eventType,
             @RequestBody Map<String, Object> payload) {
 
-        log.info("Received GitLab webhook: {}", eventType);
+        log.info("Received GitLab webhook: {} - Token present: {}", eventType, token != null && !token.isEmpty());
+        log.debug("GitLab webhook payload keys: {}", payload != null ? payload.keySet() : "null");
 
-        webhookService.handleGitLabWebhook(token, eventType, payload);
+        try {
+            webhookService.handleGitLabWebhook(token, eventType, payload);
+            log.info("GitLab webhook processed successfully: {}", eventType);
+        } catch (Exception e) {
+            log.error("Error processing GitLab webhook: {}", e.getMessage(), e);
+            // Still return 200 to prevent GitLab from retrying
+            // The webhook event should have been stored even if processing failed
+            return ResponseEntity.ok(ApiResponse.success(
+                    "GitLab webhook received (processing may have failed)",
+                    "Webhook stored for review"));
+        }
 
         return ResponseEntity.ok(ApiResponse.success(
                 "GitLab webhook received successfully",

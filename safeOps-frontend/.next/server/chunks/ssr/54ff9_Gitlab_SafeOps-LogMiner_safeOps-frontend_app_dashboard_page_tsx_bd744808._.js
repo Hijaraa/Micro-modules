@@ -1,0 +1,3 @@
+module.exports=[80562,a=>{"use strict";var b=a.i(28270),c=a.i(54387),d=a.i(98849);function e(){let a=(0,d.useRouter)();return(0,c.useEffect)(()=>{a.push("/dashboard/logs")},[a]),(0,b.jsx)("div",{className:"flex items-center justify-center min-h-screen",children:(0,b.jsx)("div",{className:"text-center",children:(0,b.jsx)("p",{className:"text-muted-foreground",children:"Redirecting to logs..."})})})}a.s(["default",()=>e])}];
+
+//# sourceMappingURL=54ff9_Gitlab_SafeOps-LogMiner_safeOps-frontend_app_dashboard_page_tsx_bd744808._.js.map

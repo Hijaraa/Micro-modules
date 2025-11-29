@@ -27,6 +27,7 @@ import { Badge } from "@/components/ui/badge"
 import { Separator } from "@/components/ui/separator"
 import { InlineVerification } from "@/components/auth/inline-verification"
 import { useUserRoles } from "@/hooks/useUserRoles"
+import { ProfileSkeleton } from "@/components/ui/skeletons"
 import {
   Dialog,
   DialogContent,
@@ -972,8 +973,12 @@ export default function ProfilePage() {
 
   if (isLoading) {
     return (
-      <div className="flex items-center justify-center min-h-[400px]">
-        <Loader2 className="w-8 h-8 animate-spin" />
+      <div className="space-y-6">
+        <div>
+          <h1 className="text-3xl font-bold">My Account</h1>
+          <p className="text-muted-foreground">Manage your account settings and preferences</p>
+        </div>
+        <ProfileSkeleton />
       </div>
     )
   }
@@ -1158,7 +1163,15 @@ export default function ProfilePage() {
                   </div>
                 </div>
 
-                <Button type="submit" disabled={isSaving || isViewer}>
+                <Button 
+                  type="submit" 
+                  disabled={
+                    isSaving || 
+                    isViewer || 
+                    !fullName.trim() || 
+                    fullName.trim() === (profile?.fullName || "")
+                  }
+                >
                   {isSaving ? (
                     <>
                       <Loader2 className="w-4 h-4 mr-2 animate-spin" />
@@ -1280,7 +1293,18 @@ export default function ProfilePage() {
                   />
                 </div>
 
-                <Button type="submit" disabled={isSaving || isViewer}>
+                <Button 
+                  type="submit" 
+                  disabled={
+                    isSaving || 
+                    isViewer || 
+                    !currentPassword.trim() || 
+                    !newPassword.trim() || 
+                    !confirmPassword.trim() ||
+                    newPassword.length < 6 ||
+                    newPassword !== confirmPassword
+                  }
+                >
                   {isSaving ? (
                     <>
                       <Loader2 className="w-4 h-4 mr-2 animate-spin" />

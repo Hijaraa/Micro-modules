@@ -1,0 +1,3 @@
+{
+  "/api/auth/2fa-reset-request/route": "app/api/auth/2fa-reset-request/route.js"
+}

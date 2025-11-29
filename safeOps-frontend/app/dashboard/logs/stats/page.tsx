@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react"
 import { BarChart3, TrendingUp, Clock, CheckCircle, XCircle, PieChart as PieChartIcon } from "lucide-react"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { StatsCardSkeleton } from "@/components/ui/skeletons"
 import { Skeleton } from "@/components/ui/skeleton"
 import { useToast } from "@/hooks/use-toast"
 import { getLogStats } from "@/lib/services/logs.service"
@@ -48,12 +49,15 @@ export default function LogStatsPage() {
   if (loading) {
     return (
       <div className="space-y-6">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-          {[...Array(4)].map((_, i) => (
-            <Skeleton key={i} className="h-32 bg-muted" />
-          ))}
-        </div>
-        <Skeleton className="h-64 w-full bg-muted" />
+        <StatsCardSkeleton count={4} />
+        <Card className="border border-border bg-card">
+          <CardHeader>
+            <Skeleton className="h-6 w-48" />
+          </CardHeader>
+          <CardContent>
+            <Skeleton className="h-64 w-full" />
+          </CardContent>
+        </Card>
       </div>
     )
   }

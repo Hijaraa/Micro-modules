@@ -59,7 +59,9 @@ public class WebhookService {
         );
 
         // Validate signature (but don't throw - mark as failed instead)
-        boolean isValid = webhookValidator.validateGitHubSignature(signature, rawBody, appProperties.getGithub().getWebhookSecret());
+        // Get secret from database (synchronized with UI)
+        String secret = getSecret("github");
+        boolean isValid = webhookValidator.validateGitHubSignature(signature, rawBody, secret);
         
         if (!isValid) {
             log.warn("GitHub webhook signature validation failed for event: {}", eventId);
@@ -89,19 +91,39 @@ public class WebhookService {
     public void handleGitLabWebhook(String token, String eventType, Map<String, Object> payload) {
         log.info("Received GitLab webhook: {}", eventType);
 
-        // Validate token
-        if (!webhookValidator.validateGitLabToken(token, appProperties.getGitlab().getWebhookSecret())) {
-            throw new WebhookValidationException("GitLab", "Invalid token");
+        // Extract event ID from payload or generate one
+        String eventId = extractEventId(payload, "object_attributes");
+        if (eventId == null || eventId.isEmpty()) {
+            eventId = UUID.randomUUID().toString();
         }
-
-        // Store webhook event
+        
+        // Store webhook event first (even if validation fails, so we can see it in UI)
         WebhookEvent webhookEvent = storeWebhookEvent(
                 LogDocument.Platform.GITLAB_CI,
-                UUID.randomUUID().toString(),
+                eventId,
                 eventType,
                 payload,
                 token
         );
+
+        // Validate token (but don't throw - mark as failed instead)
+        // Get secret from database (synchronized with UI)
+        String secret = getSecret("gitlab");
+        log.debug("Validating GitLab webhook token. Secret configured: {}", secret != null && !secret.isEmpty());
+        boolean isValid = webhookValidator.validateGitLabToken(token, secret);
+        
+        if (!isValid) {
+            log.warn("GitLab webhook token validation failed for event: {}. Token received: {}, Secret configured: {}", 
+                    eventId, token != null ? "***" : "null", secret != null && !secret.isEmpty());
+            markWebhookAsFailed(webhookEvent, "Invalid token - token does not match configured secret");
+            // Don't throw - allow webhook to be stored for debugging
+            return;
+        }
+        
+        log.debug("GitLab webhook token validation successful for event: {}", eventId);
+
+        // Mark as processed if validation passed
+        markWebhookAsProcessed(webhookEvent);
 
         // Process based on event type
         if ("Pipeline Hook".equals(eventType)) {
@@ -110,6 +132,7 @@ public class WebhookService {
             processGitLabJob(payload, webhookEvent);
         } else {
             log.info("Ignoring GitLab event type: {}", eventType);
+            markWebhookAsProcessed(webhookEvent);
         }
     }
 
@@ -362,6 +385,18 @@ public class WebhookService {
             }
         }
         
+        // For GitLab: check object_attributes.id (pipeline/job ID)
+        if ("object_attributes".equals(key)) {
+            @SuppressWarnings("unchecked")
+            Map<String, Object> objectAttributes = (Map<String, Object>) payload.get("object_attributes");
+            if (objectAttributes != null) {
+                Object id = objectAttributes.get("id");
+                if (id != null) {
+                    return id.toString();
+                }
+            }
+        }
+        
         // Fallback: try direct key access
         Object value = payload.get(key);
         if (value != null) {
@@ -425,19 +460,49 @@ public class WebhookService {
      * Get webhook configuration
      */
     public WebhookConfig getWebhookConfig() {
-        return webhookConfigRepository.findFirstByOrderByUpdatedAtDesc()
+        WebhookConfig config = webhookConfigRepository.findFirstByOrderByUpdatedAtDesc()
                 .orElseGet(() -> {
-                    // Initialize with defaults from application properties
-                    WebhookConfig config = WebhookConfig.builder()
+                    // Initialize with default secrets
+                    WebhookConfig newConfig = WebhookConfig.builder()
                             .baseUrl("http://localhost:9090")
-                            .githubSecret(appProperties.getGithub().getWebhookSecret())
-                            .gitlabSecret(appProperties.getGitlab().getWebhookSecret())
-                            .jenkinsSecret(UUID.randomUUID().toString())
+                            .githubSecret(generateDefaultSecret())
+                            .gitlabSecret(generateDefaultSecret())
+                            .jenkinsSecret(generateDefaultSecret())
                             .createdAt(LocalDateTime.now())
                             .updatedAt(LocalDateTime.now())
                             .build();
-                    return webhookConfigRepository.save(config);
+                    return webhookConfigRepository.save(newConfig);
                 });
+        
+        // Ensure all secrets are set (migrate from old config if needed)
+        boolean needsUpdate = false;
+        if (config.getGithubSecret() == null || config.getGithubSecret().isEmpty()) {
+            config.setGithubSecret(generateDefaultSecret());
+            needsUpdate = true;
+        }
+        if (config.getGitlabSecret() == null || config.getGitlabSecret().isEmpty()) {
+            config.setGitlabSecret(generateDefaultSecret());
+            needsUpdate = true;
+        }
+        if (config.getJenkinsSecret() == null || config.getJenkinsSecret().isEmpty()) {
+            config.setJenkinsSecret(generateDefaultSecret());
+            needsUpdate = true;
+        }
+        
+        if (needsUpdate) {
+            config.setUpdatedAt(LocalDateTime.now());
+            config = webhookConfigRepository.save(config);
+        }
+        
+        return config;
+    }
+    
+    /**
+     * Generate a secure random secret
+     */
+    private String generateDefaultSecret() {
+        return UUID.randomUUID().toString().replace("-", "") + 
+               UUID.randomUUID().toString().replace("-", "").substring(0, 16);
     }
 
     /**
@@ -445,17 +510,7 @@ public class WebhookService {
      */
     @Transactional
     public WebhookConfig updateBaseUrl(String baseUrl) {
-        WebhookConfig config = webhookConfigRepository.findFirstByOrderByUpdatedAtDesc()
-                .orElseGet(() -> {
-                    WebhookConfig newConfig = WebhookConfig.builder()
-                            .githubSecret(appProperties.getGithub().getWebhookSecret())
-                            .gitlabSecret(appProperties.getGitlab().getWebhookSecret())
-                            .jenkinsSecret(UUID.randomUUID().toString())
-                            .createdAt(LocalDateTime.now())
-                            .build();
-                    return webhookConfigRepository.save(newConfig);
-                });
-
+        WebhookConfig config = getWebhookConfig();
         config.setBaseUrl(baseUrl);
         config.setUpdatedAt(LocalDateTime.now());
         return webhookConfigRepository.save(config);
@@ -467,21 +522,34 @@ public class WebhookService {
     @Transactional
     public WebhookConfig regenerateSecret(String platform) {
         WebhookConfig config = getWebhookConfig();
-        String newSecret = UUID.randomUUID().toString().replace("-", "");
+        String newSecret = generateDefaultSecret();
 
         switch (platform.toLowerCase()) {
-            case "github" -> {
-                config.setGithubSecret(newSecret);
-                // Also update in AppProperties for immediate use
-                appProperties.getGithub().setWebhookSecret(newSecret);
-            }
-            case "gitlab" -> {
-                config.setGitlabSecret(newSecret);
-                appProperties.getGitlab().setWebhookSecret(newSecret);
-            }
-            case "jenkins" -> {
-                config.setJenkinsSecret(newSecret);
-            }
+            case "github" -> config.setGithubSecret(newSecret);
+            case "gitlab" -> config.setGitlabSecret(newSecret);
+            case "jenkins" -> config.setJenkinsSecret(newSecret);
+        }
+
+        config.setUpdatedAt(LocalDateTime.now());
+        return webhookConfigRepository.save(config);
+    }
+    
+    /**
+     * Update secret for a platform (set custom value)
+     */
+    @Transactional
+    public WebhookConfig updateSecret(String platform, String secret) {
+        if (secret == null || secret.trim().isEmpty()) {
+            throw new IllegalArgumentException("Secret cannot be null or empty");
+        }
+        
+        WebhookConfig config = getWebhookConfig();
+
+        switch (platform.toLowerCase()) {
+            case "github" -> config.setGithubSecret(secret.trim());
+            case "gitlab" -> config.setGitlabSecret(secret.trim());
+            case "jenkins" -> config.setJenkinsSecret(secret.trim());
+            default -> throw new IllegalArgumentException("Invalid platform: " + platform);
         }
 
         config.setUpdatedAt(LocalDateTime.now());
@@ -497,15 +565,35 @@ public class WebhookService {
 
     /**
      * Get secret for platform
+     * Returns secret from database, or generates default if not set
      */
     public String getSecret(String platform) {
         WebhookConfig config = getWebhookConfig();
-        return switch (platform.toLowerCase()) {
+        String secret = switch (platform.toLowerCase()) {
             case "github" -> config.getGithubSecret();
             case "gitlab" -> config.getGitlabSecret();
             case "jenkins" -> config.getJenkinsSecret();
             default -> null;
         };
+        
+        // If secret is null or empty, generate a default one
+        if (secret == null || secret.isEmpty()) {
+            log.warn("Secret for platform {} is not configured. Generating default secret.", platform);
+            secret = generateDefaultSecret();
+            // Update config with the new secret
+            switch (platform.toLowerCase()) {
+                case "github" -> config.setGithubSecret(secret);
+                case "gitlab" -> config.setGitlabSecret(secret);
+                case "jenkins" -> config.setJenkinsSecret(secret);
+            }
+            config.setUpdatedAt(LocalDateTime.now());
+            webhookConfigRepository.save(config);
+            log.info("Generated and saved default secret for platform: {}", platform);
+        } else {
+            log.debug("Retrieved secret for platform {} from database (length: {})", platform, secret.length());
+        }
+        
+        return secret;
     }
 
     /**

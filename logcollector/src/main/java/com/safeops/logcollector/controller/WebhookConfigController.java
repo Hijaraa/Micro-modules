@@ -76,6 +76,36 @@ public class WebhookConfigController {
     }
 
     /**
+     * Update webhook secret (set custom value) - ADMIN only
+     */
+    @PutMapping("/secret/{platform}")
+    @PreAuthorize("hasRole('ADMIN')")
+    public ResponseEntity<ApiResponse<String>> updateSecret(
+            @PathVariable String platform,
+            @RequestBody Map<String, String> request) {
+        if (!isValidPlatform(platform)) {
+            return ResponseEntity.badRequest()
+                    .body(ApiResponse.error("Invalid platform. Must be: github, gitlab, or jenkins", "INVALID_PLATFORM"));
+        }
+
+        String secret = request.get("secret");
+        if (secret == null || secret.trim().isEmpty()) {
+            return ResponseEntity.badRequest()
+                    .body(ApiResponse.error("Secret is required", "INVALID_INPUT"));
+        }
+
+        WebhookConfig config = webhookService.updateSecret(platform, secret);
+        String updatedSecret = webhookService.getSecret(platform);
+        
+        log.info("Secret updated for platform: {}", platform);
+        
+        return ResponseEntity.ok(ApiResponse.success(
+                "Secret updated for " + platform,
+                updatedSecret
+        ));
+    }
+
+    /**
      * Get full webhook URLs - DEVELOPER and ADMIN can view
      */
     @GetMapping("/urls")

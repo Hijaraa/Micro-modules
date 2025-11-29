@@ -55,6 +55,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Textarea } from "@/components/ui/textarea"
 import { Alert, AlertDescription } from "@/components/ui/alert"
 import { Checkbox } from "@/components/ui/checkbox"
+import { PageSkeleton } from "@/components/ui/skeletons"
 
 interface User {
   id: string
@@ -1302,8 +1303,12 @@ function AdminPageContent() {
 
   if (isLoading) {
     return (
-      <div className="flex items-center justify-center min-h-[400px]">
-        <Loader2 className="w-8 h-8 animate-spin" />
+      <div className="space-y-6">
+        <div>
+          <h1 className="text-3xl font-bold">Account Management</h1>
+          <p className="text-muted-foreground">Manage users, roles, and permissions</p>
+        </div>
+        <PageSkeleton />
       </div>
     )
   }
@@ -1467,7 +1472,17 @@ function AdminPageContent() {
                 <Button type="button" variant="outline" onClick={() => setIsCreateDialogOpen(false)}>
                   Cancel
                 </Button>
-                <Button type="submit" disabled={isCreating}>
+                <Button 
+                  type="submit" 
+                  disabled={
+                    isCreating || 
+                    !createForm.username.trim() || 
+                    !createForm.email.trim() || 
+                    !createForm.password.trim() ||
+                    createForm.password.length < 6 ||
+                    createForm.username.length < 3
+                  }
+                >
                   {isCreating ? (
                     <>
                       <Loader2 className="w-4 h-4 mr-2 animate-spin" />
@@ -1562,7 +1577,14 @@ function AdminPageContent() {
                 >
                   Cancel
                 </Button>
-                <Button type="submit" disabled={isInviting}>
+                <Button 
+                  type="submit" 
+                  disabled={
+                    isInviting || 
+                    !inviteForm.email.trim() ||
+                    !inviteForm.email.includes("@")
+                  }
+                >
                   {isInviting ? (
                     <>
                       <Loader2 className="w-4 h-4 mr-2 animate-spin" />
@@ -2308,7 +2330,13 @@ function AdminPageContent() {
             >
               Cancel
             </Button>
-            <Button onClick={handleUpdateUser} disabled={isSaving}>
+            <Button 
+              onClick={handleUpdateUser} 
+              disabled={
+                isSaving || 
+                (editForm.roles && editForm.roles.length === 0)
+              }
+            >
               {isSaving ? (
                 <>
                   <Loader2 className="w-4 h-4 mr-2 animate-spin" />
@@ -2354,7 +2382,14 @@ function AdminPageContent() {
             >
               Cancel
             </Button>
-            <Button onClick={handleResetPassword} disabled={isResettingPassword}>
+            <Button 
+              onClick={handleResetPassword} 
+              disabled={
+                isResettingPassword || 
+                !newPassword.trim() || 
+                newPassword.length < 6
+              }
+            >
               {isResettingPassword ? (
                 <>
                   <Loader2 className="w-4 h-4 mr-2 animate-spin" />
@@ -2484,7 +2519,11 @@ function AdminPageContent() {
             </Button>
             <Button
               onClick={handleDenyRequest}
-              disabled={isProcessingRequest || !denyReason.trim()}
+              disabled={
+                isProcessingRequest || 
+                !denyReason.trim() || 
+                denyReason.trim().length < 3
+              }
               variant="destructive"
             >
               {isProcessingRequest ? (

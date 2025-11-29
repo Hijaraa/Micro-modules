@@ -1,3 +1,0 @@
-module.exports=[3093,(a,b,c)=>{let{createClientModuleProxy:d}=a.r(17158);a.n(d("[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/node_modules/next/dist/client/components/builtin/global-error.js <module evaluation>"))},30241,(a,b,c)=>{let{createClientModuleProxy:d}=a.r(17158);a.n(d("[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/node_modules/next/dist/client/components/builtin/global-error.js"))},86004,a=>{"use strict";a.i(3093);var b=a.i(30241);a.n(b)}];
-
-//# sourceMappingURL=9da12_next_dist_client_components_builtin_global-error_b273d5cb.js.map

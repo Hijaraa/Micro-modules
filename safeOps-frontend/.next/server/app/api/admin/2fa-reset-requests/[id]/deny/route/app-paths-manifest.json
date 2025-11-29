@@ -1,0 +1,3 @@
+{
+  "/api/admin/2fa-reset-requests/[id]/deny/route": "app/api/admin/2fa-reset-requests/[id]/deny/route.js"
+}

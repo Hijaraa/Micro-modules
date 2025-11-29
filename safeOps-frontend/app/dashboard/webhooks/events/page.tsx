@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useEffect } from "react"
+import { useState, useEffect, useCallback } from "react"
 import { useRouter } from "next/navigation"
 import { Github, Gitlab, Server, RefreshCw, Play, Eye, CheckCircle, XCircle, Clock } from "lucide-react"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
@@ -23,6 +23,7 @@ import {
   TableRow,
 } from "@/components/ui/table"
 import { useToast } from "@/hooks/use-toast"
+import { WebhookEventTableSkeleton } from "@/components/ui/skeletons"
 import {
   getWebhookEvents,
   collectLogsFromWebhook,
@@ -46,19 +47,31 @@ export default function WebhookEventsPage() {
   // Filters
   const [platformFilter, setPlatformFilter] = useState<Platform | "ALL">("ALL")
   const [processedFilter, setProcessedFilter] = useState<string>("ALL")
-
+  
+  // Refresh interval options (in milliseconds)
+  const refreshIntervalOptions = [
+    { value: "5000", label: "5 seconds" },
+    { value: "10000", label: "10 seconds" },
+    { value: "20000", label: "20 seconds" },
+    { value: "86400000", label: "1 day" },
+    { value: "259200000", label: "3 days" },
+  ]
+  
+  // Get refresh interval from localStorage or default to 5 seconds
+  // Start with default to avoid hydration mismatch
+  const [refreshInterval, setRefreshInterval] = useState<string>("5000")
+  const [mounted, setMounted] = useState(false)
+  
+  // Load from localStorage after mount (client-side only)
   useEffect(() => {
-    loadEvents()
-    
-    // Auto-refresh every 5 seconds to show new webhooks
-    const interval = setInterval(() => {
-      loadEvents()
-    }, 5000)
-    
-    return () => clearInterval(interval)
-  }, [page, size, platformFilter, processedFilter])
+    setMounted(true)
+    const stored = localStorage.getItem("webhook-events-refresh-interval")
+    if (stored) {
+      setRefreshInterval(stored)
+    }
+  }, [])
 
-  const loadEvents = async () => {
+  const loadEvents = useCallback(async () => {
     try {
       setLoading(true)
       const result = await getWebhookEvents({
@@ -82,6 +95,34 @@ export default function WebhookEventsPage() {
     } finally {
       setLoading(false)
     }
+  }, [page, size, platformFilter, processedFilter, toast])
+
+  useEffect(() => {
+    loadEvents()
+    
+    // Auto-refresh based on selected interval
+    const intervalMs = parseInt(refreshInterval, 10)
+    if (intervalMs > 0) {
+      const interval = setInterval(() => {
+        loadEvents()
+      }, intervalMs)
+      
+      return () => clearInterval(interval)
+    }
+  }, [loadEvents, refreshInterval])
+  
+  const handleRefreshIntervalChange = (value: string) => {
+    setRefreshInterval(value)
+    if (typeof window !== "undefined") {
+      localStorage.setItem("webhook-events-refresh-interval", value)
+    }
+  }
+  
+  const getRefreshIntervalLabel = () => {
+    // During SSR or before mount, return default
+    if (!mounted) return "5 seconds"
+    const option = refreshIntervalOptions.find(opt => opt.value === refreshInterval)
+    return option ? option.label : "5 seconds"
   }
 
   const handleCollect = async (event: WebhookEventResponse) => {
@@ -167,7 +208,7 @@ export default function WebhookEventsPage() {
           <h1 className="text-3xl font-bold text-foreground">Webhook Events</h1>
           <p className="text-muted-foreground mt-1">
             View and manage webhook events received from CI/CD platforms
-            <span className="ml-2 text-xs">(Auto-refreshing every 5s)</span>
+            <span className="ml-2 text-xs">(Auto-refreshing every {getRefreshIntervalLabel()})</span>
           </p>
         </div>
         <div className="flex gap-2">
@@ -199,7 +240,7 @@ export default function WebhookEventsPage() {
           <CardTitle className="text-foreground">Filters</CardTitle>
         </CardHeader>
         <CardContent>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
             <div>
               <label className="text-sm font-medium text-foreground mb-2 block">Platform</label>
               <Select
@@ -259,6 +300,24 @@ export default function WebhookEventsPage() {
                 </SelectContent>
               </Select>
             </div>
+            <div>
+              <label className="text-sm font-medium text-foreground mb-2 block">Auto-Refresh</label>
+              <Select
+                value={refreshInterval}
+                onValueChange={handleRefreshIntervalChange}
+              >
+                <SelectTrigger className="bg-muted/40 border-border text-foreground">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  {refreshIntervalOptions.map((option) => (
+                    <SelectItem key={option.value} value={option.value}>
+                      {option.label}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
           </div>
         </CardContent>
       </Card>
@@ -297,9 +356,7 @@ export default function WebhookEventsPage() {
         </CardHeader>
         <CardContent>
           {loading ? (
-            <div className="text-center py-12">
-              <p className="text-muted-foreground">Loading events...</p>
-            </div>
+            <WebhookEventTableSkeleton rows={5} />
           ) : events.length === 0 ? (
             <div className="text-center py-12">
               <p className="text-muted-foreground">No webhook events found</p>

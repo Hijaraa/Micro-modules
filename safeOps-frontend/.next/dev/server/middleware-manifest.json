@@ -3,9 +3,9 @@
   "middleware": {
     "/": {
       "files": [
-        "server/edge/chunks/IdeaProjects_SafeOps-LogMiner_safeOps-frontend_3646841e._.js",
-        "server/edge/chunks/[root-of-the-server]__263af54d._.js",
-        "server/edge/chunks/turbopack-IdeaProjects_SafeOps-LogMiner_safeOps-frontend_edge-wrapper_3623e163.js"
+        "server/edge/chunks/IdeaProjects_Gitlab_SafeOps-LogMiner_safeOps-frontend_db6598ac._.js",
+        "server/edge/chunks/[root-of-the-server]__ffa53207._.js",
+        "server/edge/chunks/12bea_Gitlab_SafeOps-LogMiner_safeOps-frontend_edge-wrapper_c0ec61ea.js"
       ],
       "name": "middleware",
       "page": "/",
@@ -20,9 +20,9 @@
       "env": {
         "__NEXT_BUILD_ID": "development",
         "NEXT_SERVER_ACTIONS_ENCRYPTION_KEY": "yNFjzGU/Ha3FpZUBdSJUxMqQD2hBcyY/DBhhOJKExh8=",
-        "__NEXT_PREVIEW_MODE_ID": "84e0e1e3af53a6df1bbcdee9aae4027a",
-        "__NEXT_PREVIEW_MODE_ENCRYPTION_KEY": "b6396234a8e768a34e0f80d5d390615641ae4b9bb37e73882059f898d18b73a7",
-        "__NEXT_PREVIEW_MODE_SIGNING_KEY": "96d977d335b01c24f9f93c4eec43d620b9a6fa443c4b7e86e9ff597bd69773f4"
+        "__NEXT_PREVIEW_MODE_ID": "82c7cf0a7ae3295c803e1c3ad99f8ad6",
+        "__NEXT_PREVIEW_MODE_ENCRYPTION_KEY": "d2c7548443efdc23b44a8fd96d8f2f5de9e03e54c4f244d71473e4287d67ea49",
+        "__NEXT_PREVIEW_MODE_SIGNING_KEY": "3fcfbff348ee760bf84023dd4cf0718f8989cb96ab6f84ee11a014d31d14a151"
       }
     }
   },

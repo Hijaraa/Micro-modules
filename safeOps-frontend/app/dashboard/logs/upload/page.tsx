@@ -295,7 +295,12 @@ function UploadLogPageContent() {
             <div className="flex justify-end pt-4">
               <Button
                 type="submit"
-                disabled={loading}
+                disabled={
+                  loading || 
+                  !formData.logId.trim() || 
+                  !formData.repository.trim() || 
+                  !formData.rawLog.trim()
+                }
                 className="bg-blue-600 hover:bg-blue-500"
               >
                 {loading ? (

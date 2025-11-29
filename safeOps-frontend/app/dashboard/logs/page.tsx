@@ -13,7 +13,7 @@ import {
   TableRow,
 } from "@/components/ui/table"
 import { Button } from "@/components/ui/button"
-import { Skeleton } from "@/components/ui/skeleton"
+import { LogTableSkeleton } from "@/components/ui/skeletons"
 import {
   Select,
   SelectContent,
@@ -142,10 +142,8 @@ export default function LogsListPage() {
       {/* Table */}
       <div className="border rounded-2xl bg-card border-border shadow-sm overflow-hidden">
         {loading ? (
-          <div className="p-4 space-y-3">
-            {[...Array(5)].map((_, i) => (
-              <Skeleton key={i} className="h-12 w-full" />
-            ))}
+          <div className="p-6">
+            <LogTableSkeleton rows={5} />
           </div>
         ) : logs.length === 0 ? (
           <div className="p-12 text-center">

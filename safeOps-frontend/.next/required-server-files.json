@@ -99,7 +99,7 @@
         "transform": "lodash/{{member}}"
       }
     },
-    "outputFileTracingRoot": "C:\\Users\\CODE212 Student",
+    "outputFileTracingRoot": "C:\\Users\\SALAH",
     "cacheComponents": false,
     "cacheLife": {
       "default": {
@@ -157,7 +157,7 @@
       "proxyPrefetch": "flexible",
       "optimisticClientCache": true,
       "manualClientBasePath": false,
-      "cpus": 11,
+      "cpus": 3,
       "memoryBasedWorkersCount": false,
       "imgOptConcurrency": null,
       "imgOptTimeoutInSeconds": 7,
@@ -289,12 +289,12 @@
     "bundlePagesRouterDependencies": false,
     "configFileName": "next.config.mjs",
     "turbopack": {
-      "root": "C:\\Users\\CODE212 Student"
+      "root": "C:\\Users\\SALAH"
     },
     "distDirRoot": ".next"
   },
-  "appDir": "C:\\Users\\CODE212 Student\\IdeaProjects\\SafeOps-LogMiner\\safeOps-frontend",
-  "relativeAppDir": "IdeaProjects\\SafeOps-LogMiner\\safeOps-frontend",
+  "appDir": "C:\\Users\\SALAH\\IdeaProjects\\Gitlab\\SafeOps-LogMiner\\safeOps-frontend",
+  "relativeAppDir": "IdeaProjects\\Gitlab\\SafeOps-LogMiner\\safeOps-frontend",
   "files": [
     ".next\\routes-manifest.json",
     ".next\\server\\pages-manifest.json",

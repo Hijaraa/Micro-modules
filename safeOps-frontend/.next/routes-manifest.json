@@ -21,6 +21,22 @@
   },
   "dynamicRoutes": [
     {
+      "page": "/api/admin/2fa-reset-requests/[id]/approve",
+      "regex": "^/api/admin/2fa\\-reset\\-requests/([^/]+?)/approve(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/api/admin/2fa\\-reset\\-requests/(?<nxtPid>[^/]+?)/approve(?:/)?$"
+    },
+    {
+      "page": "/api/admin/2fa-reset-requests/[id]/deny",
+      "regex": "^/api/admin/2fa\\-reset\\-requests/([^/]+?)/deny(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/api/admin/2fa\\-reset\\-requests/(?<nxtPid>[^/]+?)/deny(?:/)?$"
+    },
+    {
       "page": "/api/admin/role-requests/[id]/approve",
       "regex": "^/api/admin/role\\-requests/([^/]+?)/approve(?:/)?$",
       "routeKeys": {
@@ -81,6 +97,12 @@
       "namedRegex": "^/_not\\-found(?:/)?$"
     },
     {
+      "page": "/api/admin/2fa-reset-requests",
+      "regex": "^/api/admin/2fa\\-reset\\-requests(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/admin/2fa\\-reset\\-requests(?:/)?$"
+    },
+    {
       "page": "/api/admin/audit-logs",
       "regex": "^/api/admin/audit\\-logs(?:/)?$",
       "routeKeys": {},
@@ -105,10 +127,28 @@
       "namedRegex": "^/api/admin/users(?:/)?$"
     },
     {
+      "page": "/api/admin/users/all",
+      "regex": "^/api/admin/users/all(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/admin/users/all(?:/)?$"
+    },
+    {
+      "page": "/api/admin/users/bulk",
+      "regex": "^/api/admin/users/bulk(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/admin/users/bulk(?:/)?$"
+    },
+    {
       "page": "/api/admin/users/invite",
       "regex": "^/api/admin/users/invite(?:/)?$",
       "routeKeys": {},
       "namedRegex": "^/api/admin/users/invite(?:/)?$"
+    },
+    {
+      "page": "/api/auth/2fa-reset-request",
+      "regex": "^/api/auth/2fa\\-reset\\-request(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/auth/2fa\\-reset\\-request(?:/)?$"
     },
     {
       "page": "/api/auth/login",
@@ -145,6 +185,12 @@
       "regex": "^/api/auth/me/profile(?:/)?$",
       "routeKeys": {},
       "namedRegex": "^/api/auth/me/profile(?:/)?$"
+    },
+    {
+      "page": "/api/auth/me/username",
+      "regex": "^/api/auth/me/username(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/auth/me/username(?:/)?$"
     },
     {
       "page": "/api/auth/refresh",
@@ -253,6 +299,18 @@
       "regex": "^/dashboard/webhooks/events(?:/)?$",
       "routeKeys": {},
       "namedRegex": "^/dashboard/webhooks/events(?:/)?$"
+    },
+    {
+      "page": "/register",
+      "regex": "^/register(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/register(?:/)?$"
+    },
+    {
+      "page": "/register/form",
+      "regex": "^/register/form(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/register/form(?:/)?$"
     },
     {
       "page": "/setup",

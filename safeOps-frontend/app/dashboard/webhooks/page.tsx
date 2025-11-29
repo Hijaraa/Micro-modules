@@ -13,11 +13,13 @@ import {
   getWebhookConfig,
   updateBaseUrl,
   regenerateSecret,
+  updateSecret,
   getWebhookUrls,
   type WebhookConfig,
   type WebhookUrls,
 } from "@/lib/services/webhook-config.service"
 import { RouteGuard } from "@/components/auth/RouteGuard"
+import { PageSkeleton } from "@/components/ui/skeletons"
 
 function WebhooksPageContent() {
   const router = useRouter()
@@ -28,6 +30,8 @@ function WebhooksPageContent() {
   const [loading, setLoading] = useState(false)
   const [healthState, setHealthState] = useState<"idle" | "loading" | "ok" | "error">("idle")
   const [visibleSecrets, setVisibleSecrets] = useState<Record<string, boolean>>({})
+  const [editingSecrets, setEditingSecrets] = useState<Record<string, string>>({})
+  const [isEditingSecret, setIsEditingSecret] = useState<Record<string, boolean>>({})
 
   useEffect(() => {
     fetchConfig()
@@ -103,6 +107,55 @@ function WebhooksPageContent() {
     }
   }
 
+  const handleStartEditingSecret = (platform: string, currentSecret: string) => {
+    setIsEditingSecret((prev) => ({ ...prev, [platform]: true }))
+    setEditingSecrets((prev) => ({ ...prev, [platform]: currentSecret }))
+  }
+
+  const handleCancelEditingSecret = (platform: string) => {
+    setIsEditingSecret((prev) => {
+      const newState = { ...prev }
+      delete newState[platform]
+      return newState
+    })
+    setEditingSecrets((prev) => {
+      const newState = { ...prev }
+      delete newState[platform]
+      return newState
+    })
+  }
+
+  const handleSaveSecret = async (platform: "github" | "gitlab" | "jenkins") => {
+    const secret = editingSecrets[platform]
+    if (!secret || secret.trim().length === 0) {
+      toast({
+        variant: "destructive",
+        title: "Error",
+        description: "Secret cannot be empty",
+      })
+      return
+    }
+
+    try {
+      setLoading(true)
+      await updateSecret(platform, secret.trim())
+      toast({
+        title: "Success",
+        description: `${platform} secret updated successfully`,
+      })
+      handleCancelEditingSecret(platform)
+      fetchConfig()
+    } catch (error) {
+      toast({
+        variant: "destructive",
+        title: "Error",
+        description: error instanceof Error ? error.message : "Failed to update secret",
+      })
+    } finally {
+      setLoading(false)
+    }
+  }
+
   const copyToClipboard = async (text: string, label: string) => {
     try {
       await navigator.clipboard.writeText(text)
@@ -153,8 +206,9 @@ function WebhooksPageContent() {
       <div className="space-y-6">
         <div>
           <h1 className="text-3xl font-bold text-foreground">Webhook Configuration</h1>
-          <p className="text-muted-foreground">Loading...</p>
+          <p className="text-muted-foreground">Configure your webhook endpoints and secrets for automatic log collection</p>
         </div>
+        <PageSkeleton />
       </div>
     )
   }
@@ -246,7 +300,15 @@ function WebhooksPageContent() {
               />
             </div>
             <div className="flex items-end">
-              <Button onClick={handleUpdateBaseUrl} disabled={loading} className="bg-primary text-primary-foreground">
+              <Button 
+                onClick={handleUpdateBaseUrl} 
+                disabled={
+                  loading || 
+                  !baseUrl.trim() || 
+                  !baseUrl.startsWith("http://") && !baseUrl.startsWith("https://")
+                } 
+                className="bg-primary text-primary-foreground"
+              >
                 Update
               </Button>
             </div>
@@ -321,37 +383,91 @@ function WebhooksPageContent() {
                 <div className="flex gap-2 mt-1">
                   <div className="relative flex-1">
                     <Input
-                      value={webhook.secret}
-                      readOnly
+                      value={isEditingSecret[webhook.id] ? editingSecrets[webhook.id] || "" : webhook.secret}
+                      readOnly={!isEditingSecret[webhook.id]}
+                      onChange={(e) => {
+                        if (isEditingSecret[webhook.id]) {
+                          setEditingSecrets((prev) => ({ ...prev, [webhook.id]: e.target.value }))
+                        }
+                      }}
                       type={isVisible ? "text" : "password"}
                       className="font-mono bg-muted/40 border-border text-foreground pr-10"
+                      placeholder={isEditingSecret[webhook.id] ? "Enter secret key..." : ""}
                     />
-                    <Button
-                      size="icon"
-                      variant="ghost"
-                      onClick={() => toggleSecretVisibility(webhook.id)}
-                      className="absolute right-0 top-0 h-full px-3 text-muted-foreground hover:bg-transparent"
-                    >
-                      {isVisible ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
-                    </Button>
+                    {!isEditingSecret[webhook.id] && (
+                      <Button
+                        size="icon"
+                        variant="ghost"
+                        onClick={() => toggleSecretVisibility(webhook.id)}
+                        className="absolute right-0 top-0 h-full px-3 text-muted-foreground hover:bg-transparent"
+                      >
+                        {isVisible ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                      </Button>
+                    )}
                   </div>
-                  <Button
-                    size="icon"
-                    variant="ghost"
-                    onClick={() => copyToClipboard(webhook.secret, "Secret")}
-                    className="bg-muted/40 border-border text-foreground hover:bg-muted/60"
-                  >
-                    <Copy className="h-4 w-4" />
-                  </Button>
-                  <Button
-                    size="icon"
-                    variant="outline"
-                    onClick={() => handleRegenerateSecret(webhook.id as "github" | "gitlab" | "jenkins")}
-                    disabled={loading}
-                    className="bg-muted/40 border-border text-foreground hover:bg-muted/60"
-                  >
-                    <RefreshCw className="h-4 w-4" />
-                  </Button>
+                  {isEditingSecret[webhook.id] ? (
+                    <>
+                      <Button
+                        size="icon"
+                        variant="outline"
+                        onClick={() => handleSaveSecret(webhook.id as "github" | "gitlab" | "jenkins")}
+                        disabled={
+                          loading || 
+                          !editingSecrets[webhook.id] || 
+                          !editingSecrets[webhook.id].trim()
+                        }
+                        className="bg-green-600 hover:bg-green-700 text-white border-green-600"
+                      >
+                        <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                        </svg>
+                      </Button>
+                      <Button
+                        size="icon"
+                        variant="outline"
+                        onClick={() => handleCancelEditingSecret(webhook.id)}
+                        disabled={loading}
+                        className="bg-muted/40 border-border text-foreground hover:bg-muted/60"
+                      >
+                        <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                      </Button>
+                    </>
+                  ) : (
+                    <>
+                      <Button
+                        size="icon"
+                        variant="ghost"
+                        onClick={() => copyToClipboard(webhook.secret, "Secret")}
+                        className="bg-muted/40 border-border text-foreground hover:bg-muted/60"
+                      >
+                        <Copy className="h-4 w-4" />
+                      </Button>
+                      <Button
+                        size="icon"
+                        variant="outline"
+                        onClick={() => handleStartEditingSecret(webhook.id, webhook.secret)}
+                        disabled={loading}
+                        className="bg-muted/40 border-border text-foreground hover:bg-muted/60"
+                        title="Edit secret"
+                      >
+                        <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                        </svg>
+                      </Button>
+                      <Button
+                        size="icon"
+                        variant="outline"
+                        onClick={() => handleRegenerateSecret(webhook.id as "github" | "gitlab" | "jenkins")}
+                        disabled={loading}
+                        className="bg-muted/40 border-border text-foreground hover:bg-muted/60"
+                        title="Regenerate secret"
+                      >
+                        <RefreshCw className="h-4 w-4" />
+                      </Button>
+                    </>
+                  )}
                 </div>
                 {config.updatedAt && (
                   <p className="text-xs text-muted-foreground mt-1">

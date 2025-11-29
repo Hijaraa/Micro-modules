@@ -103,6 +103,17 @@ export async function regenerateSecret(platform: 'github' | 'gitlab' | 'jenkins'
 }
 
 /**
+ * Update secret for a platform (set custom value)
+ */
+export async function updateSecret(platform: 'github' | 'gitlab' | 'jenkins', secret: string): Promise<string> {
+  const response = await authenticatedFetch(`${WEBHOOK_CONFIG_API_BASE}/secret/${platform}`, {
+    method: 'PUT',
+    body: JSON.stringify({ secret }),
+  })
+  return handleResponse<string>(response)
+}
+
+/**
  * Get webhook URLs
  */
 export async function getWebhookUrls(): Promise<WebhookUrls> {
