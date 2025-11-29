@@ -1,6 +1,7 @@
 package com.safeops.logcollector.service;
 
 import com.safeops.logcollector.config.AppProperties;
+import com.safeops.logcollector.dto.response.WebhookEventResponse;
 import com.safeops.logcollector.exception.WebhookValidationException;
 import com.safeops.logcollector.model.LogDocument;
 import com.safeops.logcollector.model.WebhookConfig;
@@ -20,6 +21,7 @@ import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
+import java.util.HashMap;
 
 /**
  * Service for handling webhook events from CI/CD platforms
@@ -621,5 +623,382 @@ public class WebhookService {
     public WebhookEvent getWebhookEventById(String id) {
         return webhookEventRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Webhook event not found: " + id));
+    }
+
+    /**
+     * Get webhook events grouped by platform, then by trigger (pipeline/run/build)
+     * Structure: Platform -> Trigger Groups -> Events
+     */
+    public List<com.safeops.logcollector.dto.response.PlatformWebhookGroupsResponse> getWebhookEventsByPlatform(
+            LogDocument.Platform platform) {
+        List<WebhookEvent> allEvents;
+        if (platform != null) {
+            allEvents = webhookEventRepository.findByPlatform(platform, 
+                    org.springframework.data.domain.PageRequest.of(0, Integer.MAX_VALUE)).getContent();
+        } else {
+            allEvents = webhookEventRepository.findAll();
+        }
+        
+        // First, group by platform
+        Map<LogDocument.Platform, List<WebhookEvent>> eventsByPlatform = new java.util.HashMap<>();
+        for (WebhookEvent event : allEvents) {
+            eventsByPlatform.computeIfAbsent(event.getPlatform(), k -> new java.util.ArrayList<>()).add(event);
+        }
+        
+        // For each platform, group events by trigger (pipeline/run/build)
+        List<com.safeops.logcollector.dto.response.PlatformWebhookGroupsResponse> result = new java.util.ArrayList<>();
+        
+        for (Map.Entry<LogDocument.Platform, List<WebhookEvent>> platformEntry : eventsByPlatform.entrySet()) {
+            LogDocument.Platform platformType = platformEntry.getKey();
+            List<WebhookEvent> platformEvents = platformEntry.getValue();
+            
+            // Group events by trigger
+            Map<String, List<WebhookEvent>> grouped = new java.util.HashMap<>();
+            
+            for (WebhookEvent event : platformEvents) {
+                String groupKey = getGroupKey(event);
+                if (groupKey != null) {
+                    grouped.computeIfAbsent(groupKey, k -> new java.util.ArrayList<>()).add(event);
+                } else {
+                    // For events without a group key, group by date
+                    String dateKey = getDateBasedGroupKey(event);
+                    if (dateKey != null) {
+                        grouped.computeIfAbsent(dateKey, k -> new java.util.ArrayList<>()).add(event);
+                    } else {
+                        String individualKey = "individual_" + event.getId();
+                        grouped.computeIfAbsent(individualKey, k -> new java.util.ArrayList<>()).add(event);
+                    }
+                }
+            }
+            
+            // Convert to group responses
+            List<com.safeops.logcollector.dto.response.WebhookEventGroupResponse> groups = grouped.entrySet().stream()
+                    .map(entry -> buildGroupResponse(entry.getKey(), entry.getValue()))
+                    .filter(java.util.Objects::nonNull)
+                    .sorted((a, b) -> b.getLastReceivedAt().compareTo(a.getLastReceivedAt()))
+                    .toList();
+            
+            // Calculate totals
+            int totalEvents = platformEvents.size();
+            int totalGroups = groups.size();
+            
+            result.add(com.safeops.logcollector.dto.response.PlatformWebhookGroupsResponse.builder()
+                    .platform(platformType)
+                    .totalGroups(totalGroups)
+                    .totalEvents(totalEvents)
+                    .groups(groups)
+                    .build());
+        }
+        
+        // Sort platforms by name
+        result.sort((a, b) -> a.getPlatform().name().compareTo(b.getPlatform().name()));
+        
+        return result;
+    }
+
+    /**
+     * Group webhook events by pipeline/run/build
+     * Groups all events from the same webhook trigger together
+     */
+    public List<com.safeops.logcollector.dto.response.WebhookEventGroupResponse> getGroupedWebhookEvents(
+            LogDocument.Platform platform) {
+        
+        List<WebhookEvent> allEvents;
+        if (platform != null) {
+            allEvents = webhookEventRepository.findByPlatform(platform, 
+                    org.springframework.data.domain.PageRequest.of(0, Integer.MAX_VALUE)).getContent();
+        } else {
+            allEvents = webhookEventRepository.findAll();
+        }
+        
+        // Group events by pipeline/run/build
+        // Events without a group key will be shown as individual groups
+        Map<String, List<WebhookEvent>> grouped = new java.util.HashMap<>();
+        
+        for (WebhookEvent event : allEvents) {
+            String groupKey = getGroupKey(event);
+            if (groupKey != null) {
+                // Group by pipeline/run/build - all events with same key go together
+                grouped.computeIfAbsent(groupKey, k -> new java.util.ArrayList<>()).add(event);
+            } else {
+                // For events without a group key, group by platform + repository + date (same day)
+                // This ensures events from the same day/repo are grouped together
+                String dateKey = getDateBasedGroupKey(event);
+                if (dateKey != null) {
+                    grouped.computeIfAbsent(dateKey, k -> new java.util.ArrayList<>()).add(event);
+                } else {
+                    // Last resort: individual group
+                    String individualKey = "individual_" + event.getId();
+                    grouped.computeIfAbsent(individualKey, k -> new java.util.ArrayList<>()).add(event);
+                }
+            }
+        }
+        
+        // Convert to response DTOs
+        return grouped.entrySet().stream()
+                .map(entry -> buildGroupResponse(entry.getKey(), entry.getValue()))
+                .filter(java.util.Objects::nonNull) // Filter out null responses
+                .sorted((a, b) -> b.getLastReceivedAt().compareTo(a.getLastReceivedAt()))
+                .toList();
+    }
+    
+    /**
+     * Get date-based group key for events without pipelineId/runId/buildNumber
+     * Groups by platform + repository + date (same day)
+     */
+    private String getDateBasedGroupKey(WebhookEvent event) {
+        if (event.getRepository() == null || event.getReceivedAt() == null) {
+            return null;
+        }
+        String repository = event.getRepository().replace("/", "_");
+        String date = event.getReceivedAt().toLocalDate().toString(); // YYYY-MM-DD
+        return event.getPlatform().name().toLowerCase() + "_" + repository + "_" + date;
+    }
+
+    /**
+     * Get events for a specific group
+     */
+    public List<WebhookEventResponse> getEventsForGroup(
+            LogDocument.Platform platform, String groupId) {
+        
+        List<WebhookEvent> allEvents;
+        if (platform != null) {
+            allEvents = webhookEventRepository.findByPlatform(platform, 
+                    org.springframework.data.domain.PageRequest.of(0, Integer.MAX_VALUE)).getContent();
+        } else {
+            allEvents = webhookEventRepository.findAll();
+        }
+        
+        return allEvents.stream()
+                .filter(event -> {
+                    String eventGroupKey = getGroupKey(event);
+                    // Match by group key (includes platform + repository + pipelineId/runId/buildNumber)
+                    if (eventGroupKey != null && eventGroupKey.equals(groupId)) {
+                        return true;
+                    }
+                    // Handle individual events (format: platform_repository_individual_eventId)
+                    if (eventGroupKey != null && groupId.contains("_individual_")) {
+                        // Extract eventId from groupId
+                        String[] parts = groupId.split("_individual_");
+                        if (parts.length == 2) {
+                            String eventId = parts[1];
+                            return event.getEventId() != null && event.getEventId().equals(eventId);
+                        }
+                    }
+                    return false;
+                })
+                .map(WebhookEventResponse::fromEntity)
+                .sorted((a, b) -> b.getReceivedAt().compareTo(a.getReceivedAt()))
+                .toList();
+    }
+
+    /**
+     * Delete all events in a group
+     */
+    @Transactional
+    public void deleteGroup(LogDocument.Platform platform, String groupId) {
+        // Get all events for the group
+        List<WebhookEventResponse> groupEvents = getEventsForGroup(platform, groupId);
+        
+        // Get actual entities and delete them
+        List<WebhookEvent> entities = new java.util.ArrayList<>();
+        for (WebhookEventResponse response : groupEvents) {
+            webhookEventRepository.findById(response.getId()).ifPresent(entities::add);
+        }
+        
+        webhookEventRepository.deleteAll(entities);
+        log.info("Deleted {} events for group: {}", entities.size(), groupId);
+    }
+
+    /**
+     * Delete a single webhook event
+     */
+    @Transactional
+    public void deleteWebhookEvent(String id) {
+        webhookEventRepository.deleteById(id);
+        log.info("Deleted webhook event: {}", id);
+    }
+
+    /**
+     * Delete all webhook events
+     */
+    @Transactional
+    public void deleteAllWebhookEvents(LogDocument.Platform platform) {
+        if (platform != null) {
+            List<WebhookEvent> events = webhookEventRepository.findByPlatform(platform, 
+                    org.springframework.data.domain.PageRequest.of(0, Integer.MAX_VALUE)).getContent();
+            webhookEventRepository.deleteAll(events);
+            log.info("Deleted all {} webhook events for platform: {}", events.size(), platform);
+        } else {
+            long count = webhookEventRepository.count();
+            webhookEventRepository.deleteAll();
+            log.info("Deleted all {} webhook events", count);
+        }
+    }
+
+    /**
+     * Get group key for an event (platform + repository + pipelineId/runId/buildNumber)
+     * This groups all events from the same webhook trigger together
+     * For GitLab, extracts pipelineId directly from payload to handle Job Hook events correctly
+     */
+    private String getGroupKey(WebhookEvent event) {
+        String repository = event.getRepository() != null ? event.getRepository().replace("/", "_") : "unknown";
+        Map<String, Object> payload = event.getPayload();
+        
+        switch (event.getPlatform()) {
+            case GITHUB_ACTIONS:
+                // Extract runId from payload
+                if (payload != null) {
+                    @SuppressWarnings("unchecked")
+                    Map<String, Object> workflowRun = (Map<String, Object>) payload.get("workflow_run");
+                    if (workflowRun != null) {
+                        Object runIdObj = workflowRun.get("id");
+                        if (runIdObj != null) {
+                            return "github_" + repository + "_" + runIdObj.toString();
+                        }
+                    }
+                }
+                break;
+            case GITLAB_CI:
+                // Extract pipelineId directly from payload - works for both Pipeline Hook and Job Hook
+                if (payload != null) {
+                    Long pipelineId = extractPipelineIdFromPayload(payload);
+                    if (pipelineId != null) {
+                        // Group by repository + pipelineId to ensure all events from same pipeline are together
+                        return "gitlab_" + repository + "_" + pipelineId;
+                    }
+                }
+                break;
+            case JENKINS:
+                // Extract jobName and buildNumber from payload
+                if (payload != null) {
+                    String jobName = (String) payload.get("name");
+                    Object buildObj = payload.get("build");
+                    if (jobName != null && buildObj != null) {
+                        String jobNameSafe = jobName.replace("/", "_");
+                        return "jenkins_" + repository + "_" + jobNameSafe + "_" + buildObj.toString();
+                    }
+                }
+                break;
+        }
+        // For events without a group key, use platform + repository + eventId as fallback
+        if (event.getRepository() != null) {
+            return event.getPlatform().name().toLowerCase() + "_" + repository + "_individual_" + event.getEventId();
+        }
+        return null;
+    }
+    
+    /**
+     * Extract pipeline ID from GitLab webhook payload
+     * Handles both Pipeline Hook (object_attributes.id) and Job Hook (build.pipeline_id or pipeline.id)
+     */
+    private Long extractPipelineIdFromPayload(Map<String, Object> payload) {
+        // Try object_attributes.id (for Pipeline Hook)
+        @SuppressWarnings("unchecked")
+        Map<String, Object> objectAttributes = (Map<String, Object>) payload.get("object_attributes");
+        if (objectAttributes != null) {
+            Object pipelineIdObj = objectAttributes.get("id");
+            if (pipelineIdObj != null) {
+                return ((Number) pipelineIdObj).longValue();
+            }
+        }
+        
+        // Try build.pipeline_id (for Job Hook)
+        @SuppressWarnings("unchecked")
+        Map<String, Object> build = (Map<String, Object>) payload.get("build");
+        if (build != null) {
+            Object buildPipelineId = build.get("pipeline_id");
+            if (buildPipelineId != null) {
+                return ((Number) buildPipelineId).longValue();
+            }
+        }
+        
+        // Try pipeline.id (for Job Hook)
+        @SuppressWarnings("unchecked")
+        Map<String, Object> pipeline = (Map<String, Object>) payload.get("pipeline");
+        if (pipeline != null) {
+            Object pipelineIdObj = pipeline.get("id");
+            if (pipelineIdObj != null) {
+                return ((Number) pipelineIdObj).longValue();
+            }
+        }
+        
+        return null;
+    }
+
+    /**
+     * Build group response from events
+     */
+    private com.safeops.logcollector.dto.response.WebhookEventGroupResponse buildGroupResponse(
+            String groupKey, List<WebhookEvent> events) {
+        
+        if (events.isEmpty()) {
+            return null;
+        }
+        
+        WebhookEvent firstEvent = events.get(0);
+        WebhookEventResponse firstResponse = WebhookEventResponse.fromEntity(firstEvent);
+        
+        // Find latest status
+        String latestStatus = events.stream()
+                .map(WebhookEventResponse::fromEntity)
+                .filter(r -> r.getStatus() != null)
+                .max((a, b) -> {
+                    LocalDateTime aTime = a.getReceivedAt() != null ? a.getReceivedAt() : LocalDateTime.MIN;
+                    LocalDateTime bTime = b.getReceivedAt() != null ? b.getReceivedAt() : LocalDateTime.MIN;
+                    return aTime.compareTo(bTime);
+                })
+                .map(WebhookEventResponse::getStatus)
+                .orElse(null);
+        
+        LocalDateTime firstReceived = events.stream()
+                .map(WebhookEvent::getReceivedAt)
+                .min(LocalDateTime::compareTo)
+                .orElse(LocalDateTime.now());
+        
+        LocalDateTime lastReceived = events.stream()
+                .map(WebhookEvent::getReceivedAt)
+                .max(LocalDateTime::compareTo)
+                .orElse(LocalDateTime.now());
+        
+        int processedCount = (int) events.stream()
+                .filter(e -> Boolean.TRUE.equals(e.getProcessed()))
+                .count();
+        
+        int failedCount = (int) events.stream()
+                .filter(e -> e.getErrorMessage() != null && !e.getErrorMessage().isEmpty())
+                .count();
+        
+        int pendingCount = events.size() - processedCount - failedCount;
+        
+        com.safeops.logcollector.dto.response.WebhookEventGroupResponse.WebhookEventGroupResponseBuilder builder = 
+                com.safeops.logcollector.dto.response.WebhookEventGroupResponse.builder()
+                .groupId(groupKey)
+                .platform(firstEvent.getPlatform())
+                .repository(firstEvent.getRepository())
+                .status(latestStatus)
+                .workflowName(firstResponse.getWorkflowName())
+                .firstReceivedAt(firstReceived)
+                .lastReceivedAt(lastReceived)
+                .eventCount(events.size())
+                .processedCount(processedCount)
+                .failedCount(failedCount)
+                .pendingCount(pendingCount);
+        
+        // Set platform-specific fields
+        switch (firstEvent.getPlatform()) {
+            case GITHUB_ACTIONS:
+                builder.runId(firstResponse.getRunId());
+                break;
+            case GITLAB_CI:
+                builder.pipelineId(firstResponse.getPipelineId());
+                break;
+            case JENKINS:
+                builder.jobName(firstResponse.getJobName());
+                builder.buildNumber(firstResponse.getBuildNumber());
+                break;
+        }
+        
+        return builder.build();
     }
 }

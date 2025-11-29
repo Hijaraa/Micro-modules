@@ -125,7 +125,34 @@ export default function WebhookEventDetailPage() {
     )
   }
 
-  const canCollect = event.runId || event.pipelineId || event.buildNumber
+  const canCollect = () => {
+    // For GitHub Actions: Only show Collect for completed workflow_run events
+    if (event.platform === "GITHUB_ACTIONS") {
+      return (
+        event.eventType === "workflow_run" &&
+        event.runId &&
+        event.status === "completed"
+      )
+    }
+    
+    // For GitLab: Only show Collect for completed Pipeline Hook events (not Job Hook or Push Hook)
+    if (event.platform === "GITLAB_CI") {
+      const isPipelineHook = event.eventType === "Pipeline Hook"
+      const isCompleted = event.status && (
+        event.status.toLowerCase() === "success" ||
+        event.status.toLowerCase() === "failed" ||
+        event.status.toLowerCase() === "canceled"
+      )
+      return isPipelineHook && event.pipelineId && isCompleted
+    }
+    
+    // For Jenkins: Show Collect if build number exists (assuming it's completed when received)
+    if (event.platform === "JENKINS") {
+      return !!event.buildNumber
+    }
+    
+    return false
+  }
 
   return (
     <div className="space-y-6">
@@ -145,7 +172,7 @@ export default function WebhookEventDetailPage() {
             <p className="text-muted-foreground mt-1">Event ID: {event.eventId}</p>
           </div>
         </div>
-        {canCollect && (
+        {canCollect() && (
           <Button
             onClick={handleCollect}
             disabled={collecting}

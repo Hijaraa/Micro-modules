@@ -3303,7 +3303,7 @@ function LogsListPage() {
         columnNumber: 5
     }, this);
 }
-_s(LogsListPage, "pWre92nV7ISsYlGxMPd3MEnbJAE=", false, function() {
+_s(LogsListPage, "ov9YXsfRkih+EoQOxdb/1CSq71o=", false, function() {
     return [
         __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$Gitlab$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$navigation$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useRouter"],
         __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$Gitlab$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$hooks$2f$use$2d$toast$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useToast"],

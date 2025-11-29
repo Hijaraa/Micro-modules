@@ -60,3 +60,28 @@ export interface WebhookEventMetadata {
   receivedAt: string
 }
 
+export interface WebhookEventGroup {
+  groupId: string
+  platform: Platform
+  repository?: string
+  status?: string
+  workflowName?: string
+  firstReceivedAt: string
+  lastReceivedAt: string
+  eventCount: number
+  pipelineId?: number
+  runId?: string
+  buildNumber?: number
+  jobName?: string
+  processedCount: number
+  failedCount: number
+  pendingCount: number
+}
+
+export interface PlatformWebhookGroups {
+  platform: Platform
+  totalGroups: number
+  totalEvents: number
+  groups: WebhookEventGroup[]
+}
+

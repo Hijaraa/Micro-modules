@@ -97,13 +97,41 @@ public class WebhookEventResponse {
                     Map<String, Object> objectAttributes = (Map<String, Object>) payload.get("object_attributes");
                     @SuppressWarnings("unchecked")
                     Map<String, Object> project = (Map<String, Object>) payload.get("project");
+                    @SuppressWarnings("unchecked")
+                    Map<String, Object> build = (Map<String, Object>) payload.get("build");
+                    @SuppressWarnings("unchecked")
+                    Map<String, Object> pipeline = (Map<String, Object>) payload.get("pipeline");
+                    
+                    // For Pipeline Hook: pipelineId is in object_attributes.id
+                    // For Job Hook: pipelineId might be in build.pipeline_id or pipeline.id
+                    Long pipelineId = null;
                     
                     if (objectAttributes != null) {
                         Object pipelineIdObj = objectAttributes.get("id");
                         if (pipelineIdObj != null) {
-                            builder.pipelineId(((Number) pipelineIdObj).longValue());
+                            pipelineId = ((Number) pipelineIdObj).longValue();
                         }
                         builder.status((String) objectAttributes.get("status"));
+                    }
+                    
+                    // Try to get pipelineId from build (for Job Hook events)
+                    if (pipelineId == null && build != null) {
+                        Object buildPipelineId = build.get("pipeline_id");
+                        if (buildPipelineId != null) {
+                            pipelineId = ((Number) buildPipelineId).longValue();
+                        }
+                    }
+                    
+                    // Try to get pipelineId from pipeline object
+                    if (pipelineId == null && pipeline != null) {
+                        Object pipelineIdObj = pipeline.get("id");
+                        if (pipelineIdObj != null) {
+                            pipelineId = ((Number) pipelineIdObj).longValue();
+                        }
+                    }
+                    
+                    if (pipelineId != null) {
+                        builder.pipelineId(pipelineId);
                     }
                     
                     if (project != null) {

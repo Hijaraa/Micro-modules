@@ -328,4 +328,98 @@ public class WebhookController {
                     .body(ApiResponse.error("Failed to collect logs: " + e.getMessage(), "COLLECTION_FAILED"));
         }
     }
+
+    /**
+     * Get webhook events grouped by platform, then by trigger
+     * Structure: Platform -> Trigger Groups -> Events
+     */
+    @GetMapping("/events/by-platform")
+    @SecurityRequirement(name = "Bearer Authentication")
+    public ResponseEntity<ApiResponse<List<com.safeops.logcollector.dto.response.PlatformWebhookGroupsResponse>>> getWebhookEventsByPlatform(
+            @RequestParam(required = false) LogDocument.Platform platform) {
+        
+        log.info("Fetching webhook events grouped by platform - platform: {}", platform);
+        
+        List<com.safeops.logcollector.dto.response.PlatformWebhookGroupsResponse> result = 
+                webhookService.getWebhookEventsByPlatform(platform);
+        
+        return ResponseEntity.ok(ApiResponse.success("Webhook events grouped by platform retrieved successfully", result));
+    }
+
+    /**
+     * Get grouped webhook events (by pipeline/run/build)
+     */
+    @GetMapping("/events/groups")
+    @SecurityRequirement(name = "Bearer Authentication")
+    public ResponseEntity<ApiResponse<List<com.safeops.logcollector.dto.response.WebhookEventGroupResponse>>> getGroupedWebhookEvents(
+            @RequestParam(required = false) LogDocument.Platform platform) {
+        
+        log.info("Fetching grouped webhook events - platform: {}", platform);
+        
+        List<com.safeops.logcollector.dto.response.WebhookEventGroupResponse> groups = 
+                webhookService.getGroupedWebhookEvents(platform);
+        
+        return ResponseEntity.ok(ApiResponse.success("Grouped webhook events retrieved successfully", groups));
+    }
+
+    /**
+     * Get events for a specific group
+     */
+    @GetMapping("/events/groups/{groupId}")
+    @SecurityRequirement(name = "Bearer Authentication")
+    public ResponseEntity<ApiResponse<List<WebhookEventResponse>>> getEventsForGroup(
+            @PathVariable String groupId,
+            @RequestParam(required = false) LogDocument.Platform platform) {
+        
+        log.info("Fetching events for group: {} - platform: {}", groupId, platform);
+        
+        List<WebhookEventResponse> events = webhookService.getEventsForGroup(platform, groupId);
+        
+        return ResponseEntity.ok(ApiResponse.success("Group events retrieved successfully", events));
+    }
+
+    /**
+     * Delete all events in a group
+     */
+    @DeleteMapping("/events/groups/{groupId}")
+    @SecurityRequirement(name = "Bearer Authentication")
+    public ResponseEntity<ApiResponse<Void>> deleteGroup(
+            @PathVariable String groupId,
+            @RequestParam(required = false) LogDocument.Platform platform) {
+        
+        log.info("Deleting group: {} - platform: {}", groupId, platform);
+        
+        webhookService.deleteGroup(platform, groupId);
+        
+        return ResponseEntity.ok(ApiResponse.success("Group deleted successfully", null));
+    }
+
+    /**
+     * Delete a single webhook event
+     */
+    @DeleteMapping("/events/{id}")
+    @SecurityRequirement(name = "Bearer Authentication")
+    public ResponseEntity<ApiResponse<Void>> deleteWebhookEvent(@PathVariable String id) {
+        
+        log.info("Deleting webhook event: {}", id);
+        
+        webhookService.deleteWebhookEvent(id);
+        
+        return ResponseEntity.ok(ApiResponse.success("Webhook event deleted successfully", null));
+    }
+
+    /**
+     * Delete all webhook events
+     */
+    @DeleteMapping("/events/all")
+    @SecurityRequirement(name = "Bearer Authentication")
+    public ResponseEntity<ApiResponse<Void>> deleteAllWebhookEvents(
+            @RequestParam(required = false) LogDocument.Platform platform) {
+        
+        log.info("Deleting all webhook events - platform: {}", platform);
+        
+        webhookService.deleteAllWebhookEvents(platform);
+        
+        return ResponseEntity.ok(ApiResponse.success("All webhook events deleted successfully", null));
+    }
 }

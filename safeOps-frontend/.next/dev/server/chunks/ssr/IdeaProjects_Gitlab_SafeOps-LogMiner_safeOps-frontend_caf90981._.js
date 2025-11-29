@@ -356,6 +356,14 @@ function getApiUrl(endpoint) {
  */ __turbopack_context__.s([
     "collectLogsFromWebhook",
     ()=>collectLogsFromWebhook,
+    "deleteWebhookEvent",
+    ()=>deleteWebhookEvent,
+    "deleteWebhookGroup",
+    ()=>deleteWebhookGroup,
+    "getEventsForGroup",
+    ()=>getEventsForGroup,
+    "getGroupedWebhookEvents",
+    ()=>getGroupedWebhookEvents,
     "getWebhookEventById",
     ()=>getWebhookEventById,
     "getWebhookEventMetadata",
@@ -459,6 +467,55 @@ async function retryFailedWebhooks(maxRetries = 3) {
                 message: 'Request failed'
             }));
         throw new Error(error.message || 'Failed to retry webhooks');
+    }
+}
+async function getGroupedWebhookEvents(platform) {
+    const queryParams = new URLSearchParams();
+    if (platform) {
+        queryParams.set('platform', platform);
+    }
+    const url = `${WEBHOOK_EVENTS_API_BASE}/events/groups${queryParams.toString() ? `?${queryParams.toString()}` : ''}`;
+    const response = await authenticatedFetch(url, {
+        method: 'GET'
+    });
+    return handleResponse(response);
+}
+async function getEventsForGroup(groupId, platform) {
+    const queryParams = new URLSearchParams();
+    if (platform) {
+        queryParams.set('platform', platform);
+    }
+    const url = `${WEBHOOK_EVENTS_API_BASE}/events/groups/${groupId}${queryParams.toString() ? `?${queryParams.toString()}` : ''}`;
+    const response = await authenticatedFetch(url, {
+        method: 'GET'
+    });
+    return handleResponse(response);
+}
+async function deleteWebhookGroup(groupId, platform) {
+    const queryParams = new URLSearchParams();
+    if (platform) {
+        queryParams.set('platform', platform);
+    }
+    const url = `${WEBHOOK_EVENTS_API_BASE}/events/groups/${groupId}${queryParams.toString() ? `?${queryParams.toString()}` : ''}`;
+    const response = await authenticatedFetch(url, {
+        method: 'DELETE'
+    });
+    if (!response.ok) {
+        const error = await response.json().catch(()=>({
+                message: 'Request failed'
+            }));
+        throw new Error(error.message || 'Failed to delete group');
+    }
+}
+async function deleteWebhookEvent(id) {
+    const response = await authenticatedFetch(`${WEBHOOK_EVENTS_API_BASE}/events/${id}`, {
+        method: 'DELETE'
+    });
+    if (!response.ok) {
+        const error = await response.json().catch(()=>({
+                message: 'Request failed'
+            }));
+        throw new Error(error.message || 'Failed to delete event');
     }
 }
 }),

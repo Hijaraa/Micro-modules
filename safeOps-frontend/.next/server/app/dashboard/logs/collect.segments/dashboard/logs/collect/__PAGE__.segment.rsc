@@ -1,9 +1,9 @@
 1:"$Sreact.fragment"
 2:I[39422,["/_next/static/chunks/266f1c66d84b18b8.js","/_next/static/chunks/433dcc2331b74a34.js"],"ClientPageRoot"]
-3:I[57123,["/_next/static/chunks/1f2cd12f6fa7cb12.js","/_next/static/chunks/f91719872ce4ad48.js","/_next/static/chunks/969e3e3832eb1286.js","/_next/static/chunks/c44c90c313d1ce9a.js","/_next/static/chunks/6a703981b0f67f3f.js","/_next/static/chunks/d12336741b058236.js","/_next/static/chunks/bbaed1a2607ab031.js","/_next/static/chunks/54cdd95cc406f9da.js","/_next/static/chunks/e37f67e333ef861a.js"],"default"]
+3:I[57123,["/_next/static/chunks/1f2cd12f6fa7cb12.js","/_next/static/chunks/f91719872ce4ad48.js","/_next/static/chunks/f1c4083981c2227d.js","/_next/static/chunks/c44c90c313d1ce9a.js","/_next/static/chunks/6a703981b0f67f3f.js","/_next/static/chunks/d12336741b058236.js","/_next/static/chunks/bbaed1a2607ab031.js","/_next/static/chunks/54cdd95cc406f9da.js","/_next/static/chunks/87bddc744606f09e.js"],"default"]
 6:I[79552,["/_next/static/chunks/266f1c66d84b18b8.js","/_next/static/chunks/433dcc2331b74a34.js"],"OutletBoundary"]
 7:"$Sreact.suspense"
-0:{"buildId":"p3QZ_yqZ6DDFebcHYA9xM","rsc":["$","$1","c",{"children":[["$","$L2",null,{"Component":"$3","serverProvidedParams":{"searchParams":{},"params":{},"promises":["$@4","$@5"]}}],[["$","script","script-0",{"src":"/_next/static/chunks/54cdd95cc406f9da.js","async":true}],["$","script","script-1",{"src":"/_next/static/chunks/e37f67e333ef861a.js","async":true}]],["$","$L6",null,{"children":["$","$7",null,{"name":"Next.MetadataOutlet","children":"$@8"}]}]]}],"loading":null,"isPartial":false}
+0:{"buildId":"aweJuXEpvPvXlfAvaLVQ0","rsc":["$","$1","c",{"children":[["$","$L2",null,{"Component":"$3","serverProvidedParams":{"searchParams":{},"params":{},"promises":["$@4","$@5"]}}],[["$","script","script-0",{"src":"/_next/static/chunks/54cdd95cc406f9da.js","async":true}],["$","script","script-1",{"src":"/_next/static/chunks/87bddc744606f09e.js","async":true}]],["$","$L6",null,{"children":["$","$7",null,{"name":"Next.MetadataOutlet","children":"$@8"}]}]]}],"loading":null,"isPartial":false}
 4:{}
 5:{}
 8:null

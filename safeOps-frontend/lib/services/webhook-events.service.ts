@@ -3,7 +3,7 @@
  */
 
 import { API_BASE_URL } from '@/lib/api-config'
-import type { WebhookEventResponse, WebhookEventsResponse, WebhookEventMetadata } from '@/types/webhook-events.types'
+import type { WebhookEventResponse, WebhookEventsResponse, WebhookEventMetadata, WebhookEventGroup, PlatformWebhookGroups } from '@/types/webhook-events.types'
 import type { Platform } from '@/types/logs.types'
 
 /**
@@ -138,6 +138,109 @@ export async function retryFailedWebhooks(maxRetries: number = 3): Promise<void>
   if (!response.ok) {
     const error = await response.json().catch(() => ({ message: 'Request failed' }))
     throw new Error(error.message || 'Failed to retry webhooks')
+  }
+}
+
+/**
+ * Get webhook events grouped by platform, then by trigger
+ * Structure: Platform -> Trigger Groups -> Events
+ */
+export async function getWebhookEventsByPlatform(platform?: Platform): Promise<PlatformWebhookGroups[]> {
+  const queryParams = new URLSearchParams()
+  if (platform) {
+    queryParams.set('platform', platform)
+  }
+  
+  const url = `${WEBHOOK_EVENTS_API_BASE}/events/by-platform${queryParams.toString() ? `?${queryParams.toString()}` : ''}`
+  const response = await authenticatedFetch(url, {
+    method: 'GET',
+  })
+  return handleResponse<PlatformWebhookGroups[]>(response)
+}
+
+/**
+ * Get grouped webhook events (by pipeline/run/build)
+ */
+export async function getGroupedWebhookEvents(platform?: Platform): Promise<WebhookEventGroup[]> {
+  const queryParams = new URLSearchParams()
+  if (platform) {
+    queryParams.set('platform', platform)
+  }
+  
+  const url = `${WEBHOOK_EVENTS_API_BASE}/events/groups${queryParams.toString() ? `?${queryParams.toString()}` : ''}`
+  const response = await authenticatedFetch(url, {
+    method: 'GET',
+  })
+  return handleResponse<WebhookEventGroup[]>(response)
+}
+
+/**
+ * Get events for a specific group
+ */
+export async function getEventsForGroup(groupId: string, platform?: Platform): Promise<WebhookEventResponse[]> {
+  const queryParams = new URLSearchParams()
+  if (platform) {
+    queryParams.set('platform', platform)
+  }
+  
+  const url = `${WEBHOOK_EVENTS_API_BASE}/events/groups/${groupId}${queryParams.toString() ? `?${queryParams.toString()}` : ''}`
+  const response = await authenticatedFetch(url, {
+    method: 'GET',
+  })
+  return handleResponse<WebhookEventResponse[]>(response)
+}
+
+/**
+ * Delete all events in a group
+ */
+export async function deleteWebhookGroup(groupId: string, platform?: Platform): Promise<void> {
+  const queryParams = new URLSearchParams()
+  if (platform) {
+    queryParams.set('platform', platform)
+  }
+  
+  const url = `${WEBHOOK_EVENTS_API_BASE}/events/groups/${groupId}${queryParams.toString() ? `?${queryParams.toString()}` : ''}`
+  const response = await authenticatedFetch(url, {
+    method: 'DELETE',
+  })
+  
+  if (!response.ok) {
+    const error = await response.json().catch(() => ({ message: 'Request failed' }))
+    throw new Error(error.message || 'Failed to delete group')
+  }
+}
+
+/**
+ * Delete a single webhook event
+ */
+export async function deleteWebhookEvent(id: string): Promise<void> {
+  const response = await authenticatedFetch(`${WEBHOOK_EVENTS_API_BASE}/events/${id}`, {
+    method: 'DELETE',
+  })
+  
+  if (!response.ok) {
+    const error = await response.json().catch(() => ({ message: 'Request failed' }))
+    throw new Error(error.message || 'Failed to delete event')
+  }
+}
+
+/**
+ * Delete all webhook events
+ */
+export async function deleteAllWebhookEvents(platform?: Platform): Promise<void> {
+  const queryParams = new URLSearchParams()
+  if (platform) {
+    queryParams.set('platform', platform)
+  }
+  
+  const url = `${WEBHOOK_EVENTS_API_BASE}/events/all${queryParams.toString() ? `?${queryParams.toString()}` : ''}`
+  const response = await authenticatedFetch(url, {
+    method: 'DELETE',
+  })
+  
+  if (!response.ok) {
+    const error = await response.json().catch(() => ({ message: 'Request failed' }))
+    throw new Error(error.message || 'Failed to delete all events')
   }
 }
 
