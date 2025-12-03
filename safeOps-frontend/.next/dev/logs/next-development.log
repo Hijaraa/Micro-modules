@@ -1,667 +1,486 @@
-[00:00:06.084] Server  WARN     ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead. Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
-[00:00:07.171] Server  LOG      ✓ Ready in 5.6s
-[00:02:28.302] Server  LOG      ○ Compiling / ...
-[00:02:44.430] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[00:02:45.712] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
-[00:02:45.712] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/","route":"/"}
-[00:02:45.712] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/ color: rgb(120, 120, 120) color: inherit {"dp":"/","o":"http://localhost:3000/","r":"","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764446783356}
-[00:03:54.425] Browser WARN    Detected `scroll-behavior: smooth` on the `<html>` element. To disable smooth scrolling during route transitions, add `data-scroll-behavior="smooth"` to your <html> element. Learn more: https://nextjs.org/docs/messages/missing-data-scroll-behavior
-[00:03:54.429] Browser LOG     Auth page - Token exists, skipping setup check
-[00:03:54.430] Browser LOG     Auth page - Token exists, skipping setup check
-[00:03:54.430] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/auth color: rgb(120, 120, 120) color: inherit {"dp":"/auth","o":"http://localhost:3000/auth","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764446852799}
-[00:04:06.700] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[00:04:07.157] Browser LOG     Auth page - Token exists, skipping setup check
-[00:04:07.158] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
-[00:04:07.158] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/auth","route":"/auth"}
-[00:04:07.158] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/auth color: rgb(120, 120, 120) color: inherit {"dp":"/auth","o":"http://localhost:3000/auth","r":"","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764446865552}
-[00:04:44.672] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[00:04:46.192] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
-[00:04:46.192] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/","route":"/"}
-[00:04:46.192] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/ color: rgb(120, 120, 120) color: inherit {"dp":"/","o":"http://localhost:3000/","r":"","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764446904592}
-[00:04:47.779] Browser WARN    Detected `scroll-behavior: smooth` on the `<html>` element. To disable smooth scrolling during route transitions, add `data-scroll-behavior="smooth"` to your <html> element. Learn more: https://nextjs.org/docs/messages/missing-data-scroll-behavior
-[00:04:47.779] Browser LOG     Auth page - Token exists, skipping setup check
-[00:04:47.779] Browser LOG     Auth page - Token exists, skipping setup check
-[00:04:47.779] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/auth color: rgb(120, 120, 120) color: inherit {"dp":"/auth","o":"http://localhost:3000/auth","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764446906131}
-[00:04:59.546] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[00:05:00.154] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
-[00:05:00.154] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/","route":"/"}
-[00:05:00.154] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/ color: rgb(120, 120, 120) color: inherit {"dp":"/","o":"http://localhost:3000/","r":"","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764446918553}
-[00:05:04.194] Browser WARN    Detected `scroll-behavior: smooth` on the `<html>` element. To disable smooth scrolling during route transitions, add `data-scroll-behavior="smooth"` to your <html> element. Learn more: https://nextjs.org/docs/messages/missing-data-scroll-behavior
-[00:05:04.194] Browser LOG     Auth page - Token exists, skipping setup check
-[00:05:04.194] Browser LOG     Auth page - Token exists, skipping setup check
-[00:05:04.194] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/auth color: rgb(120, 120, 120) color: inherit {"dp":"/auth","o":"http://localhost:3000/auth","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764446922563}
-[00:05:36.287] Browser LOG     Login successful, token stored, redirecting...
-[00:05:39.757] Server  LOG      ○ Compiling /dashboard/logs ...
-[00:05:42.070] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[00:05:43.388] Browser LOG     Dashboard layout - 🔍 Initial check - Token: EXISTS (199 chars)
-[00:05:43.388] Browser LOG     Dashboard layout - ✅ Token found, SKIPPING setup check
-[00:05:43.514] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
-[00:05:43.514] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/dashboard/logs","route":"/dashboard/logs"}
-[00:05:43.514] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/logs color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/logs","o":"http://localhost:3000/dashboard/logs","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764446961907}
-[00:05:54.034] Browser WARN    Detected `scroll-behavior: smooth` on the `<html>` element. To disable smooth scrolling during route transitions, add `data-scroll-behavior="smooth"` to your <html> element. Learn more: https://nextjs.org/docs/messages/missing-data-scroll-behavior
-[00:05:54.034] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/webhooks color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/webhooks","o":"http://localhost:3000/dashboard/webhooks","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764446972417}
-[00:06:00.751] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/webhooks/events color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/webhooks/events","o":"http://localhost:3000/dashboard/webhooks/events","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764446978956}
-[00:07:29.979] Server  LOG      ✓ Compiled in 6.9s
-[00:10:28.891] Server  LOG      ✓ Compiled in 3.1s
-[00:15:01.947] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[00:15:02.435] Browser LOG     Dashboard layout - 🔍 Initial check - Token: EXISTS (199 chars)
-[00:15:02.436] Browser LOG     Dashboard layout - ✅ Token found, SKIPPING setup check
-[00:15:02.575] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
-[00:15:02.575] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/dashboard/webhooks/events","route":"/dashboard/webhooks/events"}
-[00:15:02.575] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/webhooks/events color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/webhooks/events","o":"http://localhost:3000/dashboard/webhooks/events","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764447520975}
-[00:16:37.581] Server  LOG      ✓ Compiled in 2.7s
-[00:16:49.337] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[00:16:49.977] Browser LOG     Dashboard layout - 🔍 Initial check - Token: EXISTS (199 chars)
-[00:16:49.977] Browser LOG     Dashboard layout - ✅ Token found, SKIPPING setup check
-[00:16:50.512] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
-[00:16:50.512] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/dashboard/webhooks/events","route":"/dashboard/webhooks/events"}
-[00:16:50.512] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/webhooks/events color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/webhooks/events","o":"http://localhost:3000/dashboard/webhooks/events","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764447628833}
-[00:18:53.114] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[00:18:53.728] Browser LOG     Dashboard layout - 🔍 Initial check - Token: EXISTS (199 chars)
-[00:18:53.728] Browser LOG     Dashboard layout - ✅ Token found, SKIPPING setup check
-[00:18:53.863] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
-[00:18:53.863] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/dashboard/webhooks/events","route":"/dashboard/webhooks/events"}
-[00:18:53.863] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/webhooks/events color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/webhooks/events","o":"http://localhost:3000/dashboard/webhooks/events","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764447752254}
-[00:19:25.880] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[00:28:47.729] Server  LOG      ✓ Compiled in 1064ms
-[00:28:55.088] Server  LOG      ✓ Compiled in 948ms
-[00:28:58.244] Server  LOG      ✓ Compiled in 451ms
-[00:29:12.600] Server  LOG      ✓ Compiled in 5.8s
-[00:29:23.935] Server  LOG      ✓ Compiled in 573ms
-[00:29:42.710] Server  LOG      ✓ Compiled in 4.6s
-[00:30:17.127] Server  LOG      ✓ Compiled in 3.8s
-[00:30:26.245] Browser ERROR   ./IdeaProjects/Gitlab/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx:920:12
+[00:00:01.354] Server  WARN     ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead. Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+[00:00:01.535] Server  LOG      ✓ Ready in 1013ms
+[00:05:38.778] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:05:39.242] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
+[00:05:39.242] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/","route":"/"}
+[00:05:39.242] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/ color: rgb(120, 120, 120) color: inherit {"dp":"/","o":"http://localhost:3000/","r":"","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764769321173}
+[00:05:40.184] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:05:41.228] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
+[00:05:41.228] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/setup","route":"/setup"}
+[00:05:41.228] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/setup color: rgb(120, 120, 120) color: inherit {"dp":"/setup","o":"http://localhost:3000/setup","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764769322261}
+[00:05:41.228] Browser LOG     Setup check response: {"adminCount":0,"message":"No admin found. Please create the first admin account.","needsSetup":true}
+[00:07:06.319] Server  LOG     Proxying to backend: "http://localhost:9090/api/setup/create-admin"
+[00:07:06.948] Browser LOG     ✅ Setup page - Admin token stored: eyJhbGciOiJIUzUxMiJ9.eyJyb2xlc...
+[00:07:06.948] Browser LOG     ✅ Setup page - Token length: 198
+[00:07:06.948] Browser LOG     ✅ Setup page - Token verified in localStorage: YES
+[00:07:10.650] Browser LOG     🚀 Setup page - Continue to Dashboard clicked
+[00:07:10.650] Browser LOG     🚀 Setup page - Token check: Token exists (198 chars)
+[00:07:10.650] Browser LOG     ✅ Setup page - Token verified, redirecting to dashboard...
+[00:07:10.650] Browser LOG     ✅ Setup page - Token preview: eyJhbGciOiJIUzUxMiJ9.eyJyb2xlc...
+[00:07:11.577] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:07:11.725] Browser LOG     Dashboard layout - 🔍 Initial check - Token: EXISTS (198 chars)
+[00:07:11.725] Browser LOG     Dashboard layout - ✅ Token found, SKIPPING setup check
+[00:07:12.640] Browser WARN    Detected `scroll-behavior: smooth` on the `<html>` element. To disable smooth scrolling during route transitions, add `data-scroll-behavior="smooth"` to your <html> element. Learn more: https://nextjs.org/docs/messages/missing-data-scroll-behavior
+[00:07:12.640] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
+[00:07:12.640] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/dashboard","route":"/dashboard"}
+[00:07:12.640] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/dashboard/logs","route":"/dashboard/logs"}
+[00:07:12.640] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard","o":"http://localhost:3000/dashboard","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764769414574}
+[00:07:12.640] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/logs color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/logs","o":"http://localhost:3000/dashboard/logs","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764769414575}
+[00:07:17.456] Server  LOG     Admin users API - Fetching from gateway: "http://localhost:9090/api/admin/users"
+[00:07:17.457] Server  LOG     Admin users API - API_BASE_URL: "http://localhost:9090"
+[00:07:17.458] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/admin color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/admin","o":"http://localhost:3000/dashboard/admin","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764769419255}
+[00:07:17.458] Browser LOG     fetchUsers - Fetching from: /api/admin/users
+[00:07:17.458] Browser LOG     fetchUsers - Token exists: true
+[00:07:17.458] Browser LOG     fetchUsers - Fetching from: /api/admin/users
+[00:07:17.458] Browser LOG     fetchUsers - Token exists: true
+[00:07:17.520] Server  LOG     Admin users API - Response status: 200
+[00:07:17.522] Server  LOG     Admin users API - Response ok: true
+[00:07:17.525] Server  LOG     Admin users API - Response headers: {}
+[00:07:17.529] Server  LOG     Admin users API - Response data: [{...}]
+[00:07:17.540] Server  LOG     Admin users API - Fetching from gateway: "http://localhost:9090/api/admin/users"
+[00:07:17.541] Server  LOG     Admin users API - API_BASE_URL: "http://localhost:9090"
+[00:07:17.585] Server  LOG     Admin users API - Response status: 200
+[00:07:17.586] Server  LOG     Admin users API - Response ok: true
+[00:07:17.587] Server  LOG     Admin users API - Response headers: {}
+[00:07:17.588] Server  LOG     Admin users API - Response data: [{...}]
+[00:07:17.706] Browser LOG     fetchUsers - Response status: 200
+[00:07:17.706] Browser LOG     fetchUsers - Response ok: true
+[00:07:17.706] Browser LOG     fetchUsers - Success, received users: 1
+[00:07:17.706] Browser LOG     fetchUsers - Response status: 200
+[00:07:17.706] Browser LOG     fetchUsers - Response ok: true
+[00:07:17.706] Browser LOG     fetchUsers - Success, received users: 1
+[00:07:20.014] Server  LOG     Admin users API - Fetching from gateway: "http://localhost:9090/api/admin/users"
+[00:07:20.014] Server  LOG     Admin users API - API_BASE_URL: "http://localhost:9090"
+[00:07:20.055] Server  LOG     Admin users API - Response status: 200
+[00:07:20.056] Server  LOG     Admin users API - Response ok: true
+[00:07:20.057] Server  LOG     Admin users API - Response headers: {}
+[00:07:20.058] Server  LOG     Admin users API - Response data: [{...}]
+[00:07:20.190] Browser LOG     fetchUsers - Fetching from: /api/admin/users
+[00:07:20.191] Browser LOG     fetchUsers - Token exists: true
+[00:07:20.191] Browser LOG     fetchUsers - Response status: 200
+[00:07:20.191] Browser LOG     fetchUsers - Response ok: true
+[00:07:20.191] Browser LOG     fetchUsers - Success, received users: 1
+[00:07:20.858] Server  LOG     Admin users API - Fetching from gateway: "http://localhost:9090/api/admin/users"
+[00:07:20.858] Server  LOG     Admin users API - API_BASE_URL: "http://localhost:9090"
+[00:07:20.892] Server  LOG     Admin users API - Response status: 200
+[00:07:20.892] Server  LOG     Admin users API - Response ok: true
+[00:07:20.893] Server  LOG     Admin users API - Response headers: {}
+[00:07:20.894] Server  LOG     Admin users API - Response data: [{...}]
+[00:07:21.000] Browser LOG     fetchUsers - Fetching from: /api/admin/users
+[00:07:21.000] Browser LOG     fetchUsers - Token exists: true
+[00:07:21.000] Browser LOG     fetchUsers - Response status: 200
+[00:07:21.000] Browser LOG     fetchUsers - Response ok: true
+[00:07:21.000] Browser LOG     fetchUsers - Success, received users: 1
+[00:07:22.224] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/webhooks color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/webhooks","o":"http://localhost:3000/dashboard/webhooks","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764769424158}
+[00:07:23.990] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/webhooks/events color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/webhooks/events","o":"http://localhost:3000/dashboard/webhooks/events","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764769425874}
+[00:08:27.314] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/webhooks color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/webhooks","o":"http://localhost:3000/dashboard/webhooks","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764769489244}
+[00:10:29.047] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/webhooks/events color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/webhooks/events","o":"http://localhost:3000/dashboard/webhooks/events","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764769610925}
+[00:18:12.681] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/webhooks/events/69303f98bb53b27f1d4133bd color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/webhooks/events/[id]","o":"http://localhost:3000/dashboard/webhooks/events/69303f98bb53b27f1d4133bd","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764770074597}
+[00:18:25.229] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/webhooks/events color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/webhooks/events","o":"http://localhost:3000/dashboard/webhooks/events","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764770087100}
+[00:18:54.907] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/webhooks/events/69303fafbb53b27f1d4133cb color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/webhooks/events/[id]","o":"http://localhost:3000/dashboard/webhooks/events/69303fafbb53b27f1d4133cb","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764770116830}
+[00:18:59.286] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/webhooks/events color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/webhooks/events","o":"http://localhost:3000/dashboard/webhooks/events","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764770121156}
+[00:19:05.178] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/logs/stats color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/logs/stats","o":"http://localhost:3000/dashboard/logs/stats","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764770127106}
+[00:19:08.896] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/logs/collect color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/logs/collect","o":"http://localhost:3000/dashboard/logs/collect","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764770130823}
+[00:19:09.566] Browser WARN    Jenkins jobs endpoint not available, returning empty array
+[00:19:09.675] Browser WARN    Jenkins jobs endpoint not available, returning empty array
+[00:19:24.992] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/webhooks color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/webhooks","o":"http://localhost:3000/dashboard/webhooks","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764770146920}
+[00:19:26.787] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/webhooks/events color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/webhooks/events","o":"http://localhost:3000/dashboard/webhooks/events","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764770148655}
+[00:19:41.390] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/profile color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/profile","o":"http://localhost:3000/dashboard/profile","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764770163129}
+[00:19:41.390] Browser LOG     2FA rate limit reset detected - user can toggle again. ToggleCount: null WindowStart: null
+[00:19:41.390] Browser LOG     2FA rate limit reset detected - user can toggle again. ToggleCount: null WindowStart: null
+[00:20:11.244] Browser LOG     2FA rate limit reset detected - user can toggle again. ToggleCount: null WindowStart: null
+[00:20:41.238] Browser LOG     2FA rate limit reset detected - user can toggle again. ToggleCount: null WindowStart: null
+[00:21:11.247] Browser LOG     2FA rate limit reset detected - user can toggle again. ToggleCount: null WindowStart: null
+[00:29:15.279] Server  LOG      ✓ Compiled in 404ms
+[00:29:51.885] Server  LOG      ✓ Compiled in 214ms
+[00:30:52.330] Server  LOG      ✓ Compiled in 227ms
+[00:33:29.765] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/webhooks color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/webhooks","o":"http://localhost:3000/dashboard/webhooks","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764770991669}
+[00:33:31.156] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/webhooks/events color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/webhooks/events","o":"http://localhost:3000/dashboard/webhooks/events","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764770993003}
+[00:38:17.106] Server  LOG      ✓ Compiled in 279ms
+[00:44:10.429] Server  LOG      ✓ Compiled in 446ms
+[00:48:07.579] Server  LOG      ✓ Compiled in 273ms
+[00:48:23.842] Server  LOG      ✓ Compiled in 524ms
+[00:48:23.965] Browser ERROR   ./IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx:951:13
 Parsing ecmascript source code failed
-  918 |               </div>
-  919 |             </>
-> 920 |           )}
-      |            ^
-  921 |         </CardContent>
-  922 |       </Card>
-  923 |     </div>
+  949 |                 </div>
+  950 |               )}
+> 951 |             </CardContent>
+      |             ^
+  952 |           </Card>
+  953 |         )
+  954 |       })()}
+
+Expected a semicolon
+
+Import traces:
+  Client Component Browser:
+    ./IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx [Client Component Browser]
+    ./IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx [Client Component SSR]
+    ./IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx [Server Component]
+[00:48:23.965] Browser ERROR   ./IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx:945:29
+Parsing ecmascript source code failed
+  943 |                             </div>
+  944 |                           )
+> 945 |                         })()}
+      |                             ^
+  946 |                       </div>
+  947 |                     )
+  948 |                   })}
 
 Unexpected token. Did you mean `{'}'}` or `&rbrace;`?
 
 Import traces:
   Client Component Browser:
-    ./IdeaProjects/Gitlab/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx [Client Component Browser]
-    ./IdeaProjects/Gitlab/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx [Server Component]
+    ./IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx [Client Component Browser]
+    ./IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx [Server Component]
 
   Client Component SSR:
-    ./IdeaProjects/Gitlab/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx [Client Component SSR]
-    ./IdeaProjects/Gitlab/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx [Server Component]
-[00:30:57.007] Browser ERROR   ./IdeaProjects/Gitlab/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx:928:12
+    ./IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx [Client Component SSR]
+    ./IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx [Server Component]
+[00:48:23.965] Browser ERROR   ./IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx:951:14
 Parsing ecmascript source code failed
-  926 |               </div>
-  927 |             </>
-> 928 |           )}
-      |            ^
-  929 |         </CardContent>
-  930 |       </Card>
-  931 |     </div>
-
-Unexpected token. Did you mean `{'}'}` or `&rbrace;`?
-
-Import traces:
-  Client Component Browser:
-    ./IdeaProjects/Gitlab/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx [Client Component Browser]
-    ./IdeaProjects/Gitlab/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx [Server Component]
-
-  Client Component SSR:
-    ./IdeaProjects/Gitlab/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx [Client Component SSR]
-    ./IdeaProjects/Gitlab/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx [Server Component]
-[00:31:17.562] Browser ERROR   ./IdeaProjects/Gitlab/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx:928:12
-Parsing ecmascript source code failed
-  926 |               </div>
-  927 |             </>
-> 928 |           )}
-      |            ^
-  929 |         </CardContent>
-  930 |       </Card>
-  931 |     </div>
-
-Unexpected token. Did you mean `{'}'}` or `&rbrace;`?
-
-Import traces:
-  Client Component Browser:
-    ./IdeaProjects/Gitlab/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx [Client Component Browser]
-    ./IdeaProjects/Gitlab/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx [Server Component]
-
-  Client Component SSR:
-    ./IdeaProjects/Gitlab/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx [Client Component SSR]
-    ./IdeaProjects/Gitlab/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx [Server Component]
-[00:31:27.374] Server  ERROR    ⨯ ./IdeaProjects/Gitlab/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx:928:12
-Parsing ecmascript source code failed
-  926 |               </div>
-  927 |             </>
-> 928 |           )}
-      |            ^
-  929 |         </CardContent>
-  930 |       </Card>
-  931 |     </div>
-
-Unexpected token. Did you mean `{'}'}` or `&rbrace;`?
-
-Import traces:
-  Client Component Browser:
-    ./IdeaProjects/Gitlab/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx [Client Component Browser]
-    ./IdeaProjects/Gitlab/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx [Server Component]
-
-  Client Component SSR:
-    ./IdeaProjects/Gitlab/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx [Client Component SSR]
-    ./IdeaProjects/Gitlab/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx [Server Component]
-
-
-[00:31:27.622] Browser ERROR   ./IdeaProjects/Gitlab/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx:928:12
-Parsing ecmascript source code failed
-  926 |               </div>
-  927 |             </>
-> 928 |           )}
-      |            ^
-  929 |         </CardContent>
-  930 |       </Card>
-  931 |     </div>
-
-Unexpected token. Did you mean `{'}'}` or `&rbrace;`?
-
-Import traces:
-  Client Component Browser:
-    ./IdeaProjects/Gitlab/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx [Client Component Browser]
-    ./IdeaProjects/Gitlab/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx [Server Component]
-
-  Client Component SSR:
-    ./IdeaProjects/Gitlab/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx [Client Component SSR]
-    ./IdeaProjects/Gitlab/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx [Server Component]
-[00:31:30.776] Server  LOG      ○ Compiling /_error ...
-[00:31:34.413] Browser ERROR   ./IdeaProjects/Gitlab/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx:928:12
-Parsing ecmascript source code failed
-  926 |               </div>
-  927 |             </>
-> 928 |           )}
-      |            ^
-  929 |         </CardContent>
-  930 |       </Card>
-  931 |     </div>
-
-Unexpected token. Did you mean `{'}'}` or `&rbrace;`?
-
-Import traces:
-  Client Component Browser:
-    ./IdeaProjects/Gitlab/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx [Client Component Browser]
-    ./IdeaProjects/Gitlab/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx [Server Component]
-
-  Client Component SSR:
-    ./IdeaProjects/Gitlab/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx [Client Component SSR]
-    ./IdeaProjects/Gitlab/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx [Server Component]
-[00:31:35.458] Browser ERROR   ./IdeaProjects/Gitlab/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx:928:12
-Parsing ecmascript source code failed
-  926 |               </div>
-  927 |             </>
-> 928 |           )}
-      |            ^
-  929 |         </CardContent>
-  930 |       </Card>
-  931 |     </div>
-
-Unexpected token. Did you mean `{'}'}` or `&rbrace;`?
-
-Import traces:
-  Client Component Browser:
-    ./IdeaProjects/Gitlab/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx [Client Component Browser]
-    ./IdeaProjects/Gitlab/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx [Server Component]
-
-  Client Component SSR:
-    ./IdeaProjects/Gitlab/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx [Client Component SSR]
-    ./IdeaProjects/Gitlab/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx [Server Component]
-[00:31:38.624] Browser ERROR   ./IdeaProjects/Gitlab/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx:928:12
-Parsing ecmascript source code failed
-  926 |               </div>
-  927 |             </>
-> 928 |           )}
-      |            ^
-  929 |         </CardContent>
-  930 |       </Card>
-  931 |     </div>
-
-Unexpected token. Did you mean `{'}'}` or `&rbrace;`?
-
-Import traces:
-  Client Component Browser:
-    ./IdeaProjects/Gitlab/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx [Client Component Browser]
-    ./IdeaProjects/Gitlab/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx [Server Component]
-
-  Client Component SSR:
-    ./IdeaProjects/Gitlab/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx [Client Component SSR]
-    ./IdeaProjects/Gitlab/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx [Server Component]
-[00:31:39.955] Browser ERROR   uncaughtError: Error: ./IdeaProjects/Gitlab/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx:928:12
-Parsing ecmascript source code failed
-  926 |               </div>
-  927 |             </>
-> 928 |           )}
-      |            ^
-  929 |         </CardContent>
-  930 |       </Card>
-  931 |     </div>
-
-Unexpected token. Did you mean `{'}'}` or `&rbrace;`?
-
-Import traces:
-  Client Component Browser:
-    ./IdeaProjects/Gitlab/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx [Client Component Browser]
-    ./IdeaProjects/Gitlab/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx [Server Component]
-
-  Client Component SSR:
-    ./IdeaProjects/Gitlab/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx [Client Component SSR]
-    ./IdeaProjects/Gitlab/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx [Server Component]
-
-
-[00:31:40.139] Browser ERROR   ./IdeaProjects/Gitlab/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx:928:12
-Parsing ecmascript source code failed
-  926 |               </div>
-  927 |             </>
-> 928 |           )}
-      |            ^
-  929 |         </CardContent>
-  930 |       </Card>
-  931 |     </div>
-
-Unexpected token. Did you mean `{'}'}` or `&rbrace;`?
-
-Import traces:
-  Client Component Browser:
-    ./IdeaProjects/Gitlab/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx [Client Component Browser]
-    ./IdeaProjects/Gitlab/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx [Server Component]
-
-  Client Component SSR:
-    ./IdeaProjects/Gitlab/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx [Client Component SSR]
-    ./IdeaProjects/Gitlab/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx [Server Component]
-[00:31:40.452] Browser ERROR   ./IdeaProjects/Gitlab/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx:928:12
-Parsing ecmascript source code failed
-  926 |               </div>
-  927 |             </>
-> 928 |           )}
-      |            ^
-  929 |         </CardContent>
-  930 |       </Card>
-  931 |     </div>
-
-Unexpected token. Did you mean `{'}'}` or `&rbrace;`?
-
-Import traces:
-  Client Component Browser:
-    ./IdeaProjects/Gitlab/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx [Client Component Browser]
-    ./IdeaProjects/Gitlab/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx [Server Component]
-
-  Client Component SSR:
-    ./IdeaProjects/Gitlab/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx [Client Component SSR]
-    ./IdeaProjects/Gitlab/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx [Server Component]
-[00:32:12.729] Browser ERROR   ./IdeaProjects/Gitlab/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx:930:6
-Parsing ecmascript source code failed
-  928 |         </CardContent>
-  929 |       </Card>
-> 930 |     </div>
-      |      ^^^^^
-  931 |   )
-  932 | }
-  933 |
+  949 |                 </div>
+  950 |               )}
+> 951 |             </CardContent>
+      |              ^^^^^^^^^^^^^
+  952 |           </Card>
+  953 |         )
+  954 |       })()}
 
 Unterminated regexp literal
 
 Import traces:
   Client Component Browser:
-    ./IdeaProjects/Gitlab/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx [Client Component Browser]
-    ./IdeaProjects/Gitlab/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx [Server Component]
+    ./IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx [Client Component Browser]
+    ./IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx [Server Component]
 
   Client Component SSR:
-    ./IdeaProjects/Gitlab/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx [Client Component SSR]
-    ./IdeaProjects/Gitlab/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx [Server Component]
-[00:32:17.699] Browser ERROR   ./IdeaProjects/Gitlab/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx:930:6
+    ./IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx [Client Component SSR]
+    ./IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx [Server Component]
+[00:48:58.157] Server  LOG      ✓ Compiled in 300ms
+[00:48:59.241] Browser ERROR   ./IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx:923:40
 Parsing ecmascript source code failed
-  928 |         </CardContent>
-  929 |       </Card>
-> 930 |     </div>
-      |      ^^^^^
-  931 |   )
-  932 | }
-  933 |
-
-Unterminated regexp literal
-
-Import traces:
-  Client Component Browser:
-    ./IdeaProjects/Gitlab/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx [Client Component Browser]
-    ./IdeaProjects/Gitlab/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx [Server Component]
-
-  Client Component SSR:
-    ./IdeaProjects/Gitlab/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx [Client Component SSR]
-    ./IdeaProjects/Gitlab/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx [Server Component]
-[00:32:25.637] Browser ERROR   ./IdeaProjects/Gitlab/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx:930:6
-Parsing ecmascript source code failed
-  928 |         </CardContent>
-  929 |       </Card>
-> 930 |     </div>
-      |      ^^^^^
-  931 |   )
-  932 | }
-  933 |
-
-Unterminated regexp literal
-
-Import traces:
-  Client Component Browser:
-    ./IdeaProjects/Gitlab/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx [Client Component Browser]
-    ./IdeaProjects/Gitlab/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx [Server Component]
-
-  Client Component SSR:
-    ./IdeaProjects/Gitlab/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx [Client Component SSR]
-    ./IdeaProjects/Gitlab/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx [Server Component]
-[00:33:08.723] Server  LOG      ✓ Compiled in 5s
-[00:33:19.150] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[00:33:19.723] Browser LOG     Dashboard layout - 🔍 Initial check - Token: EXISTS (199 chars)
-[00:33:19.723] Browser LOG     Dashboard layout - ✅ Token found, SKIPPING setup check
-[00:33:19.791] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
-[00:33:19.791] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/dashboard/webhooks/events","route":"/dashboard/webhooks/events"}
-[00:33:19.791] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/webhooks/events color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/webhooks/events","o":"http://localhost:3000/dashboard/webhooks/events","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764448618193}
-[00:38:47.684] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[00:38:48.261] Browser LOG     Dashboard layout - 🔍 Initial check - Token: EXISTS (199 chars)
-[00:38:48.261] Browser LOG     Dashboard layout - ✅ Token found, SKIPPING setup check
-[00:38:48.434] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
-[00:38:48.434] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/dashboard/webhooks/events","route":"/dashboard/webhooks/events"}
-[00:38:48.434] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/webhooks/events color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/webhooks/events","o":"http://localhost:3000/dashboard/webhooks/events","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764448946826}
-[00:42:19.647] Server  LOG      ✓ Compiled in 3.8s
-[00:42:24.199] Server  LOG      ✓ Compiled in 533ms
-[00:42:54.715] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[00:42:55.540] Browser LOG     Dashboard layout - 🔍 Initial check - Token: EXISTS (199 chars)
-[00:42:55.540] Browser LOG     Dashboard layout - ✅ Token found, SKIPPING setup check
-[00:42:55.540] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
-[00:42:55.540] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/dashboard/webhooks/events","route":"/dashboard/webhooks/events"}
-[00:42:55.540] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/webhooks/events color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/webhooks/events","o":"http://localhost:3000/dashboard/webhooks/events","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764449193932}
-[00:43:20.205] Browser WARN    Detected `scroll-behavior: smooth` on the `<html>` element. To disable smooth scrolling during route transitions, add `data-scroll-behavior="smooth"` to your <html> element. Learn more: https://nextjs.org/docs/messages/missing-data-scroll-behavior
-[00:43:20.205] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/webhooks color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/webhooks","o":"http://localhost:3000/dashboard/webhooks","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764449218597}
-[00:46:59.673] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/webhooks/events color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/webhooks/events","o":"http://localhost:3000/dashboard/webhooks/events","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764449437747}
-[00:49:21.271] Server  LOG      ○ Compiling /dashboard/webhooks/events/[id] ...
-[00:49:50.799] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/webhooks/events/692b5c95cf23bd24a4f7824e color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/webhooks/events/[id]","o":"http://localhost:3000/dashboard/webhooks/events/692b5c95cf23bd24a4f7824e","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764449609162}
-[00:52:41.119] Server  LOG      ✓ Compiled in 5.3s
-[00:57:35.553] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[00:57:36.142] Browser LOG     Dashboard layout - 🔍 Initial check - Token: EXISTS (199 chars)
-[00:57:36.142] Browser LOG     Dashboard layout - ✅ Token found, SKIPPING setup check
-[00:57:36.142] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
-[00:57:36.142] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/dashboard/webhooks/events/692b5c95cf23bd24a4f7824e","route":"/dashboard/webhooks/events/[id]"}
-[00:57:36.142] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/webhooks/events/692b5c95cf23bd24a4f7824e color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/webhooks/events/[id]","o":"http://localhost:3000/dashboard/webhooks/events/692b5c95cf23bd24a4f7824e","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764450074535}
-[00:57:46.363] Browser WARN    Detected `scroll-behavior: smooth` on the `<html>` element. To disable smooth scrolling during route transitions, add `data-scroll-behavior="smooth"` to your <html> element. Learn more: https://nextjs.org/docs/messages/missing-data-scroll-behavior
-[00:57:46.365] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/webhooks color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/webhooks","o":"http://localhost:3000/dashboard/webhooks","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764450084763}
-[00:57:51.218] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/webhooks/events color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/webhooks/events","o":"http://localhost:3000/dashboard/webhooks/events","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764450089376}
-[01:01:20.078] Server  LOG      ✓ Compiled in 5.5s
-[01:04:00.255] Server  LOG      ✓ Compiled in 2.8s
-[01:04:12.459] Server  LOG      ✓ Compiled in 2.6s
-[01:04:31.044] Server  LOG      ✓ Compiled in 2.8s
-[01:04:38.070] Server  LOG      ✓ Compiled in 794ms
-[01:09:47.137] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[01:09:52.706] Browser LOG     Dashboard layout - 🔍 Initial check - Token: EXISTS (199 chars)
-[01:09:52.706] Browser LOG     Dashboard layout - ✅ Token found, SKIPPING setup check
-[01:09:52.706] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
-[01:09:52.706] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/dashboard/webhooks/events","route":"/dashboard/webhooks/events"}
-[01:09:52.706] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/webhooks/events color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/webhooks/events","o":"http://localhost:3000/dashboard/webhooks/events","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764450810687}
-[01:11:13.876] Browser WARN    Detected `scroll-behavior: smooth` on the `<html>` element. To disable smooth scrolling during route transitions, add `data-scroll-behavior="smooth"` to your <html> element. Learn more: https://nextjs.org/docs/messages/missing-data-scroll-behavior
-[01:11:13.877] Browser LOG     Auth page - No token, checking setup status
-[01:11:13.877] Browser LOG     Auth page - No token, checking setup status
-[01:11:13.877] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/auth color: rgb(120, 120, 120) color: inherit {"dp":"/auth","o":"http://localhost:3000/auth","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764450892241}
-[01:11:17.479] Server  LOG      ○ Compiling /api/setup/check ...
-[01:12:18.253] Server  ERROR   Setup check failed with status: 500
-[01:12:18.304] Server  ERROR   Setup check failed with status: 500
-[01:12:18.348] Browser LOG     Auth page - Setup needed, redirecting to /setup
-[01:12:18.429] Browser LOG     Auth page - Setup needed, redirecting to /setup
-[01:12:21.472] Server  LOG      ○ Compiling /setup ...
-[01:12:38.149] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[01:12:38.358] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
-[01:12:38.358] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/setup","route":"/setup"}
-[01:12:38.358] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/setup color: rgb(120, 120, 120) color: inherit {"dp":"/setup","o":"http://localhost:3000/setup","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764450976759}
-[01:13:05.253] Server  ERROR   Setup check failed with status: 403
-[01:13:05.627] Browser LOG     Setup check response: {"error":"Admin account already exists. Setup is no longer available.","needsSetup":false,"rateLimited":false}
-[01:13:05.627] Browser ERROR   Cannot update a component (`%s`) while rendering a different component (`%s`). To locate the bad setState() call inside `%s`, follow the stack trace as described in https://react.dev/link/setstate-in-render Router SetupPage SetupPage
-[01:13:06.605] Browser WARN    Detected `scroll-behavior: smooth` on the `<html>` element. To disable smooth scrolling during route transitions, add `data-scroll-behavior="smooth"` to your <html> element. Learn more: https://nextjs.org/docs/messages/missing-data-scroll-behavior
-[01:13:06.605] Browser LOG     Auth page - No token, checking setup status
-[01:13:06.605] Browser LOG     Auth page - No token, checking setup status
-[01:13:06.605] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/auth color: rgb(120, 120, 120) color: inherit {"dp":"/auth","o":"http://localhost:3000/auth","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764451004873}
-[01:13:06.908] Server  ERROR   Setup check failed with status: 403
-[01:13:07.172] Server  ERROR   Setup check failed with status: 403
-[01:21:44.712] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[01:21:45.511] Browser LOG     Auth page - No token, checking setup status
-[01:21:45.511] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
-[01:21:45.511] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/auth","route":"/auth"}
-[01:21:45.511] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/auth color: rgb(120, 120, 120) color: inherit {"dp":"/auth","o":"http://localhost:3000/auth","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764451523911}
-[01:21:54.410] Server  ERROR   Setup check failed with status: 403
-[01:22:05.075] Browser LOG     Login successful, token stored, redirecting...
-[01:22:09.777] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[01:22:10.522] Browser LOG     Dashboard layout - 🔍 Initial check - Token: EXISTS (199 chars)
-[01:22:10.524] Browser LOG     Dashboard layout - ✅ Token found, SKIPPING setup check
-[01:22:10.676] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
-[01:22:10.676] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/dashboard/logs","route":"/dashboard/logs"}
-[01:22:10.676] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/logs color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/logs","o":"http://localhost:3000/dashboard/logs","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764451549044}
-[01:22:31.851] Browser WARN    Detected `scroll-behavior: smooth` on the `<html>` element. To disable smooth scrolling during route transitions, add `data-scroll-behavior="smooth"` to your <html> element. Learn more: https://nextjs.org/docs/messages/missing-data-scroll-behavior
-[01:22:31.852] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/webhooks color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/webhooks","o":"http://localhost:3000/dashboard/webhooks","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764451570235}
-[01:22:42.740] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/webhooks/events color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/webhooks/events","o":"http://localhost:3000/dashboard/webhooks/events","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764451580889}
-[01:26:49.800] Server  LOG      ✓ Compiled in 5.3s
-[01:26:59.209] Server  LOG      ✓ Compiled in 2.4s
-[01:28:16.193] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[01:28:17.660] Browser LOG     Dashboard layout - 🔍 Initial check - Token: EXISTS (199 chars)
-[01:28:17.660] Browser LOG     Dashboard layout - ✅ Token found, SKIPPING setup check
-[01:28:17.660] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
-[01:28:17.660] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/dashboard/webhooks/events","route":"/dashboard/webhooks/events"}
-[01:28:17.660] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/webhooks/events color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/webhooks/events","o":"http://localhost:3000/dashboard/webhooks/events","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764451916057}
-[01:41:07.241] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[01:41:08.392] Browser LOG     Dashboard layout - 🔍 Initial check - Token: EXISTS (199 chars)
-[01:41:08.392] Browser LOG     Dashboard layout - ✅ Token found, SKIPPING setup check
-[01:41:08.392] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
-[01:41:08.392] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/dashboard/webhooks/events","route":"/dashboard/webhooks/events"}
-[01:41:08.392] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/webhooks/events color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/webhooks/events","o":"http://localhost:3000/dashboard/webhooks/events","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764452686707}
-[01:47:33.431] Server  LOG      ✓ Compiled in 764ms
-[01:48:04.263] Server  LOG      ✓ Compiled in 791ms
-[01:48:17.106] Server  LOG      ✓ Compiled in 890ms
-[01:48:36.055] Server  LOG      ✓ Compiled in 7.2s
-[01:48:41.078] Server  LOG      ✓ Compiled in 933ms
-[01:48:50.856] Browser ERROR   The final argument passed to %s changed size between renders. The order and size of this array must remain constant.
-
-Previous: %s
-Incoming: %s useEffect [platforms, async ()=>{
-            try {
-                setLoading(true);
-                const platform = platformFilter !== "ALL" ? platformFilter : undefined;
-                const result = await (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$Gitlab$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$lib$2f$services$2f$webhook$2d$events$2e$service$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["getGroupedWebhookEvents"])(platform);
-                setGroups(result);
-            } catch (error) {
-                toast({
-                    variant: "destructive",
-                    title: "Error",
-                    description: error instanceof Error ? error.message : "Failed to load webhook groups"
-                });
-            } finally{
-                setLoading(false);
-            }
-        }, async ()=>{
-            try {
-                setLoading(true);
-                const result = await (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$Gitlab$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$lib$2f$services$2f$webhook$2d$events$2e$service$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["getWebhookEvents"])({
-                    platform: platformFilter !== "ALL" ? platformFilter : undefined,
-                    processed: processedFilter !== "ALL" ? processedFilter === "true" : undefined,
-                    page,
-                    size,
-                    sortBy: "receivedAt",
-                    direction: "DESC"
-                });
-                setEvents(result.items);
-                setTotal(result.total);
-                setHasNext(result.hasNext ?? false);
-                setHasPrevious(result.hasPrevious ?? false);
-            } catch (error) {
-                toast({
-                    variant: "destructive",
-                    title: "Error",
-                    description: error instanceof Error ? error.message : "Failed to load webhook events"
-                });
-            } finally{
-                setLoading(false);
-            }
-        }, 86400000] [platforms, async ()=>{
-            try {
-                setLoading(true);
-                const result = await (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$Gitlab$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$lib$2f$services$2f$webhook$2d$events$2e$service$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["getWebhookEventsByPlatform"])();
-                setPlatformGroups(result);
-                // Auto-expand all platforms initially
-                const allPlatforms = new Set(result.map({
-                    "WebhookEventsPage.useCallback[loadPlatformGroups]": (p)=>p.platform
-                }["WebhookEventsPage.useCallback[loadPlatformGroups]"]));
-                setExpandedPlatforms(allPlatforms);
-            } catch (error) {
-                toast({
-                    variant: "destructive",
-                    title: "Error",
-                    description: error instanceof Error ? error.message : "Failed to load webhook events by platform"
-                });
-            } finally{
-                setLoading(false);
-            }
-        }, async ()=>{
-            try {
-                setLoading(true);
-                const platform = platformFilter !== "ALL" ? platformFilter : undefined;
-                const result = await (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$Gitlab$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$lib$2f$services$2f$webhook$2d$events$2e$service$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["getGroupedWebhookEvents"])(platform);
-                setGroups(result);
-            } catch (error) {
-                toast({
-                    variant: "destructive",
-                    title: "Error",
-                    description: error instanceof Error ? error.message : "Failed to load webhook groups"
-                });
-            } finally{
-                setLoading(false);
-            }
-        }, async ()=>{
-            try {
-                setLoading(true);
-                const result = await (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$Gitlab$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$lib$2f$services$2f$webhook$2d$events$2e$service$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["getWebhookEvents"])({
-                    platform: platformFilter !== "ALL" ? platformFilter : undefined,
-                    processed: processedFilter !== "ALL" ? processedFilter === "true" : undefined,
-                    page,
-                    size,
-                    sortBy: "receivedAt",
-                    direction: "DESC"
-                });
-                setEvents(result.items);
-                setTotal(result.total);
-                setHasNext(result.hasNext ?? false);
-                setHasPrevious(result.hasPrevious ?? false);
-            } catch (error) {
-                toast({
-                    variant: "destructive",
-                    title: "Error",
-                    description: error instanceof Error ? error.message : "Failed to load webhook events"
-                });
-            } finally{
-                setLoading(false);
-            }
-        }, 86400000]
-[01:48:58.781] Server  LOG      ✓ Compiled in 2.2s
-[01:50:10.449] Server  LOG      ✓ Compiled in 5.7s
-[01:50:23.413] Server  LOG      ✓ Compiled in 837ms
-[01:50:34.711] Server  LOG      ✓ Compiled in 598ms
-[01:50:42.833] Server  LOG      ✓ Compiled in 828ms
-[01:50:55.868] Server  LOG      ✓ Compiled in 596ms
-[01:51:07.285] Server  LOG      ✓ Compiled in 921ms
-[01:51:20.638] Server  LOG      ✓ Compiled in 648ms
-[01:51:33.163] Server  LOG      ✓ Compiled in 1954ms
-[01:51:42.012] Server  LOG      ✓ Compiled in 646ms
-[01:52:34.832] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[01:52:35.699] Browser LOG     Dashboard layout - 🔍 Initial check - Token: EXISTS (199 chars)
-[01:52:35.699] Browser LOG     Dashboard layout - ✅ Token found, SKIPPING setup check
-[01:52:35.844] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
-[01:52:35.844] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/dashboard/webhooks/events","route":"/dashboard/webhooks/events"}
-[01:52:35.844] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/webhooks/events color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/webhooks/events","o":"http://localhost:3000/dashboard/webhooks/events","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764453374241}
-[01:52:55.586] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[01:52:56.517] Browser LOG     Dashboard layout - 🔍 Initial check - Token: EXISTS (199 chars)
-[01:52:56.517] Browser LOG     Dashboard layout - ✅ Token found, SKIPPING setup check
-[01:52:56.517] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
-[01:52:56.517] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/dashboard/webhooks/events","route":"/dashboard/webhooks/events"}
-[01:52:56.517] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/webhooks/events color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/webhooks/events","o":"http://localhost:3000/dashboard/webhooks/events","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764453394798}
-[01:58:10.978] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[01:58:13.397] Browser LOG     Dashboard layout - 🔍 Initial check - Token: EXISTS (199 chars)
-[01:58:13.398] Browser LOG     Dashboard layout - ✅ Token found, SKIPPING setup check
-[01:58:13.398] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
-[01:58:13.399] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/dashboard/webhooks/events","route":"/dashboard/webhooks/events"}
-[01:58:13.399] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/webhooks/events color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/webhooks/events","o":"http://localhost:3000/dashboard/webhooks/events","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764453711603}
-[01:59:19.874] Browser WARN    Detected `scroll-behavior: smooth` on the `<html>` element. To disable smooth scrolling during route transitions, add `data-scroll-behavior="smooth"` to your <html> element. Learn more: https://nextjs.org/docs/messages/missing-data-scroll-behavior
-[01:59:19.874] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/webhooks/events/692b5cfccf23bd24a4f78255 color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/webhooks/events/[id]","o":"http://localhost:3000/dashboard/webhooks/events/692b5cfccf23bd24a4f78255","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764453778077}
-[01:59:25.288] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/webhooks color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/webhooks","o":"http://localhost:3000/dashboard/webhooks","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764453783622}
-[01:59:29.181] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/webhooks/events color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/webhooks/events","o":"http://localhost:3000/dashboard/webhooks/events","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764453787404}
-[02:07:13.084] Server  LOG      ✓ Compiled in 4.4s
-[02:07:19.518] Server  LOG      ✓ Compiled in 2.8s
-[02:07:33.020] Server  LOG      ✓ Compiled in 1584ms
-[02:07:42.370] Server  LOG      ✓ Compiled in 533ms
-[02:07:54.617] Server  LOG      ✓ Compiled in 1942ms
-[02:08:27.289] Server  LOG      ✓ Compiled in 2.1s
-[02:08:51.696] Server  LOG      ✓ Compiled in 1306ms
-[02:09:04.112] Server  LOG      ✓ Compiled in 1002ms
-[02:09:34.385] Server  LOG      ✓ Compiled in 4.5s
-[02:09:56.583] Browser ERROR   ./IdeaProjects/Gitlab/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx:955:18
-Parsing ecmascript source code failed
-  953 |                     </CardContent>
-  954 |                   </Card>
-> 955 |                 ))}
-      |                  ^
-  956 |               </div>
-  957 |             )}
-  958 |           </CardContent>
+  921 |                                           </TableCell>
+  922 |                                         </TableRow>
+> 923 |                                       ))}
+      |                                        ^
+  924 |                                     </TableBody>
+  925 |                                   </Table>
+  926 |                                 </div>
 
 Expected '</', got ')'
 
 Import traces:
   Client Component Browser:
-    ./IdeaProjects/Gitlab/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx [Client Component Browser]
-    ./IdeaProjects/Gitlab/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx [Server Component]
+    ./IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx [Client Component Browser]
+    ./IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx [Server Component]
 
   Client Component SSR:
-    ./IdeaProjects/Gitlab/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx [Client Component SSR]
-    ./IdeaProjects/Gitlab/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx [Server Component]
-[02:19:10.700] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[02:19:12.032] Browser LOG     Dashboard layout - 🔍 Initial check - Token: EXISTS (199 chars)
-[02:19:12.032] Browser LOG     Dashboard layout - ✅ Token found, SKIPPING setup check
-[02:19:12.032] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
-[02:19:12.032] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/dashboard/webhooks/events","route":"/dashboard/webhooks/events"}
-[02:19:12.032] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/webhooks/events color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/webhooks/events","o":"http://localhost:3000/dashboard/webhooks/events","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764454970430}
-[02:22:56.821] Server  LOG      ✓ Compiled in 9s
-[02:23:04.576] Server  LOG      ✓ Compiled in 2.4s
-[02:23:20.435] Browser ERROR   ./IdeaProjects/Gitlab/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx:899:31
+    ./IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx [Client Component SSR]
+    ./IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx [Server Component]
+[00:49:12.230] Browser ERROR   ./IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx:921:40
 Parsing ecmascript source code failed
-  897 |                       </div>
-  898 |                           
-> 899 |                         </div>
-      |                               ^
-> 900 |                         <div className="flex gap-2">
-      | ^^^^^^^^^^^^^^^^^^^^^^^^^
-  901 |                           <Button
-  902 |                             size="sm"
-  903 |                             variant="destructive"
+  919 |                                           </TableCell>
+  920 |                                         </TableRow>
+> 921 |                                       ))}
+      |                                        ^
+  922 |                                     </TableBody>
+  923 |                                   </Table>
+  924 |                                 </div>
 
-Expected '</', got 'jsx text (
-                        )'
+Expected '</', got ')'
 
 Import traces:
   Client Component Browser:
-    ./IdeaProjects/Gitlab/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx [Client Component Browser]
-    ./IdeaProjects/Gitlab/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx [Server Component]
+    ./IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx [Client Component Browser]
+    ./IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx [Server Component]
 
   Client Component SSR:
-    ./IdeaProjects/Gitlab/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx [Client Component SSR]
-    ./IdeaProjects/Gitlab/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx [Server Component]
-[02:28:17.481] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[02:28:20.171] Browser LOG     Dashboard layout - 🔍 Initial check - Token: EXISTS (199 chars)
-[02:28:20.172] Browser LOG     Dashboard layout - ✅ Token found, SKIPPING setup check
-[02:28:20.177] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
-[02:28:20.177] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/dashboard/webhooks/events","route":"/dashboard/webhooks/events"}
-[02:28:20.178] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/webhooks/events color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/webhooks/events","o":"http://localhost:3000/dashboard/webhooks/events","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764455518286}
-[02:30:59.987] Server  LOG      ○ Compiling /dashboard/logs/stats ...
-[02:31:44.676] Browser WARN    Detected `scroll-behavior: smooth` on the `<html>` element. To disable smooth scrolling during route transitions, add `data-scroll-behavior="smooth"` to your <html> element. Learn more: https://nextjs.org/docs/messages/missing-data-scroll-behavior
-[02:31:44.676] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/logs/stats color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/logs/stats","o":"http://localhost:3000/dashboard/logs/stats","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764455723072}
-[02:32:32.070] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/logs color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/logs","o":"http://localhost:3000/dashboard/logs","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764455770241}
-[02:32:48.150] Server  LOG      ○ Compiling /dashboard/logs/[id] ...
-[02:32:52.208] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/logs/692b2a1a97c7e31ee215eb75 color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/logs/[id]","o":"http://localhost:3000/dashboard/logs/692b2a1a97c7e31ee215eb75","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764455790607}
+    ./IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx [Client Component SSR]
+    ./IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx [Server Component]
+[00:49:24.849] Server  LOG      ✓ Compiled in 379ms
+[00:49:25.239] Browser ERROR   ./IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx:935:13
+Parsing ecmascript source code failed
+  933 |                 </div>
+  934 |               )}
+> 935 |             </CardContent>
+      |             ^
+  936 |           </Card>
+  937 |         )
+  938 |       })()}
+
+Expected a semicolon
+
+Import traces:
+  Client Component Browser:
+    ./IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx [Client Component Browser]
+    ./IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx [Client Component SSR]
+    ./IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx [Server Component]
+[00:49:25.239] Browser ERROR   ./IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx:929:29
+Parsing ecmascript source code failed
+  927 |                             </div>
+  928 |                           )
+> 929 |                         })()}
+      |                             ^
+  930 |                       </div>
+  931 |                     )
+  932 |                   })}
+
+Unexpected token. Did you mean `{'}'}` or `&rbrace;`?
+
+Import traces:
+  Client Component Browser:
+    ./IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx [Client Component Browser]
+    ./IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx [Client Component SSR]
+    ./IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx [Server Component]
+[00:49:25.239] Browser ERROR   ./IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx:935:14
+Parsing ecmascript source code failed
+  933 |                 </div>
+  934 |               )}
+> 935 |             </CardContent>
+      |              ^^^^^^^^^^^^^
+  936 |           </Card>
+  937 |         )
+  938 |       })()}
+
+Unterminated regexp literal
+
+Import traces:
+  Client Component Browser:
+    ./IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx [Client Component Browser]
+    ./IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx [Client Component SSR]
+    ./IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx [Server Component]
+[00:49:54.238] Browser ERROR   ./IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx:935:13
+Parsing ecmascript source code failed
+  933 |                 </div>
+  934 |               )}
+> 935 |             </CardContent>
+      |             ^
+  936 |           </Card>
+  937 |         )
+  938 |       })()}
+
+Expected a semicolon
+
+Import traces:
+  Client Component Browser:
+    ./IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx [Client Component Browser]
+    ./IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx [Client Component SSR]
+    ./IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx [Server Component]
+[00:49:54.238] Browser ERROR   ./IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx:929:29
+Parsing ecmascript source code failed
+  927 |                             </div>
+  928 |                           )
+> 929 |                         })()}
+      |                             ^
+  930 |                       </div>
+  931 |                     )
+  932 |                   })}
+
+Unexpected token. Did you mean `{'}'}` or `&rbrace;`?
+
+Import traces:
+  Client Component Browser:
+    ./IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx [Client Component Browser]
+    ./IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx [Client Component SSR]
+    ./IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx [Server Component]
+[00:49:54.238] Browser ERROR   ./IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx:935:14
+Parsing ecmascript source code failed
+  933 |                 </div>
+  934 |               )}
+> 935 |             </CardContent>
+      |              ^^^^^^^^^^^^^
+  936 |           </Card>
+  937 |         )
+  938 |       })()}
+
+Unterminated regexp literal
+
+Import traces:
+  Client Component Browser:
+    ./IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx [Client Component Browser]
+    ./IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx [Client Component SSR]
+    ./IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx [Server Component]
+[00:50:43.096] Browser ERROR   In HTML, %s cannot be a child of <%s>.%s
+This will cause a hydration error.%s <div> tr  
+
+  ...
+    <Card className="border bor...">
+      <div data-slot="card" className="text-card-...">
+        <CardHeader>
+        <CardContent>
+          <div data-slot="card-content" className="px-6">
+            <div className="space-y-3">
+              <div>
+                <div>
+                <div>
+                <div className="ml-9 mt-3 ...">
+                  <div className="relative pl-8">
+                    <div>
+                    <div className="overflow-x...">
+                      <Table>
+                        <div data-slot="table-cont..." className="relative w...">
+                          <table data-slot="table" className="w-full cap...">
+                            <TableHeader>
+                            <TableBody>
+                              <tbody data-slot="table-body" className={"[&_tr:la..."}>
+                                <TableRow className="hover:bg-m...">
+>                                 <tr
+>                                   data-slot="table-row"
+>                                   className="data-[state=selected]:bg-muted border-b transition-colors hover:bg-mute..."
+>                                 >
+>                                   <div className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-1/2 z-10">
+                                    ...
+                                ...
+
+[00:50:43.096] Browser ERROR   <%s> cannot contain a nested %s.
+See this log for the ancestor stack trace. tr <div>
+[00:51:45.202] Server  LOG      ✓ Compiled in 337ms
+[00:51:53.430] Server  LOG      ✓ Compiled in 354ms
+[00:54:17.421] Server  LOG      ✓ Compiled in 465ms
+[00:54:29.997] Server  LOG      ✓ Compiled in 283ms
+[00:54:41.099] Server  LOG      ✓ Compiled in 191ms
+[00:54:50.686] Server  LOG      ✓ Compiled in 309ms
+[00:55:04.448] Server  LOG      ✓ Compiled in 377ms
+[00:57:21.891] Server  LOG      ✓ Compiled in 466ms
+[00:57:34.100] Server  LOG      ✓ Compiled in 296ms
+[00:57:38.095] Server  LOG      ✓ Compiled in 200ms
+[00:58:10.801] Server  LOG      ✓ Compiled in 289ms
+[00:58:36.692] Server  LOG      ✓ Compiled in 358ms
+[01:01:37.908] Server  LOG      ✓ Compiled in 341ms
+[01:02:00.862] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/webhooks/events/69303fafbb53b27f1d4133cb color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/webhooks/events/[id]","o":"http://localhost:3000/dashboard/webhooks/events/69303fafbb53b27f1d4133cb","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764772702763}
+[01:02:03.166] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/webhooks/events color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/webhooks/events","o":"http://localhost:3000/dashboard/webhooks/events","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764772705022}
+[01:03:14.875] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/logs color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/logs","o":"http://localhost:3000/dashboard/logs","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764772776747}
+[01:03:17.395] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/logs/collect color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/logs/collect","o":"http://localhost:3000/dashboard/logs/collect","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764772779300}
+[01:03:17.604] Browser WARN    Jenkins jobs endpoint not available, returning empty array
+[01:03:17.714] Browser WARN    Jenkins jobs endpoint not available, returning empty array
+[01:03:38.562] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/webhooks color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/webhooks","o":"http://localhost:3000/dashboard/webhooks","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764772800465}
+[01:03:39.664] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/webhooks/events color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/webhooks/events","o":"http://localhost:3000/dashboard/webhooks/events","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764772801524}
+[01:04:11.827] Server  LOG      ✓ Compiled in 345ms
+[01:04:33.447] Server  LOG      ✓ Compiled in 312ms
+[01:04:53.724] Server  LOG      ✓ Compiled in 318ms
+[01:06:51.134] Server  LOG      ✓ Compiled in 366ms
+[01:08:45.561] Server  LOG      ✓ Compiled in 240ms
+[01:09:08.920] Server  LOG     Admin users API - Fetching from gateway: "http://localhost:9090/api/admin/users"
+[01:09:08.921] Server  LOG     Admin users API - API_BASE_URL: "http://localhost:9090"
+[01:09:08.966] Server  LOG     Admin users API - Response status: 200
+[01:09:08.967] Server  LOG     Admin users API - Response ok: true
+[01:09:08.968] Server  LOG     Admin users API - Response headers: {}
+[01:09:08.970] Server  LOG     Admin users API - Response data: [{...}]
+[01:09:08.987] Server  LOG     Admin users API - Fetching from gateway: "http://localhost:9090/api/admin/users"
+[01:09:08.988] Server  LOG     Admin users API - API_BASE_URL: "http://localhost:9090"
+[01:09:09.008] Server  LOG     Admin users API - Response status: 200
+[01:09:09.009] Server  LOG     Admin users API - Response ok: true
+[01:09:09.010] Server  LOG     Admin users API - Response headers: {}
+[01:09:09.011] Server  LOG     Admin users API - Response data: [{...}]
+[01:09:09.122] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/admin color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/admin","o":"http://localhost:3000/dashboard/admin","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764773130863}
+[01:09:09.122] Browser LOG     fetchUsers - Fetching from: /api/admin/users
+[01:09:09.122] Browser LOG     fetchUsers - Token exists: true
+[01:09:09.122] Browser LOG     fetchUsers - Fetching from: /api/admin/users
+[01:09:09.122] Browser LOG     fetchUsers - Token exists: true
+[01:09:09.122] Browser LOG     fetchUsers - Response status: 200
+[01:09:09.122] Browser LOG     fetchUsers - Response ok: true
+[01:09:09.122] Browser LOG     fetchUsers - Success, received users: 1
+[01:09:09.122] Browser LOG     fetchUsers - Response status: 200
+[01:09:09.122] Browser LOG     fetchUsers - Response ok: true
+[01:09:09.122] Browser LOG     fetchUsers - Success, received users: 1
+[01:09:12.473] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/webhooks color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/webhooks","o":"http://localhost:3000/dashboard/webhooks","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764773134371}
+[01:09:15.242] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/logs/upload color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/logs/upload","o":"http://localhost:3000/dashboard/logs/upload","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764773137136}
+[01:09:15.515] Server  LOG      ✓ Compiled in 248ms
+[01:09:16.442] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/logs/collect color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/logs/collect","o":"http://localhost:3000/dashboard/logs/collect","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764773138341}
+[01:09:16.612] Browser WARN    Jenkins jobs endpoint not available, returning empty array
+[01:09:16.715] Browser WARN    Jenkins jobs endpoint not available, returning empty array
+[01:09:17.359] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/logs/stats color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/logs/stats","o":"http://localhost:3000/dashboard/logs/stats","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764773139265}
+[01:09:19.470] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/profile color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/profile","o":"http://localhost:3000/dashboard/profile","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764773141369}
+[01:12:04.549] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[01:12:04.808] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
+[01:12:04.808] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/","route":"/"}
+[01:12:04.808] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/ color: rgb(120, 120, 120) color: inherit {"dp":"/","o":"http://localhost:3000/","r":"","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764773306703}
+[01:13:59.500] Server  LOG      ✓ Compiled in 311ms
+[01:15:06.399] Server  LOG      ✓ Compiled in 171ms
+[01:15:32.858] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[01:15:33.037] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
+[01:15:33.037] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/","route":"/"}
+[01:15:33.037] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/ color: rgb(120, 120, 120) color: inherit {"dp":"/","o":"http://localhost:3000/","r":"","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764773514940}
+[01:18:50.417] Server  LOG      ✓ Compiled in 332ms
+[01:19:22.402] Server  LOG      ✓ Compiled in 217ms
+[01:20:10.680] Server  LOG      ✓ Compiled in 199ms
+[01:20:30.790] Server  LOG      ✓ Compiled in 300ms
+[01:22:13.901] Browser WARN    Detected `scroll-behavior: smooth` on the `<html>` element. To disable smooth scrolling during route transitions, add `data-scroll-behavior="smooth"` to your <html> element. Learn more: https://nextjs.org/docs/messages/missing-data-scroll-behavior
+[01:22:13.901] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/register color: rgb(120, 120, 120) color: inherit {"dp":"/register","o":"http://localhost:3000/register","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764773915790}
+[01:22:16.189] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/ color: rgb(120, 120, 120) color: inherit {"dp":"/","o":"http://localhost:3000/","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764773918056}
+[01:23:06.833] Server  LOG      ✓ Compiled in 170ms
+[01:23:23.568] Server  LOG      ✓ Compiled in 273ms
+[01:23:23.739] Browser WARN    Image with src "http://localhost:3000/hero-1-p-800.webp" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: "auto"' or 'height: "auto"' to maintain the aspect ratio.
+[01:23:37.476] Server  LOG      ✓ Compiled in 231ms
+[01:25:44.449] Server  LOG      ✓ Compiled in 167ms
+[01:25:51.531] Server  LOG      ✓ Compiled in 146ms
+[01:25:55.579] Server  LOG      ✓ Compiled in 161ms
+[01:35:11.739] Server  LOG      ✓ Compiled in 272ms
+[01:37:22.227] Server  LOG      ✓ Compiled in 261ms
+[01:39:31.750] Server  LOG      ✓ Compiled in 277ms
+[01:40:19.196] Server  LOG      ✓ Compiled in 269ms
+[01:40:36.809] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[01:40:37.061] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
+[01:40:37.061] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/","route":"/"}
+[01:40:37.061] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/ color: rgb(120, 120, 120) color: inherit {"dp":"/","o":"http://localhost:3000/","r":"","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764775018951}
+[01:40:37.061] Browser WARN    Image with src "http://localhost:3000/hero-1-p-800.webp" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: "auto"' or 'height: "auto"' to maintain the aspect ratio.
+[01:43:06.497] Server  LOG      ✓ Compiled in 305ms
+[01:45:04.216] Server  LOG      ✓ Compiled in 298ms
+[01:45:17.508] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[01:45:17.735] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
+[01:45:17.735] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/","route":"/"}
+[01:45:17.735] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/ color: rgb(120, 120, 120) color: inherit {"dp":"/","o":"http://localhost:3000/","r":"","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764775299624}
+[01:45:17.736] Browser WARN    Image with src "http://localhost:3000/hero-1-p-800.webp" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: "auto"' or 'height: "auto"' to maintain the aspect ratio.
+[01:45:17.736] Browser WARN    Image with src "http://localhost:3000/Mentor-Phone-p-500.png" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: "auto"' or 'height: "auto"' to maintain the aspect ratio.
+[01:47:04.876] Server  LOG      ✓ Compiled in 321ms
+[01:47:58.056] Browser WARN    Detected `scroll-behavior: smooth` on the `<html>` element. To disable smooth scrolling during route transitions, add `data-scroll-behavior="smooth"` to your <html> element. Learn more: https://nextjs.org/docs/messages/missing-data-scroll-behavior
+[01:47:58.056] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/register color: rgb(120, 120, 120) color: inherit {"dp":"/register","o":"http://localhost:3000/register","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764775459922}
+[01:48:02.695] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/register/form?role=DEVELOPER color: rgb(120, 120, 120) color: inherit {"dp":"/register/form","o":"http://localhost:3000/register/form?role=DEVELOPER","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764775464570}
+[01:48:08.956] Browser LOG     Auth page - Token exists, skipping setup check
+[01:48:08.956] Browser LOG     Auth page - Token exists, skipping setup check
+[01:48:08.956] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/auth color: rgb(120, 120, 120) color: inherit {"dp":"/auth","o":"http://localhost:3000/auth","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764775470832}
+[01:48:17.599] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[01:48:17.851] Browser WARN    Image with src "http://localhost:3000/hero-1-p-800.webp" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: "auto"' or 'height: "auto"' to maintain the aspect ratio.
+[01:48:17.851] Browser WARN    Image with src "http://localhost:3000/Mentor-Phone-p-500.png" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: "auto"' or 'height: "auto"' to maintain the aspect ratio.
+[01:48:17.851] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
+[01:48:17.851] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/","route":"/"}
+[01:48:17.851] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/ color: rgb(120, 120, 120) color: inherit {"dp":"/","o":"http://localhost:3000/","r":"","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764775479730}
+[01:49:38.462] Server  LOG      ✓ Compiled in 353ms
+[01:52:18.285] Server  LOG      ✓ Compiled in 217ms
+[01:52:23.356] Server  LOG      ✓ Compiled in 203ms
+[01:52:27.748] Server  LOG      ✓ Compiled in 203ms
+[01:52:41.175] Server  LOG      ✓ Compiled in 213ms
+[01:52:46.524] Server  LOG      ✓ Compiled in 219ms
+[01:52:51.279] Server  LOG      ✓ Compiled in 238ms
+[01:52:55.929] Server  LOG      ✓ Compiled in 182ms
+[01:54:08.096] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[01:54:08.379] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
+[01:54:08.379] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/","route":"/"}
+[01:54:08.379] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/ color: rgb(120, 120, 120) color: inherit {"dp":"/","o":"http://localhost:3000/","r":"","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764775830253}
+[01:54:08.379] Browser WARN    Image with src "http://localhost:3000/hero-1-p-800.webp" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: "auto"' or 'height: "auto"' to maintain the aspect ratio.
+[01:54:08.379] Browser WARN    Image with src "http://localhost:3000/Mentor-Phone-p-500.png" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: "auto"' or 'height: "auto"' to maintain the aspect ratio.
+[01:55:55.343] Server  LOG      ✓ Compiled in 217ms
+[01:58:40.346] Server  LOG      ✓ Compiled in 177ms
+[01:58:56.294] Server  LOG      ✓ Compiled in 530ms
