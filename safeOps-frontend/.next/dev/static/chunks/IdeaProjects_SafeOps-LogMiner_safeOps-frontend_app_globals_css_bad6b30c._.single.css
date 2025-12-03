@@ -7994,6 +7994,13 @@ button:not(:disabled):active:before {
   }
 }
 
+#resources *, #resources :before, #resources :after {
+  will-change: auto !important;
+  transition: none !important;
+  animation: none !important;
+  transform: none !important;
+}
+
 @property --tw-translate-x {
   syntax: "*";
   inherits: false;

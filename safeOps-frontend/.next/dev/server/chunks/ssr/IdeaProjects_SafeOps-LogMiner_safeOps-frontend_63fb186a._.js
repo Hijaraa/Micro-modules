@@ -2188,11 +2188,18 @@ function WebhookEventsPage() {
         if (event.platform === "GITHUB_ACTIONS") {
             return event.eventType === "workflow_run" && event.runId && event.status === "completed";
         }
-        // For GitLab: Only show Collect for completed Pipeline Hook events (not Job Hook or Push Hook)
+        // For GitLab: Show Collect for Pipeline Hook events that are processed or completed
         if (event.platform === "GITLAB_CI") {
             const isPipelineHook = event.eventType === "Pipeline Hook";
-            const isCompleted = event.status && (event.status.toLowerCase() === "success" || event.status.toLowerCase() === "failed" || event.status.toLowerCase() === "canceled");
-            return isPipelineHook && event.pipelineId && isCompleted;
+            if (!isPipelineHook || !event.pipelineId) {
+                return false;
+            }
+            // Check if event is processed (has been processed successfully)
+            const isProcessed = event.processed === true;
+            // Check if pipeline status indicates completion
+            const isCompleted = event.status && (event.status.toLowerCase() === "success" || event.status.toLowerCase() === "failed" || event.status.toLowerCase() === "canceled" || event.status.toLowerCase() === "processed");
+            // Show Collect button if the event is processed OR if the pipeline is completed
+            return isProcessed || isCompleted;
         }
         // For Jenkins: Show Collect if build number exists (assuming it's completed when received)
         if (event.platform === "JENKINS") {
@@ -2213,7 +2220,7 @@ function WebhookEventsPage() {
                                 children: "Webhook Events"
                             }, void 0, false, {
                                 fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                lineNumber: 425,
+                                lineNumber: 436,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -2229,19 +2236,19 @@ function WebhookEventsPage() {
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                        lineNumber: 428,
+                                        lineNumber: 439,
                                         columnNumber: 13
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                lineNumber: 426,
+                                lineNumber: 437,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                        lineNumber: 424,
+                        lineNumber: 435,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2264,14 +2271,14 @@ function WebhookEventsPage() {
                                         className: `h-4 w-4 mr-2 ${loading ? 'animate-spin' : ''}`
                                     }, void 0, false, {
                                         fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                        lineNumber: 445,
+                                        lineNumber: 456,
                                         columnNumber: 13
                                     }, this),
                                     "Refresh"
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                lineNumber: 432,
+                                lineNumber: 443,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Button"], {
@@ -2284,20 +2291,20 @@ function WebhookEventsPage() {
                                         className: "h-4 w-4 mr-2"
                                     }, void 0, false, {
                                         fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                        lineNumber: 454,
+                                        lineNumber: 465,
                                         columnNumber: 38
                                     }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$grid$2d$3x3$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__Grid$3e$__["Grid"], {
                                         className: "h-4 w-4 mr-2"
                                     }, void 0, false, {
                                         fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                        lineNumber: 454,
+                                        lineNumber: 465,
                                         columnNumber: 74
                                     }, this),
                                     viewMode === "groups" ? "List View" : "Group View"
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                lineNumber: 448,
+                                lineNumber: 459,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Button"], {
@@ -2311,14 +2318,14 @@ function WebhookEventsPage() {
                                         className: "h-4 w-4 mr-2"
                                     }, void 0, false, {
                                         fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                        lineNumber: 464,
+                                        lineNumber: 475,
                                         columnNumber: 13
                                     }, this),
                                     "Retry Failed"
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                lineNumber: 457,
+                                lineNumber: 468,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Button"], {
@@ -2332,26 +2339,26 @@ function WebhookEventsPage() {
                                         className: "h-4 w-4 mr-2"
                                     }, void 0, false, {
                                         fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                        lineNumber: 474,
+                                        lineNumber: 485,
                                         columnNumber: 13
                                     }, this),
                                     "Delete All"
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                lineNumber: 467,
+                                lineNumber: 478,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                        lineNumber: 431,
+                        lineNumber: 442,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                lineNumber: 423,
+                lineNumber: 434,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$card$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Card"], {
@@ -2363,12 +2370,12 @@ function WebhookEventsPage() {
                             children: "Filters"
                         }, void 0, false, {
                             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                            lineNumber: 483,
+                            lineNumber: 494,
                             columnNumber: 11
                         }, this)
                     }, void 0, false, {
                         fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                        lineNumber: 482,
+                        lineNumber: 493,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$card$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["CardContent"], {
@@ -2382,7 +2389,7 @@ function WebhookEventsPage() {
                                             children: "Platform"
                                         }, void 0, false, {
                                             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                            lineNumber: 488,
+                                            lineNumber: 499,
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$select$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Select"], {
@@ -2396,12 +2403,12 @@ function WebhookEventsPage() {
                                                     className: "bg-muted/40 border-border text-foreground",
                                                     children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$select$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["SelectValue"], {}, void 0, false, {
                                                         fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                        lineNumber: 497,
+                                                        lineNumber: 508,
                                                         columnNumber: 19
                                                     }, this)
                                                 }, void 0, false, {
                                                     fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                    lineNumber: 496,
+                                                    lineNumber: 507,
                                                     columnNumber: 17
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$select$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["SelectContent"], {
@@ -2411,7 +2418,7 @@ function WebhookEventsPage() {
                                                             children: "All Platforms"
                                                         }, void 0, false, {
                                                             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                            lineNumber: 500,
+                                                            lineNumber: 511,
                                                             columnNumber: 19
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$select$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["SelectItem"], {
@@ -2419,7 +2426,7 @@ function WebhookEventsPage() {
                                                             children: "GitHub Actions"
                                                         }, void 0, false, {
                                                             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                            lineNumber: 501,
+                                                            lineNumber: 512,
                                                             columnNumber: 19
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$select$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["SelectItem"], {
@@ -2427,7 +2434,7 @@ function WebhookEventsPage() {
                                                             children: "GitLab CI"
                                                         }, void 0, false, {
                                                             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                            lineNumber: 502,
+                                                            lineNumber: 513,
                                                             columnNumber: 19
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$select$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["SelectItem"], {
@@ -2435,25 +2442,25 @@ function WebhookEventsPage() {
                                                             children: "Jenkins"
                                                         }, void 0, false, {
                                                             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                            lineNumber: 503,
+                                                            lineNumber: 514,
                                                             columnNumber: 19
                                                         }, this)
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                    lineNumber: 499,
+                                                    lineNumber: 510,
                                                     columnNumber: 17
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                            lineNumber: 489,
+                                            lineNumber: 500,
                                             columnNumber: 15
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                    lineNumber: 487,
+                                    lineNumber: 498,
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2463,7 +2470,7 @@ function WebhookEventsPage() {
                                             children: "Status"
                                         }, void 0, false, {
                                             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                            lineNumber: 508,
+                                            lineNumber: 519,
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$select$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Select"], {
@@ -2477,12 +2484,12 @@ function WebhookEventsPage() {
                                                     className: "bg-muted/40 border-border text-foreground",
                                                     children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$select$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["SelectValue"], {}, void 0, false, {
                                                         fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                        lineNumber: 517,
+                                                        lineNumber: 528,
                                                         columnNumber: 19
                                                     }, this)
                                                 }, void 0, false, {
                                                     fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                    lineNumber: 516,
+                                                    lineNumber: 527,
                                                     columnNumber: 17
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$select$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["SelectContent"], {
@@ -2492,7 +2499,7 @@ function WebhookEventsPage() {
                                                             children: "All"
                                                         }, void 0, false, {
                                                             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                            lineNumber: 520,
+                                                            lineNumber: 531,
                                                             columnNumber: 19
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$select$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["SelectItem"], {
@@ -2500,7 +2507,7 @@ function WebhookEventsPage() {
                                                             children: "Processed"
                                                         }, void 0, false, {
                                                             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                            lineNumber: 521,
+                                                            lineNumber: 532,
                                                             columnNumber: 19
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$select$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["SelectItem"], {
@@ -2508,25 +2515,25 @@ function WebhookEventsPage() {
                                                             children: "Unprocessed"
                                                         }, void 0, false, {
                                                             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                            lineNumber: 522,
+                                                            lineNumber: 533,
                                                             columnNumber: 19
                                                         }, this)
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                    lineNumber: 519,
+                                                    lineNumber: 530,
                                                     columnNumber: 17
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                            lineNumber: 509,
+                                            lineNumber: 520,
                                             columnNumber: 15
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                    lineNumber: 507,
+                                    lineNumber: 518,
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2536,7 +2543,7 @@ function WebhookEventsPage() {
                                             children: "Page Size"
                                         }, void 0, false, {
                                             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                            lineNumber: 527,
+                                            lineNumber: 538,
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$select$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Select"], {
@@ -2550,12 +2557,12 @@ function WebhookEventsPage() {
                                                     className: "bg-muted/40 border-border text-foreground",
                                                     children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$select$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["SelectValue"], {}, void 0, false, {
                                                         fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                        lineNumber: 536,
+                                                        lineNumber: 547,
                                                         columnNumber: 19
                                                     }, this)
                                                 }, void 0, false, {
                                                     fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                    lineNumber: 535,
+                                                    lineNumber: 546,
                                                     columnNumber: 17
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$select$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["SelectContent"], {
@@ -2565,7 +2572,7 @@ function WebhookEventsPage() {
                                                             children: "10"
                                                         }, void 0, false, {
                                                             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                            lineNumber: 539,
+                                                            lineNumber: 550,
                                                             columnNumber: 19
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$select$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["SelectItem"], {
@@ -2573,7 +2580,7 @@ function WebhookEventsPage() {
                                                             children: "20"
                                                         }, void 0, false, {
                                                             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                            lineNumber: 540,
+                                                            lineNumber: 551,
                                                             columnNumber: 19
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$select$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["SelectItem"], {
@@ -2581,7 +2588,7 @@ function WebhookEventsPage() {
                                                             children: "50"
                                                         }, void 0, false, {
                                                             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                            lineNumber: 541,
+                                                            lineNumber: 552,
                                                             columnNumber: 19
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$select$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["SelectItem"], {
@@ -2589,25 +2596,25 @@ function WebhookEventsPage() {
                                                             children: "100"
                                                         }, void 0, false, {
                                                             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                            lineNumber: 542,
+                                                            lineNumber: 553,
                                                             columnNumber: 19
                                                         }, this)
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                    lineNumber: 538,
+                                                    lineNumber: 549,
                                                     columnNumber: 17
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                            lineNumber: 528,
+                                            lineNumber: 539,
                                             columnNumber: 15
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                    lineNumber: 526,
+                                    lineNumber: 537,
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2617,7 +2624,7 @@ function WebhookEventsPage() {
                                             children: "Auto-Refresh"
                                         }, void 0, false, {
                                             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                            lineNumber: 547,
+                                            lineNumber: 558,
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$select$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Select"], {
@@ -2628,12 +2635,12 @@ function WebhookEventsPage() {
                                                     className: "bg-muted/40 border-border text-foreground",
                                                     children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$select$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["SelectValue"], {}, void 0, false, {
                                                         fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                        lineNumber: 553,
+                                                        lineNumber: 564,
                                                         columnNumber: 19
                                                     }, this)
                                                 }, void 0, false, {
                                                     fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                    lineNumber: 552,
+                                                    lineNumber: 563,
                                                     columnNumber: 17
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$select$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["SelectContent"], {
@@ -2642,41 +2649,41 @@ function WebhookEventsPage() {
                                                             children: option.label
                                                         }, option.value, false, {
                                                             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                            lineNumber: 557,
+                                                            lineNumber: 568,
                                                             columnNumber: 21
                                                         }, this))
                                                 }, void 0, false, {
                                                     fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                    lineNumber: 555,
+                                                    lineNumber: 566,
                                                     columnNumber: 17
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                            lineNumber: 548,
+                                            lineNumber: 559,
                                             columnNumber: 15
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                    lineNumber: 546,
+                                    lineNumber: 557,
                                     columnNumber: 13
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                            lineNumber: 486,
+                            lineNumber: 497,
                             columnNumber: 11
                         }, this)
                     }, void 0, false, {
                         fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                        lineNumber: 485,
+                        lineNumber: 496,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                lineNumber: 481,
+                lineNumber: 492,
                 columnNumber: 7
             }, this),
             viewMode === "groups" && !selectedGroup && (()=>{
@@ -2729,7 +2736,7 @@ function WebhookEventsPage() {
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                            lineNumber: 620,
+                                            lineNumber: 631,
                                             columnNumber: 19
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$card$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["CardDescription"], {
@@ -2737,23 +2744,23 @@ function WebhookEventsPage() {
                                             children: "Click on a platform list to see all events inside. Each list contains all triggers for that platform."
                                         }, void 0, false, {
                                             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                            lineNumber: 621,
+                                            lineNumber: 632,
                                             columnNumber: 19
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                    lineNumber: 619,
+                                    lineNumber: 630,
                                     columnNumber: 17
                                 }, this)
                             }, void 0, false, {
                                 fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                lineNumber: 618,
+                                lineNumber: 629,
                                 columnNumber: 15
                             }, this)
                         }, void 0, false, {
                             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                            lineNumber: 617,
+                            lineNumber: 628,
                             columnNumber: 13
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$card$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["CardContent"], {
@@ -2761,7 +2768,7 @@ function WebhookEventsPage() {
                                 rows: 5
                             }, void 0, false, {
                                 fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                lineNumber: 629,
+                                lineNumber: 640,
                                 columnNumber: 17
                             }, this) : groups.length === 0 ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                 className: "text-center py-12",
@@ -2770,12 +2777,12 @@ function WebhookEventsPage() {
                                     children: "No webhook triggers found"
                                 }, void 0, false, {
                                     fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                    lineNumber: 632,
+                                    lineNumber: 643,
                                     columnNumber: 19
                                 }, this)
                             }, void 0, false, {
                                 fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                lineNumber: 631,
+                                lineNumber: 642,
                                 columnNumber: 17
                             }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                 className: "space-y-3",
@@ -2799,7 +2806,7 @@ function WebhookEventsPage() {
                                                         children: platform.replace("_", " ")
                                                     }, void 0, false, {
                                                         fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                        lineNumber: 650,
+                                                        lineNumber: 661,
                                                         columnNumber: 27
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$badge$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Badge"], {
@@ -2812,13 +2819,13 @@ function WebhookEventsPage() {
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                        lineNumber: 653,
+                                                        lineNumber: 664,
                                                         columnNumber: 27
                                                     }, this)
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                lineNumber: 648,
+                                                lineNumber: 659,
                                                 columnNumber: 25
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2893,18 +2900,18 @@ function WebhookEventsPage() {
                                                             className: "h-5 w-5 text-muted-foreground"
                                                         }, void 0, false, {
                                                             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                            lineNumber: 725,
+                                                            lineNumber: 736,
                                                             columnNumber: 31
                                                         }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$chevron$2d$right$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__ChevronRight$3e$__["ChevronRight"], {
                                                             className: "h-5 w-5 text-muted-foreground"
                                                         }, void 0, false, {
                                                             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                            lineNumber: 727,
+                                                            lineNumber: 738,
                                                             columnNumber: 31
                                                         }, this)
                                                     }, void 0, false, {
                                                         fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                        lineNumber: 723,
+                                                        lineNumber: 734,
                                                         columnNumber: 27
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2912,7 +2919,7 @@ function WebhookEventsPage() {
                                                         children: getPlatformIcon(platform)
                                                     }, void 0, false, {
                                                         fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                        lineNumber: 732,
+                                                        lineNumber: 743,
                                                         columnNumber: 27
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2923,7 +2930,7 @@ function WebhookEventsPage() {
                                                                 children: repositories.length > 0 ? repositories.length === 1 ? repositories[0] : `${repositories[0]} and ${repositories.length - 1} more` : "Multiple Repositories"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                                lineNumber: 738,
+                                                                lineNumber: 749,
                                                                 columnNumber: 29
                                                             }, this),
                                                             totals.earliestDate && totals.latestDate && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2933,7 +2940,7 @@ function WebhookEventsPage() {
                                                                         className: "h-3 w-3 inline mr-1"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                                        lineNumber: 747,
+                                                                        lineNumber: 758,
                                                                         columnNumber: 33
                                                                     }, this),
                                                                     formatDate(totals.earliestDate.toISOString()),
@@ -2944,19 +2951,19 @@ function WebhookEventsPage() {
                                                                         ]
                                                                     }, void 0, true, {
                                                                         fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                                        lineNumber: 750,
+                                                                        lineNumber: 761,
                                                                         columnNumber: 35
                                                                     }, this)
                                                                 ]
                                                             }, void 0, true, {
                                                                 fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                                lineNumber: 746,
+                                                                lineNumber: 757,
                                                                 columnNumber: 31
                                                             }, this)
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                        lineNumber: 737,
+                                                        lineNumber: 748,
                                                         columnNumber: 27
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2968,7 +2975,7 @@ function WebhookEventsPage() {
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                        lineNumber: 757,
+                                                        lineNumber: 768,
                                                         columnNumber: 27
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2982,7 +2989,7 @@ function WebhookEventsPage() {
                                                                 ]
                                                             }, void 0, true, {
                                                                 fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                                lineNumber: 764,
+                                                                lineNumber: 775,
                                                                 columnNumber: 31
                                                             }, this),
                                                             totals.totalPending > 0 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -2993,7 +3000,7 @@ function WebhookEventsPage() {
                                                                 ]
                                                             }, void 0, true, {
                                                                 fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                                lineNumber: 769,
+                                                                lineNumber: 780,
                                                                 columnNumber: 31
                                                             }, this),
                                                             totals.totalFailed > 0 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -3004,19 +3011,19 @@ function WebhookEventsPage() {
                                                                 ]
                                                             }, void 0, true, {
                                                                 fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                                lineNumber: 774,
+                                                                lineNumber: 785,
                                                                 columnNumber: 31
                                                             }, this)
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                        lineNumber: 762,
+                                                        lineNumber: 773,
                                                         columnNumber: 27
                                                     }, this)
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                lineNumber: 659,
+                                                lineNumber: 670,
                                                 columnNumber: 25
                                             }, this),
                                             isPlatformExpanded && (()=>{
@@ -3031,19 +3038,19 @@ function WebhookEventsPage() {
                                                                     className: "h-4 w-4 animate-spin inline-block mr-2"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                                    lineNumber: 788,
+                                                                    lineNumber: 799,
                                                                     columnNumber: 35
                                                                 }, this),
                                                                 "Loading events..."
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                            lineNumber: 787,
+                                                            lineNumber: 798,
                                                             columnNumber: 33
                                                         }, this)
                                                     }, void 0, false, {
                                                         fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                        lineNumber: 786,
+                                                        lineNumber: 797,
                                                         columnNumber: 31
                                                     }, this);
                                                 }
@@ -3056,7 +3063,7 @@ function WebhookEventsPage() {
                                                                 className: "absolute left-[20px] top-[20px] bottom-[20px] w-[1px] bg-muted-foreground/30 z-0"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                                lineNumber: 799,
+                                                                lineNumber: 810,
                                                                 columnNumber: 33
                                                             }, this),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -3065,12 +3072,12 @@ function WebhookEventsPage() {
                                                                     className: "w-0 h-0 border-l-[4px] border-r-[4px] border-t-[6px] border-l-transparent border-r-transparent border-t-foreground/70"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                                    lineNumber: 803,
+                                                                    lineNumber: 814,
                                                                     columnNumber: 35
                                                                 }, this)
                                                             }, void 0, false, {
                                                                 fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                                lineNumber: 802,
+                                                                lineNumber: 813,
                                                                 columnNumber: 33
                                                             }, this),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -3084,7 +3091,7 @@ function WebhookEventsPage() {
                                                                                         className: "w-[48px]"
                                                                                     }, void 0, false, {
                                                                                         fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                                                        lineNumber: 810,
+                                                                                        lineNumber: 821,
                                                                                         columnNumber: 41
                                                                                     }, this),
                                                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$table$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["TableHead"], {
@@ -3092,7 +3099,7 @@ function WebhookEventsPage() {
                                                                                         children: "Repository"
                                                                                     }, void 0, false, {
                                                                                         fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                                                        lineNumber: 811,
+                                                                                        lineNumber: 822,
                                                                                         columnNumber: 41
                                                                                     }, this),
                                                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$table$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["TableHead"], {
@@ -3100,7 +3107,7 @@ function WebhookEventsPage() {
                                                                                         children: "Event Type"
                                                                                     }, void 0, false, {
                                                                                         fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                                                        lineNumber: 812,
+                                                                                        lineNumber: 823,
                                                                                         columnNumber: 41
                                                                                     }, this),
                                                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$table$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["TableHead"], {
@@ -3108,7 +3115,7 @@ function WebhookEventsPage() {
                                                                                         children: "Metadata"
                                                                                     }, void 0, false, {
                                                                                         fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                                                        lineNumber: 813,
+                                                                                        lineNumber: 824,
                                                                                         columnNumber: 41
                                                                                     }, this),
                                                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$table$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["TableHead"], {
@@ -3116,7 +3123,7 @@ function WebhookEventsPage() {
                                                                                         children: "Status"
                                                                                     }, void 0, false, {
                                                                                         fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                                                        lineNumber: 814,
+                                                                                        lineNumber: 825,
                                                                                         columnNumber: 41
                                                                                     }, this),
                                                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$table$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["TableHead"], {
@@ -3124,7 +3131,7 @@ function WebhookEventsPage() {
                                                                                         children: "Received At"
                                                                                     }, void 0, false, {
                                                                                         fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                                                        lineNumber: 815,
+                                                                                        lineNumber: 826,
                                                                                         columnNumber: 41
                                                                                     }, this),
                                                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$table$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["TableHead"], {
@@ -3132,18 +3139,18 @@ function WebhookEventsPage() {
                                                                                         children: "Actions"
                                                                                     }, void 0, false, {
                                                                                         fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                                                        lineNumber: 816,
+                                                                                        lineNumber: 827,
                                                                                         columnNumber: 41
                                                                                     }, this)
                                                                                 ]
                                                                             }, void 0, true, {
                                                                                 fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                                                lineNumber: 809,
+                                                                                lineNumber: 820,
                                                                                 columnNumber: 39
                                                                             }, this)
                                                                         }, void 0, false, {
                                                                             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                                            lineNumber: 808,
+                                                                            lineNumber: 819,
                                                                             columnNumber: 37
                                                                         }, this),
                                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$table$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["TableBody"], {
@@ -3171,30 +3178,30 @@ function WebhookEventsPage() {
                                                                                                             }
                                                                                                         }, void 0, false, {
                                                                                                             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                                                                            lineNumber: 833,
+                                                                                                            lineNumber: 844,
                                                                                                             columnNumber: 53
                                                                                                         }, this),
                                                                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                                                                                             className: `relative w-3 h-3 rounded-full border border-muted-foreground/40 ${hasError ? "bg-red-500" : isProcessed ? "bg-green-500" : "bg-amber-500"} z-10`
                                                                                                         }, void 0, false, {
                                                                                                             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                                                                            lineNumber: 850,
+                                                                                                            lineNumber: 861,
                                                                                                             columnNumber: 51
                                                                                                         }, this)
                                                                                                     ]
                                                                                                 }, void 0, true, {
                                                                                                     fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                                                                    lineNumber: 830,
+                                                                                                    lineNumber: 841,
                                                                                                     columnNumber: 49
                                                                                                 }, this)
                                                                                             }, void 0, false, {
                                                                                                 fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                                                                lineNumber: 828,
+                                                                                                lineNumber: 839,
                                                                                                 columnNumber: 47
                                                                                             }, this)
                                                                                         }, void 0, false, {
                                                                                             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                                                            lineNumber: 827,
+                                                                                            lineNumber: 838,
                                                                                             columnNumber: 45
                                                                                         }, this),
                                                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$table$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["TableCell"], {
@@ -3202,7 +3209,7 @@ function WebhookEventsPage() {
                                                                                             children: event.repository || event.jobName || "N/A"
                                                                                         }, void 0, false, {
                                                                                             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                                                            lineNumber: 861,
+                                                                                            lineNumber: 872,
                                                                                             columnNumber: 45
                                                                                         }, this),
                                                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$table$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["TableCell"], {
@@ -3212,12 +3219,12 @@ function WebhookEventsPage() {
                                                                                                 children: event.eventType
                                                                                             }, void 0, false, {
                                                                                                 fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                                                                lineNumber: 865,
+                                                                                                lineNumber: 876,
                                                                                                 columnNumber: 47
                                                                                             }, this)
                                                                                         }, void 0, false, {
                                                                                             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                                                            lineNumber: 864,
+                                                                                            lineNumber: 875,
                                                                                             columnNumber: 45
                                                                                         }, this),
                                                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$table$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["TableCell"], {
@@ -3231,7 +3238,7 @@ function WebhookEventsPage() {
                                                                                                         ]
                                                                                                     }, void 0, true, {
                                                                                                         fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                                                                        lineNumber: 872,
+                                                                                                        lineNumber: 883,
                                                                                                         columnNumber: 51
                                                                                                     }, this),
                                                                                                     event.pipelineId && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -3241,7 +3248,7 @@ function WebhookEventsPage() {
                                                                                                         ]
                                                                                                     }, void 0, true, {
                                                                                                         fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                                                                        lineNumber: 875,
+                                                                                                        lineNumber: 886,
                                                                                                         columnNumber: 51
                                                                                                     }, this),
                                                                                                     event.buildNumber && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -3251,7 +3258,7 @@ function WebhookEventsPage() {
                                                                                                         ]
                                                                                                     }, void 0, true, {
                                                                                                         fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                                                                        lineNumber: 878,
+                                                                                                        lineNumber: 889,
                                                                                                         columnNumber: 51
                                                                                                     }, this),
                                                                                                     event.workflowName && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -3261,18 +3268,18 @@ function WebhookEventsPage() {
                                                                                                         ]
                                                                                                     }, void 0, true, {
                                                                                                         fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                                                                        lineNumber: 881,
+                                                                                                        lineNumber: 892,
                                                                                                         columnNumber: 51
                                                                                                     }, this)
                                                                                                 ]
                                                                                             }, void 0, true, {
                                                                                                 fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                                                                lineNumber: 870,
+                                                                                                lineNumber: 881,
                                                                                                 columnNumber: 47
                                                                                             }, this)
                                                                                         }, void 0, false, {
                                                                                             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                                                            lineNumber: 869,
+                                                                                            lineNumber: 880,
                                                                                             columnNumber: 45
                                                                                         }, this),
                                                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$table$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["TableCell"], {
@@ -3285,7 +3292,7 @@ function WebhookEventsPage() {
                                                                                                         children: event.processed ? "Processed" : event.errorMessage && event.errorMessage.length > 0 ? "Failed" : "Pending"
                                                                                                     }, void 0, false, {
                                                                                                         fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                                                                        lineNumber: 887,
+                                                                                                        lineNumber: 898,
                                                                                                         columnNumber: 49
                                                                                                     }, this),
                                                                                                     event.status && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$badge$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Badge"], {
@@ -3294,18 +3301,18 @@ function WebhookEventsPage() {
                                                                                                         children: event.status
                                                                                                     }, void 0, false, {
                                                                                                         fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                                                                        lineNumber: 898,
+                                                                                                        lineNumber: 909,
                                                                                                         columnNumber: 51
                                                                                                     }, this)
                                                                                                 ]
                                                                                             }, void 0, true, {
                                                                                                 fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                                                                lineNumber: 886,
+                                                                                                lineNumber: 897,
                                                                                                 columnNumber: 47
                                                                                             }, this)
                                                                                         }, void 0, false, {
                                                                                             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                                                            lineNumber: 885,
+                                                                                            lineNumber: 896,
                                                                                             columnNumber: 45
                                                                                         }, this),
                                                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$table$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["TableCell"], {
@@ -3313,7 +3320,7 @@ function WebhookEventsPage() {
                                                                                             children: formatDate(event.receivedAt)
                                                                                         }, void 0, false, {
                                                                                             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                                                            lineNumber: 904,
+                                                                                            lineNumber: 915,
                                                                                             columnNumber: 45
                                                                                         }, this),
                                                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$table$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["TableCell"], {
@@ -3334,20 +3341,20 @@ function WebhookEventsPage() {
                                                                                                                 className: "h-3 w-3 mr-1 animate-spin"
                                                                                                             }, void 0, false, {
                                                                                                                 fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                                                                                lineNumber: 921,
+                                                                                                                lineNumber: 932,
                                                                                                                 columnNumber: 55
                                                                                                             }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$play$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__Play$3e$__["Play"], {
                                                                                                                 className: "h-3 w-3 mr-1"
                                                                                                             }, void 0, false, {
                                                                                                                 fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                                                                                lineNumber: 923,
+                                                                                                                lineNumber: 934,
                                                                                                                 columnNumber: 55
                                                                                                             }, this),
                                                                                                             "Collect"
                                                                                                         ]
                                                                                                     }, void 0, true, {
                                                                                                         fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                                                                        lineNumber: 910,
+                                                                                                        lineNumber: 921,
                                                                                                         columnNumber: 51
                                                                                                     }, this),
                                                                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Button"], {
@@ -3363,12 +3370,12 @@ function WebhookEventsPage() {
                                                                                                             className: "h-4 w-4"
                                                                                                         }, void 0, false, {
                                                                                                             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                                                                            lineNumber: 938,
+                                                                                                            lineNumber: 949,
                                                                                                             columnNumber: 51
                                                                                                         }, this)
                                                                                                     }, void 0, false, {
                                                                                                         fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                                                                        lineNumber: 928,
+                                                                                                        lineNumber: 939,
                                                                                                         columnNumber: 49
                                                                                                     }, this),
                                                                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Button"], {
@@ -3384,81 +3391,81 @@ function WebhookEventsPage() {
                                                                                                             className: "h-4 w-4"
                                                                                                         }, void 0, false, {
                                                                                                             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                                                                            lineNumber: 950,
+                                                                                                            lineNumber: 961,
                                                                                                             columnNumber: 51
                                                                                                         }, this)
                                                                                                     }, void 0, false, {
                                                                                                         fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                                                                        lineNumber: 940,
+                                                                                                        lineNumber: 951,
                                                                                                         columnNumber: 49
                                                                                                     }, this)
                                                                                                 ]
                                                                                             }, void 0, true, {
                                                                                                 fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                                                                lineNumber: 908,
+                                                                                                lineNumber: 919,
                                                                                                 columnNumber: 47
                                                                                             }, this)
                                                                                         }, void 0, false, {
                                                                                             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                                                            lineNumber: 907,
+                                                                                            lineNumber: 918,
                                                                                             columnNumber: 45
                                                                                         }, this)
                                                                                     ]
                                                                                 }, event.id, true, {
                                                                                     fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                                                    lineNumber: 825,
+                                                                                    lineNumber: 836,
                                                                                     columnNumber: 43
                                                                                 }, this);
                                                                             })
                                                                         }, void 0, false, {
                                                                             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                                            lineNumber: 819,
+                                                                            lineNumber: 830,
                                                                             columnNumber: 37
                                                                         }, this)
                                                                     ]
                                                                 }, void 0, true, {
                                                                     fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                                    lineNumber: 807,
+                                                                    lineNumber: 818,
                                                                     columnNumber: 35
                                                                 }, this)
                                                             }, void 0, false, {
                                                                 fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                                lineNumber: 806,
+                                                                lineNumber: 817,
                                                                 columnNumber: 33
                                                             }, this)
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                        lineNumber: 797,
+                                                        lineNumber: 808,
                                                         columnNumber: 31
                                                     }, this)
                                                 }, void 0, false, {
                                                     fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                    lineNumber: 796,
+                                                    lineNumber: 807,
                                                     columnNumber: 29
                                                 }, this);
                                             })()
                                         ]
                                     }, platform, true, {
                                         fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                        lineNumber: 646,
+                                        lineNumber: 657,
                                         columnNumber: 23
                                     }, this);
                                 })
                             }, void 0, false, {
                                 fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                lineNumber: 635,
+                                lineNumber: 646,
                                 columnNumber: 17
                             }, this)
                         }, void 0, false, {
                             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                            lineNumber: 627,
+                            lineNumber: 638,
                             columnNumber: 13
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                    lineNumber: 616,
+                    lineNumber: 627,
                     columnNumber: 11
                 }, this);
             })(),
@@ -3483,14 +3490,14 @@ function WebhookEventsPage() {
                                                 className: "h-4 w-4 mr-2"
                                             }, void 0, false, {
                                                 fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                lineNumber: 988,
+                                                lineNumber: 999,
                                                 columnNumber: 19
                                             }, this),
                                             "Back to Groups"
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                        lineNumber: 980,
+                                        lineNumber: 991,
                                         columnNumber: 17
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -3504,7 +3511,7 @@ function WebhookEventsPage() {
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                lineNumber: 992,
+                                                lineNumber: 1003,
                                                 columnNumber: 19
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$card$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["CardDescription"], {
@@ -3512,29 +3519,29 @@ function WebhookEventsPage() {
                                                 children: "Complete list of all webhook events received for this trigger (pipeline/run/build)"
                                             }, void 0, false, {
                                                 fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                lineNumber: 993,
+                                                lineNumber: 1004,
                                                 columnNumber: 19
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                        lineNumber: 991,
+                                        lineNumber: 1002,
                                         columnNumber: 17
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                lineNumber: 979,
+                                lineNumber: 990,
                                 columnNumber: 15
                             }, this)
                         }, void 0, false, {
                             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                            lineNumber: 978,
+                            lineNumber: 989,
                             columnNumber: 13
                         }, this)
                     }, void 0, false, {
                         fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                        lineNumber: 977,
+                        lineNumber: 988,
                         columnNumber: 11
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$card$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["CardContent"], {
@@ -3542,7 +3549,7 @@ function WebhookEventsPage() {
                             rows: 5
                         }, void 0, false, {
                             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                            lineNumber: 1002,
+                            lineNumber: 1013,
                             columnNumber: 15
                         }, this) : groupEvents.length === 0 ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                             className: "text-center py-12",
@@ -3551,12 +3558,12 @@ function WebhookEventsPage() {
                                 children: "No events found in this group"
                             }, void 0, false, {
                                 fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                lineNumber: 1005,
+                                lineNumber: 1016,
                                 columnNumber: 17
                             }, this)
                         }, void 0, false, {
                             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                            lineNumber: 1004,
+                            lineNumber: 1015,
                             columnNumber: 15
                         }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Fragment"], {
                             children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$table$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Table"], {
@@ -3568,60 +3575,60 @@ function WebhookEventsPage() {
                                                     children: "Platform"
                                                 }, void 0, false, {
                                                     fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                    lineNumber: 1012,
+                                                    lineNumber: 1023,
                                                     columnNumber: 23
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$table$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["TableHead"], {
                                                     children: "Event Type"
                                                 }, void 0, false, {
                                                     fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                    lineNumber: 1013,
+                                                    lineNumber: 1024,
                                                     columnNumber: 23
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$table$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["TableHead"], {
                                                     children: "Repository"
                                                 }, void 0, false, {
                                                     fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                    lineNumber: 1014,
+                                                    lineNumber: 1025,
                                                     columnNumber: 23
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$table$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["TableHead"], {
                                                     children: "Metadata"
                                                 }, void 0, false, {
                                                     fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                    lineNumber: 1015,
+                                                    lineNumber: 1026,
                                                     columnNumber: 23
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$table$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["TableHead"], {
                                                     children: "Status"
                                                 }, void 0, false, {
                                                     fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                    lineNumber: 1016,
+                                                    lineNumber: 1027,
                                                     columnNumber: 23
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$table$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["TableHead"], {
                                                     children: "Received At"
                                                 }, void 0, false, {
                                                     fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                    lineNumber: 1017,
+                                                    lineNumber: 1028,
                                                     columnNumber: 23
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$table$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["TableHead"], {
                                                     children: "Actions"
                                                 }, void 0, false, {
                                                     fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                    lineNumber: 1018,
+                                                    lineNumber: 1029,
                                                     columnNumber: 23
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                            lineNumber: 1011,
+                                            lineNumber: 1022,
                                             columnNumber: 21
                                         }, this)
                                     }, void 0, false, {
                                         fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                        lineNumber: 1010,
+                                        lineNumber: 1021,
                                         columnNumber: 19
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$table$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["TableBody"], {
@@ -3637,18 +3644,18 @@ function WebhookEventsPage() {
                                                                     children: event.platform.replace("_", " ")
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                                    lineNumber: 1027,
+                                                                    lineNumber: 1038,
                                                                     columnNumber: 29
                                                                 }, this)
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                            lineNumber: 1025,
+                                                            lineNumber: 1036,
                                                             columnNumber: 27
                                                         }, this)
                                                     }, void 0, false, {
                                                         fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                        lineNumber: 1024,
+                                                        lineNumber: 1035,
                                                         columnNumber: 25
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$table$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["TableCell"], {
@@ -3657,12 +3664,12 @@ function WebhookEventsPage() {
                                                             children: event.eventType
                                                         }, void 0, false, {
                                                             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                            lineNumber: 1031,
+                                                            lineNumber: 1042,
                                                             columnNumber: 27
                                                         }, this)
                                                     }, void 0, false, {
                                                         fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                        lineNumber: 1030,
+                                                        lineNumber: 1041,
                                                         columnNumber: 25
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$table$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["TableCell"], {
@@ -3670,7 +3677,7 @@ function WebhookEventsPage() {
                                                         children: event.repository || event.jobName || "N/A"
                                                     }, void 0, false, {
                                                         fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                        lineNumber: 1033,
+                                                        lineNumber: 1044,
                                                         columnNumber: 25
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$table$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["TableCell"], {
@@ -3684,7 +3691,7 @@ function WebhookEventsPage() {
                                                                             children: "Run ID:"
                                                                         }, void 0, false, {
                                                                             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                                            lineNumber: 1040,
+                                                                            lineNumber: 1051,
                                                                             columnNumber: 33
                                                                         }, this),
                                                                         " ",
@@ -3692,7 +3699,7 @@ function WebhookEventsPage() {
                                                                     ]
                                                                 }, void 0, true, {
                                                                     fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                                    lineNumber: 1039,
+                                                                    lineNumber: 1050,
                                                                     columnNumber: 31
                                                                 }, this),
                                                                 event.pipelineId && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -3702,7 +3709,7 @@ function WebhookEventsPage() {
                                                                             children: "Pipeline:"
                                                                         }, void 0, false, {
                                                                             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                                            lineNumber: 1045,
+                                                                            lineNumber: 1056,
                                                                             columnNumber: 33
                                                                         }, this),
                                                                         " ",
@@ -3710,7 +3717,7 @@ function WebhookEventsPage() {
                                                                     ]
                                                                 }, void 0, true, {
                                                                     fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                                    lineNumber: 1044,
+                                                                    lineNumber: 1055,
                                                                     columnNumber: 31
                                                                 }, this),
                                                                 event.buildNumber && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -3720,7 +3727,7 @@ function WebhookEventsPage() {
                                                                             children: "Build:"
                                                                         }, void 0, false, {
                                                                             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                                            lineNumber: 1050,
+                                                                            lineNumber: 1061,
                                                                             columnNumber: 33
                                                                         }, this),
                                                                         " ",
@@ -3728,7 +3735,7 @@ function WebhookEventsPage() {
                                                                     ]
                                                                 }, void 0, true, {
                                                                     fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                                    lineNumber: 1049,
+                                                                    lineNumber: 1060,
                                                                     columnNumber: 31
                                                                 }, this),
                                                                 event.status && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -3738,7 +3745,7 @@ function WebhookEventsPage() {
                                                                             children: "Status:"
                                                                         }, void 0, false, {
                                                                             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                                            lineNumber: 1055,
+                                                                            lineNumber: 1066,
                                                                             columnNumber: 33
                                                                         }, this),
                                                                         " ",
@@ -3746,18 +3753,18 @@ function WebhookEventsPage() {
                                                                     ]
                                                                 }, void 0, true, {
                                                                     fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                                    lineNumber: 1054,
+                                                                    lineNumber: 1065,
                                                                     columnNumber: 31
                                                                 }, this)
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                            lineNumber: 1037,
+                                                            lineNumber: 1048,
                                                             columnNumber: 27
                                                         }, this)
                                                     }, void 0, false, {
                                                         fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                        lineNumber: 1036,
+                                                        lineNumber: 1047,
                                                         columnNumber: 25
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$table$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["TableCell"], {
@@ -3769,14 +3776,14 @@ function WebhookEventsPage() {
                                                                     className: "h-3 w-3 mr-1"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                                    lineNumber: 1063,
+                                                                    lineNumber: 1074,
                                                                     columnNumber: 31
                                                                 }, this),
                                                                 "Processed"
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                            lineNumber: 1062,
+                                                            lineNumber: 1073,
                                                             columnNumber: 29
                                                         }, this) : event.errorMessage ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$badge$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Badge"], {
                                                             variant: "destructive",
@@ -3785,14 +3792,14 @@ function WebhookEventsPage() {
                                                                     className: "h-3 w-3 mr-1"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                                    lineNumber: 1068,
+                                                                    lineNumber: 1079,
                                                                     columnNumber: 31
                                                                 }, this),
                                                                 "Failed"
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                            lineNumber: 1067,
+                                                            lineNumber: 1078,
                                                             columnNumber: 29
                                                         }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$badge$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Badge"], {
                                                             variant: "outline",
@@ -3802,19 +3809,19 @@ function WebhookEventsPage() {
                                                                     className: "h-3 w-3 mr-1"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                                    lineNumber: 1073,
+                                                                    lineNumber: 1084,
                                                                     columnNumber: 31
                                                                 }, this),
                                                                 "Pending"
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                            lineNumber: 1072,
+                                                            lineNumber: 1083,
                                                             columnNumber: 29
                                                         }, this)
                                                     }, void 0, false, {
                                                         fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                        lineNumber: 1060,
+                                                        lineNumber: 1071,
                                                         columnNumber: 25
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$table$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["TableCell"], {
@@ -3822,7 +3829,7 @@ function WebhookEventsPage() {
                                                         children: formatDate(event.receivedAt)
                                                     }, void 0, false, {
                                                         fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                        lineNumber: 1078,
+                                                        lineNumber: 1089,
                                                         columnNumber: 25
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$table$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["TableCell"], {
@@ -3839,14 +3846,14 @@ function WebhookEventsPage() {
                                                                             className: "h-3 w-3 mr-1"
                                                                         }, void 0, false, {
                                                                             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                                            lineNumber: 1089,
+                                                                            lineNumber: 1100,
                                                                             columnNumber: 31
                                                                         }, this),
                                                                         "View"
                                                                     ]
                                                                 }, void 0, true, {
                                                                     fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                                    lineNumber: 1083,
+                                                                    lineNumber: 1094,
                                                                     columnNumber: 29
                                                                 }, this),
                                                                 canCollect(event) && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Button"], {
@@ -3860,7 +3867,7 @@ function WebhookEventsPage() {
                                                                                 className: "h-3 w-3 mr-1 animate-spin"
                                                                             }, void 0, false, {
                                                                                 fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                                                lineNumber: 1101,
+                                                                                lineNumber: 1112,
                                                                                 columnNumber: 37
                                                                             }, this),
                                                                             "Collecting..."
@@ -3871,7 +3878,7 @@ function WebhookEventsPage() {
                                                                                 className: "h-3 w-3 mr-1"
                                                                             }, void 0, false, {
                                                                                 fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                                                lineNumber: 1106,
+                                                                                lineNumber: 1117,
                                                                                 columnNumber: 37
                                                                             }, this),
                                                                             "Collect"
@@ -3879,7 +3886,7 @@ function WebhookEventsPage() {
                                                                     }, void 0, true)
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                                    lineNumber: 1093,
+                                                                    lineNumber: 1104,
                                                                     columnNumber: 31
                                                                 }, this),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Button"], {
@@ -3891,52 +3898,52 @@ function WebhookEventsPage() {
                                                                         className: "h-3 w-3"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                                        lineNumber: 1118,
+                                                                        lineNumber: 1129,
                                                                         columnNumber: 31
                                                                     }, this)
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                                    lineNumber: 1112,
+                                                                    lineNumber: 1123,
                                                                     columnNumber: 29
                                                                 }, this)
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                            lineNumber: 1082,
+                                                            lineNumber: 1093,
                                                             columnNumber: 27
                                                         }, this)
                                                     }, void 0, false, {
                                                         fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                        lineNumber: 1081,
+                                                        lineNumber: 1092,
                                                         columnNumber: 25
                                                     }, this)
                                                 ]
                                             }, event.id, true, {
                                                 fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                lineNumber: 1023,
+                                                lineNumber: 1034,
                                                 columnNumber: 23
                                             }, this))
                                     }, void 0, false, {
                                         fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                        lineNumber: 1021,
+                                        lineNumber: 1032,
                                         columnNumber: 19
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                lineNumber: 1009,
+                                lineNumber: 1020,
                                 columnNumber: 17
                             }, this)
                         }, void 0, false)
                     }, void 0, false, {
                         fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                        lineNumber: 1000,
+                        lineNumber: 1011,
                         columnNumber: 11
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                lineNumber: 976,
+                lineNumber: 987,
                 columnNumber: 9
             }, this),
             viewMode === "list" && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$card$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Card"], {
@@ -3957,7 +3964,7 @@ function WebhookEventsPage() {
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                            lineNumber: 1138,
+                                            lineNumber: 1149,
                                             columnNumber: 17
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$card$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["CardDescription"], {
@@ -3965,13 +3972,13 @@ function WebhookEventsPage() {
                                             children: "Webhook events received from your CI/CD platforms"
                                         }, void 0, false, {
                                             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                            lineNumber: 1139,
+                                            lineNumber: 1150,
                                             columnNumber: 17
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                    lineNumber: 1137,
+                                    lineNumber: 1148,
                                     columnNumber: 15
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -3985,7 +3992,7 @@ function WebhookEventsPage() {
                                                     className: "h-3 w-3 mr-1"
                                                 }, void 0, false, {
                                                     fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                    lineNumber: 1146,
+                                                    lineNumber: 1157,
                                                     columnNumber: 21
                                                 }, this),
                                                 "GitHub: ",
@@ -3993,7 +4000,7 @@ function WebhookEventsPage() {
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                            lineNumber: 1145,
+                                            lineNumber: 1156,
                                             columnNumber: 19
                                         }, this),
                                         events.filter((e)=>e.platform === "GITLAB_CI").length > 0 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$badge$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Badge"], {
@@ -4004,7 +4011,7 @@ function WebhookEventsPage() {
                                                     className: "h-3 w-3 mr-1"
                                                 }, void 0, false, {
                                                     fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                    lineNumber: 1152,
+                                                    lineNumber: 1163,
                                                     columnNumber: 21
                                                 }, this),
                                                 "GitLab: ",
@@ -4012,7 +4019,7 @@ function WebhookEventsPage() {
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                            lineNumber: 1151,
+                                            lineNumber: 1162,
                                             columnNumber: 19
                                         }, this),
                                         events.filter((e)=>e.platform === "JENKINS").length > 0 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$badge$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Badge"], {
@@ -4023,7 +4030,7 @@ function WebhookEventsPage() {
                                                     className: "h-3 w-3 mr-1"
                                                 }, void 0, false, {
                                                     fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                    lineNumber: 1158,
+                                                    lineNumber: 1169,
                                                     columnNumber: 21
                                                 }, this),
                                                 "Jenkins: ",
@@ -4031,24 +4038,24 @@ function WebhookEventsPage() {
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                            lineNumber: 1157,
+                                            lineNumber: 1168,
                                             columnNumber: 19
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                    lineNumber: 1143,
+                                    lineNumber: 1154,
                                     columnNumber: 15
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                            lineNumber: 1136,
+                            lineNumber: 1147,
                             columnNumber: 13
                         }, this)
                     }, void 0, false, {
                         fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                        lineNumber: 1135,
+                        lineNumber: 1146,
                         columnNumber: 11
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$card$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["CardContent"], {
@@ -4056,7 +4063,7 @@ function WebhookEventsPage() {
                             rows: 5
                         }, void 0, false, {
                             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                            lineNumber: 1167,
+                            lineNumber: 1178,
                             columnNumber: 15
                         }, this) : events.length === 0 ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                             className: "text-center py-12",
@@ -4065,12 +4072,12 @@ function WebhookEventsPage() {
                                 children: "No webhook events found"
                             }, void 0, false, {
                                 fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                lineNumber: 1170,
+                                lineNumber: 1181,
                                 columnNumber: 17
                             }, this)
                         }, void 0, false, {
                             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                            lineNumber: 1169,
+                            lineNumber: 1180,
                             columnNumber: 15
                         }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Fragment"], {
                             children: [
@@ -4083,60 +4090,60 @@ function WebhookEventsPage() {
                                                         children: "Platform"
                                                     }, void 0, false, {
                                                         fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                        lineNumber: 1177,
+                                                        lineNumber: 1188,
                                                         columnNumber: 21
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$table$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["TableHead"], {
                                                         children: "Event Type"
                                                     }, void 0, false, {
                                                         fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                        lineNumber: 1178,
+                                                        lineNumber: 1189,
                                                         columnNumber: 21
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$table$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["TableHead"], {
                                                         children: "Repository"
                                                     }, void 0, false, {
                                                         fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                        lineNumber: 1179,
+                                                        lineNumber: 1190,
                                                         columnNumber: 21
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$table$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["TableHead"], {
                                                         children: "Metadata"
                                                     }, void 0, false, {
                                                         fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                        lineNumber: 1180,
+                                                        lineNumber: 1191,
                                                         columnNumber: 21
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$table$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["TableHead"], {
                                                         children: "Status"
                                                     }, void 0, false, {
                                                         fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                        lineNumber: 1181,
+                                                        lineNumber: 1192,
                                                         columnNumber: 21
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$table$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["TableHead"], {
                                                         children: "Received At"
                                                     }, void 0, false, {
                                                         fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                        lineNumber: 1182,
+                                                        lineNumber: 1193,
                                                         columnNumber: 21
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$table$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["TableHead"], {
                                                         children: "Actions"
                                                     }, void 0, false, {
                                                         fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                        lineNumber: 1183,
+                                                        lineNumber: 1194,
                                                         columnNumber: 21
                                                     }, this)
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                lineNumber: 1176,
+                                                lineNumber: 1187,
                                                 columnNumber: 19
                                             }, this)
                                         }, void 0, false, {
                                             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                            lineNumber: 1175,
+                                            lineNumber: 1186,
                                             columnNumber: 17
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$table$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["TableBody"], {
@@ -4152,18 +4159,18 @@ function WebhookEventsPage() {
                                                                         children: event.platform.replace("_", " ")
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                                        lineNumber: 1192,
+                                                                        lineNumber: 1203,
                                                                         columnNumber: 27
                                                                     }, this)
                                                                 ]
                                                             }, void 0, true, {
                                                                 fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                                lineNumber: 1190,
+                                                                lineNumber: 1201,
                                                                 columnNumber: 25
                                                             }, this)
                                                         }, void 0, false, {
                                                             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                            lineNumber: 1189,
+                                                            lineNumber: 1200,
                                                             columnNumber: 23
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$table$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["TableCell"], {
@@ -4172,12 +4179,12 @@ function WebhookEventsPage() {
                                                                 children: event.eventType
                                                             }, void 0, false, {
                                                                 fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                                lineNumber: 1196,
+                                                                lineNumber: 1207,
                                                                 columnNumber: 25
                                                             }, this)
                                                         }, void 0, false, {
                                                             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                            lineNumber: 1195,
+                                                            lineNumber: 1206,
                                                             columnNumber: 23
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$table$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["TableCell"], {
@@ -4185,7 +4192,7 @@ function WebhookEventsPage() {
                                                             children: event.repository || event.jobName || "N/A"
                                                         }, void 0, false, {
                                                             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                            lineNumber: 1198,
+                                                            lineNumber: 1209,
                                                             columnNumber: 23
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$table$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["TableCell"], {
@@ -4199,7 +4206,7 @@ function WebhookEventsPage() {
                                                                                 children: "Run ID:"
                                                                             }, void 0, false, {
                                                                                 fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                                                lineNumber: 1205,
+                                                                                lineNumber: 1216,
                                                                                 columnNumber: 31
                                                                             }, this),
                                                                             " ",
@@ -4207,7 +4214,7 @@ function WebhookEventsPage() {
                                                                         ]
                                                                     }, void 0, true, {
                                                                         fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                                        lineNumber: 1204,
+                                                                        lineNumber: 1215,
                                                                         columnNumber: 29
                                                                     }, this),
                                                                     event.pipelineId && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -4217,7 +4224,7 @@ function WebhookEventsPage() {
                                                                                 children: "Pipeline:"
                                                                             }, void 0, false, {
                                                                                 fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                                                lineNumber: 1210,
+                                                                                lineNumber: 1221,
                                                                                 columnNumber: 31
                                                                             }, this),
                                                                             " ",
@@ -4225,7 +4232,7 @@ function WebhookEventsPage() {
                                                                         ]
                                                                     }, void 0, true, {
                                                                         fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                                        lineNumber: 1209,
+                                                                        lineNumber: 1220,
                                                                         columnNumber: 29
                                                                     }, this),
                                                                     event.buildNumber && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -4235,7 +4242,7 @@ function WebhookEventsPage() {
                                                                                 children: "Build:"
                                                                             }, void 0, false, {
                                                                                 fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                                                lineNumber: 1215,
+                                                                                lineNumber: 1226,
                                                                                 columnNumber: 31
                                                                             }, this),
                                                                             " ",
@@ -4243,7 +4250,7 @@ function WebhookEventsPage() {
                                                                         ]
                                                                     }, void 0, true, {
                                                                         fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                                        lineNumber: 1214,
+                                                                        lineNumber: 1225,
                                                                         columnNumber: 29
                                                                     }, this),
                                                                     event.status && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -4253,7 +4260,7 @@ function WebhookEventsPage() {
                                                                                 children: "Status:"
                                                                             }, void 0, false, {
                                                                                 fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                                                lineNumber: 1220,
+                                                                                lineNumber: 1231,
                                                                                 columnNumber: 31
                                                                             }, this),
                                                                             " ",
@@ -4261,18 +4268,18 @@ function WebhookEventsPage() {
                                                                         ]
                                                                     }, void 0, true, {
                                                                         fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                                        lineNumber: 1219,
+                                                                        lineNumber: 1230,
                                                                         columnNumber: 29
                                                                     }, this)
                                                                 ]
                                                             }, void 0, true, {
                                                                 fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                                lineNumber: 1202,
+                                                                lineNumber: 1213,
                                                                 columnNumber: 25
                                                             }, this)
                                                         }, void 0, false, {
                                                             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                            lineNumber: 1201,
+                                                            lineNumber: 1212,
                                                             columnNumber: 23
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$table$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["TableCell"], {
@@ -4285,14 +4292,14 @@ function WebhookEventsPage() {
                                                                             className: "h-3 w-3 mr-1"
                                                                         }, void 0, false, {
                                                                             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                                            lineNumber: 1228,
+                                                                            lineNumber: 1239,
                                                                             columnNumber: 29
                                                                         }, this),
                                                                         "Processed"
                                                                     ]
                                                                 }, void 0, true, {
                                                                     fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                                    lineNumber: 1227,
+                                                                    lineNumber: 1238,
                                                                     columnNumber: 27
                                                                 }, this) : event.errorMessage ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$badge$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Badge"], {
                                                                     variant: "destructive",
@@ -4301,14 +4308,14 @@ function WebhookEventsPage() {
                                                                             className: "h-3 w-3 mr-1"
                                                                         }, void 0, false, {
                                                                             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                                            lineNumber: 1233,
+                                                                            lineNumber: 1244,
                                                                             columnNumber: 29
                                                                         }, this),
                                                                         "Failed"
                                                                     ]
                                                                 }, void 0, true, {
                                                                     fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                                    lineNumber: 1232,
+                                                                    lineNumber: 1243,
                                                                     columnNumber: 27
                                                                 }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$badge$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Badge"], {
                                                                     variant: "outline",
@@ -4318,14 +4325,14 @@ function WebhookEventsPage() {
                                                                             className: "h-3 w-3 mr-1"
                                                                         }, void 0, false, {
                                                                             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                                            lineNumber: 1238,
+                                                                            lineNumber: 1249,
                                                                             columnNumber: 29
                                                                         }, this),
                                                                         "Pending"
                                                                     ]
                                                                 }, void 0, true, {
                                                                     fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                                    lineNumber: 1237,
+                                                                    lineNumber: 1248,
                                                                     columnNumber: 27
                                                                 }, this),
                                                                 event.errorMessage && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -4334,13 +4341,13 @@ function WebhookEventsPage() {
                                                                     children: event.errorMessage.length > 50 ? event.errorMessage.substring(0, 50) + '...' : event.errorMessage
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                                    lineNumber: 1243,
+                                                                    lineNumber: 1254,
                                                                     columnNumber: 27
                                                                 }, this)
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                            lineNumber: 1225,
+                                                            lineNumber: 1236,
                                                             columnNumber: 23
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$table$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["TableCell"], {
@@ -4348,7 +4355,7 @@ function WebhookEventsPage() {
                                                             children: formatDate(event.receivedAt)
                                                         }, void 0, false, {
                                                             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                            lineNumber: 1250,
+                                                            lineNumber: 1261,
                                                             columnNumber: 23
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$table$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["TableCell"], {
@@ -4365,14 +4372,14 @@ function WebhookEventsPage() {
                                                                                 className: "h-3 w-3 mr-1"
                                                                             }, void 0, false, {
                                                                                 fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                                                lineNumber: 1261,
+                                                                                lineNumber: 1272,
                                                                                 columnNumber: 29
                                                                             }, this),
                                                                             "View"
                                                                         ]
                                                                     }, void 0, true, {
                                                                         fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                                        lineNumber: 1255,
+                                                                        lineNumber: 1266,
                                                                         columnNumber: 27
                                                                     }, this),
                                                                     canCollect(event) && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Button"], {
@@ -4386,7 +4393,7 @@ function WebhookEventsPage() {
                                                                                     className: "h-3 w-3 mr-1 animate-spin"
                                                                                 }, void 0, false, {
                                                                                     fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                                                    lineNumber: 1273,
+                                                                                    lineNumber: 1284,
                                                                                     columnNumber: 35
                                                                                 }, this),
                                                                                 "Collecting..."
@@ -4397,7 +4404,7 @@ function WebhookEventsPage() {
                                                                                     className: "h-3 w-3 mr-1"
                                                                                 }, void 0, false, {
                                                                                     fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                                                    lineNumber: 1278,
+                                                                                    lineNumber: 1289,
                                                                                     columnNumber: 35
                                                                                 }, this),
                                                                                 "Collect"
@@ -4405,7 +4412,7 @@ function WebhookEventsPage() {
                                                                         }, void 0, true)
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                                        lineNumber: 1265,
+                                                                        lineNumber: 1276,
                                                                         columnNumber: 29
                                                                     }, this),
                                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Button"], {
@@ -4417,40 +4424,40 @@ function WebhookEventsPage() {
                                                                             className: "h-3 w-3"
                                                                         }, void 0, false, {
                                                                             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                                            lineNumber: 1290,
+                                                                            lineNumber: 1301,
                                                                             columnNumber: 29
                                                                         }, this)
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                                        lineNumber: 1284,
+                                                                        lineNumber: 1295,
                                                                         columnNumber: 27
                                                                     }, this)
                                                                 ]
                                                             }, void 0, true, {
                                                                 fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                                lineNumber: 1254,
+                                                                lineNumber: 1265,
                                                                 columnNumber: 25
                                                             }, this)
                                                         }, void 0, false, {
                                                             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                            lineNumber: 1253,
+                                                            lineNumber: 1264,
                                                             columnNumber: 23
                                                         }, this)
                                                     ]
                                                 }, event.id, true, {
                                                     fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                    lineNumber: 1188,
+                                                    lineNumber: 1199,
                                                     columnNumber: 21
                                                 }, this))
                                         }, void 0, false, {
                                             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                            lineNumber: 1186,
+                                            lineNumber: 1197,
                                             columnNumber: 17
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                    lineNumber: 1174,
+                                    lineNumber: 1185,
                                     columnNumber: 15
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -4469,7 +4476,7 @@ function WebhookEventsPage() {
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                            lineNumber: 1301,
+                                            lineNumber: 1312,
                                             columnNumber: 17
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -4484,7 +4491,7 @@ function WebhookEventsPage() {
                                                     children: "Previous"
                                                 }, void 0, false, {
                                                     fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                    lineNumber: 1305,
+                                                    lineNumber: 1316,
                                                     columnNumber: 19
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Button"], {
@@ -4496,38 +4503,38 @@ function WebhookEventsPage() {
                                                     children: "Next"
                                                 }, void 0, false, {
                                                     fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                                    lineNumber: 1314,
+                                                    lineNumber: 1325,
                                                     columnNumber: 19
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                            lineNumber: 1304,
+                                            lineNumber: 1315,
                                             columnNumber: 17
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                                    lineNumber: 1300,
+                                    lineNumber: 1311,
                                     columnNumber: 15
                                 }, this)
                             ]
                         }, void 0, true)
                     }, void 0, false, {
                         fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                        lineNumber: 1165,
+                        lineNumber: 1176,
                         columnNumber: 11
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-                lineNumber: 1134,
+                lineNumber: 1145,
                 columnNumber: 9
             }, this)
         ]
     }, void 0, true, {
         fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page.tsx",
-        lineNumber: 421,
+        lineNumber: 432,
         columnNumber: 5
     }, this);
 }

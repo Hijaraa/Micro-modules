@@ -398,15 +398,26 @@ export default function WebhookEventsPage() {
       )
     }
     
-    // For GitLab: Only show Collect for completed Pipeline Hook events (not Job Hook or Push Hook)
+    // For GitLab: Show Collect for Pipeline Hook events that are processed or completed
     if (event.platform === "GITLAB_CI") {
       const isPipelineHook = event.eventType === "Pipeline Hook"
+      if (!isPipelineHook || !event.pipelineId) {
+        return false
+      }
+      
+      // Check if event is processed (has been processed successfully)
+      const isProcessed = event.processed === true
+      
+      // Check if pipeline status indicates completion
       const isCompleted = event.status && (
         event.status.toLowerCase() === "success" ||
         event.status.toLowerCase() === "failed" ||
-        event.status.toLowerCase() === "canceled"
+        event.status.toLowerCase() === "canceled" ||
+        event.status.toLowerCase() === "processed"
       )
-      return isPipelineHook && event.pipelineId && isCompleted
+      
+      // Show Collect button if the event is processed OR if the pipeline is completed
+      return isProcessed || isCompleted
     }
     
     // For Jenkins: Show Collect if build number exists (assuming it's completed when received)

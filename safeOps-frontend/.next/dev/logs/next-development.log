@@ -484,3 +484,95 @@ See this log for the ancestor stack trace. tr <div>
 [01:55:55.343] Server  LOG      ✓ Compiled in 217ms
 [01:58:40.346] Server  LOG      ✓ Compiled in 177ms
 [01:58:56.294] Server  LOG      ✓ Compiled in 530ms
+[02:09:59.688] Browser WARN    Detected `scroll-behavior: smooth` on the `<html>` element. To disable smooth scrolling during route transitions, add `data-scroll-behavior="smooth"` to your <html> element. Learn more: https://nextjs.org/docs/messages/missing-data-scroll-behavior
+[02:09:59.688] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/register color: rgb(120, 120, 120) color: inherit {"dp":"/register","o":"http://localhost:3000/register","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764776781560}
+[02:10:01.965] Browser LOG     Auth page - Token exists, skipping setup check
+[02:10:01.965] Browser LOG     Auth page - Token exists, skipping setup check
+[02:10:01.965] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/auth color: rgb(120, 120, 120) color: inherit {"dp":"/auth","o":"http://localhost:3000/auth","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764776783824}
+[02:10:09.162] Browser LOG     Login successful, token stored, redirecting...
+[02:10:09.853] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[02:10:10.060] Browser LOG     Dashboard layout - 🔍 Initial check - Token: EXISTS (198 chars)
+[02:10:10.060] Browser LOG     Dashboard layout - ✅ Token found, SKIPPING setup check
+[02:10:10.176] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
+[02:10:10.176] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/dashboard/logs","route":"/dashboard/logs"}
+[02:10:10.176] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/logs color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/logs","o":"http://localhost:3000/dashboard/logs","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764776792045}
+[02:10:11.317] Browser WARN    Detected `scroll-behavior: smooth` on the `<html>` element. To disable smooth scrolling during route transitions, add `data-scroll-behavior="smooth"` to your <html> element. Learn more: https://nextjs.org/docs/messages/missing-data-scroll-behavior
+[02:10:11.317] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/webhooks color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/webhooks","o":"http://localhost:3000/dashboard/webhooks","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764776793192}
+[02:10:12.785] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/webhooks/events color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/webhooks/events","o":"http://localhost:3000/dashboard/webhooks/events","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764776794573}
+[02:10:37.470] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/webhooks color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/webhooks","o":"http://localhost:3000/dashboard/webhooks","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764776819344}
+[02:13:39.190] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/webhooks/events color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/webhooks/events","o":"http://localhost:3000/dashboard/webhooks/events","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764777001013}
+[02:17:09.667] Server  LOG      ✓ Compiled in 694ms
+[02:18:31.770] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/logs/69305d4bbb53b27f1d4133e1 color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/logs/[id]","o":"http://localhost:3000/dashboard/logs/69305d4bbb53b27f1d4133e1","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764777293602}
+[02:18:51.543] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/logs color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/logs","o":"http://localhost:3000/dashboard/logs","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764777313381}
+[02:18:53.746] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/logs/stats color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/logs/stats","o":"http://localhost:3000/dashboard/logs/stats","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764777315609}
+[02:18:57.275] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/webhooks color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/webhooks","o":"http://localhost:3000/dashboard/webhooks","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764777319142}
+[02:18:58.550] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/webhooks/events color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/webhooks/events","o":"http://localhost:3000/dashboard/webhooks/events","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764777320362}
+[02:19:13.980] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/logs/69305d77bb53b27f1d4133e2 color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/logs/[id]","o":"http://localhost:3000/dashboard/logs/69305d77bb53b27f1d4133e2","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764777335835}
+[02:19:30.932] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/logs color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/logs","o":"http://localhost:3000/dashboard/logs","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764777352775}
+[02:19:47.910] Server  LOG     Admin users API - Fetching from gateway: "http://localhost:9090/api/admin/users"
+[02:19:47.911] Server  LOG     Admin users API - API_BASE_URL: "http://localhost:9090"
+[02:19:47.948] Server  LOG     Admin users API - Response status: 200
+[02:19:47.948] Server  LOG     Admin users API - Response ok: true
+[02:19:47.949] Server  LOG     Admin users API - Response headers: {}
+[02:19:47.951] Server  LOG     Admin users API - Response data: [{...}]
+[02:19:47.974] Server  LOG     Admin users API - Fetching from gateway: "http://localhost:9090/api/admin/users"
+[02:19:47.974] Server  LOG     Admin users API - API_BASE_URL: "http://localhost:9090"
+[02:19:48.027] Server  LOG     Admin users API - Response status: 200
+[02:19:48.027] Server  LOG     Admin users API - Response ok: true
+[02:19:48.028] Server  LOG     Admin users API - Response headers: {}
+[02:19:48.029] Server  LOG     Admin users API - Response data: [{...}]
+[02:19:48.144] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/admin color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/admin","o":"http://localhost:3000/dashboard/admin","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764777369818}
+[02:19:48.144] Browser LOG     fetchUsers - Fetching from: /api/admin/users
+[02:19:48.144] Browser LOG     fetchUsers - Token exists: true
+[02:19:48.144] Browser LOG     fetchUsers - Fetching from: /api/admin/users
+[02:19:48.144] Browser LOG     fetchUsers - Token exists: true
+[02:19:48.144] Browser LOG     fetchUsers - Response status: 200
+[02:19:48.144] Browser LOG     fetchUsers - Response ok: true
+[02:19:48.144] Browser LOG     fetchUsers - Success, received users: 1
+[02:19:48.144] Browser LOG     fetchUsers - Response status: 200
+[02:19:48.144] Browser LOG     fetchUsers - Response ok: true
+[02:19:48.144] Browser LOG     fetchUsers - Success, received users: 1
+[02:19:52.028] Server  LOG     Admin users API - Fetching from gateway: "http://localhost:9090/api/admin/users"
+[02:19:52.029] Server  LOG     Admin users API - API_BASE_URL: "http://localhost:9090"
+[02:19:52.048] Server  LOG     Admin users API - Response status: 200
+[02:19:52.049] Server  LOG     Admin users API - Response ok: true
+[02:19:52.049] Server  LOG     Admin users API - Response headers: {}
+[02:19:52.051] Server  LOG     Admin users API - Response data: [{...}]
+[02:19:52.150] Server  LOG     Role requests API - Fetching from gateway: "http://localhost:9090/api/admin/role-requests"
+[02:19:52.158] Browser LOG     fetchUsers - Fetching from: /api/admin/users
+[02:19:52.158] Browser LOG     fetchUsers - Token exists: true
+[02:19:52.158] Browser LOG     fetchUsers - Response status: 200
+[02:19:52.158] Browser LOG     fetchUsers - Response ok: true
+[02:19:52.158] Browser LOG     fetchUsers - Success, received users: 1
+[02:19:52.170] Server  LOG     Role requests API - Response data: []
+[02:19:52.171] Server  LOG     Role requests API - First request ID: undefined
+[02:19:52.277] Browser LOG     fetchRoleRequests - Received data: []
+[02:19:52.277] Browser LOG     fetchRoleRequests - First request ID: undefined
+[02:19:52.483] Server  LOG     Admin users API - Fetching from gateway: "http://localhost:9090/api/admin/users"
+[02:19:52.484] Server  LOG     Admin users API - API_BASE_URL: "http://localhost:9090"
+[02:19:52.506] Server  LOG     Admin users API - Response status: 200
+[02:19:52.507] Server  LOG     Admin users API - Response ok: true
+[02:19:52.507] Server  LOG     Admin users API - Response headers: {}
+[02:19:52.509] Server  LOG     Admin users API - Response data: [{...}]
+[02:19:52.621] Browser LOG     fetchUsers - Fetching from: /api/admin/users
+[02:19:52.621] Browser LOG     fetchUsers - Token exists: true
+[02:19:52.621] Browser LOG     fetchUsers - Response status: 200
+[02:19:52.621] Browser LOG     fetchUsers - Response ok: true
+[02:19:52.621] Browser LOG     fetchUsers - Success, received users: 1
+[02:19:53.034] Server  LOG     Admin users API - Fetching from gateway: "http://localhost:9090/api/admin/users"
+[02:19:53.034] Server  LOG     Admin users API - API_BASE_URL: "http://localhost:9090"
+[02:19:53.054] Server  LOG     Admin users API - Response status: 200
+[02:19:53.055] Server  LOG     Admin users API - Response ok: true
+[02:19:53.056] Server  LOG     Admin users API - Response headers: {}
+[02:19:53.061] Server  LOG     Admin users API - Response data: [{...}]
+[02:19:53.172] Browser LOG     fetchUsers - Fetching from: /api/admin/users
+[02:19:53.172] Browser LOG     fetchUsers - Token exists: true
+[02:19:53.172] Browser LOG     fetchUsers - Response status: 200
+[02:19:53.172] Browser LOG     fetchUsers - Response ok: true
+[02:19:53.172] Browser LOG     fetchUsers - Success, received users: 1
+[02:19:54.080] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/profile color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/profile","o":"http://localhost:3000/dashboard/profile","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764777375947}
+[02:19:55.658] Server  ERROR   Setup check failed with status: 403
+[02:19:55.680] Server  ERROR   Setup check failed with status: 403
+[02:19:55.740] Browser LOG     Auth page - No token, checking setup status
+[02:19:55.740] Browser LOG     Auth page - No token, checking setup status
+[02:19:55.740] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/auth color: rgb(120, 120, 120) color: inherit {"dp":"/auth","o":"http://localhost:3000/auth","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1764777377607}
