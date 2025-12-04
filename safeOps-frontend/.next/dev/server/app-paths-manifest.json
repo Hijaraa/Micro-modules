@@ -1,14 +1,20 @@
 {
+  "/api/admin/role-requests/pending/route": "app/api/admin/role-requests/pending/route.js",
+  "/api/admin/users/route": "app/api/admin/users/route.js",
   "/api/auth/login/route": "app/api/auth/login/route.js",
+  "/api/auth/me/login-history/route": "app/api/auth/me/login-history/route.js",
   "/api/auth/me/route": "app/api/auth/me/route.js",
   "/api/setup/check/route": "app/api/setup/check/route.js",
   "/auth/page": "app/auth/page.js",
+  "/dashboard/admin/page": "app/dashboard/admin/page.js",
   "/dashboard/logs/[id]/page": "app/dashboard/logs/[id]/page.js",
+  "/dashboard/logs/collect/page": "app/dashboard/logs/collect/page.js",
   "/dashboard/logs/page": "app/dashboard/logs/page.js",
   "/dashboard/logs/stats/page": "app/dashboard/logs/stats/page.js",
-  "/dashboard/webhooks/events/[id]/page": "app/dashboard/webhooks/events/[id]/page.js",
+  "/dashboard/profile/page": "app/dashboard/profile/page.js",
   "/dashboard/webhooks/events/page": "app/dashboard/webhooks/events/page.js",
   "/dashboard/webhooks/page": "app/dashboard/webhooks/page.js",
   "/page": "app/page.js",
-  "/setup/page": "app/setup/page.js"
+  "/register/form/page": "app/register/form/page.js",
+  "/register/page": "app/register/page.js"
 }
