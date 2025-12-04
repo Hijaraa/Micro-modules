@@ -1,70 +1,70 @@
 {
   "app": {
-    "[project]/IdeaProjects/Gitlab/SafeOps-LogMiner/safeOps-frontend/app/_not-found/page": [
+    "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/_not-found/page": [
       "static/media/caa3a2e1cccd8315-s.p.853070df.woff2",
       "static/media/797e433ab948586e-s.p.dbea232f.woff2"
     ],
-    "[project]/IdeaProjects/Gitlab/SafeOps-LogMiner/safeOps-frontend/app/auth/page": [
+    "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/auth/page": [
       "static/media/caa3a2e1cccd8315-s.p.853070df.woff2",
       "static/media/797e433ab948586e-s.p.dbea232f.woff2"
     ],
-    "[project]/IdeaProjects/Gitlab/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page": [
+    "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/admin/page": [
       "static/media/caa3a2e1cccd8315-s.p.853070df.woff2",
       "static/media/797e433ab948586e-s.p.dbea232f.woff2"
     ],
-    "[project]/IdeaProjects/Gitlab/SafeOps-LogMiner/safeOps-frontend/app/dashboard/logs/[id]/page": [
+    "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/logs/[id]/page": [
       "static/media/caa3a2e1cccd8315-s.p.853070df.woff2",
       "static/media/797e433ab948586e-s.p.dbea232f.woff2"
     ],
-    "[project]/IdeaProjects/Gitlab/SafeOps-LogMiner/safeOps-frontend/app/dashboard/logs/collect/page": [
+    "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/logs/collect/page": [
       "static/media/caa3a2e1cccd8315-s.p.853070df.woff2",
       "static/media/797e433ab948586e-s.p.dbea232f.woff2"
     ],
-    "[project]/IdeaProjects/Gitlab/SafeOps-LogMiner/safeOps-frontend/app/dashboard/logs/page": [
+    "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/logs/page": [
       "static/media/caa3a2e1cccd8315-s.p.853070df.woff2",
       "static/media/797e433ab948586e-s.p.dbea232f.woff2"
     ],
-    "[project]/IdeaProjects/Gitlab/SafeOps-LogMiner/safeOps-frontend/app/dashboard/logs/stats/page": [
+    "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/logs/stats/page": [
       "static/media/caa3a2e1cccd8315-s.p.853070df.woff2",
       "static/media/797e433ab948586e-s.p.dbea232f.woff2"
     ],
-    "[project]/IdeaProjects/Gitlab/SafeOps-LogMiner/safeOps-frontend/app/dashboard/logs/upload/page": [
+    "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/logs/upload/page": [
       "static/media/caa3a2e1cccd8315-s.p.853070df.woff2",
       "static/media/797e433ab948586e-s.p.dbea232f.woff2"
     ],
-    "[project]/IdeaProjects/Gitlab/SafeOps-LogMiner/safeOps-frontend/app/dashboard/page": [
+    "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/page": [
       "static/media/caa3a2e1cccd8315-s.p.853070df.woff2",
       "static/media/797e433ab948586e-s.p.dbea232f.woff2"
     ],
-    "[project]/IdeaProjects/Gitlab/SafeOps-LogMiner/safeOps-frontend/app/dashboard/profile/page": [
+    "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/profile/page": [
       "static/media/caa3a2e1cccd8315-s.p.853070df.woff2",
       "static/media/797e433ab948586e-s.p.dbea232f.woff2"
     ],
-    "[project]/IdeaProjects/Gitlab/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/[id]/page": [
+    "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/[id]/page": [
       "static/media/caa3a2e1cccd8315-s.p.853070df.woff2",
       "static/media/797e433ab948586e-s.p.dbea232f.woff2"
     ],
-    "[project]/IdeaProjects/Gitlab/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page": [
+    "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/events/page": [
       "static/media/caa3a2e1cccd8315-s.p.853070df.woff2",
       "static/media/797e433ab948586e-s.p.dbea232f.woff2"
     ],
-    "[project]/IdeaProjects/Gitlab/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/page": [
+    "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/webhooks/page": [
       "static/media/caa3a2e1cccd8315-s.p.853070df.woff2",
       "static/media/797e433ab948586e-s.p.dbea232f.woff2"
     ],
-    "[project]/IdeaProjects/Gitlab/SafeOps-LogMiner/safeOps-frontend/app/page": [
+    "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/page": [
       "static/media/caa3a2e1cccd8315-s.p.853070df.woff2",
       "static/media/797e433ab948586e-s.p.dbea232f.woff2"
     ],
-    "[project]/IdeaProjects/Gitlab/SafeOps-LogMiner/safeOps-frontend/app/register/form/page": [
+    "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/register/form/page": [
       "static/media/caa3a2e1cccd8315-s.p.853070df.woff2",
       "static/media/797e433ab948586e-s.p.dbea232f.woff2"
     ],
-    "[project]/IdeaProjects/Gitlab/SafeOps-LogMiner/safeOps-frontend/app/register/page": [
+    "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/register/page": [
       "static/media/caa3a2e1cccd8315-s.p.853070df.woff2",
       "static/media/797e433ab948586e-s.p.dbea232f.woff2"
     ],
-    "[project]/IdeaProjects/Gitlab/SafeOps-LogMiner/safeOps-frontend/app/setup/page": [
+    "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/setup/page": [
       "static/media/caa3a2e1cccd8315-s.p.853070df.woff2",
       "static/media/797e433ab948586e-s.p.dbea232f.woff2"
     ]

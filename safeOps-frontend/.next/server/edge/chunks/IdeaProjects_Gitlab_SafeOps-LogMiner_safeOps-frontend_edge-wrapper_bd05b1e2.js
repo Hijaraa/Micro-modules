@@ -1,3 +1,0 @@
-(globalThis.TURBOPACK||(globalThis.TURBOPACK=[])).push(["chunks/IdeaProjects_Gitlab_SafeOps-LogMiner_safeOps-frontend_edge-wrapper_bd05b1e2.js",46348,(e,t,n)=>{self._ENTRIES||={};let r=Promise.resolve().then(()=>e.i(35756));r.catch(()=>{}),self._ENTRIES.middleware_middleware=new Proxy(r,{get(e,t){if("then"===t)return(t,n)=>e.then(t,n);let n=(...n)=>e.then(e=>(0,e[t])(...n));return n.then=(n,r)=>e.then(e=>e[t]).then(n,r),n}})}]);
-
-//# sourceMappingURL=IdeaProjects_Gitlab_SafeOps-LogMiner_safeOps-frontend_edge-wrapper_bd05b1e2.js.map

@@ -1800,7 +1800,7 @@ function UploadLogPageContent() {
                                     className: "flex justify-end pt-4",
                                     children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Button"], {
                                         type: "submit",
-                                        disabled: loading,
+                                        disabled: loading || !formData.logId.trim() || !formData.repository.trim() || !formData.rawLog.trim(),
                                         className: "bg-blue-600 hover:bg-blue-500",
                                         children: loading ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Fragment"], {
                                             children: [
@@ -1808,7 +1808,7 @@ function UploadLogPageContent() {
                                                     className: "w-4 h-4 mr-2 animate-spin"
                                                 }, void 0, false, {
                                                     fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/logs/upload/page.tsx",
-                                                    lineNumber: 303,
+                                                    lineNumber: 308,
                                                     columnNumber: 21
                                                 }, this),
                                                 "Uploading..."
@@ -1819,7 +1819,7 @@ function UploadLogPageContent() {
                                                     className: "w-4 h-4 mr-2"
                                                 }, void 0, false, {
                                                     fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/logs/upload/page.tsx",
-                                                    lineNumber: 308,
+                                                    lineNumber: 313,
                                                     columnNumber: 21
                                                 }, this),
                                                 "Upload Log"
@@ -1859,7 +1859,7 @@ function UploadLogPageContent() {
         columnNumber: 5
     }, this);
 }
-_s(UploadLogPageContent, "Me5r0Ex38+703Nd6M5SnLaNorQw=", false, function() {
+_s(UploadLogPageContent, "skbJd+Ch3svJB+LTsCQIV1kMHJA=", false, function() {
     return [
         __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$navigation$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useRouter"],
         __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$hooks$2f$use$2d$toast$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useToast"]
@@ -1871,12 +1871,12 @@ function UploadLogPage() {
         requireUpload: true,
         children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$IdeaProjects$2f$SafeOps$2d$LogMiner$2f$safeOps$2d$frontend$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(UploadLogPageContent, {}, void 0, false, {
             fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/logs/upload/page.tsx",
-            lineNumber: 324,
+            lineNumber: 329,
             columnNumber: 7
         }, this)
     }, void 0, false, {
         fileName: "[project]/IdeaProjects/SafeOps-LogMiner/safeOps-frontend/app/dashboard/logs/upload/page.tsx",
-        lineNumber: 323,
+        lineNumber: 328,
         columnNumber: 5
     }, this);
 }
