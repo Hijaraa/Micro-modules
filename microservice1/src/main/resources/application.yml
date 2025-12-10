@@ -1,0 +1,37 @@
+spring:
+  #security:
+   # oauth2:
+    #  resourceserver:
+     #   jwt:
+      #    issuer-uri: http://localhost:9090/realms/microservice1Realm
+       #   jwk-set-uri: http://localhost:9090/realms/microservice1Realm/protocol/openid-connect/certs
+
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: guest
+    password: guest
+
+# Configuration RabbitMQ personnalisée
+rabbitmq:
+  queue:
+    logs: logs.raw.queue              # Queue pour RECEVOIR logs de LogCollector
+    parsed: logs.parsed.queue         # Queue pour ENVOYER résultats parsés
+  exchange:
+    logs: logs.exchange               # Exchange pour recevoir
+    parsed: logs.parsed.exchange      # Exchange pour publier
+  routing-key:
+    logs: logs.raw                    # Routing key pour recevoir
+    parsed: logs.parsed               # Routing key pour publier
+
+logging:
+  level:
+    org:
+      springframework:
+        security: DEBUG
+
+#jwt:
+ # auth:
+  #  converter:
+   #   resource-id: microservice1Client
+    #  principle-attribute: preferred_username
