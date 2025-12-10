@@ -90,11 +90,11 @@ spring:
         #     ROUTE 5: LOG PARSER (PROTÉGÉ)
         # ========================================
         - id: parser-service
-          uri: http://localhost:8082  # LogParser
+          uri: http://localhost:8081  # LogParser
           predicates:
-            - Path=/api/parser/**
+            - Path=/api/v1/**
           filters:
-            - RewritePath=/api/parser/(?<segment>.*), /api/parser/${segment}
+            - RewritePath=/api/v1/(?<segment>.*), /api/v1/${segment}
             - name: JwtAuthentication
         
         # ========================================
