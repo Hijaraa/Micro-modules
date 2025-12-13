@@ -79,7 +79,16 @@ const API_ENDPOINTS = {
     ADMIN_RESET_PASSWORD: "/api/admin/users",
     ADMIN_TOGGLE_2FA: "/api/admin/users",
     ADMIN_RESET_2FA: "/api/admin/users",
-    ADMIN_AUDIT_LOGS: "/api/admin/audit-logs"
+    ADMIN_AUDIT_LOGS: "/api/admin/audit-logs",
+    // LogParser microservice endpoints (routed through API Gateway)
+    LOG_PARSER_BASE: "/api/v1",
+    PARSED_LOGS: "/api/v1/parsedLog",
+    PARSED_LOG_BY_ID: "/api/v1/parsedLog/logId",
+    SECRET_DETECTIONS: "/api/v1/secretDetection",
+    SECRET_DETECTION_BY_ID: "/api/v1/secretDetection/id",
+    LOG_PARSING_PARSE: "/api/v1/logParsing/parse",
+    LOG_PARSING_PARSE_WITH_SECRETS: "/api/v1/logParsing/parseWithSecrets",
+    LOG_PARSING_PARSE_AND_SAVE: "/api/v1/logParsing/parseAndSave"
 };
 function getApiUrl(endpoint) {
     return `${API_BASE_URL}${endpoint}`;
