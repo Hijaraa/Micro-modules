@@ -1,2 +1,872 @@
-[00:00:03.071] Server  WARN     ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead. Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
-[00:00:03.532] Server  LOG      ✓ Ready in 2.7s
+[00:00:03.440] Server  WARN     ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead. Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+[00:00:03.803] Server  LOG      ✓ Ready in 2.8s
+[00:00:29.064] Server  LOG      ○ Compiling /dashboard/secret-detections ...
+[00:00:32.302] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:00:33.977] Browser ERROR   A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+%s%s https://react.dev/link/hydration-mismatch 
+
+  ...
+    <div className="space-y-6">
+      <div>
+      ...
+        <SlotClone tabIndex={-1} data-orientation="horizontal" style={{outline:"none"}} ...>
+          <Primitive.div role="tablist" aria-orientation="horizontal" data-slot="tabs-list" className="text-muted..." ...>
+            <div role="tablist" aria-orientation="horizontal" data-slot="tabs-list" className="text-muted..." ...>
+              <TabsTrigger value="all">
+                <TabsTrigger data-slot="tabs-trigger" className={"data-[st..."} value="all">
+                  <RovingFocusGroupItem asChild={true} __scopeRovingFocusGroup={{...}} focusable={true} active={true}>
+                    <RovingFocusGroupCollectionItemSlot scope={{...}} id="radix-_R_1..." focusable={true} active={true}>
+                      <Slot data-radix-collection-item="" ref={function}>
+                        <SlotClone data-radix-collection-item="" ref={function}>
+                          <Primitive.span tabIndex={-1} data-orientation="horizontal" asChild={true} ref={function} ...>
+                            <Slot tabIndex={-1} data-orientation="horizontal" onMouseDown={function handleEvent} ...>
+                              <SlotClone tabIndex={-1} data-orientation="horizontal" onMouseDown={function handleEvent} ...>
+                                <Primitive.button type="button" role="tab" aria-selected={true} ...>
+                                  <button
+                                    type="button"
+                                    role="tab"
+                                    aria-selected={true}
++                                   aria-controls="radix-_R_55esneitqlb_-content-all"
+-                                   aria-controls="radix-_R_klritqitqlb_-content-all"
+                                    data-state="active"
+                                    data-disabled={undefined}
+                                    disabled={false}
++                                   id="radix-_R_55esneitqlb_-trigger-all"
+-                                   id="radix-_R_klritqitqlb_-trigger-all"
+                                    data-slot="tabs-trigger"
+                                    className={"data-[state=active]:bg-background dark:data-[state=active]:text-foreg..."}
+                                    onMouseDown={function}
+                                    onKeyDown={function}
+                                    onFocus={function}
+                                    tabIndex={-1}
+                                    data-orientation="horizontal"
+                                    data-radix-collection-item=""
+                                    ref={function}
+                                  >
++                                   All Secrets
+              <TabsTrigger value="unresolved">
+                <TabsTrigger data-slot="tabs-trigger" className={"data-[st..."} value="unresolved">
+                  <RovingFocusGroupItem asChild={true} __scopeRovingFocusGroup={{...}} focusable={true} active={false}>
+                    <RovingFocusGroupCollectionItemSlot scope={{...}} id="radix-_R_2..." focusable={true} active={false}>
+                      <Slot data-radix-collection-item="" ref={function}>
+                        <SlotClone data-radix-collection-item="" ref={function}>
+                          <Primitive.span tabIndex={-1} data-orientation="horizontal" asChild={true} ref={function} ...>
+                            <Slot tabIndex={-1} data-orientation="horizontal" onMouseDown={function handleEvent} ...>
+                              <SlotClone tabIndex={-1} data-orientation="horizontal" onMouseDown={function handleEvent} ...>
+                                <Primitive.button type="button" role="tab" aria-selected={false} ...>
+                                  <button
+                                    type="button"
+                                    role="tab"
+                                    aria-selected={false}
++                                   aria-controls="radix-_R_55esneitqlb_-content-unresolved"
+-                                   aria-controls="radix-_R_klritqitqlb_-content-unresolved"
+                                    data-state="inactive"
+                                    data-disabled={undefined}
+                                    disabled={false}
++                                   id="radix-_R_55esneitqlb_-trigger-unresolved"
+-                                   id="radix-_R_klritqitqlb_-trigger-unresolved"
+                                    data-slot="tabs-trigger"
+                                    className={"data-[state=active]:bg-background dark:data-[state=active]:text-foreg..."}
+                                    onMouseDown={function}
+                                    onKeyDown={function}
+                                    onFocus={function}
+                                    tabIndex={-1}
+                                    data-orientation="horizontal"
+                                    data-radix-collection-item=""
+                                    ref={function}
+                                  >
++                                   Unresolved
+              <TabsTrigger value="false-posi...">
+                <TabsTrigger data-slot="tabs-trigger" className={"data-[st..."} value="false-posi...">
+                  <RovingFocusGroupItem asChild={true} __scopeRovingFocusGroup={{...}} focusable={true} active={false}>
+                    <RovingFocusGroupCollectionItemSlot scope={{...}} id="radix-_R_3..." focusable={true} active={false}>
+                      <Slot data-radix-collection-item="" ref={function}>
+                        <SlotClone data-radix-collection-item="" ref={function}>
+                          <Primitive.span tabIndex={-1} data-orientation="horizontal" asChild={true} ref={function} ...>
+                            <Slot tabIndex={-1} data-orientation="horizontal" onMouseDown={function handleEvent} ...>
+                              <SlotClone tabIndex={-1} data-orientation="horizontal" onMouseDown={function handleEvent} ...>
+                                <Primitive.button type="button" role="tab" aria-selected={false} ...>
+                                  <button
+                                    type="button"
+                                    role="tab"
+                                    aria-selected={false}
++                                   aria-controls="radix-_R_55esneitqlb_-content-false-positive"
+-                                   aria-controls="radix-_R_klritqitqlb_-content-false-positive"
+                                    data-state="inactive"
+                                    data-disabled={undefined}
+                                    disabled={false}
++                                   id="radix-_R_55esneitqlb_-trigger-false-positive"
+-                                   id="radix-_R_klritqitqlb_-trigger-false-positive"
+                                    data-slot="tabs-trigger"
+                                    className={"data-[state=active]:bg-background dark:data-[state=active]:text-foreg..."}
+                                    onMouseDown={function}
+                                    onKeyDown={function}
+                                    onFocus={function}
+                                    tabIndex={-1}
+                                    data-orientation="horizontal"
+                                    data-radix-collection-item=""
+                                    ref={function}
+                                  >
++                                   False Positives
+      <div className="flex flex-...">
+        <div>
+        ...
+          <SelectCollectionProvider scope={undefined}>
+            <SelectCollectionProviderProvider scope={undefined} itemMap={Map} collectionRef={{current:null}}>
+              <SelectProvider scope={undefined} onNativeOptionAdd={function Select.useCallback} ...>
+                <SelectTrigger className="w-full sm:...">
+                  <SelectTrigger data-slot="select-tri..." data-size="default" className={"data-[pl..."}>
+                    <PopperAnchor asChild={true} __scopePopper={{Popper:[...]}}>
+                      <Primitive.div asChild={true} ref={function}>
+                        <Slot ref={function}>
+                          <SlotClone ref={function}>
+                            <Primitive.button type="button" role="combobox" aria-controls="radix-_R_1..." ...>
+                              <button
+                                type="button"
+                                role="combobox"
++                               aria-controls="radix-_R_175esneitqlb_"
+-                               aria-controls="radix-_R_4slritqitqlb_"
+                                aria-expanded={false}
+                                aria-required={undefined}
+                                aria-autocomplete="none"
+                                dir="ltr"
+                                data-state="closed"
+                                disabled={false}
+                                data-disabled={undefined}
+                                data-placeholder={undefined}
+                                data-slot="select-trigger"
+                                data-size="default"
+                                className={"data-[placeholder]:text-muted-foreground [&_svg:not([class*='text-'])]:te..."}
+                                onClick={function handleEvent}
+                                onPointerDown={function handleEvent}
+                                onKeyDown={function handleEvent}
+                                ref={function}
+                              >
+                ...
+        ...
+          <SelectCollectionProvider scope={undefined}>
+            <SelectCollectionProviderProvider scope={undefined} itemMap={Map} collectionRef={{current:null}}>
+              <SelectProvider scope={undefined} onNativeOptionAdd={function Select.useCallback} ...>
+                <SelectTrigger className="w-full sm:...">
+                  <SelectTrigger data-slot="select-tri..." data-size="default" className={"data-[pl..."}>
+                    <PopperAnchor asChild={true} __scopePopper={{Popper:[...]}}>
+                      <Primitive.div asChild={true} ref={function}>
+                        <Slot ref={function}>
+                          <SlotClone ref={function}>
+                            <Primitive.button type="button" role="combobox" aria-controls="radix-_R_1..." ...>
+                              <button
+                                type="button"
+                                role="combobox"
++                               aria-controls="radix-_R_1n5esneitqlb_"
+-                               aria-controls="radix-_R_6slritqitqlb_"
+                                aria-expanded={false}
+                                aria-required={undefined}
+                                aria-autocomplete="none"
+                                dir="ltr"
+                                data-state="closed"
+                                disabled={false}
+                                data-disabled={undefined}
+                                data-placeholder=""
+                                data-slot="select-trigger"
+                                data-size="default"
+                                className={"data-[placeholder]:text-muted-foreground [&_svg:not([class*='text-'])]:te..."}
+                                onClick={function handleEvent}
+                                onPointerDown={function handleEvent}
+                                onKeyDown={function handleEvent}
+                                ref={function}
+                              >
+                ...
+      ...
+
+[00:00:33.977] Browser LOG     Dashboard layout - 🔍 Initial check - Token: EXISTS (204 chars)
+[00:00:33.977] Browser LOG     Dashboard layout - ✅ Token found, SKIPPING setup check
+[00:00:33.977] Browser ERROR   uncaughtError: Error: A <Select.Item /> must have a value prop that is not an empty string. This is because the Select value can be set to an empty string to clear the selection and show the placeholder.
+[00:01:26.969] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:01:27.407] Browser ERROR   A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+%s%s https://react.dev/link/hydration-mismatch 
+
+  ...
+    <div className="space-y-6">
+      <div>
+      ...
+        <SlotClone tabIndex={-1} data-orientation="horizontal" style={{outline:"none"}} ...>
+          <Primitive.div role="tablist" aria-orientation="horizontal" data-slot="tabs-list" className="text-muted..." ...>
+            <div role="tablist" aria-orientation="horizontal" data-slot="tabs-list" className="text-muted..." ...>
+              <TabsTrigger value="all">
+                <TabsTrigger data-slot="tabs-trigger" className={"data-[st..."} value="all">
+                  <RovingFocusGroupItem asChild={true} __scopeRovingFocusGroup={{...}} focusable={true} active={true}>
+                    <RovingFocusGroupCollectionItemSlot scope={{...}} id="radix-_R_1..." focusable={true} active={true}>
+                      <Slot data-radix-collection-item="" ref={function}>
+                        <SlotClone data-radix-collection-item="" ref={function}>
+                          <Primitive.span tabIndex={-1} data-orientation="horizontal" asChild={true} ref={function} ...>
+                            <Slot tabIndex={-1} data-orientation="horizontal" onMouseDown={function handleEvent} ...>
+                              <SlotClone tabIndex={-1} data-orientation="horizontal" onMouseDown={function handleEvent} ...>
+                                <Primitive.button type="button" role="tab" aria-selected={true} ...>
+                                  <button
+                                    type="button"
+                                    role="tab"
+                                    aria-selected={true}
++                                   aria-controls="radix-_R_55esneitqlb_-content-all"
+-                                   aria-controls="radix-_R_klritqitqlb_-content-all"
+                                    data-state="active"
+                                    data-disabled={undefined}
+                                    disabled={false}
++                                   id="radix-_R_55esneitqlb_-trigger-all"
+-                                   id="radix-_R_klritqitqlb_-trigger-all"
+                                    data-slot="tabs-trigger"
+                                    className={"data-[state=active]:bg-background dark:data-[state=active]:text-foreg..."}
+                                    onMouseDown={function}
+                                    onKeyDown={function}
+                                    onFocus={function}
+                                    tabIndex={-1}
+                                    data-orientation="horizontal"
+                                    data-radix-collection-item=""
+                                    ref={function}
+                                  >
++                                   All Secrets
+              <TabsTrigger value="unresolved">
+                <TabsTrigger data-slot="tabs-trigger" className={"data-[st..."} value="unresolved">
+                  <RovingFocusGroupItem asChild={true} __scopeRovingFocusGroup={{...}} focusable={true} active={false}>
+                    <RovingFocusGroupCollectionItemSlot scope={{...}} id="radix-_R_2..." focusable={true} active={false}>
+                      <Slot data-radix-collection-item="" ref={function}>
+                        <SlotClone data-radix-collection-item="" ref={function}>
+                          <Primitive.span tabIndex={-1} data-orientation="horizontal" asChild={true} ref={function} ...>
+                            <Slot tabIndex={-1} data-orientation="horizontal" onMouseDown={function handleEvent} ...>
+                              <SlotClone tabIndex={-1} data-orientation="horizontal" onMouseDown={function handleEvent} ...>
+                                <Primitive.button type="button" role="tab" aria-selected={false} ...>
+                                  <button
+                                    type="button"
+                                    role="tab"
+                                    aria-selected={false}
++                                   aria-controls="radix-_R_55esneitqlb_-content-unresolved"
+-                                   aria-controls="radix-_R_klritqitqlb_-content-unresolved"
+                                    data-state="inactive"
+                                    data-disabled={undefined}
+                                    disabled={false}
++                                   id="radix-_R_55esneitqlb_-trigger-unresolved"
+-                                   id="radix-_R_klritqitqlb_-trigger-unresolved"
+                                    data-slot="tabs-trigger"
+                                    className={"data-[state=active]:bg-background dark:data-[state=active]:text-foreg..."}
+                                    onMouseDown={function}
+                                    onKeyDown={function}
+                                    onFocus={function}
+                                    tabIndex={-1}
+                                    data-orientation="horizontal"
+                                    data-radix-collection-item=""
+                                    ref={function}
+                                  >
++                                   Unresolved
+              <TabsTrigger value="false-posi...">
+                <TabsTrigger data-slot="tabs-trigger" className={"data-[st..."} value="false-posi...">
+                  <RovingFocusGroupItem asChild={true} __scopeRovingFocusGroup={{...}} focusable={true} active={false}>
+                    <RovingFocusGroupCollectionItemSlot scope={{...}} id="radix-_R_3..." focusable={true} active={false}>
+                      <Slot data-radix-collection-item="" ref={function}>
+                        <SlotClone data-radix-collection-item="" ref={function}>
+                          <Primitive.span tabIndex={-1} data-orientation="horizontal" asChild={true} ref={function} ...>
+                            <Slot tabIndex={-1} data-orientation="horizontal" onMouseDown={function handleEvent} ...>
+                              <SlotClone tabIndex={-1} data-orientation="horizontal" onMouseDown={function handleEvent} ...>
+                                <Primitive.button type="button" role="tab" aria-selected={false} ...>
+                                  <button
+                                    type="button"
+                                    role="tab"
+                                    aria-selected={false}
++                                   aria-controls="radix-_R_55esneitqlb_-content-false-positive"
+-                                   aria-controls="radix-_R_klritqitqlb_-content-false-positive"
+                                    data-state="inactive"
+                                    data-disabled={undefined}
+                                    disabled={false}
++                                   id="radix-_R_55esneitqlb_-trigger-false-positive"
+-                                   id="radix-_R_klritqitqlb_-trigger-false-positive"
+                                    data-slot="tabs-trigger"
+                                    className={"data-[state=active]:bg-background dark:data-[state=active]:text-foreg..."}
+                                    onMouseDown={function}
+                                    onKeyDown={function}
+                                    onFocus={function}
+                                    tabIndex={-1}
+                                    data-orientation="horizontal"
+                                    data-radix-collection-item=""
+                                    ref={function}
+                                  >
++                                   False Positives
+      <div className="flex flex-...">
+        <div>
+        ...
+          <SelectCollectionProvider scope={undefined}>
+            <SelectCollectionProviderProvider scope={undefined} itemMap={Map} collectionRef={{current:null}}>
+              <SelectProvider scope={undefined} onNativeOptionAdd={function Select.useCallback} ...>
+                <SelectTrigger className="w-full sm:...">
+                  <SelectTrigger data-slot="select-tri..." data-size="default" className={"data-[pl..."}>
+                    <PopperAnchor asChild={true} __scopePopper={{Popper:[...]}}>
+                      <Primitive.div asChild={true} ref={function}>
+                        <Slot ref={function}>
+                          <SlotClone ref={function}>
+                            <Primitive.button type="button" role="combobox" aria-controls="radix-_R_1..." ...>
+                              <button
+                                type="button"
+                                role="combobox"
++                               aria-controls="radix-_R_175esneitqlb_"
+-                               aria-controls="radix-_R_4slritqitqlb_"
+                                aria-expanded={false}
+                                aria-required={undefined}
+                                aria-autocomplete="none"
+                                dir="ltr"
+                                data-state="closed"
+                                disabled={false}
+                                data-disabled={undefined}
+                                data-placeholder={undefined}
+                                data-slot="select-trigger"
+                                data-size="default"
+                                className={"data-[placeholder]:text-muted-foreground [&_svg:not([class*='text-'])]:te..."}
+                                onClick={function handleEvent}
+                                onPointerDown={function handleEvent}
+                                onKeyDown={function handleEvent}
+                                ref={function}
+                              >
+                ...
+        ...
+          <SelectCollectionProvider scope={undefined}>
+            <SelectCollectionProviderProvider scope={undefined} itemMap={Map} collectionRef={{current:null}}>
+              <SelectProvider scope={undefined} onNativeOptionAdd={function Select.useCallback} ...>
+                <SelectTrigger className="w-full sm:...">
+                  <SelectTrigger data-slot="select-tri..." data-size="default" className={"data-[pl..."}>
+                    <PopperAnchor asChild={true} __scopePopper={{Popper:[...]}}>
+                      <Primitive.div asChild={true} ref={function}>
+                        <Slot ref={function}>
+                          <SlotClone ref={function}>
+                            <Primitive.button type="button" role="combobox" aria-controls="radix-_R_1..." ...>
+                              <button
+                                type="button"
+                                role="combobox"
++                               aria-controls="radix-_R_1n5esneitqlb_"
+-                               aria-controls="radix-_R_6slritqitqlb_"
+                                aria-expanded={false}
+                                aria-required={undefined}
+                                aria-autocomplete="none"
+                                dir="ltr"
+                                data-state="closed"
+                                disabled={false}
+                                data-disabled={undefined}
+                                data-placeholder=""
+                                data-slot="select-trigger"
+                                data-size="default"
+                                className={"data-[placeholder]:text-muted-foreground [&_svg:not([class*='text-'])]:te..."}
+                                onClick={function handleEvent}
+                                onPointerDown={function handleEvent}
+                                onKeyDown={function handleEvent}
+                                ref={function}
+                              >
+                ...
+      ...
+
+[00:01:27.407] Browser LOG     Dashboard layout - 🔍 Initial check - Token: EXISTS (204 chars)
+[00:01:27.407] Browser LOG     Dashboard layout - ✅ Token found, SKIPPING setup check
+[00:01:27.407] Browser ERROR   uncaughtError: Error: A <Select.Item /> must have a value prop that is not an empty string. This is because the Select value can be set to an empty string to clear the selection and show the placeholder.
+[00:01:57.544] Server  LOG      ✓ Compiled in 360ms
+[00:01:57.554] Server  WARN     ⚠ Fast Refresh had to perform a full reload due to a runtime error.
+[00:01:59.505] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:02:01.976] Browser LOG     Dashboard layout - 🔍 Initial check - Token: EXISTS (204 chars)
+[00:02:01.976] Browser LOG     Dashboard layout - ✅ Token found, SKIPPING setup check
+[00:02:01.976] Browser ERROR   uncaughtError: Error: A <Select.Item /> must have a value prop that is not an empty string. This is because the Select value can be set to an empty string to clear the selection and show the placeholder.
+[00:02:09.929] Server  WARN     ⚠ Fast Refresh had to perform a full reload due to a runtime error.
+[00:02:09.931] Server  LOG      ✓ Compiled in 324ms
+[00:02:12.938] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:02:14.968] Browser LOG     Dashboard layout - 🔍 Initial check - Token: EXISTS (204 chars)
+[00:02:14.968] Browser LOG     Dashboard layout - ✅ Token found, SKIPPING setup check
+[00:02:14.968] Browser ERROR   uncaughtError: Error: A <Select.Item /> must have a value prop that is not an empty string. This is because the Select value can be set to an empty string to clear the selection and show the placeholder.
+[00:02:25.424] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:02:25.973] Browser LOG     Dashboard layout - 🔍 Initial check - Token: EXISTS (204 chars)
+[00:02:25.973] Browser LOG     Dashboard layout - ✅ Token found, SKIPPING setup check
+[00:02:25.973] Browser ERROR   uncaughtError: Error: A <Select.Item /> must have a value prop that is not an empty string. This is because the Select value can be set to an empty string to clear the selection and show the placeholder.
+[00:02:44.840] Server  WARN     ⚠ Fast Refresh had to perform a full reload due to a runtime error.
+[00:02:44.855] Server  LOG      ✓ Compiled in 642ms
+[00:02:46.176] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:02:46.840] Server  LOG      ✓ Compiled in 445ms
+[00:02:47.107] Server  WARN     ⚠ Fast Refresh had to perform a full reload due to a runtime error.
+[00:02:47.108] Browser LOG     Dashboard layout - 🔍 Initial check - Token: EXISTS (204 chars)
+[00:02:47.108] Browser LOG     Dashboard layout - ✅ Token found, SKIPPING setup check
+[00:02:47.108] Browser ERROR   uncaughtError: Error: A <Select.Item /> must have a value prop that is not an empty string. This is because the Select value can be set to an empty string to clear the selection and show the placeholder.
+[00:02:48.128] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:02:49.965] Browser LOG     Dashboard layout - 🔍 Initial check - Token: EXISTS (204 chars)
+[00:02:49.966] Browser LOG     Dashboard layout - ✅ Token found, SKIPPING setup check
+[00:02:49.966] Browser ERROR   uncaughtError: Error: A <Select.Item /> must have a value prop that is not an empty string. This is because the Select value can be set to an empty string to clear the selection and show the placeholder.
+[00:03:02.565] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:03:02.859] Browser LOG     Dashboard layout - 🔍 Initial check - Token: EXISTS (204 chars)
+[00:03:02.859] Browser LOG     Dashboard layout - ✅ Token found, SKIPPING setup check
+[00:03:03.101] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
+[00:03:03.101] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/dashboard/secret-detections","route":"/dashboard/secret-detections"}
+[00:03:03.101] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/secret-detections color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/secret-detections","o":"http://localhost:3000/dashboard/secret-detections","r":"","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1765387374104}
+[00:04:34.400] Browser WARN    Detected `scroll-behavior: smooth` on the `<html>` element. To disable smooth scrolling during route transitions, add `data-scroll-behavior="smooth"` to your <html> element. Learn more: https://nextjs.org/docs/messages/missing-data-scroll-behavior
+[00:04:34.400] Browser ERROR   uncaughtError: Error: A <Select.Item /> must have a value prop that is not an empty string. This is because the Select value can be set to an empty string to clear the selection and show the placeholder.
+[00:04:34.400] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/secret-detections/create color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/secret-detections/create","o":"http://localhost:3000/dashboard/secret-detections/create","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1765387465310}
+[00:05:25.970] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:05:26.328] Browser LOG     Dashboard layout - 🔍 Initial check - Token: EXISTS (204 chars)
+[00:05:26.328] Browser LOG     Dashboard layout - ✅ Token found, SKIPPING setup check
+[00:05:26.681] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
+[00:05:26.681] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/dashboard/logs","route":"/dashboard/logs"}
+[00:05:26.681] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/logs color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/logs","o":"http://localhost:3000/dashboard/logs","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1765387517684}
+[00:05:29.400] Browser WARN    Detected `scroll-behavior: smooth` on the `<html>` element. To disable smooth scrolling during route transitions, add `data-scroll-behavior="smooth"` to your <html> element. Learn more: https://nextjs.org/docs/messages/missing-data-scroll-behavior
+[00:05:29.400] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/secret-detections color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/secret-detections","o":"http://localhost:3000/dashboard/secret-detections","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1765387520317}
+[00:07:32.147] Server  LOG      ✓ Compiled in 597ms
+[00:07:35.054] Server  LOG      ✓ Compiled in 508ms
+[00:07:37.216] Server  LOG      ✓ Compiled in 301ms
+[00:07:54.201] Server  LOG      ✓ Compiled in 541ms
+[00:08:04.945] Server  LOG      ✓ Compiled in 365ms
+[00:08:17.083] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:08:17.695] Browser LOG     Dashboard layout - 🔍 Initial check - Token: EXISTS (204 chars)
+[00:08:17.695] Browser LOG     Dashboard layout - ✅ Token found, SKIPPING setup check
+[00:08:18.065] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
+[00:08:18.065] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/dashboard/secret-detections","route":"/dashboard/secret-detections"}
+[00:08:18.066] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/secret-detections color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/secret-detections","o":"http://localhost:3000/dashboard/secret-detections","r":"","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1765387688872}
+[00:08:24.377] Browser WARN    Detected `scroll-behavior: smooth` on the `<html>` element. To disable smooth scrolling during route transitions, add `data-scroll-behavior="smooth"` to your <html> element. Learn more: https://nextjs.org/docs/messages/missing-data-scroll-behavior
+[00:08:24.377] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/secret-detections/15/edit color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/secret-detections/[id]/edit","o":"http://localhost:3000/dashboard/secret-detections/15/edit","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1765387695359}
+[00:11:35.382] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/secret-detections color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/secret-detections","o":"http://localhost:3000/dashboard/secret-detections","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1765387886283}
+[00:13:56.621] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/secret-detections/5/edit color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/secret-detections/[id]/edit","o":"http://localhost:3000/dashboard/secret-detections/5/edit","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1765388027618}
+[00:14:00.154] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/secret-detections color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/secret-detections","o":"http://localhost:3000/dashboard/secret-detections","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1765388030992}
+[00:14:32.324] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/secret-detections/15/edit color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/secret-detections/[id]/edit","o":"http://localhost:3000/dashboard/secret-detections/15/edit","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1765388063325}
+[00:14:40.841] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/secret-detections color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/secret-detections","o":"http://localhost:3000/dashboard/secret-detections","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1765388071598}
+[00:14:47.607] Server  LOG      ○ Compiling /dashboard/parsed-logs ...
+[00:14:51.735] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/parsed-logs color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/parsed-logs","o":"http://localhost:3000/dashboard/parsed-logs","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1765388082597}
+[00:15:01.825] Server  LOG      ✓ Compiled in 503ms
+[00:15:03.853] Server  LOG      ✓ Compiled in 438ms
+[00:15:06.776] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/secret-detections color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/secret-detections","o":"http://localhost:3000/dashboard/secret-detections","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1765388097316}
+[00:15:07.273] Server  LOG      ✓ Compiled in 536ms
+[00:15:09.085] Server  LOG      ✓ Compiled in 432ms
+[00:15:12.279] Server  LOG      ✓ Compiled in 1098ms
+[00:15:15.043] Server  LOG      ✓ Compiled in 554ms
+[00:15:50.085] Server  LOG      ✓ Compiled in 692ms
+[00:23:42.896] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:23:43.645] Browser LOG     Dashboard layout - 🔍 Initial check - Token: EXISTS (204 chars)
+[00:23:43.645] Browser LOG     Dashboard layout - ✅ Token found, SKIPPING setup check
+[00:23:44.159] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
+[00:23:44.159] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/dashboard/secret-detections","route":"/dashboard/secret-detections"}
+[00:23:44.159] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/secret-detections color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/secret-detections","o":"http://localhost:3000/dashboard/secret-detections","r":"","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1765388614857}
+[00:24:36.624] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:24:38.102] Browser LOG     Dashboard layout - 🔍 Initial check - Token: EXISTS (204 chars)
+[00:24:38.102] Browser LOG     Dashboard layout - ✅ Token found, SKIPPING setup check
+[00:24:38.562] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
+[00:24:38.562] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/dashboard/secret-detections","route":"/dashboard/secret-detections"}
+[00:24:38.562] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/secret-detections color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/secret-detections","o":"http://localhost:3000/dashboard/secret-detections","r":"","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1765388669556}
+[00:27:40.889] Server  LOG      ✓ Compiled in 566ms
+[00:27:43.252] Server  LOG      ✓ Compiled in 485ms
+[00:27:45.201] Server  LOG      ✓ Compiled in 349ms
+[00:27:54.697] Server  LOG      ✓ Compiled in 615ms
+[00:28:30.297] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:28:31.059] Browser LOG     Dashboard layout - 🔍 Initial check - Token: EXISTS (204 chars)
+[00:28:31.059] Browser LOG     Dashboard layout - ✅ Token found, SKIPPING setup check
+[00:28:31.569] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
+[00:28:31.569] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/dashboard/secret-detections","route":"/dashboard/secret-detections"}
+[00:28:31.569] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/secret-detections color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/secret-detections","o":"http://localhost:3000/dashboard/secret-detections","r":"","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1765388902574}
+[00:31:05.941] Server  LOG      ✓ Compiled in 403ms
+[00:31:09.412] Server  LOG      ✓ Compiled in 1335ms
+[00:31:12.442] Server  LOG      ✓ Compiled in 687ms
+[00:31:17.559] Server  LOG      ✓ Compiled in 386ms
+[00:31:28.001] Server  LOG      ✓ Compiled in 432ms
+[00:31:31.004] Server  LOG      ✓ Compiled in 647ms
+[00:32:07.038] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:32:07.673] Browser LOG     Dashboard layout - 🔍 Initial check - Token: EXISTS (204 chars)
+[00:32:07.673] Browser LOG     Dashboard layout - ✅ Token found, SKIPPING setup check
+[00:32:08.063] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
+[00:32:08.063] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/dashboard/secret-detections","route":"/dashboard/secret-detections"}
+[00:32:08.063] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/secret-detections color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/secret-detections","o":"http://localhost:3000/dashboard/secret-detections","r":"","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1765389119057}
+[00:33:27.490] Server  LOG      ✓ Compiled in 460ms
+[00:33:29.746] Server  LOG      ✓ Compiled in 607ms
+[00:33:48.103] Server  LOG      ✓ Compiled in 576ms
+[00:33:54.788] Server  LOG      ✓ Compiled in 347ms
+[00:34:23.748] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:34:24.360] Browser LOG     Dashboard layout - 🔍 Initial check - Token: EXISTS (204 chars)
+[00:34:24.360] Browser LOG     Dashboard layout - ✅ Token found, SKIPPING setup check
+[00:34:24.722] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
+[00:34:24.722] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/dashboard/secret-detections","route":"/dashboard/secret-detections"}
+[00:34:24.722] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/secret-detections color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/secret-detections","o":"http://localhost:3000/dashboard/secret-detections","r":"","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1765389255722}
+[00:36:36.080] Server  LOG      ✓ Compiled in 1272ms
+[00:36:40.083] Server  LOG      ✓ Compiled in 1546ms
+[00:36:48.559] Server  LOG      ✓ Compiled in 566ms
+[00:36:51.406] Server  LOG      ✓ Compiled in 438ms
+[00:37:02.139] Server  LOG      ✓ Compiled in 549ms
+[00:37:10.424] Server  LOG      ✓ Compiled in 414ms
+[00:37:46.869] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:37:47.589] Browser LOG     Dashboard layout - 🔍 Initial check - Token: EXISTS (204 chars)
+[00:37:47.589] Browser LOG     Dashboard layout - ✅ Token found, SKIPPING setup check
+[00:37:47.947] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
+[00:37:47.947] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/dashboard/secret-detections","route":"/dashboard/secret-detections"}
+[00:37:47.947] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/secret-detections color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/secret-detections","o":"http://localhost:3000/dashboard/secret-detections","r":"","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1765389458950}
+[00:38:18.998] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:38:19.546] Browser LOG     Dashboard layout - 🔍 Initial check - Token: EXISTS (204 chars)
+[00:38:19.546] Browser LOG     Dashboard layout - ✅ Token found, SKIPPING setup check
+[00:38:19.896] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
+[00:38:19.896] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/dashboard/secret-detections","route":"/dashboard/secret-detections"}
+[00:38:19.896] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/secret-detections color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/secret-detections","o":"http://localhost:3000/dashboard/secret-detections","r":"","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1765389490893}
+[00:38:53.662] Browser WARN    Detected `scroll-behavior: smooth` on the `<html>` element. To disable smooth scrolling during route transitions, add `data-scroll-behavior="smooth"` to your <html> element. Learn more: https://nextjs.org/docs/messages/missing-data-scroll-behavior
+[00:38:53.662] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/secret-detections/create color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/secret-detections/create","o":"http://localhost:3000/dashboard/secret-detections/create","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1765389524356}
+[00:39:56.227] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/secret-detections color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/secret-detections","o":"http://localhost:3000/dashboard/secret-detections","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1765389586969}
+[00:40:31.951] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/parsed-logs color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/parsed-logs","o":"http://localhost:3000/dashboard/parsed-logs","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1765389622665}
+[00:40:36.047] Server  LOG      ○ Compiling /dashboard/logs/stats ...
+[00:40:40.454] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/logs/stats color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/logs/stats","o":"http://localhost:3000/dashboard/logs/stats","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1765389631443}
+[00:40:58.970] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/parsed-logs color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/parsed-logs","o":"http://localhost:3000/dashboard/parsed-logs","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1765389649787}
+[00:41:04.287] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/parsed-logs/parse color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/parsed-logs/parse","o":"http://localhost:3000/dashboard/parsed-logs/parse","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1765389655190}
+[00:41:09.468] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/parsed-logs color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/parsed-logs","o":"http://localhost:3000/dashboard/parsed-logs","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1765389660369}
+[00:43:48.851] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/parsed-logs/github-a3104381 color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/parsed-logs/[logId]","o":"http://localhost:3000/dashboard/parsed-logs/github-a3104381","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1765389819832}
+[00:44:14.880] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/parsed-logs/github-a3104381/edit color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/parsed-logs/[logId]/edit","o":"http://localhost:3000/dashboard/parsed-logs/github-a3104381/edit","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1765389845870}
+[00:44:45.881] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/parsed-logs/github-a3104381 color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/parsed-logs/[logId]","o":"http://localhost:3000/dashboard/parsed-logs/github-a3104381","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1765389876877}
+[00:44:51.644] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/parsed-logs color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/parsed-logs","o":"http://localhost:3000/dashboard/parsed-logs","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1765389882495}
+[00:47:04.113] Server  LOG      ✓ Compiled in 2.2s
+[00:47:06.222] Server  LOG      ✓ Compiled in 1013ms
+[00:47:10.020] Browser ERROR   ./app/dashboard/parsed-logs/page.tsx:55:10
+Ecmascript file had an error
+  53 |   DialogTitle,
+  54 | } from "@/components/ui/dialog"
+> 55 | import { Label } from "@/components/ui/label"
+     |          ^^^^^
+  56 | import { Textarea } from "@/components/ui/textarea"
+  57 |
+  58 | export default function ParsedLogsListPage() {
+
+the name `Label` is defined multiple times
+
+Import traces:
+  Client Component Browser:
+    ./app/dashboard/parsed-logs/page.tsx [Client Component Browser]
+    ./app/dashboard/parsed-logs/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./app/dashboard/parsed-logs/page.tsx [Client Component SSR]
+    ./app/dashboard/parsed-logs/page.tsx [Server Component]
+[00:47:10.194] Server  LOG      ✓ Compiled in 2.3s
+[00:47:10.979] Browser ERROR   ./app/dashboard/parsed-logs/page.tsx:55:10
+Ecmascript file had an error
+  53 |   DialogTitle,
+  54 | } from "@/components/ui/dialog"
+> 55 | import { Label } from "@/components/ui/label"
+     |          ^^^^^
+  56 | import { Textarea } from "@/components/ui/textarea"
+  57 |
+  58 | export default function ParsedLogsListPage() {
+
+the name `Label` is defined multiple times
+
+Import traces:
+  Client Component Browser:
+    ./app/dashboard/parsed-logs/page.tsx [Client Component Browser]
+    ./app/dashboard/parsed-logs/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./app/dashboard/parsed-logs/page.tsx [Client Component SSR]
+    ./app/dashboard/parsed-logs/page.tsx [Server Component]
+[00:47:13.026] Server  LOG      ✓ Compiled in 963ms
+[00:47:13.995] Browser ERROR   ./app/dashboard/parsed-logs/page.tsx:55:10
+Ecmascript file had an error
+  53 |   DialogTitle,
+  54 | } from "@/components/ui/dialog"
+> 55 | import { Label } from "@/components/ui/label"
+     |          ^^^^^
+  56 | import { Textarea } from "@/components/ui/textarea"
+  57 |
+  58 | export default function ParsedLogsListPage() {
+
+the name `Label` is defined multiple times
+
+Import traces:
+  Client Component Browser:
+    ./app/dashboard/parsed-logs/page.tsx [Client Component Browser]
+    ./app/dashboard/parsed-logs/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./app/dashboard/parsed-logs/page.tsx [Client Component SSR]
+    ./app/dashboard/parsed-logs/page.tsx [Server Component]
+[00:47:16.386] Server  LOG      ✓ Compiled in 692ms
+[00:47:16.968] Browser ERROR   ./app/dashboard/parsed-logs/page.tsx:55:10
+Ecmascript file had an error
+  53 |   DialogTitle,
+  54 | } from "@/components/ui/dialog"
+> 55 | import { Label } from "@/components/ui/label"
+     |          ^^^^^
+  56 | import { Textarea } from "@/components/ui/textarea"
+  57 |
+  58 | export default function ParsedLogsListPage() {
+
+the name `Label` is defined multiple times
+
+Import traces:
+  Client Component Browser:
+    ./app/dashboard/parsed-logs/page.tsx [Client Component Browser]
+    ./app/dashboard/parsed-logs/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./app/dashboard/parsed-logs/page.tsx [Client Component SSR]
+    ./app/dashboard/parsed-logs/page.tsx [Server Component]
+[00:47:19.795] Server  LOG      ✓ Compiled in 615ms
+[00:47:19.976] Browser ERROR   ./app/dashboard/parsed-logs/page.tsx:55:10
+Ecmascript file had an error
+  53 |   DialogTitle,
+  54 | } from "@/components/ui/dialog"
+> 55 | import { Label } from "@/components/ui/label"
+     |          ^^^^^
+  56 | import { Textarea } from "@/components/ui/textarea"
+  57 |
+  58 | export default function ParsedLogsListPage() {
+
+the name `Label` is defined multiple times
+
+Import traces:
+  Client Component Browser:
+    ./app/dashboard/parsed-logs/page.tsx [Client Component Browser]
+    ./app/dashboard/parsed-logs/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./app/dashboard/parsed-logs/page.tsx [Client Component SSR]
+    ./app/dashboard/parsed-logs/page.tsx [Server Component]
+[00:47:23.709] Server  LOG      ✓ Compiled in 1104ms
+[00:47:23.997] Browser ERROR   ./app/dashboard/parsed-logs/page.tsx:55:10
+Ecmascript file had an error
+  53 |   DialogTitle,
+  54 | } from "@/components/ui/dialog"
+> 55 | import { Label } from "@/components/ui/label"
+     |          ^^^^^
+  56 | import { Textarea } from "@/components/ui/textarea"
+  57 |
+  58 | export default function ParsedLogsListPage() {
+
+the name `Label` is defined multiple times
+
+Import traces:
+  Client Component Browser:
+    ./app/dashboard/parsed-logs/page.tsx [Client Component Browser]
+    ./app/dashboard/parsed-logs/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./app/dashboard/parsed-logs/page.tsx [Client Component SSR]
+    ./app/dashboard/parsed-logs/page.tsx [Server Component]
+[00:47:26.475] Server  LOG      ✓ Compiled in 1136ms
+[00:47:27.011] Browser ERROR   ./app/dashboard/parsed-logs/page.tsx:55:10
+Ecmascript file had an error
+  53 |   DialogTitle,
+  54 | } from "@/components/ui/dialog"
+> 55 | import { Label } from "@/components/ui/label"
+     |          ^^^^^
+  56 | import { Textarea } from "@/components/ui/textarea"
+  57 |
+  58 | export default function ParsedLogsListPage() {
+
+the name `Label` is defined multiple times
+
+Import traces:
+  Client Component Browser:
+    ./app/dashboard/parsed-logs/page.tsx [Client Component Browser]
+    ./app/dashboard/parsed-logs/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./app/dashboard/parsed-logs/page.tsx [Client Component SSR]
+    ./app/dashboard/parsed-logs/page.tsx [Server Component]
+[00:47:30.415] Server  LOG      ✓ Compiled in 629ms
+[00:47:30.975] Browser ERROR   ./app/dashboard/parsed-logs/page.tsx:55:10
+Ecmascript file had an error
+  53 |   DialogTitle,
+  54 | } from "@/components/ui/dialog"
+> 55 | import { Label } from "@/components/ui/label"
+     |          ^^^^^
+  56 | import { Textarea } from "@/components/ui/textarea"
+  57 |
+  58 | export default function ParsedLogsListPage() {
+
+the name `Label` is defined multiple times
+
+Import traces:
+  Client Component Browser:
+    ./app/dashboard/parsed-logs/page.tsx [Client Component Browser]
+    ./app/dashboard/parsed-logs/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./app/dashboard/parsed-logs/page.tsx [Client Component SSR]
+    ./app/dashboard/parsed-logs/page.tsx [Server Component]
+[00:47:56.487] Server  LOG      ✓ Compiled in 1418ms
+[00:47:57.014] Browser ERROR   ./app/dashboard/parsed-logs/page.tsx:55:10
+Ecmascript file had an error
+  53 |   DialogTitle,
+  54 | } from "@/components/ui/dialog"
+> 55 | import { Label } from "@/components/ui/label"
+     |          ^^^^^
+  56 | import { Textarea } from "@/components/ui/textarea"
+  57 |
+  58 | export default function ParsedLogsListPage() {
+
+the name `Label` is defined multiple times
+
+Import traces:
+  Client Component Browser:
+    ./app/dashboard/parsed-logs/page.tsx [Client Component Browser]
+    ./app/dashboard/parsed-logs/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./app/dashboard/parsed-logs/page.tsx [Client Component SSR]
+    ./app/dashboard/parsed-logs/page.tsx [Server Component]
+[00:48:05.968] Browser ERROR   ./app/dashboard/parsed-logs/page.tsx:55:10
+Ecmascript file had an error
+  53 |   DialogTitle,
+  54 | } from "@/components/ui/dialog"
+> 55 | import { Label } from "@/components/ui/label"
+     |          ^^^^^
+  56 | import { Textarea } from "@/components/ui/textarea"
+  57 |
+  58 | export default function ParsedLogsListPage() {
+
+the name `Label` is defined multiple times
+
+Import traces:
+  Client Component Browser:
+    ./app/dashboard/parsed-logs/page.tsx [Client Component Browser]
+    ./app/dashboard/parsed-logs/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./app/dashboard/parsed-logs/page.tsx [Client Component SSR]
+    ./app/dashboard/parsed-logs/page.tsx [Server Component]
+[00:50:17.262] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:50:18.176] Browser LOG     Dashboard layout - 🔍 Initial check - Token: EXISTS (204 chars)
+[00:50:18.176] Browser LOG     Dashboard layout - ✅ Token found, SKIPPING setup check
+[00:50:18.627] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
+[00:50:18.627] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/dashboard/parsed-logs","route":"/dashboard/parsed-logs"}
+[00:50:18.627] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/parsed-logs color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/parsed-logs","o":"http://localhost:3000/dashboard/parsed-logs","r":"","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1765390209626}
+[00:50:40.882] Browser WARN    Detected `scroll-behavior: smooth` on the `<html>` element. To disable smooth scrolling during route transitions, add `data-scroll-behavior="smooth"` to your <html> element. Learn more: https://nextjs.org/docs/messages/missing-data-scroll-behavior
+[00:50:40.882] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/parsed-logs/github-9c724465 color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/parsed-logs/[logId]","o":"http://localhost:3000/dashboard/parsed-logs/github-9c724465","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1765390231871}
+[00:50:46.844] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/parsed-logs color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/parsed-logs","o":"http://localhost:3000/dashboard/parsed-logs","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1765390237633}
+[00:50:51.688] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/parsed-logs/github-9c724465 color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/parsed-logs/[logId]","o":"http://localhost:3000/dashboard/parsed-logs/github-9c724465","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1765390242681}
+[00:50:58.312] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/parsed-logs color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/parsed-logs","o":"http://localhost:3000/dashboard/parsed-logs","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1765390249097}
+[00:51:20.719] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/parsed-logs/github-838c04d2 color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/parsed-logs/[logId]","o":"http://localhost:3000/dashboard/parsed-logs/github-838c04d2","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1765390271718}
+[00:51:27.878] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/parsed-logs color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/parsed-logs","o":"http://localhost:3000/dashboard/parsed-logs","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1765390278644}
+[00:51:34.479] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/parsed-logs/github-9c724465 color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/parsed-logs/[logId]","o":"http://localhost:3000/dashboard/parsed-logs/github-9c724465","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1765390285475}
+[00:51:42.412] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/parsed-logs color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/parsed-logs","o":"http://localhost:3000/dashboard/parsed-logs","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1765390293037}
+[00:51:48.027] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/parsed-logs/github-pipeline-98765-fc7547 color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/parsed-logs/[logId]","o":"http://localhost:3000/dashboard/parsed-logs/github-pipeline-98765-fc7547","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1765390299025}
+[00:51:57.197] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/parsed-logs color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/parsed-logs","o":"http://localhost:3000/dashboard/parsed-logs","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1765390307938}
+[00:52:16.608] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/parsed-logs/github-0ad08b70 color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/parsed-logs/[logId]","o":"http://localhost:3000/dashboard/parsed-logs/github-0ad08b70","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1765390327591}
+[00:52:24.098] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/parsed-logs color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/parsed-logs","o":"http://localhost:3000/dashboard/parsed-logs","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1765390334865}
+[00:52:30.793] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/parsed-logs/github-9c724465 color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/parsed-logs/[logId]","o":"http://localhost:3000/dashboard/parsed-logs/github-9c724465","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1765390341790}
+[00:52:33.249] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/parsed-logs color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/parsed-logs","o":"http://localhost:3000/dashboard/parsed-logs","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1765390344031}
+[00:54:08.863] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/secret-detections color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/secret-detections","o":"http://localhost:3000/dashboard/secret-detections","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1765390439554}
+[00:54:24.172] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/parsed-logs color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/parsed-logs","o":"http://localhost:3000/dashboard/parsed-logs","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1765390454740}
+[01:02:11.404] Server  LOG      ✓ Compiled in 489ms
+[01:02:11.850] Server  WARN     ⚠ Fast Refresh had to perform a full reload due to a runtime error.
+[01:02:11.851] Browser ERROR   uncaughtError: ReferenceError: Server is not defined
+[01:02:15.962] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[01:02:17.323] Browser LOG     Dashboard layout - 🔍 Initial check - Token: EXISTS (204 chars)
+[01:02:17.323] Browser LOG     Dashboard layout - ✅ Token found, SKIPPING setup check
+[01:02:17.967] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
+[01:02:17.967] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/dashboard/parsed-logs","route":"/dashboard/parsed-logs"}
+[01:02:17.967] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/parsed-logs color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/parsed-logs","o":"http://localhost:3000/dashboard/parsed-logs","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1765390928705}
+[01:03:34.724] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[01:03:35.209] Browser LOG     Dashboard layout - 🔍 Initial check - Token: EXISTS (204 chars)
+[01:03:35.209] Browser LOG     Dashboard layout - ✅ Token found, SKIPPING setup check
+[01:03:35.602] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
+[01:03:35.603] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/dashboard/parsed-logs","route":"/dashboard/parsed-logs"}
+[01:03:35.603] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/parsed-logs color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/parsed-logs","o":"http://localhost:3000/dashboard/parsed-logs","r":"","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1765391006601}
+[01:04:36.066] Server  LOG      ✓ Compiled in 454ms
+[01:06:28.833] Browser WARN    Detected `scroll-behavior: smooth` on the `<html>` element. To disable smooth scrolling during route transitions, add `data-scroll-behavior="smooth"` to your <html> element. Learn more: https://nextjs.org/docs/messages/missing-data-scroll-behavior
+[01:06:28.833] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/parsed-logs/github-0ad08b70 color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/parsed-logs/[logId]","o":"http://localhost:3000/dashboard/parsed-logs/github-0ad08b70","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1765391179826}
+[01:09:09.673] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/parsed-logs color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/parsed-logs","o":"http://localhost:3000/dashboard/parsed-logs","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1765391340393}
+[01:12:30.302] Server  LOG      ✓ Compiled in 469ms
+[01:12:30.972] Browser WARN    Image with src "http://localhost:3000/logos/jenkins.png" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: "auto"' or 'height: "auto"' to maintain the aspect ratio.
+[01:13:48.987] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[01:13:49.659] Browser LOG     Dashboard layout - 🔍 Initial check - Token: EXISTS (204 chars)
+[01:13:49.659] Browser LOG     Dashboard layout - ✅ Token found, SKIPPING setup check
+[01:13:50.050] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
+[01:13:50.050] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/dashboard/parsed-logs","route":"/dashboard/parsed-logs"}
+[01:13:50.050] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/parsed-logs color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/parsed-logs","o":"http://localhost:3000/dashboard/parsed-logs","r":"","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1765391621052}
+[01:13:54.480] Browser WARN    Detected `scroll-behavior: smooth` on the `<html>` element. To disable smooth scrolling during route transitions, add `data-scroll-behavior="smooth"` to your <html> element. Learn more: https://nextjs.org/docs/messages/missing-data-scroll-behavior
+[01:13:54.480] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/parsed-logs/github-0ad08b70 color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/parsed-logs/[logId]","o":"http://localhost:3000/dashboard/parsed-logs/github-0ad08b70","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1765391625479}
+[01:14:00.968] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/parsed-logs color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/parsed-logs","o":"http://localhost:3000/dashboard/parsed-logs","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1765391631756}
+[01:14:04.861] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/parsed-logs/github-pipeline-98765-fc7547 color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/parsed-logs/[logId]","o":"http://localhost:3000/dashboard/parsed-logs/github-pipeline-98765-fc7547","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1765391635849}
+[01:14:23.517] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/parsed-logs color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/parsed-logs","o":"http://localhost:3000/dashboard/parsed-logs","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1765391654139}
+[01:14:24.965] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/parsed-logs/github-eadd8587 color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/parsed-logs/[logId]","o":"http://localhost:3000/dashboard/parsed-logs/github-eadd8587","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1765391655964}
+[01:14:50.118] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/parsed-logs color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/parsed-logs","o":"http://localhost:3000/dashboard/parsed-logs","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1765391680855}
+[01:15:47.649] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/parsed-logs/github-pipeline-98765-fc7547 color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/parsed-logs/[logId]","o":"http://localhost:3000/dashboard/parsed-logs/github-pipeline-98765-fc7547","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1765391738640}
+[01:17:16.796] Server  LOG      ✓ Compiled in 496ms
+[01:17:36.549] Server  LOG      ✓ Compiled in 733ms
+[01:17:44.112] Server  LOG      ✓ Compiled in 615ms
+[01:18:28.036] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/parsed-logs color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/parsed-logs","o":"http://localhost:3000/dashboard/parsed-logs","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1765391898718}
+[01:18:52.899] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/secret-detections color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/secret-detections","o":"http://localhost:3000/dashboard/secret-detections","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1765391923569}
+[01:20:26.235] Server  LOG      ✓ Compiled in 474ms
+[01:20:39.925] Server  LOG      ✓ Compiled in 450ms
+[01:20:40.970] Browser ERROR   uncaughtError: ReferenceError: shouldCloseEditDialog is not defined
+[01:20:42.344] Server  WARN     ⚠ Fast Refresh had to perform a full reload due to a runtime error.
+[01:20:42.346] Server  LOG      ✓ Compiled in 640ms
+[01:20:45.884] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[01:20:47.480] Browser LOG     Dashboard layout - 🔍 Initial check - Token: EXISTS (204 chars)
+[01:20:47.480] Browser LOG     Dashboard layout - ✅ Token found, SKIPPING setup check
+[01:20:48.969] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
+[01:20:48.969] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/dashboard/secret-detections","route":"/dashboard/secret-detections"}
+[01:20:48.969] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/secret-detections color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/secret-detections","o":"http://localhost:3000/dashboard/secret-detections","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1765392039492}
+[01:21:15.926] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[01:21:16.475] Browser LOG     Dashboard layout - 🔍 Initial check - Token: EXISTS (204 chars)
+[01:21:16.475] Browser LOG     Dashboard layout - ✅ Token found, SKIPPING setup check
+[01:21:16.811] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
+[01:21:16.811] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/dashboard/secret-detections","route":"/dashboard/secret-detections"}
+[01:21:16.811] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/secret-detections color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/secret-detections","o":"http://localhost:3000/dashboard/secret-detections","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1765392067812}
+[01:22:31.384] Server  LOG      ✓ Compiled in 712ms
+[01:22:34.835] Server  LOG      ✓ Compiled in 540ms
+[01:22:53.750] Server  LOG      ✓ Compiled in 443ms
+[01:22:57.307] Server  LOG      ✓ Compiled in 779ms
+[01:23:09.997] Server  LOG      ✓ Compiled in 781ms
+[01:23:21.039] Server  LOG      ✓ Compiled in 629ms
+[01:23:28.241] Server  LOG      ✓ Compiled in 882ms
+[01:23:33.713] Server  LOG      ✓ Compiled in 481ms
+[01:23:56.627] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[01:23:57.579] Browser LOG     Dashboard layout - 🔍 Initial check - Token: EXISTS (204 chars)
+[01:23:57.580] Browser LOG     Dashboard layout - ✅ Token found, SKIPPING setup check
+[01:23:58.253] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
+[01:23:58.253] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/dashboard/secret-detections","route":"/dashboard/secret-detections"}
+[01:23:58.253] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/secret-detections color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/secret-detections","o":"http://localhost:3000/dashboard/secret-detections","r":"","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1765392229255}
+[01:25:20.747] Server  LOG      ✓ Compiled in 373ms
+[01:25:27.991] Server  LOG      ✓ Compiled in 493ms
+[01:25:31.183] Server  LOG      ✓ Compiled in 463ms
+[01:25:48.153] Server  LOG      ✓ Compiled in 547ms
+[01:25:51.828] Server  LOG      ✓ Compiled in 731ms
+[01:26:05.429] Server  LOG      ✓ Compiled in 481ms
+[01:26:57.961] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[01:26:58.614] Browser LOG     Dashboard layout - 🔍 Initial check - Token: EXISTS (204 chars)
+[01:26:58.614] Browser LOG     Dashboard layout - ✅ Token found, SKIPPING setup check
+[01:26:58.970] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
+[01:26:58.970] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/dashboard/secret-detections","route":"/dashboard/secret-detections"}
+[01:26:58.970] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/secret-detections color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/secret-detections","o":"http://localhost:3000/dashboard/secret-detections","r":"","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1765392409970}
+[01:28:19.739] Server  LOG      ✓ Compiled in 828ms
+[01:28:33.323] Server  LOG      ✓ Compiled in 520ms
+[01:28:52.994] Server  LOG      ✓ Compiled in 633ms
+[01:29:05.361] Server  LOG      ✓ Compiled in 443ms
+[01:29:46.931] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[01:29:47.784] Browser LOG     Dashboard layout - 🔍 Initial check - Token: EXISTS (204 chars)
+[01:29:47.784] Browser LOG     Dashboard layout - ✅ Token found, SKIPPING setup check
+[01:29:48.250] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
+[01:29:48.250] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/dashboard/secret-detections","route":"/dashboard/secret-detections"}
+[01:29:48.250] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/secret-detections color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/secret-detections","o":"http://localhost:3000/dashboard/secret-detections","r":"","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1765392579256}
+[01:31:57.379] Server  LOG      ✓ Compiled in 440ms
+[01:32:33.481] Server  LOG      ✓ Compiled in 583ms
+[01:32:54.912] Server  LOG      ✓ Compiled in 607ms
+[01:32:59.226] Server  LOG      ✓ Compiled in 575ms
+[01:33:27.462] Server  LOG      ✓ Compiled in 748ms
+[01:33:52.573] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[01:33:54.939] Browser LOG     Dashboard layout - 🔍 Initial check - Token: EXISTS (204 chars)
+[01:33:54.939] Browser LOG     Dashboard layout - ✅ Token found, SKIPPING setup check
+[01:33:56.031] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
+[01:33:56.031] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/dashboard/secret-detections","route":"/dashboard/secret-detections"}
+[01:33:56.031] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/secret-detections color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/secret-detections","o":"http://localhost:3000/dashboard/secret-detections","r":"","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1765392827030}
+[01:34:51.292] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[01:34:53.317] Browser LOG     Dashboard layout - 🔍 Initial check - Token: EXISTS (204 chars)
+[01:34:53.317] Browser LOG     Dashboard layout - ✅ Token found, SKIPPING setup check
+[01:34:54.512] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
+[01:34:54.512] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/dashboard/secret-detections","route":"/dashboard/secret-detections"}
+[01:34:54.512] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/secret-detections color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/secret-detections","o":"http://localhost:3000/dashboard/secret-detections","r":"","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1765392885514}

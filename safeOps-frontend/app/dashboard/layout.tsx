@@ -82,6 +82,7 @@ export default function DashboardLayout({
 
   const handleLogout = () => {
     localStorage.removeItem("token")
+    localStorage.removeItem("username")
     router.push("/auth")
   }
 
@@ -92,6 +93,18 @@ export default function DashboardLayout({
       href: "/dashboard/logs",
       icon: FileText,
       // Everyone can view logs
+    },
+    {
+      title: "Parsed Logs",
+      href: "/dashboard/parsed-logs",
+      icon: FileText,
+      // Everyone can view parsed logs
+    },
+    {
+      title: "Secret Detections",
+      href: "/dashboard/secret-detections",
+      icon: FileText,
+      // Everyone can view secret detections
     },
     {
       title: "Statistics",

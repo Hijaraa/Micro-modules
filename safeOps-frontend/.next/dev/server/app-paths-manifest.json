@@ -1,1 +1,13 @@
-{}
+{
+  "/_not-found/page": "app/_not-found/page.js",
+  "/api/auth/me/route": "app/api/auth/me/route.js",
+  "/dashboard/logs/page": "app/dashboard/logs/page.js",
+  "/dashboard/logs/stats/page": "app/dashboard/logs/stats/page.js",
+  "/dashboard/parsed-logs/[logId]/edit/page": "app/dashboard/parsed-logs/[logId]/edit/page.js",
+  "/dashboard/parsed-logs/[logId]/page": "app/dashboard/parsed-logs/[logId]/page.js",
+  "/dashboard/parsed-logs/page": "app/dashboard/parsed-logs/page.js",
+  "/dashboard/parsed-logs/parse/page": "app/dashboard/parsed-logs/parse/page.js",
+  "/dashboard/secret-detections/[id]/edit/page": "app/dashboard/secret-detections/[id]/edit/page.js",
+  "/dashboard/secret-detections/create/page": "app/dashboard/secret-detections/create/page.js",
+  "/dashboard/secret-detections/page": "app/dashboard/secret-detections/page.js"
+}

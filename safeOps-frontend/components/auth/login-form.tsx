@@ -99,8 +99,13 @@ export function LoginForm() {
         throw new Error("Login successful but no token received. Please try again.")
       }
 
-      // Store token
+      // Store token and username
       localStorage.setItem("token", data.token)
+      if (data.user?.username) {
+        localStorage.setItem("username", data.user.username)
+      } else if (data.username) {
+        localStorage.setItem("username", data.username)
+      }
       if (rememberMe) {
         localStorage.setItem("rememberMe", "true")
       }
@@ -163,8 +168,13 @@ export function LoginForm() {
               const loginData = await loginResponse.json()
 
               if (loginResponse.ok && loginData.token) {
-                // Success! Store token and redirect
+                // Success! Store token and username
                 localStorage.setItem("token", loginData.token)
+                if (loginData.user?.username) {
+                  localStorage.setItem("username", loginData.user.username)
+                } else if (loginData.username) {
+                  localStorage.setItem("username", loginData.username)
+                }
                 if (rememberMe) {
                   localStorage.setItem("rememberMe", "true")
                 }

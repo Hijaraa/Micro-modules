@@ -1,0 +1,53 @@
+
+services:
+  keycloak:
+    container_name: keycloak_demo
+    image: quay.io/keycloak/keycloak:25.0.5
+    ports:
+      - 9091:8080
+    environment:
+      KEYCLOAK_ADMIN: admin
+      KEYCLOAK_ADMIN_PASSWORD: 1234
+    volumes:
+      - keycloak_data:/opt/keycloak/data
+      - ./keycloak-import:/opt/keycloak/data/import  # Pour import automatique
+    command:
+      - 'start-dev'
+      - '--import-realm'  # Import automatique au démarrage
+    networks:
+      - micro_net
+
+  postgres_db:
+    container_name: postgres_db1
+    image: postgres:15
+    restart: always
+    environment:
+      POSTGRES_DB: microDb1
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: 1234
+    ports:
+      - "5433:5432"
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    networks:
+      - micro_net
+
+  #rabbitmq:
+   # image: rabbitmq:3-management
+    #container_name: rabbitmq
+    #ports:
+     # - "5673:5672"    # port AMQP (clients)
+      #- "15673:15672"  # management UI
+   # environment:
+   #   RABBITMQ_DEFAULT_USER: guest
+   #   RABBITMQ_DEFAULT_PASS: guest
+   # networks:
+    #  - micro_net
+
+volumes:
+  keycloak_data:
+  pg_data:
+
+networks:
+  micro_net:
+    driver: bridge
