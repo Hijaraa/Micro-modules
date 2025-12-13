@@ -24,3 +24,4 @@ public class PlatformWebhookGroupsResponse {
     private List<WebhookEventGroupResponse> groups;  // Trigger groups for this platform
 }
 
+

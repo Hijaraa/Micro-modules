@@ -1,5 +1,7 @@
 # 🎯 SafeOps LogCollector
 
+[See Use Case Diagram Description](./USE_CASES.md) — Simple actors and use cases overview with an optional PlantUML diagram.
+
 **CI/CD Log Collection Microservice** - Automatically collects logs from GitHub Actions, GitLab CI, and Jenkins.
 
 ## 🚀 Features
