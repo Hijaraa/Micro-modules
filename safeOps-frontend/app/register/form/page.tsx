@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useEffect } from "react"
+import { useState, useEffect, Suspense } from "react"
 import { useRouter, useSearchParams } from "next/navigation"
 import Link from "next/link"
 import { Lock, Mail, User, AlertCircle, Check, X, ArrowLeft } from "lucide-react"
@@ -22,7 +22,7 @@ interface PasswordStrength {
   isLongEnough: boolean
 }
 
-export default function RegisterFormPage() {
+function RegisterFormContent() {
   const router = useRouter()
   const searchParams = useSearchParams()
   const selectedRole = (searchParams.get("role") as RoleType) || "USER"
@@ -376,6 +376,21 @@ function StrengthItem({ met, label }: { met: boolean; label: string }) {
       )}
       <span className={`text-xs ${met ? "text-primary" : "text-muted-foreground"}`}>{label}</span>
     </div>
+  )
+}
+
+export default function RegisterFormPage() {
+  return (
+    <Suspense fallback={
+      <div className="min-h-screen bg-gradient-to-br from-background via-background to-muted/20 flex items-center justify-center">
+        <div className="text-center">
+          <div className="w-8 h-8 border-2 border-primary/30 border-t-primary rounded-full animate-spin mx-auto mb-4" />
+          <p className="text-muted-foreground">Loading...</p>
+        </div>
+      </div>
+    }>
+      <RegisterFormContent />
+    </Suspense>
   )
 }
 
