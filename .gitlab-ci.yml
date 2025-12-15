@@ -74,7 +74,7 @@ build-frontend:
     - main
     - develop
 
-sonarqube-api-gateway:
+sonarqube-analysis:
   stage: sonarqube-analysis
   image: maven:3.9-eclipse-temurin-21
   tags:
@@ -87,103 +87,9 @@ sonarqube-api-gateway:
     key: "${CI_JOB_NAME}"
     paths:
       - .sonar/cache
-  script:
-    - cd api-gateway
-    - |
-      mvn $MAVEN_CLI_OPTS sonar:sonar \
-        -Dsonar.projectKey=api-gateway \
-        -Dsonar.projectName="SafeOps API Gateway" \
-        -Dsonar.sources=src/main/java \
-        -Dsonar.java.binaries=target/classes \
-        -Dsonar.host.url=${SONAR_HOST_URL} \
-        -Dsonar.login=${SONAR_TOKEN} \
-        -Dsonar.sourceEncoding=UTF-8
-  dependencies:
-    - build-api-gateway
-  only:
-    - merge_requests
-    - push
-  allow_failure: true
-
-sonarqube-logcollector:
-  stage: sonarqube-analysis
-  image: maven:3.9-eclipse-temurin-17
-  tags:
-    - local
-    - docker
-  variables:
-    SONAR_USER_HOME: "${CI_PROJECT_DIR}/.sonar"
-    GIT_DEPTH: "0"
-  cache:
-    key: "${CI_JOB_NAME}"
-    paths:
-      - .sonar/cache
-  script:
-    - cd logcollector
-    - |
-      mvn $MAVEN_CLI_OPTS sonar:sonar \
-        -Dsonar.projectKey=logcollector \
-        -Dsonar.projectName="SafeOps LogCollector" \
-        -Dsonar.sources=src/main/java \
-        -Dsonar.java.binaries=target/classes \
-        -Dsonar.host.url=${SONAR_HOST_URL} \
-        -Dsonar.login=${SONAR_TOKEN} \
-        -Dsonar.sourceEncoding=UTF-8
-  dependencies:
-    - build-logcollector
-  only:
-    - merge_requests
-    - push
-  allow_failure: true
-
-sonarqube-microservice1:
-  stage: sonarqube-analysis
-  image: maven:3.9-eclipse-temurin-17
-  tags:
-    - local
-    - docker
-  variables:
-    SONAR_USER_HOME: "${CI_PROJECT_DIR}/.sonar"
-    GIT_DEPTH: "0"
-  cache:
-    key: "${CI_JOB_NAME}"
-    paths:
-      - .sonar/cache
-  script:
-    - cd microservice1
-    - |
-      mvn $MAVEN_CLI_OPTS sonar:sonar \
-        -Dsonar.projectKey=microservice1 \
-        -Dsonar.projectName="SafeOps Microservice1" \
-        -Dsonar.sources=src/main/java \
-        -Dsonar.java.binaries=target/classes \
-        -Dsonar.host.url=${SONAR_HOST_URL} \
-        -Dsonar.login=${SONAR_TOKEN} \
-        -Dsonar.sourceEncoding=UTF-8
-  dependencies:
-    - build-microservice1
-  only:
-    - merge_requests
-    - push
-  allow_failure: true
-
-sonarqube-frontend:
-  stage: sonarqube-analysis
-  image: node:20-alpine
-  tags:
-    - local
-    - docker
-  variables:
-    SONAR_USER_HOME: "${CI_PROJECT_DIR}/.sonar"
-    GIT_DEPTH: "0"
-  cache:
-    key: "${CI_JOB_NAME}"
-    paths:
-      - .sonar/cache
-      - safeOps-frontend/node_modules/
   before_script:
-    - apk add --no-cache curl unzip
-    # Télécharger SonarQube Scanner si nécessaire
+    # Installer SonarQube Scanner
+    - apt-get update && apt-get install -y curl unzip
     - |
       if ! command -v sonar-scanner &> /dev/null; then
         wget -q https://binaries.sonarsource.com/Distribution/sonar-scanner-cli/sonar-scanner-cli-5.0.1.3006-linux.zip
@@ -191,17 +97,16 @@ sonarqube-frontend:
         export PATH=$PATH:$(pwd)/sonar-scanner-5.0.1.3006-linux/bin
       fi
   script:
-    - cd safeOps-frontend
+    # Analyser tous les modules dans un seul projet SonarQube
+    # Le fichier sonar-project.properties contient la configuration de base
     - |
       sonar-scanner \
-        -Dsonar.projectKey=safeops-frontend \
-        -Dsonar.projectName="SafeOps Frontend" \
-        -Dsonar.sources=app,components,lib,hooks,types \
-        -Dsonar.exclusions=**/node_modules/**,**/.next/**,**/dist/**,**/build/** \
         -Dsonar.host.url=${SONAR_HOST_URL} \
-        -Dsonar.login=${SONAR_TOKEN} \
-        -Dsonar.sourceEncoding=UTF-8
+        -Dsonar.login=${SONAR_TOKEN}
   dependencies:
+    - build-api-gateway
+    - build-logcollector
+    - build-microservice1
     - build-frontend
   only:
     - merge_requests
