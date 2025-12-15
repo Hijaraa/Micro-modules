@@ -1,0 +1,211 @@
+
+stages:
+  - build
+  - sonarqube-analysis
+
+variables:
+  MAVEN_OPTS: "-Dmaven.repo.local=.m2/repository"
+  MAVEN_CLI_OPTS: "--batch-mode --errors --fail-at-end --show-version"
+
+cache:
+  key: ${CI_COMMIT_REF_SLUG}
+  paths:
+    - .m2/repository/
+    - safeOps-frontend/node_modules/
+
+build-api-gateway:
+  stage: build
+  image: maven:3.9-eclipse-temurin-21
+  script:
+    - cd api-gateway
+    - mvn $MAVEN_CLI_OPTS clean compile
+  artifacts:
+    paths:
+      - api-gateway/target/
+    expire_in: 1 hour
+  only:
+    - merge_requests
+    - push
+
+build-logcollector:
+  stage: build
+  image: maven:3.9-eclipse-temurin-17
+  script:
+    - cd logcollector
+    - mvn $MAVEN_CLI_OPTS clean compile
+  artifacts:
+    paths:
+      - logcollector/target/
+    expire_in: 1 hour
+  only:
+    - merge_requests
+    - push
+
+build-microservice1:
+  stage: build
+  image: maven:3.9-eclipse-temurin-17
+  script:
+    - cd microservice1
+    - mvn $MAVEN_CLI_OPTS clean compile
+  artifacts:
+    paths:
+      - microservice1/target/
+    expire_in: 1 hour
+  only:
+    - merge_requests
+    - push
+
+
+build-frontend:
+  stage: build
+  image: node:20-alpine
+  script:
+    - cd safeOps-frontend
+    - npm ci
+    - npm run build
+  artifacts:
+    paths:
+      - safeOps-frontend/.next/
+      - safeOps-frontend/node_modules/
+    expire_in: 1 hour
+  only:
+    - merge_requests
+    - push
+    - main
+    - develop
+
+sonarqube-api-gateway:
+  stage: sonarqube-analysis
+  image: maven:3.9-eclipse-temurin-21
+  variables:
+    SONAR_USER_HOME: "${CI_PROJECT_DIR}/.sonar"
+    GIT_DEPTH: "0"  # SonarQube a besoin de l'historique Git complet
+  cache:
+    key: "${CI_JOB_NAME}"
+    paths:
+      - .sonar/cache
+  script:
+    - cd api-gateway
+    - |
+      mvn $MAVEN_CLI_OPTS sonar:sonar \
+        -Dsonar.projectKey=api-gateway \
+        -Dsonar.projectName="SafeOps API Gateway" \
+        -Dsonar.sources=src/main/java \
+        -Dsonar.tests=src/test/java \
+        -Dsonar.java.binaries=target/classes \
+        -Dsonar.java.test.binaries=target/test-classes \
+        -Dsonar.coverage.jacoco.xmlReportPaths=target/site/jacoco/jacoco.xml \
+        -Dsonar.host.url=${SONAR_HOST_URL} \
+        -Dsonar.login=${SONAR_TOKEN} \
+        -Dsonar.sourceEncoding=UTF-8
+  dependencies:
+    - build-api-gateway
+  only:
+    - merge_requests
+    - push
+  allow_failure: false
+
+sonarqube-logcollector:
+  stage: sonarqube-analysis
+  image: maven:3.9-eclipse-temurin-17
+  variables:
+    SONAR_USER_HOME: "${CI_PROJECT_DIR}/.sonar"
+    GIT_DEPTH: "0"
+  cache:
+    key: "${CI_JOB_NAME}"
+    paths:
+      - .sonar/cache
+  script:
+    - cd logcollector
+    - |
+      mvn $MAVEN_CLI_OPTS sonar:sonar \
+        -Dsonar.projectKey=logcollector \
+        -Dsonar.projectName="SafeOps LogCollector" \
+        -Dsonar.sources=src/main/java \
+        -Dsonar.tests=src/test/java \
+        -Dsonar.java.binaries=target/classes \
+        -Dsonar.java.test.binaries=target/test-classes \
+        -Dsonar.coverage.jacoco.xmlReportPaths=target/site/jacoco/jacoco.xml \
+        -Dsonar.host.url=${SONAR_HOST_URL} \
+        -Dsonar.login=${SONAR_TOKEN} \
+        -Dsonar.sourceEncoding=UTF-8
+  dependencies:
+    - build-logcollector
+  only:
+    - merge_requests
+    - push
+  allow_failure: false
+
+sonarqube-microservice1:
+  stage: sonarqube-analysis
+  image: maven:3.9-eclipse-temurin-17
+  variables:
+    SONAR_USER_HOME: "${CI_PROJECT_DIR}/.sonar"
+    GIT_DEPTH: "0"
+  cache:
+    key: "${CI_JOB_NAME}"
+    paths:
+      - .sonar/cache
+  script:
+    - cd microservice1
+    - |
+      mvn $MAVEN_CLI_OPTS sonar:sonar \
+        -Dsonar.projectKey=microservice1 \
+        -Dsonar.projectName="SafeOps Microservice1" \
+        -Dsonar.sources=src/main/java \
+        -Dsonar.tests=src/test/java \
+        -Dsonar.java.binaries=target/classes \
+        -Dsonar.java.test.binaries=target/test-classes \
+        -Dsonar.coverage.jacoco.xmlReportPaths=target/site/jacoco/jacoco.xml \
+        -Dsonar.host.url=${SONAR_HOST_URL} \
+        -Dsonar.login=${SONAR_TOKEN} \
+        -Dsonar.sourceEncoding=UTF-8
+  dependencies:
+    - build-microservice1
+  only:
+    - merge_requests
+    - push
+  allow_failure: false
+
+sonarqube-frontend:
+  stage: sonarqube-analysis
+  image: node:20-alpine
+  variables:
+    SONAR_USER_HOME: "${CI_PROJECT_DIR}/.sonar"
+    GIT_DEPTH: "0"
+  cache:
+    key: "${CI_JOB_NAME}"
+    paths:
+      - .sonar/cache
+      - safeOps-frontend/node_modules/
+  before_script:
+    - apk add --no-cache curl unzip
+    # Télécharger SonarQube Scanner si nécessaire
+    - |
+      if ! command -v sonar-scanner &> /dev/null; then
+        wget -q https://binaries.sonarsource.com/Distribution/sonar-scanner-cli/sonar-scanner-cli-5.0.1.3006-linux.zip
+        unzip -q sonar-scanner-cli-5.0.1.3006-linux.zip
+        export PATH=$PATH:$(pwd)/sonar-scanner-5.0.1.3006-linux/bin
+      fi
+  script:
+    - cd safeOps-frontend
+    - |
+      sonar-scanner \
+        -Dsonar.projectKey=safeops-frontend \
+        -Dsonar.projectName="SafeOps Frontend" \
+        -Dsonar.sources=app,components,lib,hooks,types \
+        -Dsonar.tests=app,components,lib,hooks,types \
+        -Dsonar.exclusions=**/node_modules/**,**/.next/**,**/dist/**,**/build/** \
+        -Dsonar.test.inclusions=**/*.test.ts,**/*.test.tsx,**/*.spec.ts,**/*.spec.tsx \
+        -Dsonar.javascript.lcov.reportPaths=coverage/lcov.info \
+        -Dsonar.typescript.lcov.reportPaths=coverage/lcov.info \
+        -Dsonar.host.url=${SONAR_HOST_URL} \
+        -Dsonar.login=${SONAR_TOKEN} \
+        -Dsonar.sourceEncoding=UTF-8
+  dependencies:
+    - build-frontend
+  only:
+    - merge_requests
+    - push
+  allow_failure: false
+
