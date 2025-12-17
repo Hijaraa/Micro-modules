@@ -9,19 +9,17 @@ import org.apache.pdfbox.pdmodel.PDPageContentStream;
 import org.apache.pdfbox.pdmodel.common.PDRectangle;
 import org.apache.pdfbox.pdmodel.font.PDType1Font;
 import org.apache.pdfbox.pdmodel.font.Standard14Fonts;
-import org.apache.pdfbox.pdmodel.graphics.image.PDImageXObject;
-import org.apache.pdfbox.util.Matrix;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
-import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
-import java.util.Base64;
+import java.util.ArrayList;
+import java.util.List;
 
 @Service
 @RequiredArgsConstructor
@@ -114,7 +112,11 @@ public class PDFReportGenerator {
                 
                 // Section 3: Vulnerabilities
                 yPosition = drawSectionHeader(contentStream, "3. Vulnerabilities Details", margin, yPosition, pageWidth, lineHeight);
-                yPosition = drawVulnerabilitiesTable(contentStream, reportData, margin, yPosition, lineHeight, pageWidth, pageHeight, document, currentPage);
+                PDPageContentStream[] streamRef = {contentStream};
+                int[] pageRef = {currentPage};
+                yPosition = drawVulnerabilitiesTable(streamRef, reportData, margin, yPosition, lineHeight, pageWidth, pageHeight, document, pageRef);
+                contentStream = streamRef[0];
+                currentPage = pageRef[0];
                 
                 // Section 4: Recommendations
                 if (!reportData.getRecommendations().isEmpty()) {
@@ -129,7 +131,11 @@ public class PDFReportGenerator {
                         drawFooter(contentStream, currentPage, pageWidth);
                     }
                     yPosition = drawSectionHeader(contentStream, "4. Recommendations", margin, yPosition, pageWidth, lineHeight);
-                    yPosition = drawRecommendations(contentStream, reportData, margin, yPosition, lineHeight, pageWidth, pageHeight, document, currentPage);
+                    streamRef[0] = contentStream;
+                    pageRef[0] = currentPage;
+                    yPosition = drawRecommendations(streamRef, reportData, margin, yPosition, lineHeight, pageWidth, pageHeight, document, pageRef);
+                    contentStream = streamRef[0];
+                    currentPage = pageRef[0];
                 }
                 
                 // Section 5: Pipeline Evolution History
@@ -145,7 +151,11 @@ public class PDFReportGenerator {
                         drawFooter(contentStream, currentPage, pageWidth);
                     }
                     yPosition = drawSectionHeader(contentStream, "5. Pipeline Evolution History", margin, yPosition, pageWidth, lineHeight);
-                    drawPipelineHistory(contentStream, reportData, margin, yPosition, lineHeight, pageWidth, pageHeight, document, currentPage);
+                    streamRef[0] = contentStream;
+                    pageRef[0] = currentPage;
+                    drawPipelineHistory(streamRef, reportData, margin, yPosition, lineHeight, pageWidth, pageHeight, document, pageRef);
+                    contentStream = streamRef[0];
+                    currentPage = pageRef[0];
                 }
             } finally {
                 contentStream.close();
@@ -489,9 +499,12 @@ public class PDFReportGenerator {
         return yPos;
     }
     
-    private float drawVulnerabilitiesTable(PDPageContentStream stream, ReportData reportData, float margin, 
+    private float drawVulnerabilitiesTable(PDPageContentStream[] streamRef, ReportData reportData, float margin, 
                                            float yPos, float lineHeight, float pageWidth, float pageHeight,
-                                           PDDocument document, int currentPage) throws IOException {
+                                           PDDocument document, int[] pageRef) throws IOException {
+        PDPageContentStream stream = streamRef[0];
+        int currentPage = pageRef[0];
+        
         if (reportData.getVulnerabilities() == null || reportData.getVulnerabilities().isEmpty()) {
             stream.setFont(new PDType1Font(Standard14Fonts.FontName.HELVETICA), 11);
             yPos = addText(stream, "No vulnerabilities detected.", margin + 20, yPos, lineHeight);
@@ -535,6 +548,8 @@ public class PDFReportGenerator {
                 document.addPage(newPage);
                 currentPage++;
                 stream = new PDPageContentStream(document, newPage);
+                streamRef[0] = stream; // Update reference
+                pageRef[0] = currentPage; // Update page number
                 drawHeader(stream, reportData.getProjectName(), pageWidth, pageHeight);
                 drawFooter(stream, currentPage, pageWidth);
                 yPos = pageHeight - margin - 60;
@@ -616,51 +631,77 @@ public class PDFReportGenerator {
         return yPos;
     }
     
-    private float drawRecommendations(PDPageContentStream stream, ReportData reportData, float margin, 
+    private float drawRecommendations(PDPageContentStream[] streamRef, ReportData reportData, float margin, 
                                      float yPos, float lineHeight, float pageWidth, float pageHeight,
-                                     PDDocument document, int currentPage) throws IOException {
+                                     PDDocument document, int[] pageRef) throws IOException {
+        PDPageContentStream stream = streamRef[0];
+        int currentPage = pageRef[0];
+        
         stream.setFont(new PDType1Font(Standard14Fonts.FontName.HELVETICA), 11);
         
         int recNum = 1;
+        float boxMargin = 20f;
+        float textMargin = 10f;
+        float boxWidth = pageWidth - 2 * margin - 2 * boxMargin;
+        float fontSize = 10f;
+        PDType1Font font = new PDType1Font(Standard14Fonts.FontName.HELVETICA_BOLD);
+        
         for (String recommendation : reportData.getRecommendations()) {
-            if (yPos < 100) {
+            String fullText = recNum + ". " + recommendation;
+            
+            // Calculate how many lines we need
+            List<String> lines = wrapText(fullText, font, fontSize, boxWidth - 2 * textMargin);
+            float calculatedBoxHeight = (lines.size() * lineHeight) + (2 * textMargin);
+            
+            // Check if we need a new page
+            if (yPos - calculatedBoxHeight < 100) {
                 stream.close();
                 PDPage newPage = new PDPage(PDRectangle.A4);
                 document.addPage(newPage);
                 currentPage++;
                 stream = new PDPageContentStream(document, newPage);
+                streamRef[0] = stream; // Update reference
+                pageRef[0] = currentPage; // Update page number
                 drawHeader(stream, reportData.getProjectName(), pageWidth, pageHeight);
                 drawFooter(stream, currentPage, pageWidth);
                 yPos = pageHeight - margin - 60;
             }
             
-            // Recommendation box
+            // Draw recommendation box with calculated height
             stream.setNonStrokingColor(1f, 1f, 0.9f);
-            float boxHeight = Math.min(60, lineHeight * 3);
-            stream.addRect(margin + 20, yPos - boxHeight, pageWidth - 2 * margin - 40, boxHeight);
+            stream.addRect(margin + boxMargin, yPos - calculatedBoxHeight, boxWidth, calculatedBoxHeight);
             stream.fill();
             stream.setStrokingColor(0.9f, 0.7f, 0.1f);
             stream.setLineWidth(1);
-            stream.addRect(margin + 20, yPos - boxHeight, pageWidth - 2 * margin - 40, boxHeight);
+            stream.addRect(margin + boxMargin, yPos - calculatedBoxHeight, boxWidth, calculatedBoxHeight);
             stream.stroke();
             
+            // Draw text with wrapping
             stream.setNonStrokingColor(0f, 0f, 0f);
-            stream.beginText();
-            stream.setFont(new PDType1Font(Standard14Fonts.FontName.HELVETICA_BOLD), 10);
-            stream.newLineAtOffset(margin + 30, yPos - 20);
-            stream.showText(recNum + ". " + recommendation);
-            stream.endText();
+            stream.setFont(font, fontSize);
+            float textY = yPos - textMargin - lineHeight;
             
-            yPos -= boxHeight + 10;
+            for (String line : lines) {
+                stream.beginText();
+                stream.newLineAtOffset(margin + boxMargin + textMargin, textY);
+                stream.showText(line);
+                stream.endText();
+                textY -= lineHeight;
+            }
+            
+            yPos -= calculatedBoxHeight + 10;
             recNum++;
         }
         
         return yPos;
     }
     
-    private void drawPipelineHistory(PDPageContentStream stream, ReportData reportData, float margin, 
+    private void drawPipelineHistory(PDPageContentStream[] streamRef, ReportData reportData, float margin, 
                                     float yPos, float lineHeight, float pageWidth, float pageHeight,
-                                    PDDocument document, int currentPage) throws IOException {
+                                    PDDocument document, int[] pageRef) throws IOException {
+        PDPageContentStream stream = streamRef[0];
+        int currentPage = pageRef[0];
+        
         float tableWidth = pageWidth - 2 * margin;
         float colWidth = tableWidth / 7;
         float rowHeight = 20;
@@ -704,9 +745,36 @@ public class PDFReportGenerator {
                 document.addPage(newPage);
                 currentPage++;
                 stream = new PDPageContentStream(document, newPage);
+                streamRef[0] = stream; // Update reference
+                pageRef[0] = currentPage; // Update page number
                 drawHeader(stream, reportData.getProjectName(), pageWidth, pageHeight);
                 drawFooter(stream, currentPage, pageWidth);
                 yPos = pageHeight - margin - 60;
+                
+                // Redraw table header
+                stream.setNonStrokingColor(0.3f, 0.4f, 0.6f);
+                stream.addRect(margin, yPos - rowHeight, tableWidth, rowHeight);
+                stream.fill();
+                
+                stream.setNonStrokingColor(1f, 1f, 1f);
+                stream.beginText();
+                stream.setFont(new PDType1Font(Standard14Fonts.FontName.HELVETICA_BOLD), 9);
+                stream.newLineAtOffset(margin + 5, yPos - 15);
+                stream.showText("Date");
+                stream.newLineAtOffset(colWidth, 0);
+                stream.showText("Score");
+                stream.newLineAtOffset(colWidth, 0);
+                stream.showText("Total");
+                stream.newLineAtOffset(colWidth, 0);
+                stream.showText("Critical");
+                stream.newLineAtOffset(colWidth, 0);
+                stream.showText("High");
+                stream.newLineAtOffset(colWidth, 0);
+                stream.showText("Medium");
+                stream.newLineAtOffset(colWidth, 0);
+                stream.showText("Low");
+                stream.endText();
+                yPos -= rowHeight;
             }
             
             String date = entry.get("createdAt") != null ? 
@@ -786,6 +854,42 @@ public class PDFReportGenerator {
         contentStream.showText(text);
         contentStream.endText();
         return y - lineHeight;
+    }
+    
+    /**
+     * Wraps text to fit within the specified width
+     */
+    private List<String> wrapText(String text, PDType1Font font, float fontSize, float maxWidth) {
+        List<String> lines = new ArrayList<>();
+        if (text == null || text.isEmpty()) {
+            return lines;
+        }
+        
+        String[] words = text.split(" ");
+        StringBuilder currentLine = new StringBuilder();
+        
+        for (String word : words) {
+            String testLine = currentLine.length() > 0 ? currentLine + " " + word : word;
+            float testWidth = getTextWidth(testLine, font, fontSize);
+            
+            if (testWidth <= maxWidth) {
+                currentLine.append(currentLine.length() > 0 ? " " : "").append(word);
+            } else {
+                if (currentLine.length() > 0) {
+                    lines.add(currentLine.toString());
+                    currentLine = new StringBuilder(word);
+                } else {
+                    // Word is too long, split it
+                    lines.add(word);
+                }
+            }
+        }
+        
+        if (currentLine.length() > 0) {
+            lines.add(currentLine.toString());
+        }
+        
+        return lines.isEmpty() ? List.of(text) : lines;
     }
 }
 
