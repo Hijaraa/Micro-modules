@@ -3,6 +3,7 @@
 
 import json
 import re
+import sys
 import numpy as np
 from datetime import datetime, timedelta
 from typing import Dict, List, Any, Optional
@@ -63,8 +64,15 @@ def load_behavioral_analyzer(filepath: str = "behavioral_analyzer.pkl"):
     global analyzer
     
     try:
+        # S'assurer que BehavioralAnalyzer est disponible dans __main__ pour pickle
+        # Cela permet de charger les pickles créés depuis un notebook (où __main__ était utilisé)
+        import __main__
+        if not hasattr(__main__, 'BehavioralAnalyzer'):
+            __main__.BehavioralAnalyzer = BehavioralAnalyzer
+        
         with open(filepath, 'rb') as f:
             analyzer = pickle.load(f)
+        
         print(f"✅ BehavioralAnalyzer loaded from {filepath}")
         return analyzer
     except FileNotFoundError:
@@ -73,8 +81,53 @@ def load_behavioral_analyzer(filepath: str = "behavioral_analyzer.pkl"):
         return analyzer
     except Exception as e:
         print(f"⚠️ Error loading {filepath}: {e}. Creating new BehavioralAnalyzer...")
+        # En cas d'erreur, créer un nouvel analyseur
         analyzer = BehavioralAnalyzer()
         return analyzer
+
+
+def _parse_slm_output(raw_text: str) -> dict:
+    """
+    Parse la sortie brute du SLM pour extraire le JSON structuré.
+    
+    Essaie dans l'ordre :
+    1. Extraire le texte entre <answer> et </answer> si présent
+    2. Sinon, prendre le bloc JSON entre la première { et la dernière }
+    3. Tenter json.loads() sur ce bloc
+    4. Retourner un dict vide {} si le parsing échoue
+    
+    Args:
+        raw_text: Texte brut de la sortie du modèle SLM
+    
+    Returns:
+        dict avec les champs parsés, ou dict vide {} si le parsing échoue
+    """
+    if not raw_text:
+        return {}
+    
+    # Étape 1: Essayer d'extraire entre <answer> et </answer>
+    answer_match = re.search(r'<answer>(.*?)</answer>', raw_text, re.DOTALL | re.IGNORECASE)
+    if answer_match:
+        content = answer_match.group(1).strip()
+    else:
+        # Étape 2: Prendre le bloc JSON entre la première { et la dernière }
+        first_brace = raw_text.find('{')
+        last_brace = raw_text.rfind('}')
+        
+        if first_brace != -1 and last_brace != -1 and last_brace > first_brace:
+            content = raw_text[first_brace:last_brace + 1]
+        else:
+            return {}
+    
+    # Étape 3: Tenter json.loads()
+    try:
+        parsed = json.loads(content)
+        if isinstance(parsed, dict):
+            return parsed
+        else:
+            return {}
+    except (json.JSONDecodeError, ValueError):
+        return {}
 
 
 def analyze_log_with_slm(log_content: str, platform: str = "CI/CD") -> Dict[str, Any]:
@@ -134,31 +187,32 @@ Respond with valid JSON only in this format:
     # Décoder
     result_text = tokenizer.decode(outputs[0], skip_special_tokens=True)
     
-    # Extraire le JSON de la réponse
-    try:
-        # Chercher le JSON dans la réponse
-        json_match = re.search(r'\{.*\}', result_text, re.DOTALL)
-        if json_match:
-            result_json = json.loads(json_match.group())
-        else:
-            # Si pas de JSON, créer une structure par défaut
-            result_json = {
-                "failure_region": "Unable to parse",
-                "root_cause": result_text,
-                "error_classification": "UNKNOWN",
-                "fix_suggestions": ["Review the log manually"],
-                "severity": "medium",
-                "affected_components": []
-            }
-    except json.JSONDecodeError:
+    # Parser la sortie avec la fonction robuste
+    parsed_output = _parse_slm_output(result_text)
+    
+    # Si le parsing a réussi, utiliser les valeurs parsées
+    if parsed_output:
         result_json = {
-            "failure_region": "Parsing error",
-            "root_cause": result_text,
+            "failure_region": parsed_output.get("failure_region", "Unable to determine"),
+            "root_cause": parsed_output.get("root_cause", "No root cause identified"),
+            "error_classification": parsed_output.get("error_classification", "UNKNOWN"),
+            "fix_suggestions": parsed_output.get("fix_suggestions", []),
+            "severity": parsed_output.get("severity", "medium"),
+            "affected_components": parsed_output.get("affected_components", [])
+        }
+    else:
+        # Si le parsing a échoué, créer une structure par défaut
+        result_json = {
+            "failure_region": "Unable to parse",
+            "root_cause": "Failed to parse model output",
             "error_classification": "UNKNOWN",
             "fix_suggestions": ["Review the log manually"],
             "severity": "medium",
             "affected_components": []
         }
+    
+    # Stocker le texte brut pour un parsing ultérieur si nécessaire
+    result_json['raw_output'] = result_text
     
     # Ajouter des métadonnées
     result_json['platform'] = platform
@@ -433,15 +487,31 @@ def detect_cicd_anomaly(log_data: dict) -> dict:
     log_content = log_data.get('log_content', "")
     direct_error_count = len(re.findall(r'error|failed|failure|npm ERR', log_content, re.I))
     
-    # 3. Récupération du diagnostic IA
+    # 3. Récupération du diagnostic IA avec parsing robuste
     slm_info = result.get('slm_analysis', {})
     
+    # Essayer de parser le texte brut si disponible pour obtenir les vraies valeurs
+    raw_output = slm_info.get('raw_output', '')
+    parsed = _parse_slm_output(raw_output) if raw_output else {}
+    
+    # Initialiser le diagnostic avec les valeurs de slm_info (fallback)
     diagnostic = {
         'classification': slm_info.get('error_classification', 'NONE'),
         'root_cause': slm_info.get('root_cause', 'No critical error detected by AI'),
         'severity': slm_info.get('severity', 'low'),
         'fix_suggestions': slm_info.get('fix_suggestions', [])
     }
+    
+    # Si le parsing a réussi, utiliser les valeurs parsées (priorité)
+    if parsed:
+        diagnostic['classification'] = parsed.get('error_classification', diagnostic['classification'])
+        diagnostic['root_cause'] = parsed.get('root_cause', diagnostic['root_cause'])
+        diagnostic['severity'] = parsed.get('severity', diagnostic['severity'])
+        diagnostic['fix_suggestions'] = parsed.get('fix_suggestions', diagnostic['fix_suggestions'])
+        
+        # Normaliser classification: si c'est "NONE" ou "UNKNOWN", garder "UNKNOWN"
+        if diagnostic['classification'] in ['NONE', 'UNKNOWN']:
+            diagnostic['classification'] = 'UNKNOWN'
 
     # 4. PASSERELLE DE SÉCURITÉ (Mise à jour pour forcer True)
     is_behavioral = result.get('summary', {}).get('is_behavioral_anomaly', False)
@@ -453,15 +523,43 @@ def detect_cicd_anomaly(log_data: dict) -> dict:
             diagnostic['severity'] = 'high'
             diagnostic['root_cause'] = f"Found {direct_error_count} error patterns in logs."
 
-    # 5. Résultat final
-    is_anomaly = (direct_error_count > 0) or is_behavioral or (diagnostic['severity'] in ['high', 'critical'])
+    # 4. Mettre à jour les métriques avec les valeurs parsées
+    metrics = result.get('behavioral_metrics', {}).copy()
+    if parsed:
+        metrics['error_classification'] = parsed.get('error_classification', metrics.get('error_classification', 'UNKNOWN'))
+        metrics['severity'] = parsed.get('severity', metrics.get('severity', 'medium'))
+        # Mettre à jour has_failure basé sur la vraie classification
+        metrics['has_failure'] = metrics['error_classification'] not in ['UNKNOWN', 'NONE']
+    
+    # 5. Récupérer error_count depuis les métriques (comptage regex des erreurs textuelles)
+    error_count = metrics.get('error_count', 0)
+    behavioral_analysis = result.get('behavioral_anomalies', {})
+    is_behavioral_anomaly = behavioral_analysis.get('is_anomaly', False)
+    
+    # 6. Si pas d'erreurs textuelles ET pas d'anomalie comportementale, forcer is_anomaly = False
+    # Cette logique ignore ce que le SLM a dit (même s'il parle d'INFRASTRUCTURE_ERROR)
+    # car les preuves textuelles et comportementales indiquent qu'il n'y a pas d'erreur
+    if error_count == 0 and not is_behavioral_anomaly:
+        # Forcer les valeurs "pas d'erreur" et ignorer complètement la classification du SLM
+        is_anomaly = False
+        diagnostic['classification'] = 'NONE'
+        diagnostic['severity'] = 'low'
+        diagnostic['root_cause'] = 'No failure detected in logs'
+        diagnostic['fix_suggestions'] = []  # Pas de suggestions si pas d'erreur
+        metrics['has_failure'] = False
+        # Mettre à jour aussi les métriques pour cohérence
+        metrics['error_classification'] = 'NONE'
+        metrics['severity'] = 'low'
+    else:
+        # 7. Résultat final normal (il y a des erreurs ou anomalies détectées)
+        is_anomaly = (direct_error_count > 0) or is_behavioral_anomaly or (diagnostic['severity'] in ['high', 'critical'])
 
     return {
         'is_anomaly': is_anomaly,
-        'anomaly_score': result.get('summary', {}).get('overall_anomaly_score', 0.0),
+        'anomaly_score': result.get('summary', {}).get('overall_anomaly_score', 0.0) if is_anomaly else 0.0,
         'diagnostic': diagnostic,
-        'behavioral_analysis': result.get('behavioral_anomalies', {}),
-        'metrics': result.get('behavioral_metrics', {}),
+        'behavioral_analysis': behavioral_analysis,
+        'metrics': metrics,
         'job_info': {'job_id': log_data['job_id'], 'timestamp': datetime.now().isoformat()}
     }
 

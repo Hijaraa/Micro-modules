@@ -5,7 +5,7 @@ FastAPI Microservice pour l'analyse des logs CI/CD avec Log Surgeon SLM
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
-from typing import Optional
+from typing import Optional, List
 import os
 import sys
 from pathlib import Path
@@ -16,7 +16,8 @@ sys.path.insert(0, str(Path(__file__).parent))
 from log_analysis_module import (
     initialize_model,
     load_behavioral_analyzer,
-    detect_cicd_anomaly
+    detect_cicd_anomaly,
+    BehavioralAnalyzer  # Nécessaire pour pickle.load() lors du chargement du fichier .pkl
 )
 
 # Initialiser FastAPI avec configuration Swagger améliorée
@@ -83,6 +84,43 @@ analyzer_loaded = False
 
 
 # Modèles Pydantic pour la validation
+class DiagnosticModel(BaseModel):
+    """Modèle pour le diagnostic détaillé"""
+    classification: str = Field(..., description="Classification de l'erreur")
+    root_cause: str = Field(..., description="Cause racine de l'erreur")
+    severity: str = Field(..., description="Niveau de sévérité (low, medium, high, critical)")
+    fix_suggestions: List[str] = Field(default_factory=list, description="Suggestions de correction")
+
+
+class BehavioralAnalysisModel(BaseModel):
+    """Modèle pour l'analyse comportementale"""
+    is_anomaly: bool = Field(..., description="True si une anomalie comportementale est détectée")
+    anomaly_score: float = Field(..., description="Score d'anomalie comportementale")
+    detected_issues: List[str] = Field(default_factory=list, description="Problèmes détectés")
+    behavioral_changes: List[dict] = Field(default_factory=list, description="Changements de comportement détectés")
+
+
+class MetricsModel(BaseModel):
+    """Modèle pour les métriques extraites"""
+    duration_seconds: float = Field(..., description="Durée d'exécution en secondes")
+    error_count: int = Field(..., description="Nombre d'erreurs détectées")
+    warning_count: int = Field(..., description="Nombre d'avertissements")
+    step_count: int = Field(..., description="Nombre d'étapes dans le pipeline")
+    network_calls: int = Field(..., description="Nombre d'appels réseau")
+    download_size_mb: float = Field(..., description="Taille des téléchargements en MB")
+    cpu_usage: float = Field(..., description="Utilisation CPU en pourcentage")
+    memory_usage_mb: float = Field(..., description="Utilisation mémoire en MB")
+    error_classification: str = Field(..., description="Classification de l'erreur")
+    severity: str = Field(..., description="Niveau de sévérité")
+    has_failure: bool = Field(..., description="True si une erreur a été détectée")
+
+
+class JobInfoModel(BaseModel):
+    """Modèle pour les informations du job"""
+    job_id: str = Field(..., description="Identifiant du job")
+    timestamp: str = Field(..., description="Timestamp de l'analyse")
+
+
 class LogAnalysisRequest(BaseModel):
     """Modèle de requête pour l'analyse de log"""
     log_content: str = Field(
@@ -138,10 +176,10 @@ class LogAnalysisResponse(BaseModel):
     """Modèle de réponse pour l'analyse de log"""
     is_anomaly: bool = Field(..., description="True si une anomalie a été détectée")
     anomaly_score: float = Field(..., description="Score d'anomalie entre 0.0 et 1.0 (plus élevé = plus anormal)", ge=0.0, le=1.0)
-    diagnostic: dict = Field(..., description="Diagnostic détaillé avec classification, cause racine, sévérité et suggestions")
-    behavioral_analysis: dict = Field(..., description="Analyse comportementale avec détection d'anomalies comportementales")
-    metrics: dict = Field(..., description="Métriques extraites du log (durée, erreurs, avertissements, etc.)")
-    job_info: dict = Field(..., description="Informations sur le job analysé")
+    diagnostic: DiagnosticModel = Field(..., description="Diagnostic détaillé avec classification, cause racine, sévérité et suggestions")
+    behavioral_analysis: BehavioralAnalysisModel = Field(..., description="Analyse comportementale avec détection d'anomalies comportementales")
+    metrics: MetricsModel = Field(..., description="Métriques extraites du log (durée, erreurs, avertissements, etc.)")
+    job_info: JobInfoModel = Field(..., description="Informations sur le job analysé")
     
     model_config = {
         "json_schema_extra": {
@@ -334,7 +372,17 @@ async def analyze_log(request: LogAnalysisRequest):
         # Appeler la fonction d'analyse
         result = detect_cicd_anomaly(log_data)
         
-        return LogAnalysisResponse(**result)
+        # Convertir les dict en modèles Pydantic pour la validation
+        response = LogAnalysisResponse(
+            is_anomaly=result['is_anomaly'],
+            anomaly_score=result['anomaly_score'],
+            diagnostic=DiagnosticModel(**result['diagnostic']),
+            behavioral_analysis=BehavioralAnalysisModel(**result['behavioral_analysis']),
+            metrics=MetricsModel(**result['metrics']),
+            job_info=JobInfoModel(**result['job_info'])
+        )
+        
+        return response
         
     except Exception as e:
         raise HTTPException(
