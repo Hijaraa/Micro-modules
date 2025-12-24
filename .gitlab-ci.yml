@@ -55,6 +55,35 @@ build-microservice1:
     - merge_requests
     - push
 
+build-anomaly-detector:
+  stage: build
+  image: maven:3.9-eclipse-temurin-17
+  script:
+    - cd anomaly-detector
+    - mvn $MAVEN_CLI_OPTS clean compile
+  artifacts:
+    paths:
+      - anomaly-detector/target/
+    expire_in: 1 hour
+  only:
+    - merge_requests
+    - push
+
+build-ml-service:
+  stage: build
+  image: python:3.11-slim
+  script:
+    - cd ml-service
+    - pip install --upgrade pip
+    - pip install -r requirements.txt
+    - python -m py_compile src/main.py
+  artifacts:
+    paths:
+      - ml-service/
+    expire_in: 1 hour
+  only:
+    - merge_requests
+    - push
 
 build-frontend:
   stage: build
@@ -107,6 +136,7 @@ sonarqube-analysis:
     - build-api-gateway
     - build-logcollector
     - build-microservice1
+    - build-anomaly-detector
     - build-frontend
   only:
     - merge_requests
