@@ -1660,3 +1660,338 @@ Caused by: java.net.ConnectException: Connection refused: getsockopt
 2025-12-24 20:44:54.326 [parallel-4] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
 2025-12-24 20:44:54.327 [parallel-4] INFO com.safeops.api_gateway.filter.ClientIpGatewayFilterFactory - 🌐 Client IP extracted: 127.0.0.1 for http://localhost:9090/api/logs/694c42b43c9ec34ed707c3a9 (Remote: 0:0:0:0:0:0:0:1)
 2025-12-24 20:44:54.405 [reactor-http-nio-2] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [ca510881-332] Completed 200 OK
+2025-12-24 20:58:10.433 [reactor-http-nio-1] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [f2452422-334] HTTP OPTIONS "/api/v1/parsedLog"
+2025-12-24 20:58:10.433 [reactor-http-nio-2] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [0f125b1a-335] HTTP GET "/api/setup/check"
+2025-12-24 20:58:10.433 [reactor-http-nio-4] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [9a847bb4-333] HTTP OPTIONS "/api/v1/parsedLog"
+2025-12-24 20:58:10.601 [parallel-1] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 20:58:10.601 [parallel-2] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 20:58:10.601 [parallel-3] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 20:58:10.691 [parallel-3] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [9a847bb4-333] Completed 200 OK
+2025-12-24 20:58:10.698 [parallel-1] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [f2452422-334] Completed 200 OK
+2025-12-24 20:58:10.703 [parallel-2] INFO com.safeops.api_gateway.filter.ClientIpGatewayFilterFactory - 🌐 Client IP extracted: 127.0.0.1 for http://localhost:9090/api/setup/check (Remote: 0:0:0:0:0:0:0:1)
+2025-12-24 20:58:10.729 [reactor-http-nio-1] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [f2452422-336] HTTP GET "/api/v1/parsedLog"
+2025-12-24 20:58:10.734 [parallel-4] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 20:58:10.740 [parallel-4] INFO com.safeops.api_gateway.filter.ClientIpGatewayFilterFactory - 🌐 Client IP extracted: 127.0.0.1 for http://localhost:9090/api/v1/parsedLog (Remote: 0:0:0:0:0:0:0:1)
+2025-12-24 20:58:12.225 [reactor-http-nio-2] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [0f125b1a-335] Completed 403 FORBIDDEN
+2025-12-24 20:58:12.981 [reactor-http-nio-1] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [f2452422-336] Completed 200 OK
+2025-12-24 20:58:12.984 [reactor-http-nio-1] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [c7dad9c2-337] HTTP GET "/api/v1/parsedLog"
+2025-12-24 20:58:12.985 [parallel-1] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 20:58:12.990 [parallel-1] INFO com.safeops.api_gateway.filter.ClientIpGatewayFilterFactory - 🌐 Client IP extracted: 127.0.0.1 for http://localhost:9090/api/v1/parsedLog (Remote: 0:0:0:0:0:0:0:1)
+2025-12-24 20:58:13.027 [reactor-http-nio-1] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [c7dad9c2-337] Completed 200 OK
+2025-12-24 20:58:45.684 [reactor-http-nio-2] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [25f53253-338] HTTP OPTIONS "/api/logs?page=0&size=20&sortBy=startedAt&direction=DESC"
+2025-12-24 20:58:45.686 [reactor-http-nio-3] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [070061ec-339] HTTP OPTIONS "/api/logs?page=0&size=20&sortBy=startedAt&direction=DESC"
+2025-12-24 20:58:45.690 [parallel-2] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 20:58:45.692 [parallel-2] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [070061ec-339] Completed 200 OK
+2025-12-24 20:58:45.691 [parallel-3] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 20:58:45.694 [parallel-3] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [25f53253-338] Completed 200 OK
+2025-12-24 20:58:45.697 [reactor-http-nio-3] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [070061ec-340] HTTP GET "/api/logs?page=0&size=20&sortBy=startedAt&direction=DESC"
+2025-12-24 20:58:45.698 [parallel-4] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 20:58:45.701 [parallel-4] INFO com.safeops.api_gateway.filter.ClientIpGatewayFilterFactory - 🌐 Client IP extracted: 127.0.0.1 for http://localhost:9090/api/logs?page=0&size=20&sortBy=startedAt&direction=DESC (Remote: 0:0:0:0:0:0:0:1)
+2025-12-24 20:58:45.703 [reactor-http-nio-4] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [e10fd6ca-341] HTTP GET "/api/setup/check"
+2025-12-24 20:58:45.704 [parallel-1] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 20:58:45.707 [parallel-1] INFO com.safeops.api_gateway.filter.ClientIpGatewayFilterFactory - 🌐 Client IP extracted: 127.0.0.1 for http://localhost:9090/api/setup/check (Remote: 0:0:0:0:0:0:0:1)
+2025-12-24 20:58:45.759 [reactor-http-nio-4] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [e10fd6ca-341] Completed 403 FORBIDDEN
+2025-12-24 20:58:45.892 [reactor-http-nio-2] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [803a8b7d-342] HTTP GET "/api/auth/me"
+2025-12-24 20:58:45.898 [parallel-2] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 20:58:45.902 [parallel-2] INFO com.safeops.api_gateway.filter.ClientIpGatewayFilterFactory - 🌐 Client IP extracted: ::1 for http://localhost:9090/api/auth/me (Remote: 0:0:0:0:0:0:0:1)
+2025-12-24 20:58:48.194 [reactor-http-nio-2] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [803a8b7d-342] Completed 200 OK
+2025-12-24 20:58:48.271 [reactor-http-nio-3] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [070061ec-340] Completed 200 OK
+2025-12-24 20:58:48.274 [reactor-http-nio-3] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [848e183e-343] HTTP GET "/api/logs?page=0&size=20&sortBy=startedAt&direction=DESC"
+2025-12-24 20:58:48.278 [parallel-3] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 20:58:48.288 [parallel-3] INFO com.safeops.api_gateway.filter.ClientIpGatewayFilterFactory - 🌐 Client IP extracted: 127.0.0.1 for http://localhost:9090/api/logs?page=0&size=20&sortBy=startedAt&direction=DESC (Remote: 0:0:0:0:0:0:0:1)
+2025-12-24 20:58:48.549 [reactor-http-nio-4] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [e10fd6ca-344] HTTP GET "/api/auth/me"
+2025-12-24 20:58:48.550 [parallel-4] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 20:58:48.598 [parallel-4] INFO com.safeops.api_gateway.filter.ClientIpGatewayFilterFactory - 🌐 Client IP extracted: ::1 for http://localhost:9090/api/auth/me (Remote: 0:0:0:0:0:0:0:1)
+2025-12-24 20:58:48.821 [reactor-http-nio-4] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [e10fd6ca-344] Completed 200 OK
+2025-12-24 20:58:48.861 [reactor-http-nio-3] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [848e183e-343] Completed 200 OK
+2025-12-24 20:59:02.488 [reactor-http-nio-1] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [c6ceaf8f-345] HTTP OPTIONS "/api/logs/694c40790575d31bbdaf7a97"
+2025-12-24 20:59:02.491 [reactor-http-nio-4] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [34b6d40a-346] HTTP OPTIONS "/api/logs/694c40790575d31bbdaf7a97"
+2025-12-24 20:59:02.493 [parallel-2] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 20:59:02.493 [parallel-1] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 20:59:02.495 [parallel-2] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [34b6d40a-346] Completed 200 OK
+2025-12-24 20:59:02.495 [parallel-1] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [c6ceaf8f-345] Completed 200 OK
+2025-12-24 20:59:02.503 [reactor-http-nio-1] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [c6ceaf8f-347] HTTP GET "/api/logs/694c40790575d31bbdaf7a97"
+2025-12-24 20:59:02.506 [parallel-3] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 20:59:02.512 [parallel-3] INFO com.safeops.api_gateway.filter.ClientIpGatewayFilterFactory - 🌐 Client IP extracted: 127.0.0.1 for http://localhost:9090/api/logs/694c40790575d31bbdaf7a97 (Remote: 0:0:0:0:0:0:0:1)
+2025-12-24 20:59:02.532 [reactor-http-nio-2] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [d73f0b1f-348] HTTP GET "/api/setup/check"
+2025-12-24 20:59:02.535 [parallel-4] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 20:59:02.541 [parallel-4] INFO com.safeops.api_gateway.filter.ClientIpGatewayFilterFactory - 🌐 Client IP extracted: 127.0.0.1 for http://localhost:9090/api/setup/check (Remote: 0:0:0:0:0:0:0:1)
+2025-12-24 20:59:02.589 [reactor-http-nio-2] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [d73f0b1f-348] Completed 403 FORBIDDEN
+2025-12-24 20:59:02.801 [reactor-http-nio-1] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [c6ceaf8f-347] Completed 200 OK
+2025-12-24 20:59:02.849 [reactor-http-nio-1] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [c6ceaf8f-349] HTTP GET "/api/logs/694c40790575d31bbdaf7a97"
+2025-12-24 20:59:02.851 [parallel-1] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 20:59:02.899 [parallel-1] INFO com.safeops.api_gateway.filter.ClientIpGatewayFilterFactory - 🌐 Client IP extracted: 127.0.0.1 for http://localhost:9090/api/logs/694c40790575d31bbdaf7a97 (Remote: 0:0:0:0:0:0:0:1)
+2025-12-24 20:59:03.340 [reactor-http-nio-1] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [c6ceaf8f-349] Completed 200 OK
+2025-12-24 20:59:13.588 [reactor-http-nio-3] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [e6cdc809-350] HTTP OPTIONS "/api/v1/parsedLog"
+2025-12-24 20:59:13.590 [reactor-http-nio-4] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [52f1009e-351] HTTP OPTIONS "/api/v1/parsedLog"
+2025-12-24 20:59:13.596 [parallel-2] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 20:59:13.599 [parallel-2] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [e6cdc809-350] Completed 200 OK
+2025-12-24 20:59:13.598 [parallel-3] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 20:59:13.601 [parallel-3] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [52f1009e-351] Completed 200 OK
+2025-12-24 20:59:13.606 [reactor-http-nio-4] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [52f1009e-352] HTTP GET "/api/v1/parsedLog"
+2025-12-24 20:59:13.609 [parallel-4] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 20:59:13.611 [parallel-4] INFO com.safeops.api_gateway.filter.ClientIpGatewayFilterFactory - 🌐 Client IP extracted: 127.0.0.1 for http://localhost:9090/api/v1/parsedLog (Remote: 0:0:0:0:0:0:0:1)
+2025-12-24 20:59:13.625 [reactor-http-nio-1] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [cda9e449-353] HTTP GET "/api/setup/check"
+2025-12-24 20:59:13.629 [parallel-1] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 20:59:13.630 [parallel-1] INFO com.safeops.api_gateway.filter.ClientIpGatewayFilterFactory - 🌐 Client IP extracted: 127.0.0.1 for http://localhost:9090/api/setup/check (Remote: 0:0:0:0:0:0:0:1)
+2025-12-24 20:59:13.660 [reactor-http-nio-1] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [cda9e449-353] Completed 403 FORBIDDEN
+2025-12-24 20:59:13.716 [reactor-http-nio-4] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [52f1009e-352] Completed 200 OK
+2025-12-24 20:59:13.719 [reactor-http-nio-4] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [52f1009e-354] HTTP GET "/api/v1/parsedLog"
+2025-12-24 20:59:13.721 [parallel-2] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 20:59:13.723 [parallel-2] INFO com.safeops.api_gateway.filter.ClientIpGatewayFilterFactory - 🌐 Client IP extracted: 127.0.0.1 for http://localhost:9090/api/v1/parsedLog (Remote: 0:0:0:0:0:0:0:1)
+2025-12-24 20:59:13.823 [reactor-http-nio-4] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [52f1009e-354] Completed 200 OK
+2025-12-24 20:59:22.791 [reactor-http-nio-2] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [b4a7980a-355] HTTP GET "/api/setup/check"
+2025-12-24 20:59:22.794 [parallel-3] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 20:59:22.797 [parallel-3] INFO com.safeops.api_gateway.filter.ClientIpGatewayFilterFactory - 🌐 Client IP extracted: 127.0.0.1 for http://localhost:9090/api/setup/check (Remote: 0:0:0:0:0:0:0:1)
+2025-12-24 20:59:22.861 [reactor-http-nio-2] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [b4a7980a-355] Completed 403 FORBIDDEN
+2025-12-24 21:00:53.830 [reactor-http-nio-3] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [a09dfe71-356] HTTP OPTIONS "/api/v1/logParsing/parseAndSave"
+2025-12-24 21:00:53.832 [parallel-4] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 21:00:53.836 [parallel-4] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [a09dfe71-356] Completed 200 OK
+2025-12-24 21:00:53.840 [reactor-http-nio-3] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [a09dfe71-357] HTTP POST "/api/v1/logParsing/parseAndSave"
+2025-12-24 21:00:53.843 [parallel-1] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 21:00:53.845 [parallel-1] INFO com.safeops.api_gateway.filter.ClientIpGatewayFilterFactory - 🌐 Client IP extracted: 127.0.0.1 for http://localhost:9090/api/v1/logParsing/parseAndSave (Remote: 0:0:0:0:0:0:0:1)
+2025-12-24 21:00:55.834 [reactor-http-nio-3] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [a09dfe71-357] Completed 201 CREATED
+2025-12-24 21:01:03.012 [reactor-http-nio-1] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [c2f00c44-358] HTTP OPTIONS "/api/v1/parsedLog/logId/gitlab-2231879797-d9f0a4"
+2025-12-24 21:01:03.015 [reactor-http-nio-2] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [f00fec8b-359] HTTP OPTIONS "/api/v1/parsedLog/logId/gitlab-2231879797-d9f0a4"
+2025-12-24 21:01:03.017 [parallel-2] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 21:01:03.020 [parallel-2] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [c2f00c44-358] Completed 200 OK
+2025-12-24 21:01:03.053 [reactor-http-nio-1] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [c2f00c44-360] HTTP GET "/api/v1/parsedLog/logId/gitlab-2231879797-d9f0a4"
+2025-12-24 21:01:03.053 [reactor-http-nio-3] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [5054ef27-361] HTTP GET "/api/setup/check"
+2025-12-24 21:01:03.061 [parallel-3] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 21:01:03.065 [parallel-3] INFO com.safeops.api_gateway.filter.ClientIpGatewayFilterFactory - 🌐 Client IP extracted: 127.0.0.1 for http://localhost:9090/api/v1/parsedLog/logId/gitlab-2231879797-d9f0a4 (Remote: 0:0:0:0:0:0:0:1)
+2025-12-24 21:01:03.100 [parallel-4] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 21:01:03.101 [parallel-1] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 21:01:03.102 [parallel-1] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [f00fec8b-359] Completed 200 OK
+2025-12-24 21:01:03.102 [parallel-4] INFO com.safeops.api_gateway.filter.ClientIpGatewayFilterFactory - 🌐 Client IP extracted: 127.0.0.1 for http://localhost:9090/api/setup/check (Remote: 0:0:0:0:0:0:0:1)
+2025-12-24 21:01:03.165 [reactor-http-nio-3] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [5054ef27-361] Completed 403 FORBIDDEN
+2025-12-24 21:01:03.855 [reactor-http-nio-1] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [c2f00c44-360] Completed 200 OK
+2025-12-24 21:01:03.862 [reactor-http-nio-2] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [f00fec8b-362] HTTP GET "/api/v1/parsedLog/logId/gitlab-2231879797-d9f0a4"
+2025-12-24 21:01:03.863 [reactor-http-nio-1] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [c2f00c44-363] HTTP OPTIONS "/api/v1/secretDetection/parsedLog/logId/1"
+2025-12-24 21:01:03.864 [parallel-2] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 21:01:03.864 [parallel-3] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 21:01:03.865 [parallel-3] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [c2f00c44-363] Completed 200 OK
+2025-12-24 21:01:03.865 [parallel-2] INFO com.safeops.api_gateway.filter.ClientIpGatewayFilterFactory - 🌐 Client IP extracted: 127.0.0.1 for http://localhost:9090/api/v1/parsedLog/logId/gitlab-2231879797-d9f0a4 (Remote: 0:0:0:0:0:0:0:1)
+2025-12-24 21:01:03.883 [reactor-http-nio-1] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [c2f00c44-364] HTTP GET "/api/v1/secretDetection/parsedLog/logId/1"
+2025-12-24 21:01:03.890 [parallel-4] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 21:01:03.892 [parallel-4] INFO com.safeops.api_gateway.filter.ClientIpGatewayFilterFactory - 🌐 Client IP extracted: 127.0.0.1 for http://localhost:9090/api/v1/secretDetection/parsedLog/logId/1 (Remote: 0:0:0:0:0:0:0:1)
+2025-12-24 21:01:03.950 [reactor-http-nio-2] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [f00fec8b-362] Completed 200 OK
+2025-12-24 21:01:04.008 [reactor-http-nio-1] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [c2f00c44-364] Completed 200 OK
+2025-12-24 21:01:04.010 [reactor-http-nio-2] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [f00fec8b-365] HTTP GET "/api/v1/secretDetection/parsedLog/logId/1"
+2025-12-24 21:01:04.010 [parallel-1] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 21:01:04.012 [parallel-1] INFO com.safeops.api_gateway.filter.ClientIpGatewayFilterFactory - 🌐 Client IP extracted: 127.0.0.1 for http://localhost:9090/api/v1/secretDetection/parsedLog/logId/1 (Remote: 0:0:0:0:0:0:0:1)
+2025-12-24 21:01:04.035 [reactor-http-nio-2] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [f00fec8b-365] Completed 200 OK
+2025-12-24 21:03:01.976 [reactor-http-nio-2] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [50239a98-366] HTTP GET "/api/setup/check"
+2025-12-24 21:03:01.978 [parallel-2] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 21:03:01.980 [parallel-2] INFO com.safeops.api_gateway.filter.ClientIpGatewayFilterFactory - 🌐 Client IP extracted: 127.0.0.1 for http://localhost:9090/api/setup/check (Remote: 0:0:0:0:0:0:0:1)
+2025-12-24 21:03:02.002 [reactor-http-nio-2] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [50239a98-366] Completed 403 FORBIDDEN
+2025-12-24 21:03:02.006 [reactor-http-nio-4] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [40bc4040-367] HTTP OPTIONS "/api/v1/secretDetection"
+2025-12-24 21:03:02.008 [parallel-3] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 21:03:02.010 [parallel-3] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [40bc4040-367] Completed 200 OK
+2025-12-24 21:03:02.024 [reactor-http-nio-4] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [40bc4040-368] HTTP GET "/api/v1/secretDetection"
+2025-12-24 21:03:02.026 [parallel-4] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 21:03:02.028 [parallel-4] INFO com.safeops.api_gateway.filter.ClientIpGatewayFilterFactory - 🌐 Client IP extracted: 127.0.0.1 for http://localhost:9090/api/v1/secretDetection (Remote: 0:0:0:0:0:0:0:1)
+2025-12-24 21:03:02.076 [reactor-http-nio-4] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [40bc4040-368] Completed 200 OK
+2025-12-24 21:03:05.708 [reactor-http-nio-4] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [40bc4040-369] HTTP OPTIONS "/api/v1/parsedLog"
+2025-12-24 21:03:05.713 [parallel-1] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 21:03:05.714 [reactor-http-nio-2] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [d8d463f5-370] HTTP OPTIONS "/api/v1/parsedLog"
+2025-12-24 21:03:05.714 [parallel-1] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [40bc4040-369] Completed 200 OK
+2025-12-24 21:03:05.721 [parallel-2] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 21:03:05.724 [parallel-2] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [d8d463f5-370] Completed 200 OK
+2025-12-24 21:03:05.730 [reactor-http-nio-2] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [d8d463f5-371] HTTP GET "/api/v1/parsedLog"
+2025-12-24 21:03:05.732 [parallel-3] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 21:03:05.731 [reactor-http-nio-2] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [50239a98-372] HTTP GET "/api/setup/check"
+2025-12-24 21:03:05.732 [parallel-4] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 21:03:05.735 [parallel-3] INFO com.safeops.api_gateway.filter.ClientIpGatewayFilterFactory - 🌐 Client IP extracted: 127.0.0.1 for http://localhost:9090/api/v1/parsedLog (Remote: 0:0:0:0:0:0:0:1)
+2025-12-24 21:03:05.736 [parallel-4] INFO com.safeops.api_gateway.filter.ClientIpGatewayFilterFactory - 🌐 Client IP extracted: 127.0.0.1 for http://localhost:9090/api/setup/check (Remote: 0:0:0:0:0:0:0:1)
+2025-12-24 21:03:05.783 [reactor-http-nio-2] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [50239a98-372] Completed 403 FORBIDDEN
+2025-12-24 21:03:05.840 [reactor-http-nio-2] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [d8d463f5-371] Completed 200 OK
+2025-12-24 21:03:05.857 [reactor-http-nio-2] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [d8d463f5-373] HTTP GET "/api/v1/parsedLog"
+2025-12-24 21:03:05.861 [parallel-1] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 21:03:05.862 [parallel-1] INFO com.safeops.api_gateway.filter.ClientIpGatewayFilterFactory - 🌐 Client IP extracted: 127.0.0.1 for http://localhost:9090/api/v1/parsedLog (Remote: 0:0:0:0:0:0:0:1)
+2025-12-24 21:03:06.111 [reactor-http-nio-2] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [d8d463f5-373] Completed 200 OK
+2025-12-24 21:03:15.492 [reactor-http-nio-3] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [313faae1-374] HTTP OPTIONS "/api/v1/parsedLog"
+2025-12-24 21:03:15.502 [reactor-http-nio-4] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [6bca12b4-375] HTTP OPTIONS "/api/v1/parsedLog"
+2025-12-24 21:03:15.586 [reactor-http-nio-1] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [c6ea2711-376] HTTP GET "/api/setup/check"
+2025-12-24 21:03:15.590 [parallel-3] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 21:03:15.495 [parallel-2] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 21:03:15.747 [parallel-4] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 21:03:15.603 [parallel-3] INFO com.safeops.api_gateway.filter.ClientIpGatewayFilterFactory - 🌐 Client IP extracted: 127.0.0.1 for http://localhost:9090/api/setup/check (Remote: 0:0:0:0:0:0:0:1)
+2025-12-24 21:03:15.903 [parallel-4] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [6bca12b4-375] Completed 200 OK
+2025-12-24 21:03:15.903 [parallel-2] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [313faae1-374] Completed 200 OK
+2025-12-24 21:03:15.955 [reactor-http-nio-3] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [313faae1-377] HTTP GET "/api/v1/parsedLog"
+2025-12-24 21:03:15.971 [parallel-1] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 21:03:15.987 [parallel-1] INFO com.safeops.api_gateway.filter.ClientIpGatewayFilterFactory - 🌐 Client IP extracted: 127.0.0.1 for http://localhost:9090/api/v1/parsedLog (Remote: 0:0:0:0:0:0:0:1)
+2025-12-24 21:03:16.099 [reactor-http-nio-1] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [c6ea2711-376] Completed 403 FORBIDDEN
+2025-12-24 21:03:16.151 [reactor-http-nio-3] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [313faae1-377] Completed 200 OK
+2025-12-24 21:03:16.152 [reactor-http-nio-4] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [6bca12b4-378] HTTP GET "/api/v1/parsedLog"
+2025-12-24 21:03:16.155 [parallel-2] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 21:03:16.159 [parallel-2] INFO com.safeops.api_gateway.filter.ClientIpGatewayFilterFactory - 🌐 Client IP extracted: 127.0.0.1 for http://localhost:9090/api/v1/parsedLog (Remote: 0:0:0:0:0:0:0:1)
+2025-12-24 21:03:22.660 [reactor-http-nio-4] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [6bca12b4-378] Completed 200 OK
+2025-12-24 21:04:18.147 [reactor-http-nio-2] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [1f4ec41f-379] HTTP OPTIONS "/api/v1/parsedLog/logId/gitlab-2231879797-d9f0a4"
+2025-12-24 21:04:18.150 [parallel-3] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 21:04:18.152 [parallel-3] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [1f4ec41f-379] Completed 200 OK
+2025-12-24 21:04:18.155 [reactor-http-nio-2] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [1f4ec41f-380] HTTP GET "/api/v1/parsedLog/logId/gitlab-2231879797-d9f0a4"
+2025-12-24 21:04:18.158 [parallel-4] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 21:04:18.160 [parallel-4] INFO com.safeops.api_gateway.filter.ClientIpGatewayFilterFactory - 🌐 Client IP extracted: 127.0.0.1 for http://localhost:9090/api/v1/parsedLog/logId/gitlab-2231879797-d9f0a4 (Remote: 0:0:0:0:0:0:0:1)
+2025-12-24 21:04:18.243 [reactor-http-nio-2] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [1f4ec41f-380] Completed 200 OK
+2025-12-24 21:04:37.080 [reactor-http-nio-4] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [73774808-381] HTTP OPTIONS "/api/v1/parsedLog/logId/gitlab-2231879797-d9f0a4"
+2025-12-24 21:04:37.080 [reactor-http-nio-3] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [2490f928-382] HTTP OPTIONS "/api/v1/parsedLog/logId/gitlab-2231879797-d9f0a4"
+2025-12-24 21:04:37.085 [parallel-1] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 21:04:37.093 [parallel-1] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [2490f928-382] Completed 200 OK
+2025-12-24 21:04:37.105 [parallel-2] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 21:04:37.112 [reactor-http-nio-3] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [2490f928-383] HTTP GET "/api/v1/parsedLog/logId/gitlab-2231879797-d9f0a4"
+2025-12-24 21:04:37.127 [parallel-3] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 21:04:37.135 [parallel-2] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [73774808-381] Completed 200 OK
+2025-12-24 21:04:37.139 [parallel-3] INFO com.safeops.api_gateway.filter.ClientIpGatewayFilterFactory - 🌐 Client IP extracted: 127.0.0.1 for http://localhost:9090/api/v1/parsedLog/logId/gitlab-2231879797-d9f0a4 (Remote: 0:0:0:0:0:0:0:1)
+2025-12-24 21:04:37.176 [reactor-http-nio-1] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [4fc9f274-384] HTTP GET "/api/setup/check"
+2025-12-24 21:04:37.188 [parallel-4] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 21:04:37.203 [parallel-4] INFO com.safeops.api_gateway.filter.ClientIpGatewayFilterFactory - 🌐 Client IP extracted: 127.0.0.1 for http://localhost:9090/api/setup/check (Remote: 0:0:0:0:0:0:0:1)
+2025-12-24 21:04:37.326 [reactor-http-nio-1] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [4fc9f274-384] Completed 403 FORBIDDEN
+2025-12-24 21:04:37.409 [reactor-http-nio-3] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [2490f928-383] Completed 200 OK
+2025-12-24 21:04:37.465 [reactor-http-nio-3] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [2490f928-385] HTTP GET "/api/v1/parsedLog/logId/gitlab-2231879797-d9f0a4"
+2025-12-24 21:04:37.471 [reactor-http-nio-4] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [73774808-386] HTTP OPTIONS "/api/v1/secretDetection/parsedLog/logId/1"
+2025-12-24 21:04:37.475 [parallel-1] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 21:04:37.484 [parallel-1] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [73774808-386] Completed 200 OK
+2025-12-24 21:04:37.487 [parallel-2] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 21:04:37.493 [parallel-2] INFO com.safeops.api_gateway.filter.ClientIpGatewayFilterFactory - 🌐 Client IP extracted: 127.0.0.1 for http://localhost:9090/api/v1/parsedLog/logId/gitlab-2231879797-d9f0a4 (Remote: 0:0:0:0:0:0:0:1)
+2025-12-24 21:04:37.557 [reactor-http-nio-4] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [73774808-387] HTTP GET "/api/v1/secretDetection/parsedLog/logId/1"
+2025-12-24 21:04:37.565 [parallel-3] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 21:04:37.575 [parallel-3] INFO com.safeops.api_gateway.filter.ClientIpGatewayFilterFactory - 🌐 Client IP extracted: 127.0.0.1 for http://localhost:9090/api/v1/secretDetection/parsedLog/logId/1 (Remote: 0:0:0:0:0:0:0:1)
+2025-12-24 21:04:37.650 [reactor-http-nio-3] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [2490f928-385] Completed 200 OK
+2025-12-24 21:04:37.707 [reactor-http-nio-4] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [73774808-387] Completed 200 OK
+2025-12-24 21:04:37.774 [reactor-http-nio-4] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [73774808-388] HTTP GET "/api/v1/secretDetection/parsedLog/logId/1"
+2025-12-24 21:04:37.786 [parallel-4] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 21:04:37.788 [parallel-4] INFO com.safeops.api_gateway.filter.ClientIpGatewayFilterFactory - 🌐 Client IP extracted: 127.0.0.1 for http://localhost:9090/api/v1/secretDetection/parsedLog/logId/1 (Remote: 0:0:0:0:0:0:0:1)
+2025-12-24 21:04:37.865 [reactor-http-nio-4] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [73774808-388] Completed 200 OK
+2025-12-24 21:23:23.819 [reactor-http-nio-4] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [15c72fe6-389] HTTP OPTIONS "/api/v1/parsedLog/logId/gitlab-2231879797-d9f0a4"
+2025-12-24 21:23:24.029 [parallel-1] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 21:23:24.106 [parallel-1] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [15c72fe6-389] Completed 200 OK
+2025-12-24 21:23:24.143 [reactor-http-nio-4] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [15c72fe6-390] HTTP DELETE "/api/v1/parsedLog/logId/gitlab-2231879797-d9f0a4"
+2025-12-24 21:23:24.149 [parallel-2] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 21:23:24.173 [parallel-2] INFO com.safeops.api_gateway.filter.ClientIpGatewayFilterFactory - 🌐 Client IP extracted: 127.0.0.1 for http://localhost:9090/api/v1/parsedLog/logId/gitlab-2231879797-d9f0a4 (Remote: 0:0:0:0:0:0:0:1)
+2025-12-24 21:23:26.396 [reactor-http-nio-4] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [15c72fe6-390] Completed 200 OK
+2025-12-24 21:23:29.583 [reactor-http-nio-4] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [15c72fe6-391] HTTP OPTIONS "/api/v1/parsedLog"
+2025-12-24 21:23:29.592 [parallel-3] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 21:23:29.596 [reactor-http-nio-2] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [a99c04f5-392] HTTP OPTIONS "/api/v1/parsedLog"
+2025-12-24 21:23:29.597 [parallel-3] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [15c72fe6-391] Completed 200 OK
+2025-12-24 21:23:29.599 [parallel-4] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 21:23:29.600 [reactor-http-nio-4] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [15c72fe6-393] HTTP GET "/api/v1/parsedLog"
+2025-12-24 21:23:29.602 [parallel-4] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [a99c04f5-392] Completed 200 OK
+2025-12-24 21:23:29.605 [parallel-1] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 21:23:29.610 [parallel-1] INFO com.safeops.api_gateway.filter.ClientIpGatewayFilterFactory - 🌐 Client IP extracted: 127.0.0.1 for http://localhost:9090/api/v1/parsedLog (Remote: 0:0:0:0:0:0:0:1)
+2025-12-24 21:23:29.744 [reactor-http-nio-4] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [15c72fe6-393] Completed 200 OK
+2025-12-24 21:23:29.748 [reactor-http-nio-4] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [15c72fe6-394] HTTP GET "/api/v1/parsedLog"
+2025-12-24 21:23:29.749 [parallel-2] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 21:23:29.754 [parallel-2] INFO com.safeops.api_gateway.filter.ClientIpGatewayFilterFactory - 🌐 Client IP extracted: 127.0.0.1 for http://localhost:9090/api/v1/parsedLog (Remote: 0:0:0:0:0:0:0:1)
+2025-12-24 21:23:29.806 [reactor-http-nio-3] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [0b8ddb56-395] HTTP GET "/api/setup/check"
+2025-12-24 21:23:29.819 [parallel-3] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 21:23:29.826 [parallel-3] INFO com.safeops.api_gateway.filter.ClientIpGatewayFilterFactory - 🌐 Client IP extracted: 127.0.0.1 for http://localhost:9090/api/setup/check (Remote: 0:0:0:0:0:0:0:1)
+2025-12-24 21:23:30.177 [reactor-http-nio-4] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [15c72fe6-394] Completed 200 OK
+2025-12-24 21:23:31.844 [reactor-http-nio-3] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [0b8ddb56-395] Completed 403 FORBIDDEN
+2025-12-24 21:24:03.269 [reactor-http-nio-1] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [30cf38ed-396] HTTP GET "/api/setup/check"
+2025-12-24 21:24:03.278 [parallel-4] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 21:24:03.282 [parallel-4] INFO com.safeops.api_gateway.filter.ClientIpGatewayFilterFactory - 🌐 Client IP extracted: 127.0.0.1 for http://localhost:9090/api/setup/check (Remote: 0:0:0:0:0:0:0:1)
+2025-12-24 21:24:03.342 [reactor-http-nio-1] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [30cf38ed-396] Completed 403 FORBIDDEN
+2025-12-24 21:24:08.198 [reactor-http-nio-3] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [ffbfc35b-397] HTTP OPTIONS "/api/logs?page=0&size=20&sortBy=startedAt&direction=DESC"
+2025-12-24 21:24:08.198 [reactor-http-nio-2] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [ce2e9713-398] HTTP OPTIONS "/api/logs?page=0&size=20&sortBy=startedAt&direction=DESC"
+2025-12-24 21:24:08.203 [parallel-1] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 21:24:08.205 [parallel-1] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [ce2e9713-398] Completed 200 OK
+2025-12-24 21:24:08.207 [parallel-2] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 21:24:08.209 [reactor-http-nio-2] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [ce2e9713-399] HTTP GET "/api/logs?page=0&size=20&sortBy=startedAt&direction=DESC"
+2025-12-24 21:24:08.209 [parallel-2] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [ffbfc35b-397] Completed 200 OK
+2025-12-24 21:24:08.212 [parallel-3] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 21:24:08.214 [parallel-3] INFO com.safeops.api_gateway.filter.ClientIpGatewayFilterFactory - 🌐 Client IP extracted: 127.0.0.1 for http://localhost:9090/api/logs?page=0&size=20&sortBy=startedAt&direction=DESC (Remote: 0:0:0:0:0:0:0:1)
+2025-12-24 21:24:08.298 [reactor-http-nio-1] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [30cf38ed-400] HTTP GET "/api/setup/check"
+2025-12-24 21:24:08.301 [parallel-4] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 21:24:08.302 [parallel-4] INFO com.safeops.api_gateway.filter.ClientIpGatewayFilterFactory - 🌐 Client IP extracted: 127.0.0.1 for http://localhost:9090/api/setup/check (Remote: 0:0:0:0:0:0:0:1)
+2025-12-24 21:24:08.636 [reactor-http-nio-1] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [30cf38ed-400] Completed 403 FORBIDDEN
+2025-12-24 21:24:09.615 [reactor-http-nio-2] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [e7f0c717-401] HTTP GET "/api/auth/me"
+2025-12-24 21:24:09.617 [parallel-1] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 21:24:09.622 [parallel-1] INFO com.safeops.api_gateway.filter.ClientIpGatewayFilterFactory - 🌐 Client IP extracted: ::1 for http://localhost:9090/api/auth/me (Remote: 127.0.0.1)
+2025-12-24 21:24:09.837 [reactor-http-nio-2] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [e7f0c717-401] Completed 200 OK
+2025-12-24 21:24:09.962 [reactor-http-nio-1] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [30cf38ed-402] HTTP GET "/api/auth/me"
+2025-12-24 21:24:09.967 [parallel-2] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 21:24:09.969 [parallel-2] INFO com.safeops.api_gateway.filter.ClientIpGatewayFilterFactory - 🌐 Client IP extracted: ::1 for http://localhost:9090/api/auth/me (Remote: 0:0:0:0:0:0:0:1)
+2025-12-24 21:24:10.042 [reactor-http-nio-1] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [30cf38ed-402] Completed 200 OK
+2025-12-24 21:24:10.138 [reactor-http-nio-3] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [ffbfc35b-403] HTTP GET "/api/logs?page=0&size=20&sortBy=startedAt&direction=DESC"
+2025-12-24 21:24:10.140 [parallel-3] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 21:24:10.143 [parallel-3] INFO com.safeops.api_gateway.filter.ClientIpGatewayFilterFactory - 🌐 Client IP extracted: 127.0.0.1 for http://localhost:9090/api/logs?page=0&size=20&sortBy=startedAt&direction=DESC (Remote: 0:0:0:0:0:0:0:1)
+2025-12-24 21:24:10.175 [reactor-http-nio-2] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [ce2e9713-399] Completed 200 OK
+2025-12-24 21:24:10.331 [reactor-http-nio-3] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [ffbfc35b-403] Completed 200 OK
+2025-12-24 21:24:13.531 [reactor-http-nio-3] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [ffbfc35b-404] HTTP OPTIONS "/api/logs/694c40790575d31bbdaf7a97"
+2025-12-24 21:24:13.532 [reactor-http-nio-2] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [ce2e9713-405] HTTP OPTIONS "/api/logs/694c40790575d31bbdaf7a97"
+2025-12-24 21:24:13.542 [parallel-4] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 21:24:13.543 [parallel-4] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [ffbfc35b-404] Completed 200 OK
+2025-12-24 21:24:13.549 [reactor-http-nio-3] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [ffbfc35b-406] HTTP GET "/api/logs/694c40790575d31bbdaf7a97"
+2025-12-24 21:24:13.561 [parallel-1] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 21:24:13.572 [parallel-2] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 21:24:13.574 [reactor-http-nio-1] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [30cf38ed-407] HTTP GET "/api/setup/check"
+2025-12-24 21:24:13.583 [parallel-2] INFO com.safeops.api_gateway.filter.ClientIpGatewayFilterFactory - 🌐 Client IP extracted: 127.0.0.1 for http://localhost:9090/api/logs/694c40790575d31bbdaf7a97 (Remote: 0:0:0:0:0:0:0:1)
+2025-12-24 21:24:13.586 [parallel-1] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [ce2e9713-405] Completed 200 OK
+2025-12-24 21:24:13.581 [parallel-3] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 21:24:13.598 [parallel-3] INFO com.safeops.api_gateway.filter.ClientIpGatewayFilterFactory - 🌐 Client IP extracted: 127.0.0.1 for http://localhost:9090/api/setup/check (Remote: 0:0:0:0:0:0:0:1)
+2025-12-24 21:24:13.623 [reactor-http-nio-1] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [30cf38ed-407] Completed 403 FORBIDDEN
+2025-12-24 21:24:13.706 [reactor-http-nio-3] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [ffbfc35b-406] Completed 200 OK
+2025-12-24 21:24:13.757 [reactor-http-nio-3] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [ffbfc35b-408] HTTP GET "/api/logs/694c40790575d31bbdaf7a97"
+2025-12-24 21:24:13.759 [parallel-4] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 21:24:13.771 [parallel-4] INFO com.safeops.api_gateway.filter.ClientIpGatewayFilterFactory - 🌐 Client IP extracted: 127.0.0.1 for http://localhost:9090/api/logs/694c40790575d31bbdaf7a97 (Remote: 0:0:0:0:0:0:0:1)
+2025-12-24 21:24:13.987 [reactor-http-nio-3] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [ffbfc35b-408] Completed 200 OK
+2025-12-24 21:24:17.910 [reactor-http-nio-3] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [bec5dacf-409] HTTP OPTIONS "/api/v1/parsedLog"
+2025-12-24 21:24:17.910 [reactor-http-nio-4] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [b9dabf05-410] HTTP OPTIONS "/api/v1/parsedLog"
+2025-12-24 21:24:17.915 [parallel-1] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 21:24:17.916 [parallel-1] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [b9dabf05-410] Completed 200 OK
+2025-12-24 21:24:17.918 [parallel-2] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 21:24:17.920 [parallel-2] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [bec5dacf-409] Completed 200 OK
+2025-12-24 21:24:18.104 [reactor-http-nio-1] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [9a0fa820-411] HTTP GET "/api/setup/check"
+2025-12-24 21:24:18.105 [parallel-3] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 21:24:18.116 [parallel-3] INFO com.safeops.api_gateway.filter.ClientIpGatewayFilterFactory - 🌐 Client IP extracted: 127.0.0.1 for http://localhost:9090/api/setup/check (Remote: 0:0:0:0:0:0:0:1)
+2025-12-24 21:24:18.152 [reactor-http-nio-3] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [bec5dacf-412] HTTP GET "/api/v1/parsedLog"
+2025-12-24 21:24:18.153 [parallel-4] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 21:24:18.155 [parallel-4] INFO com.safeops.api_gateway.filter.ClientIpGatewayFilterFactory - 🌐 Client IP extracted: 127.0.0.1 for http://localhost:9090/api/v1/parsedLog (Remote: 0:0:0:0:0:0:0:1)
+2025-12-24 21:24:18.664 [reactor-http-nio-3] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [bec5dacf-412] Completed 200 OK
+2025-12-24 21:24:18.870 [reactor-http-nio-3] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [bec5dacf-413] HTTP GET "/api/v1/parsedLog"
+2025-12-24 21:24:19.291 [parallel-1] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 21:24:19.292 [parallel-1] INFO com.safeops.api_gateway.filter.ClientIpGatewayFilterFactory - 🌐 Client IP extracted: 127.0.0.1 for http://localhost:9090/api/v1/parsedLog (Remote: 0:0:0:0:0:0:0:1)
+2025-12-24 21:24:19.614 [reactor-http-nio-1] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [9a0fa820-411] Completed 403 FORBIDDEN
+2025-12-24 21:24:19.638 [reactor-http-nio-3] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [bec5dacf-413] Completed 200 OK
+2025-12-24 21:24:23.300 [reactor-http-nio-1] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [9a0fa820-414] HTTP GET "/api/setup/check"
+2025-12-24 21:24:23.301 [parallel-2] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 21:24:23.305 [parallel-2] INFO com.safeops.api_gateway.filter.ClientIpGatewayFilterFactory - 🌐 Client IP extracted: 127.0.0.1 for http://localhost:9090/api/setup/check (Remote: 0:0:0:0:0:0:0:1)
+2025-12-24 21:24:23.332 [reactor-http-nio-1] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [9a0fa820-414] Completed 403 FORBIDDEN
+2025-12-24 21:24:51.728 [reactor-http-nio-2] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [f8fb6786-415] HTTP OPTIONS "/api/v1/logParsing/parseAndSave"
+2025-12-24 21:24:51.729 [parallel-3] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 21:24:51.730 [parallel-3] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [f8fb6786-415] Completed 200 OK
+2025-12-24 21:24:51.738 [reactor-http-nio-2] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [f8fb6786-416] HTTP POST "/api/v1/logParsing/parseAndSave"
+2025-12-24 21:24:51.739 [parallel-4] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 21:24:51.740 [parallel-4] INFO com.safeops.api_gateway.filter.ClientIpGatewayFilterFactory - 🌐 Client IP extracted: 127.0.0.1 for http://localhost:9090/api/v1/logParsing/parseAndSave (Remote: 0:0:0:0:0:0:0:1)
+2025-12-24 21:24:55.127 [reactor-http-nio-2] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [f8fb6786-416] Completed 201 CREATED
+2025-12-24 21:24:55.400 [reactor-http-nio-2] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [f8fb6786-417] HTTP OPTIONS "/api/v1/parsedLog/logId/gitlab-2231879797-fc574d"
+2025-12-24 21:24:55.405 [reactor-http-nio-3] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [4fc34cb6-418] HTTP OPTIONS "/api/v1/parsedLog/logId/gitlab-2231879797-fc574d"
+2025-12-24 21:24:55.407 [parallel-1] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 21:24:55.410 [parallel-1] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [f8fb6786-417] Completed 200 OK
+2025-12-24 21:24:55.413 [parallel-2] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 21:24:55.418 [parallel-2] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [4fc34cb6-418] Completed 200 OK
+2025-12-24 21:24:55.431 [reactor-http-nio-3] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [4fc34cb6-419] HTTP GET "/api/v1/parsedLog/logId/gitlab-2231879797-fc574d"
+2025-12-24 21:24:55.432 [parallel-3] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 21:24:55.434 [parallel-3] INFO com.safeops.api_gateway.filter.ClientIpGatewayFilterFactory - 🌐 Client IP extracted: 127.0.0.1 for http://localhost:9090/api/v1/parsedLog/logId/gitlab-2231879797-fc574d (Remote: 0:0:0:0:0:0:0:1)
+2025-12-24 21:24:55.447 [reactor-http-nio-4] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [9193c5a6-420] HTTP GET "/api/setup/check"
+2025-12-24 21:24:55.448 [parallel-4] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 21:24:55.450 [parallel-4] INFO com.safeops.api_gateway.filter.ClientIpGatewayFilterFactory - 🌐 Client IP extracted: 127.0.0.1 for http://localhost:9090/api/setup/check (Remote: 0:0:0:0:0:0:0:1)
+2025-12-24 21:24:55.491 [reactor-http-nio-4] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [9193c5a6-420] Completed 403 FORBIDDEN
+2025-12-24 21:24:55.539 [reactor-http-nio-3] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [4fc34cb6-419] Completed 200 OK
+2025-12-24 21:24:55.545 [reactor-http-nio-3] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [4fc34cb6-421] HTTP GET "/api/v1/parsedLog/logId/gitlab-2231879797-fc574d"
+2025-12-24 21:24:55.547 [reactor-http-nio-2] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [f8fb6786-422] HTTP OPTIONS "/api/v1/secretDetection/parsedLog/logId/2"
+2025-12-24 21:24:55.547 [parallel-1] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 21:24:55.549 [parallel-2] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 21:24:55.550 [parallel-1] INFO com.safeops.api_gateway.filter.ClientIpGatewayFilterFactory - 🌐 Client IP extracted: 127.0.0.1 for http://localhost:9090/api/v1/parsedLog/logId/gitlab-2231879797-fc574d (Remote: 0:0:0:0:0:0:0:1)
+2025-12-24 21:24:55.551 [parallel-2] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [f8fb6786-422] Completed 200 OK
+2025-12-24 21:24:55.559 [reactor-http-nio-2] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [f8fb6786-423] HTTP GET "/api/v1/secretDetection/parsedLog/logId/2"
+2025-12-24 21:24:55.564 [parallel-3] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 21:24:55.566 [parallel-3] INFO com.safeops.api_gateway.filter.ClientIpGatewayFilterFactory - 🌐 Client IP extracted: 127.0.0.1 for http://localhost:9090/api/v1/secretDetection/parsedLog/logId/2 (Remote: 0:0:0:0:0:0:0:1)
+2025-12-24 21:24:55.675 [reactor-http-nio-3] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [4fc34cb6-421] Completed 200 OK
+2025-12-24 21:24:55.745 [reactor-http-nio-2] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [f8fb6786-423] Completed 200 OK
+2025-12-24 21:24:55.750 [reactor-http-nio-2] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [f8fb6786-424] HTTP GET "/api/v1/secretDetection/parsedLog/logId/2"
+2025-12-24 21:24:55.751 [parallel-4] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 21:24:55.756 [parallel-4] INFO com.safeops.api_gateway.filter.ClientIpGatewayFilterFactory - 🌐 Client IP extracted: 127.0.0.1 for http://localhost:9090/api/v1/secretDetection/parsedLog/logId/2 (Remote: 0:0:0:0:0:0:0:1)
+2025-12-24 21:24:55.802 [reactor-http-nio-2] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [f8fb6786-424] Completed 200 OK
+2025-12-24 21:28:13.854 [SpringApplicationShutdownHook] DEBUG org.springframework.scheduling.concurrent.ThreadPoolTaskExecutor - Shutting down ExecutorService 'applicationTaskExecutor'

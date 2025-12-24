@@ -1,5 +1,6 @@
 package com.safeops.logcollector.service;
 
+import com.safeops.logcollector.dto.message.LogMessage;
 import com.safeops.logcollector.dto.request.LogUploadRequest;
 import com.safeops.logcollector.dto.response.LogResponse;
 import com.safeops.logcollector.exception.LogNotFoundException;
@@ -267,30 +268,49 @@ public class LogCollectorService {
 
     /**
      * Send log to parser queue via RabbitMQ
+     * Sends a properly formatted LogMessage with all required fields including rawLog
      */
-
-    private void sendToParserQueue(LogDocument log) {
+    private void sendToParserQueue(LogDocument logDoc) {
         try {
-            // Au lieu d'envoyer l'objet complet, envoyer juste les infos essentielles
-            Map<String, Object> message = Map.of(
-                    "logId", log.getLogId(),
-                    "id", log.getId(),
-                    "platform", log.getPlatform().name(),
-                    "repository", log.getRepository()
-            );
+            // Extract pipelineId from metadata or use logId
+            String pipelineId = logDoc.getLogId();
+            if (logDoc.getMetadata() != null) {
+                Object runId = logDoc.getMetadata().get("runId");
+                Object pipelineIdObj = logDoc.getMetadata().get("pipelineId");
+                if (runId != null) {
+                    pipelineId = runId.toString();
+                } else if (pipelineIdObj != null) {
+                    pipelineId = pipelineIdObj.toString();
+                }
+            }
 
+            // Build LogMessage matching microservice1's expected format
+            LogMessage message = LogMessage.builder()
+                    .rawLog(logDoc.getRawLog())  // CRITICAL: rawLog is required for parsing
+                    .platform(logDoc.getPlatform().name())  // "GITHUB_ACTIONS", "GITLAB_CI", "JENKINS"
+                    .logId(logDoc.getLogId())
+                    .projectName(logDoc.getRepository())
+                    .branch(logDoc.getBranch())
+                    .commitSha(logDoc.getCommit())
+                    .pipelineId(pipelineId)
+                    .keycloakId(null)  // Can be set if available from context
+                    .build();
+
+            // Send to exchange with routing key matching the binding pattern
             rabbitTemplate.convertAndSend(
                     "logs.exchange",
-                    "logs.collected." + log.getPlatform().name().toLowerCase(),
+                    "logs.collected." + logDoc.getPlatform().name().toLowerCase(),
                     message
             );
-//            log.info("Log sent to parser queue: {}", log.getLogId());
-            System.out.println("Log sent to parser queue: {}" + log.getLogId());
+
+            log.info("✅ Log sent to parser queue: logId={}, platform={}, routingKey=logs.collected.{}",
+                    logDoc.getLogId(), logDoc.getPlatform().name(), logDoc.getPlatform().name().toLowerCase());
         } catch (Exception e) {
-//            log.error("Failed to send log to parser queue: {}", log.getLogId(), e);
-            System.out.println("Failed to send log to parser queue: {}" + log.getLogId() + ", " + e);
+            log.error("❌ Failed to send log to parser queue: logId={}, error={}",
+                    logDoc.getLogId(), e.getMessage(), e);
 
             // Don't throw exception - log is already saved
+            // Consider implementing retry mechanism or dead letter queue
         }
     }
 
