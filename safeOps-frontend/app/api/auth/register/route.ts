@@ -54,41 +54,33 @@ export async function POST(request: NextRequest) {
       )
     }
 
-    // Spring Boot register returns: { message, username, email, roles, emailVerified }
-    // Check if email verification is required
-    const emailVerified = data.emailVerified !== false
-    
-    // Only auto-login if email is already verified
-    if (emailVerified) {
-      try {
-        const loginResponse = await fetch(`${API_BASE_URL}${API_ENDPOINTS.LOGIN}`, {
-          method: "POST",
-          headers: createApiHeaders(request),
-          body: JSON.stringify({ username, password }),
-        })
+    // Auto-login after registration (verification disabled by default)
+    try {
+      const loginResponse = await fetch(`${API_BASE_URL}${API_ENDPOINTS.LOGIN}`, {
+        method: "POST",
+        headers: createApiHeaders(request),
+        body: JSON.stringify({ username, password }),
+      })
 
-        if (loginResponse.ok) {
-          const loginData = await loginResponse.json()
-          // Return token from login
-          return NextResponse.json({
-            token: loginData.token,
-            user: {
-              id: data.username,
-              username: data.username,
-              email: data.email,
-              fullName: fullName,
-            },
-            roles: data.roles,
-            emailVerified: true,
-          }, { status: 201 })
-        }
-      } catch (loginError) {
-        console.error("Auto-login after registration failed:", loginError)
-        // Continue to return registration success without token
+      if (loginResponse.ok) {
+        const loginData = await loginResponse.json()
+        return NextResponse.json({
+          token: loginData.token,
+          user: {
+            id: data.username,
+            username: data.username,
+            email: data.email,
+            fullName: fullName,
+          },
+          roles: data.roles,
+        }, { status: 201 })
       }
+    } catch (loginError) {
+      console.error("Auto-login after registration failed:", loginError)
+      // Continue to return registration success without token
     }
 
-    // Return registration success (with emailVerified flag for frontend)
+    // Registration success without token
     return NextResponse.json({
       message: data.message || "Registration successful",
       user: {
@@ -98,7 +90,6 @@ export async function POST(request: NextRequest) {
         fullName: fullName,
       },
       roles: data.roles,
-      emailVerified: data.emailVerified !== false, // Pass emailVerified flag
     }, { status: 201 })
   } catch (error) {
     console.error("Registration error:", error)

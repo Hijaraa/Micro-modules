@@ -1,68 +1,180 @@
-[00:00:05.660] Server  WARN     ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead. Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
-[00:00:06.625] Server  LOG      ✓ Ready in 5.3s
-[00:01:22.018] Server  LOG      ○ Compiling / ...
-[00:01:27.931] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[00:01:28.830] Browser WARN    Image with src "http://localhost:3000/hero-1-p-800.webp" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: "auto"' or 'height: "auto"' to maintain the aspect ratio.
-[00:01:28.830] Browser WARN    Image with src "http://localhost:3000/Mentor-Phone-p-500.png" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: "auto"' or 'height: "auto"' to maintain the aspect ratio.
-[00:01:28.830] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
-[00:01:28.830] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/","route":"/"}
-[00:01:28.830] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/ color: rgb(120, 120, 120) color: inherit {"dp":"/","o":"http://localhost:3000/","r":"","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1765649555446}
-[00:01:35.455] Browser WARN    Detected `scroll-behavior: smooth` on the `<html>` element. To disable smooth scrolling during route transitions, add `data-scroll-behavior="smooth"` to your <html> element. Learn more: https://nextjs.org/docs/messages/missing-data-scroll-behavior
-[00:01:35.455] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/register color: rgb(120, 120, 120) color: inherit {"dp":"/register","o":"http://localhost:3000/register","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1765649562075}
-[00:01:38.203] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/ color: rgb(120, 120, 120) color: inherit {"dp":"/","o":"http://localhost:3000/","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1765649564741}
-[00:01:52.806] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/register color: rgb(120, 120, 120) color: inherit {"dp":"/register","o":"http://localhost:3000/register","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1765649579429}
-[00:01:56.496] Browser LOG     Auth page - Token exists, skipping setup check
-[00:01:56.496] Browser LOG     Auth page - Token exists, skipping setup check
-[00:01:56.496] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/auth color: rgb(120, 120, 120) color: inherit {"dp":"/auth","o":"http://localhost:3000/auth","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1765649583068}
-[00:02:22.284] Browser LOG     Login successful, token stored, redirecting...
-[00:02:26.389] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[00:02:26.969] Browser LOG     Dashboard layout - 🔍 Initial check - Token: EXISTS (199 chars)
-[00:02:26.969] Browser LOG     Dashboard layout - ✅ Token found, SKIPPING setup check
-[00:02:27.088] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
-[00:02:27.088] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/dashboard/logs","route":"/dashboard/logs"}
-[00:02:27.088] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/logs color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/logs","o":"http://localhost:3000/dashboard/logs","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1765649613720}
-[00:02:38.830] Browser WARN    Detected `scroll-behavior: smooth` on the `<html>` element. To disable smooth scrolling during route transitions, add `data-scroll-behavior="smooth"` to your <html> element. Learn more: https://nextjs.org/docs/messages/missing-data-scroll-behavior
-[00:02:38.830] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/parsed-logs color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/parsed-logs","o":"http://localhost:3000/dashboard/parsed-logs","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1765649625351}
-[00:02:59.775] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/secret-detections color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/secret-detections","o":"http://localhost:3000/dashboard/secret-detections","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1765649646205}
-[00:03:07.170] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/parsed-logs color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/parsed-logs","o":"http://localhost:3000/dashboard/parsed-logs","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1765649653700}
-[00:03:14.682] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/parsed-logs/parse color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/parsed-logs/parse","o":"http://localhost:3000/dashboard/parsed-logs/parse","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1765649661221}
-[00:03:29.144] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/parsed-logs color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/parsed-logs","o":"http://localhost:3000/dashboard/parsed-logs","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1765649675641}
-[00:03:35.333] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/parsed-logs/parse color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/parsed-logs/parse","o":"http://localhost:3000/dashboard/parsed-logs/parse","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1765649681905}
-[00:03:48.626] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/secret-detections color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/secret-detections","o":"http://localhost:3000/dashboard/secret-detections","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1765649695155}
-[00:03:53.458] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/secret-detections/create color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/secret-detections/create","o":"http://localhost:3000/dashboard/secret-detections/create","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1765649699978}
-[00:03:59.352] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/logs/upload color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/logs/upload","o":"http://localhost:3000/dashboard/logs/upload","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1765649705974}
-[00:04:04.099] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/admin color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/admin","o":"http://localhost:3000/dashboard/admin","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1765649710728}
-[00:04:04.483] Browser LOG     fetchUsers - Fetching from: /api/admin/users
-[00:04:04.483] Browser LOG     fetchUsers - Token exists: true
-[00:04:04.483] Browser LOG     fetchUsers - Fetching from: /api/admin/users
-[00:04:04.483] Browser LOG     fetchUsers - Token exists: true
-[00:04:04.882] Server  LOG     Admin users API - Fetching from gateway: "http://localhost:9090/api/admin/users"
-[00:04:04.893] Server  LOG     Admin users API - API_BASE_URL: "http://localhost:9090"
-[00:04:05.048] Server  LOG     Admin users API - Response status: 200
-[00:04:05.053] Server  LOG     Admin users API - Response ok: true
-[00:04:05.072] Server  LOG     Admin users API - Response headers: {}
-[00:04:05.075] Server  LOG     Admin users API - Response data: [{...},{...}]
-[00:04:05.129] Server  LOG     Admin users API - Fetching from gateway: "http://localhost:9090/api/admin/users"
-[00:04:05.133] Server  LOG     Admin users API - API_BASE_URL: "http://localhost:9090"
-[00:04:05.277] Browser LOG     fetchUsers - Response status: 200
-[00:04:05.277] Browser LOG     fetchUsers - Response ok: true
-[00:04:05.277] Browser LOG     fetchUsers - Success, received users: 2
-[00:04:05.434] Server  LOG     Admin users API - Response status: 200
-[00:04:05.440] Server  LOG     Admin users API - Response ok: true
-[00:04:05.442] Server  LOG     Admin users API - Response headers: {}
-[00:04:05.455] Server  LOG     Admin users API - Response data: [{...},{...}]
-[00:04:05.648] Browser LOG     fetchUsers - Response status: 200
-[00:04:05.648] Browser LOG     fetchUsers - Response ok: true
-[00:04:05.648] Browser LOG     fetchUsers - Success, received users: 2
-[00:04:08.790] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/profile color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/profile","o":"http://localhost:3000/dashboard/profile","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1765649715416}
-[00:04:18.847] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[00:04:19.268] Browser LOG     Dashboard layout - 🔍 Initial check - Token: EXISTS (199 chars)
-[00:04:19.268] Browser LOG     Dashboard layout - ✅ Token found, SKIPPING setup check
-[00:04:19.268] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
-[00:04:19.268] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/dashboard/profile","route":"/dashboard/profile"}
-[00:04:19.268] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/profile color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/profile","o":"http://localhost:3000/dashboard/profile","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1765649725886}
-[00:04:22.664] Browser WARN    Detected `scroll-behavior: smooth` on the `<html>` element. To disable smooth scrolling during route transitions, add `data-scroll-behavior="smooth"` to your <html> element. Learn more: https://nextjs.org/docs/messages/missing-data-scroll-behavior
-[00:04:22.664] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/parsed-logs color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/parsed-logs","o":"http://localhost:3000/dashboard/parsed-logs","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1765649729162}
-[00:04:25.113] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/secret-detections color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/secret-detections","o":"http://localhost:3000/dashboard/secret-detections","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1765649731563}
-[00:04:30.655] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/logs color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/logs","o":"http://localhost:3000/dashboard/logs","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1765649737151}
-[00:06:51.744] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/secret-detections color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/secret-detections","o":"http://localhost:3000/dashboard/secret-detections","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1765649878278}
+[00:00:03.999] Server  WARN     ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead. Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+[00:00:08.699] Server  LOG      ✓ Ready in 7.4s
+[00:00:23.412] Server  LOG      ○ Compiling / ...
+[00:00:30.971] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:00:32.287] Browser WARN    Image with src "http://localhost:3000/hero-1-p-800.webp" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: "auto"' or 'height: "auto"' to maintain the aspect ratio.
+[00:00:32.288] Browser WARN    Image with src "http://localhost:3000/Mentor-Phone-p-500.png" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: "auto"' or 'height: "auto"' to maintain the aspect ratio.
+[00:00:32.288] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
+[00:00:32.288] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/","route":"/"}
+[00:00:32.288] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/ color: rgb(120, 120, 120) color: inherit {"dp":"/","o":"http://localhost:3000/","r":"","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1766599380408}
+[00:00:35.591] Browser WARN    Detected `scroll-behavior: smooth` on the `<html>` element. To disable smooth scrolling during route transitions, add `data-scroll-behavior="smooth"` to your <html> element. Learn more: https://nextjs.org/docs/messages/missing-data-scroll-behavior
+[00:00:35.591] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/register color: rgb(120, 120, 120) color: inherit {"dp":"/register","o":"http://localhost:3000/register","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1766599384248}
+[00:00:42.133] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/register/form?role=DEVELOPER color: rgb(120, 120, 120) color: inherit {"dp":"/register/form","o":"http://localhost:3000/register/form?role=DEVELOPER","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1766599390790}
+[00:30:44.505] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:30:45.482] Browser WARN    Image with src "http://localhost:3000/hero-1-p-800.webp" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: "auto"' or 'height: "auto"' to maintain the aspect ratio.
+[00:30:45.482] Browser WARN    Image with src "http://localhost:3000/Mentor-Phone-p-500.png" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: "auto"' or 'height: "auto"' to maintain the aspect ratio.
+[00:30:45.482] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
+[00:30:45.482] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/","route":"/"}
+[00:30:45.482] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/ color: rgb(120, 120, 120) color: inherit {"dp":"/","o":"http://localhost:3000/","r":"","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1766601194133}
+[00:30:48.413] Browser WARN    Detected `scroll-behavior: smooth` on the `<html>` element. To disable smooth scrolling during route transitions, add `data-scroll-behavior="smooth"` to your <html> element. Learn more: https://nextjs.org/docs/messages/missing-data-scroll-behavior
+[00:30:48.413] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/register color: rgb(120, 120, 120) color: inherit {"dp":"/register","o":"http://localhost:3000/register","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1766601197013}
+[00:30:51.968] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/register/form?role=DEVELOPER color: rgb(120, 120, 120) color: inherit {"dp":"/register/form","o":"http://localhost:3000/register/form?role=DEVELOPER","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1766601200596}
+[00:31:11.486] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:31:11.931] Browser WARN    Image with src "http://localhost:3000/hero-1-p-800.webp" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: "auto"' or 'height: "auto"' to maintain the aspect ratio.
+[00:31:11.931] Browser WARN    Image with src "http://localhost:3000/Mentor-Phone-p-500.png" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: "auto"' or 'height: "auto"' to maintain the aspect ratio.
+[00:31:11.931] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
+[00:31:11.931] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/","route":"/"}
+[00:31:11.931] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/ color: rgb(120, 120, 120) color: inherit {"dp":"/","o":"http://localhost:3000/","r":"","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1766601220589}
+[00:31:13.570] Browser WARN    Detected `scroll-behavior: smooth` on the `<html>` element. To disable smooth scrolling during route transitions, add `data-scroll-behavior="smooth"` to your <html> element. Learn more: https://nextjs.org/docs/messages/missing-data-scroll-behavior
+[00:31:13.570] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/register color: rgb(120, 120, 120) color: inherit {"dp":"/register","o":"http://localhost:3000/register","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1766601222227}
+[00:31:15.108] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/register/form?role=DEVELOPER color: rgb(120, 120, 120) color: inherit {"dp":"/register/form","o":"http://localhost:3000/register/form?role=DEVELOPER","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1766601223763}
+[00:36:48.270] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:36:49.127] Browser WARN    Image with src "http://localhost:3000/hero-1-p-800.webp" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: "auto"' or 'height: "auto"' to maintain the aspect ratio.
+[00:36:49.127] Browser WARN    Image with src "http://localhost:3000/Mentor-Phone-p-500.png" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: "auto"' or 'height: "auto"' to maintain the aspect ratio.
+[00:36:49.127] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
+[00:36:49.127] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/","route":"/"}
+[00:36:49.127] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/ color: rgb(120, 120, 120) color: inherit {"dp":"/","o":"http://localhost:3000/","r":"","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1766601557778}
+[00:36:51.598] Browser WARN    Detected `scroll-behavior: smooth` on the `<html>` element. To disable smooth scrolling during route transitions, add `data-scroll-behavior="smooth"` to your <html> element. Learn more: https://nextjs.org/docs/messages/missing-data-scroll-behavior
+[00:36:51.598] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/register color: rgb(120, 120, 120) color: inherit {"dp":"/register","o":"http://localhost:3000/register","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1766601560253}
+[00:36:53.805] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/register/form?role=DEVELOPER color: rgb(120, 120, 120) color: inherit {"dp":"/register/form","o":"http://localhost:3000/register/form?role=DEVELOPER","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1766601562443}
+[00:38:28.996] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:38:29.755] Browser WARN    Image with src "http://localhost:3000/hero-1-p-800.webp" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: "auto"' or 'height: "auto"' to maintain the aspect ratio.
+[00:38:29.756] Browser WARN    Image with src "http://localhost:3000/Mentor-Phone-p-500.png" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: "auto"' or 'height: "auto"' to maintain the aspect ratio.
+[00:38:29.756] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
+[00:38:29.756] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/","route":"/"}
+[00:38:29.756] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/ color: rgb(120, 120, 120) color: inherit {"dp":"/","o":"http://localhost:3000/","r":"","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1766601658398}
+[00:38:31.227] Browser WARN    Detected `scroll-behavior: smooth` on the `<html>` element. To disable smooth scrolling during route transitions, add `data-scroll-behavior="smooth"` to your <html> element. Learn more: https://nextjs.org/docs/messages/missing-data-scroll-behavior
+[00:38:31.227] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/register color: rgb(120, 120, 120) color: inherit {"dp":"/register","o":"http://localhost:3000/register","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1766601659883}
+[00:44:25.786] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:44:27.154] Browser WARN    Image with src "http://localhost:3000/hero-1-p-800.webp" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: "auto"' or 'height: "auto"' to maintain the aspect ratio.
+[00:44:27.154] Browser WARN    Image with src "http://localhost:3000/Mentor-Phone-p-500.png" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: "auto"' or 'height: "auto"' to maintain the aspect ratio.
+[00:44:27.154] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
+[00:44:27.154] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/","route":"/"}
+[00:44:27.154] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/ color: rgb(120, 120, 120) color: inherit {"dp":"/","o":"http://localhost:3000/","r":"","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1766602015804}
+[00:44:28.829] Browser WARN    Detected `scroll-behavior: smooth` on the `<html>` element. To disable smooth scrolling during route transitions, add `data-scroll-behavior="smooth"` to your <html> element. Learn more: https://nextjs.org/docs/messages/missing-data-scroll-behavior
+[00:44:28.830] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/register color: rgb(120, 120, 120) color: inherit {"dp":"/register","o":"http://localhost:3000/register","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1766602017477}
+[00:44:47.270] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/register/form?role=DEVELOPER color: rgb(120, 120, 120) color: inherit {"dp":"/register/form","o":"http://localhost:3000/register/form?role=DEVELOPER","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1766602035894}
+[00:46:27.900] Server  LOG      ○ Compiling /api/auth/verify-email ...
+[00:46:34.039] Server  LOG      ○ Compiling /auth ...
+[00:46:38.041] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:46:38.850] Browser LOG     Auth page - Token exists, skipping setup check
+[00:46:38.850] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
+[00:46:38.850] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/auth","route":"/auth"}
+[00:46:38.850] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/auth?tab=login color: rgb(120, 120, 120) color: inherit {"dp":"/auth","o":"http://localhost:3000/auth?tab=login","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1766602147506}
+[00:47:20.215] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:47:20.664] Browser LOG     Dashboard layout - 🔍 Initial check - Token: EXISTS (203 chars)
+[00:47:20.664] Browser LOG     Dashboard layout - ✅ Token found, SKIPPING setup check
+[00:47:20.807] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
+[00:47:20.807] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/dashboard/logs","route":"/dashboard/logs"}
+[00:47:20.807] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/logs color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/logs","o":"http://localhost:3000/dashboard/logs","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1766602189459}
+[00:48:58.925] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:48:59.430] Browser WARN    Image with src "http://localhost:3000/hero-1-p-800.webp" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: "auto"' or 'height: "auto"' to maintain the aspect ratio.
+[00:48:59.431] Browser WARN    Image with src "http://localhost:3000/Mentor-Phone-p-500.png" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: "auto"' or 'height: "auto"' to maintain the aspect ratio.
+[00:48:59.431] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
+[00:48:59.431] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/","route":"/"}
+[00:48:59.431] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/ color: rgb(120, 120, 120) color: inherit {"dp":"/","o":"http://localhost:3000/","r":"","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1766602288079}
+[00:49:00.818] Browser WARN    Detected `scroll-behavior: smooth` on the `<html>` element. To disable smooth scrolling during route transitions, add `data-scroll-behavior="smooth"` to your <html> element. Learn more: https://nextjs.org/docs/messages/missing-data-scroll-behavior
+[00:49:00.819] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/register color: rgb(120, 120, 120) color: inherit {"dp":"/register","o":"http://localhost:3000/register","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1766602289465}
+[00:54:19.377] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:54:22.232] Browser WARN    Image with src "http://localhost:3000/hero-1-p-800.webp" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: "auto"' or 'height: "auto"' to maintain the aspect ratio.
+[00:54:22.232] Browser WARN    Image with src "http://localhost:3000/Mentor-Phone-p-500.png" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: "auto"' or 'height: "auto"' to maintain the aspect ratio.
+[00:54:22.596] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
+[00:54:22.596] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/","route":"/"}
+[00:54:22.596] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/ color: rgb(120, 120, 120) color: inherit {"dp":"/","o":"http://localhost:3000/","r":"","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1766602610133}
+[00:54:31.543] Browser WARN    Detected `scroll-behavior: smooth` on the `<html>` element. To disable smooth scrolling during route transitions, add `data-scroll-behavior="smooth"` to your <html> element. Learn more: https://nextjs.org/docs/messages/missing-data-scroll-behavior
+[00:54:31.543] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/register color: rgb(120, 120, 120) color: inherit {"dp":"/register","o":"http://localhost:3000/register","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1766602620198}
+[00:54:40.134] Server  LOG      ○ Compiling /setup ...
+[00:54:42.264] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:54:42.440] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
+[00:54:42.440] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/setup","route":"/setup"}
+[00:54:42.440] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/setup color: rgb(120, 120, 120) color: inherit {"dp":"/setup","o":"http://localhost:3000/setup","r":"","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1766602631089}
+[00:54:43.577] Browser LOG     Setup check response: {"adminCount":0,"message":"No admin found. Please create the first admin account.","needsSetup":true}
+[00:54:50.121] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:54:50.121] Browser WARN    Image with src "http://localhost:3000/hero-1-p-800.webp" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: "auto"' or 'height: "auto"' to maintain the aspect ratio.
+[00:54:50.121] Browser WARN    Image with src "http://localhost:3000/Mentor-Phone-p-500.png" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: "auto"' or 'height: "auto"' to maintain the aspect ratio.
+[00:54:50.121] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
+[00:54:50.121] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/","route":"/"}
+[00:54:50.121] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/ color: rgb(120, 120, 120) color: inherit {"dp":"/","o":"http://localhost:3000/","r":"","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1766602638583}
+[00:58:08.115] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:58:09.058] Browser WARN    Image with src "http://localhost:3000/hero-1-p-800.webp" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: "auto"' or 'height: "auto"' to maintain the aspect ratio.
+[00:58:09.058] Browser WARN    Image with src "http://localhost:3000/Mentor-Phone-p-500.png" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: "auto"' or 'height: "auto"' to maintain the aspect ratio.
+[00:58:09.058] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
+[00:58:09.058] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/","route":"/"}
+[00:58:09.059] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/ color: rgb(120, 120, 120) color: inherit {"dp":"/","o":"http://localhost:3000/","r":"","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1766602837716}
+[00:58:12.899] Browser WARN    Detected `scroll-behavior: smooth` on the `<html>` element. To disable smooth scrolling during route transitions, add `data-scroll-behavior="smooth"` to your <html> element. Learn more: https://nextjs.org/docs/messages/missing-data-scroll-behavior
+[00:58:12.899] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/register color: rgb(120, 120, 120) color: inherit {"dp":"/register","o":"http://localhost:3000/register","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1766602841495}
+[00:58:19.466] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/ color: rgb(120, 120, 120) color: inherit {"dp":"/","o":"http://localhost:3000/","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1766602848043}
+[01:01:12.058] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[01:01:12.590] Browser WARN    Image with src "http://localhost:3000/hero-1-p-800.webp" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: "auto"' or 'height: "auto"' to maintain the aspect ratio.
+[01:01:12.590] Browser WARN    Image with src "http://localhost:3000/Mentor-Phone-p-500.png" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: "auto"' or 'height: "auto"' to maintain the aspect ratio.
+[01:01:12.590] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
+[01:01:12.590] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/","route":"/"}
+[01:01:12.590] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/ color: rgb(120, 120, 120) color: inherit {"dp":"/","o":"http://localhost:3000/","r":"","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1766603021248}
+[01:01:16.025] Browser WARN    Detected `scroll-behavior: smooth` on the `<html>` element. To disable smooth scrolling during route transitions, add `data-scroll-behavior="smooth"` to your <html> element. Learn more: https://nextjs.org/docs/messages/missing-data-scroll-behavior
+[01:01:16.025] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/register color: rgb(120, 120, 120) color: inherit {"dp":"/register","o":"http://localhost:3000/register","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1766603024678}
+[01:01:18.542] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/register/form?role=DEVELOPER color: rgb(120, 120, 120) color: inherit {"dp":"/register/form","o":"http://localhost:3000/register/form?role=DEVELOPER","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1766603027194}
+[01:02:15.176] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[01:02:15.627] Browser LOG     Auth page - Token exists, skipping setup check
+[01:02:15.627] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
+[01:02:15.627] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/auth","route":"/auth"}
+[01:02:15.627] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/auth?tab=login color: rgb(120, 120, 120) color: inherit {"dp":"/auth","o":"http://localhost:3000/auth?tab=login","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1766603084283}
+[01:15:33.122] Server  LOG      ✓ Compiled in 6.6s
+[01:19:28.467] Server  LOG      ○ Compiling / ...
+[01:19:32.719] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[01:19:33.018] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
+[01:19:33.018] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/","route":"/"}
+[01:19:33.018] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/ color: rgb(120, 120, 120) color: inherit {"dp":"/","o":"http://localhost:3000/","r":"","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1766604121664}
+[01:19:35.017] Browser WARN    Image with src "http://localhost:3000/hero-1-p-800.webp" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: "auto"' or 'height: "auto"' to maintain the aspect ratio.
+[01:19:35.017] Browser WARN    Image with src "http://localhost:3000/Mentor-Phone-p-500.png" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: "auto"' or 'height: "auto"' to maintain the aspect ratio.
+[01:19:35.538] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[01:19:36.296] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
+[01:19:36.296] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/setup","route":"/setup"}
+[01:19:36.296] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/setup color: rgb(120, 120, 120) color: inherit {"dp":"/setup","o":"http://localhost:3000/setup","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1766604124383}
+[01:19:36.297] Browser LOG     Setup check response: {"adminCount":0,"message":"No admin found. Please create the first admin account.","needsSetup":true}
+[01:20:14.130] Server  LOG     Proxying to backend: "http://localhost:9090/api/setup/create-admin"
+[01:20:16.186] Browser LOG     ✅ Setup page - Admin token stored: eyJhbGciOiJIUzUxMiJ9.eyJyb2xlc...
+[01:20:16.186] Browser LOG     ✅ Setup page - Token length: 198
+[01:20:16.186] Browser LOG     ✅ Setup page - Token verified in localStorage: YES
+[01:20:20.271] Browser LOG     🚀 Setup page - Continue to Dashboard clicked
+[01:20:20.271] Browser LOG     🚀 Setup page - Token check: Token exists (198 chars)
+[01:20:20.271] Browser LOG     ✅ Setup page - Token verified, redirecting to dashboard...
+[01:20:20.272] Browser LOG     ✅ Setup page - Token preview: eyJhbGciOiJIUzUxMiJ9.eyJyb2xlc...
+[01:20:23.787] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[01:20:24.336] Browser LOG     Dashboard layout - 🔍 Initial check - Token: EXISTS (198 chars)
+[01:20:24.338] Browser LOG     Dashboard layout - ✅ Token found, SKIPPING setup check
+[01:20:24.390] Server  ERROR   Setup check failed with status: 403
+[01:20:26.392] Browser WARN    Detected `scroll-behavior: smooth` on the `<html>` element. To disable smooth scrolling during route transitions, add `data-scroll-behavior="smooth"` to your <html> element. Learn more: https://nextjs.org/docs/messages/missing-data-scroll-behavior
+[01:20:26.393] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
+[01:20:26.394] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/dashboard","route":"/dashboard"}
+[01:20:26.394] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/dashboard/logs","route":"/dashboard/logs"}
+[01:20:26.394] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard","o":"http://localhost:3000/dashboard","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1766604174791}
+[01:20:26.394] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/logs color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/logs","o":"http://localhost:3000/dashboard/logs","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1766604174793}
+[01:20:26.455] Server  ERROR   Setup check failed with status: 403
+[01:20:36.864] Server  ERROR   Setup check failed with status: 403
+[01:20:36.901] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/logs/collect color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/logs/collect","o":"http://localhost:3000/dashboard/logs/collect","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1766604185516}
+[01:20:49.294] Browser WARN    Jenkins jobs endpoint not available, returning empty array
+[01:20:49.294] Browser WARN    Jenkins jobs endpoint not available, returning empty array
+[01:21:32.526] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/webhooks color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/webhooks","o":"http://localhost:3000/dashboard/webhooks","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1766604241158}
+[01:21:32.776] Server  ERROR   Setup check failed with status: 403
+[01:25:53.754] Server  LOG      ○ Compiling /dashboard/webhooks/events ...
+[01:26:02.500] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/webhooks/events color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/webhooks/events","o":"http://localhost:3000/dashboard/webhooks/events","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1766604510444}
+[01:26:03.224] Server  ERROR   Setup check failed with status: 403
+[01:26:11.807] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/secret-detections color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/secret-detections","o":"http://localhost:3000/dashboard/secret-detections","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1766604520268}
+[01:26:12.136] Server  ERROR   Setup check failed with status: 403
+[01:26:16.404] Server  ERROR   Setup check failed with status: 403
+[01:26:16.420] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/webhooks color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/webhooks","o":"http://localhost:3000/dashboard/webhooks","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1766604525066}
+[01:26:18.399] Server  ERROR   Setup check failed with status: 403
+[01:26:18.604] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/secret-detections color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/secret-detections","o":"http://localhost:3000/dashboard/secret-detections","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1766604527102}
+[01:26:22.514] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/secret-detections/create color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/secret-detections/create","o":"http://localhost:3000/dashboard/secret-detections/create","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1766604530952}
+[01:26:22.555] Server  ERROR   Setup check failed with status: 403
+[01:26:26.957] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/webhooks color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/webhooks","o":"http://localhost:3000/dashboard/webhooks","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1766604535611}
+[01:26:27.009] Server  ERROR   Setup check failed with status: 403
+[01:26:29.190] Server  ERROR   Setup check failed with status: 403
+[01:26:29.494] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/webhooks/events color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/webhooks/events","o":"http://localhost:3000/dashboard/webhooks/events","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1766604537909}
+[01:29:12.858] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/webhooks color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/webhooks","o":"http://localhost:3000/dashboard/webhooks","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1766604701475}
+[01:29:12.946] Server  ERROR   Setup check failed with status: 403
+[01:30:47.027] Server  ERROR   Setup check failed with status: 403
+[01:30:47.183] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/webhooks/events color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/webhooks/events","o":"http://localhost:3000/dashboard/webhooks/events","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1766604795692}
+[01:32:56.222] Server  LOG      ○ Compiling /dashboard/logs/[id] ...
+[01:33:08.013] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/logs/694c40790575d31bbdaf7a97 color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/logs/[id]","o":"http://localhost:3000/dashboard/logs/694c40790575d31bbdaf7a97","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1766604936501}
+[01:33:08.148] Server  ERROR   Setup check failed with status: 403

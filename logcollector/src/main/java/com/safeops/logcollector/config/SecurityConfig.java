@@ -57,6 +57,12 @@ public class SecurityConfig {
                                 "/swagger-resources/**",
                                 "/webjars/**",
 
+                                // Landing/status page for initial setup
+                                "/",
+                                "/index.html",
+                                "/setup",
+                                "/setup/**",
+
                                 // Actuator (health check)
                                 "/actuator/health",
                                 "/actuator/info",

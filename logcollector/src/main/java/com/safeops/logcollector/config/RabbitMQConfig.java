@@ -46,6 +46,8 @@ public class RabbitMQConfig {
     public Queue logsParsedQueue() {
         return QueueBuilder.durable(logsParsed)
                 .withArgument("x-message-ttl", 3600000)
+                // Align with existing queue definition to avoid PRECONDITION_FAILED
+                .withArgument("x-max-length", 10000)
                 .build();
     }
 

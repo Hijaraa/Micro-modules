@@ -49,15 +49,9 @@ export default function LandingPage() {
 
   useEffect(() => {
     setMounted(true)
-    
-    // Check if user has token first - if yes, skip setup check
-    const token = localStorage.getItem("token")
-    if (token) {
-      setIsCheckingSetup(false)
-      return
-    }
-    
-    // No token - check if setup is needed
+
+    // Always check setup status first.
+    // If the database was reset but the browser still has an old token, we must redirect to /setup.
     const checkSetup = async () => {
       try {
         const response = await fetch("/api/setup/check", {
@@ -66,9 +60,16 @@ export default function LandingPage() {
         const data = await response.json()
         
         if (data.needsSetup === true) {
+          // Clear any stale auth state
+          localStorage.removeItem("token")
+          localStorage.removeItem("username")
+          localStorage.removeItem("rememberMe")
           window.location.href = "/setup"
           return
         }
+
+        // If setup is complete and user has a token, keep showing the landing page (marketing)
+        // (Dashboard redirects are handled elsewhere.)
       } catch (error) {
         window.location.href = "/setup"
       } finally {

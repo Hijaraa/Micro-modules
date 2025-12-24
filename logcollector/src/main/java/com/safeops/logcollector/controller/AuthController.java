@@ -16,11 +16,7 @@ import com.safeops.logcollector.service.UserMigrationService;
 import com.safeops.logcollector.service.UserService;
 import com.safeops.logcollector.service.VerificationService;
 import io.swagger.v3.oas.annotations.Operation;
-import io.swagger.v3.oas.annotations.media.Content;
-import io.swagger.v3.oas.annotations.media.ExampleObject;
 import io.swagger.v3.oas.annotations.media.Schema;
-import io.swagger.v3.oas.annotations.responses.ApiResponse;
-import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.servlet.http.HttpServletRequest;
@@ -35,7 +31,6 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.authentication.AuthenticationManager;
-import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
@@ -67,14 +62,16 @@ public class AuthController {
     private final UserService userService;
     private final AuditService auditService;
     private final EmailService emailService;
+    // authenticationManager is intentionally unused here (kept for future extension)
+    @SuppressWarnings("unused")
     private final AuthenticationManager authenticationManager;
     private final UserDetailsService userDetailsService;
     private final JwtUtil jwtUtil;
 
-    @Value("${app.security.email-verification-required:true}")
+    @Value("${app.security.email-verification-required:false}")
     private Boolean emailVerificationRequired;
 
-    @Value("${app.security.two-factor-required:true}")
+    @Value("${app.security.two-factor-required:false}")
     private Boolean twoFactorRequired;
 
     // ========================================
@@ -84,10 +81,21 @@ public class AuthController {
     @PostMapping("/register")
     @Operation(
             summary = "Register a new user",
-            description = "Creates a new user account with selected role (DEVELOPER, USER, or VIEWER). Email verification is required. 2FA is enabled by default."
+            description = "Creates a new user account with selected role (DEVELOPER, USER, or VIEWER). Verification is disabled by default."
     )
     public ResponseEntity<?> register(@Valid @RequestBody RegisterRequest request) {
         try {
+            // Block normal registration until the first admin is created via /api/setup/create-admin
+            long adminCount = userRepository.findAll().stream()
+                    .filter(u -> u.getRoles() != null && u.getRoles().contains(User.Role.ADMIN))
+                    .count();
+            if (adminCount == 0) {
+                return ResponseEntity.status(403).body(Map.of(
+                        "error", "System not set up",
+                        "message", "No admin account exists yet. Please complete initial setup at /setup (POST /api/setup/create-admin)."
+                ));
+            }
+
             // Check if username exists
             if (userRepository.existsByUsername(request.getUsername())) {
                 return ResponseEntity.badRequest().body(Map.of(
@@ -132,8 +140,10 @@ public class AuthController {
                     .fullName(request.getFullName())
                     .roles(List.of(selectedRole))
                     .enabled(true)
-                    .emailVerified(false) // Must verify email
-                    .twoFactorEnabled(true) // Default 2FA enabled - user can disable after accessing their space
+                    // Verification is disabled by default; users can login immediately.
+                    .emailVerified(true)
+                    .emailVerifiedAt(LocalDateTime.now())
+                    .twoFactorEnabled(false)
                     .accountNonExpired(true)
                     .accountNonLocked(true)
                     .credentialsNonExpired(true)
@@ -143,26 +153,14 @@ public class AuthController {
 
             userRepository.save(user);
 
-            // Send verification code
-            try {
-                verificationService.generateAndSendCode(user.getEmail(), VerificationCode.CodeType.REGISTRATION);
-                log.info("Verification code sent to: {}", user.getEmail());
-            } catch (Exception e) {
-                log.error("Failed to send verification code: {}", e.getMessage(), e);
-                return ResponseEntity.status(500).body(Map.of(
-                        "error", "Failed to send verification code",
-                        "message", "Account created but verification email could not be sent. Please contact support."
-                ));
-            }
-
             log.info("User registered: {} (email: {})", user.getUsername(), user.getEmail());
 
             return ResponseEntity.ok(Map.of(
-                    "message", "Registration successful. Please check your email for verification code.",
+                    "message", "Registration successful.",
                     "username", user.getUsername(),
                     "email", user.getEmail(),
-                    "emailVerified", false,
-                    "requiresVerification", true
+                    "emailVerified", true,
+                    "requiresVerification", false
             ));
 
         } catch (Exception e) {
@@ -239,13 +237,14 @@ public class AuthController {
                 ));
             }
 
-            // Check 2FA - only require if explicitly enabled (not null and true)
-            boolean twoFactorEnabled = user.getTwoFactorEnabled() != null && user.getTwoFactorEnabled();
-            log.debug("2FA check for user {}: enabled={}, twoFactorEnabled={}", 
-                    user.getUsername(), user.getTwoFactorEnabled(), twoFactorEnabled);
-            
-            if (twoFactorEnabled && request.getVerificationCode() == null) {
-                // Send 2FA code - only when 2FA is enabled
+            // Check 2FA (disabled by default)
+            boolean twoFactorEnabledForUser = user.getTwoFactorEnabled() != null && user.getTwoFactorEnabled();
+            boolean enforceTwoFactor = Boolean.TRUE.equals(twoFactorRequired) && twoFactorEnabledForUser;
+            log.debug("2FA check for user {}: required={}, userEnabled={}, enforce={}",
+                    user.getUsername(), twoFactorRequired, user.getTwoFactorEnabled(), enforceTwoFactor);
+
+            if (enforceTwoFactor && request.getVerificationCode() == null) {
+                // Send 2FA code only when globally required AND enabled for the user
                 try {
                     verificationService.generateAndSendCode(user.getEmail(), VerificationCode.CodeType.LOGIN);
                     log.info("2FA code sent to: {} (2FA is enabled)", user.getEmail());
@@ -277,7 +276,7 @@ public class AuthController {
             }
 
             // Validate 2FA code if provided (only when 2FA is enabled)
-            if (twoFactorEnabled && request.getVerificationCode() != null) {
+            if (enforceTwoFactor && request.getVerificationCode() != null) {
                 boolean isValid = verificationService.verifyCode(
                         user.getEmail(),
                         request.getVerificationCode(),
@@ -293,7 +292,7 @@ public class AuthController {
                     ));
                 }
                 log.info("2FA code validated for user: {}", user.getUsername());
-            } else if (!twoFactorEnabled && request.getVerificationCode() != null) {
+            } else if (!enforceTwoFactor && request.getVerificationCode() != null) {
                 // User provided a code but 2FA is disabled - ignore it and proceed
                 log.debug("Verification code provided but 2FA is disabled for user: {}, proceeding without code", user.getUsername());
             }

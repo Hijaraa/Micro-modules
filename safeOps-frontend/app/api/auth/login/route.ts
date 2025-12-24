@@ -53,42 +53,7 @@ export async function POST(request: NextRequest) {
 
     const data = await response.json()
 
-    // Check if 2FA is required (successful response but requires 2FA)
-    if (response.ok && data.requiresTwoFactor) {
-      return NextResponse.json({
-        requiresTwoFactor: true,
-        message: data.message,
-        email: data.email,
-        codeLength: data.codeLength,
-        rateLimited: data.rateLimited || false,
-      }, { status: 200 })
-    }
-
     if (!response.ok) {
-      // Handle Spring Boot error response
-      // If it's an email verification error, pass through the verification details
-      if (data.requiresVerification || data.error === "Email not verified" || data.field === "email") {
-        return NextResponse.json({
-          error: data.error || "Email not verified",
-          message: data.message || "Please verify your email to continue.",
-          requiresVerification: true,
-          isOldAccount: data.isOldAccount || false,
-          email: data.email,
-          codeEndpoint: data.codeEndpoint,
-          verifyEndpoint: data.verifyEndpoint,
-        }, { status: response.status })
-      }
-
-      // If it's a verification code error, return it so user can retry
-      if (data.field === "verificationCode" || data.error?.toLowerCase().includes("verification")) {
-        return NextResponse.json({
-          error: data.error || "Invalid verification code",
-          message: data.message || "The verification code is incorrect or has expired.",
-          requiresTwoFactor: true, // Keep showing verification form
-          email: data.email,
-        }, { status: response.status })
-      }
-      
       const errorMessage = data.error || data.message || "Login failed"
       return NextResponse.json(
         { error: errorMessage },

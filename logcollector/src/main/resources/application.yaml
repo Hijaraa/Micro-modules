@@ -17,8 +17,8 @@ spring:
   mail:
     host: ${MAIL_HOST:smtp.gmail.com}
     port: ${MAIL_PORT:587}
-    username: ${MAIL_USERNAME:salaheddinemchich@gmail.com}
-    password: ${MAIL_PASSWORD:sbxzprfjzuemswfl}   # Gmail App Password (no spaces)
+    username: ${MAIL_USERNAME:}
+    password: ${MAIL_PASSWORD:}
     properties:
       mail:
         smtp:
@@ -72,6 +72,9 @@ management:
   endpoint:
     health:
       show-details: always
+  health:
+    mail:
+      enabled: false
   prometheus:
     metrics:
       export:
@@ -105,12 +108,12 @@ app:
   name: SafeOps LogMiner
 
   mail:
-    from: ${APP_MAIL_FROM:salaheddinemchich@gmail.com}   # FIXED → must match Gmail SMTP
+    from: ${APP_MAIL_FROM:}
 
   # Security Configuration
   security:
-    email-verification-required: ${EMAIL_VERIFICATION_REQUIRED:true}
-    two-factor-required: ${TWO_FACTOR_REQUIRED:true}
+    email-verification-required: ${EMAIL_VERIFICATION_REQUIRED:false}
+    two-factor-required: ${TWO_FACTOR_REQUIRED:false}
     jwt:
       secret: ${JWT_SECRET:6b3f53c3f23f19bb1a9f9a87060159b20993e7bbf4aaf49dbb8c303c962e1475}
       expiration: ${JWT_EXPIRATION:86400000}
@@ -126,7 +129,7 @@ app:
   # GitLab Configuration
   gitlab:
     api-url: https://gitlab.com/api/v4
-    token: ${GITLAB_TOKEN:glpat-0FLRzHn6NChHeNU5zuN3oG86MQp1OmJmeGxoCw.01.120p6y7e7}
+    token: ${GITLAB_TOKEN:glpat-tu76CCkXIoBbnguGlWJaGW86MQp1OmpkZWRnCw.01.120buz906}
     webhook-secret: ${GITLAB_WEBHOOK_SECRET:my_super_secret_token_12345}
 
   # Jenkins Configuration

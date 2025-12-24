@@ -29,6 +29,11 @@ public class VerificationService {
     private final SecureRandom random = new SecureRandom();
 
     /**
+     * Lightweight status holder for email sending attempts.
+     */
+    public record VerificationSendResult(String code, boolean emailSent, String failureReason) {}
+
+    /**
      * Génère et envoie un code de vérification
      * 
      * Rate limiting: Ne permet pas d'envoyer un nouveau code dans les 60 secondes suivant le dernier envoi
@@ -38,6 +43,18 @@ public class VerificationService {
      * @return Le code généré
      */
     public String generateAndSendCode(String email, VerificationCode.CodeType type) {
+        VerificationSendResult result = generateAndSendCodeWithStatus(email, type);
+        if (!result.emailSent()) {
+            log.warn("Verification email not sent to {} (type: {}). Reason: {}", email, type, result.failureReason());
+        }
+        return result.code();
+    }
+
+    /**
+     * Generate and attempt to send a verification code, but never fail the caller if the email send fails.
+     * This keeps the code stored so the frontend can display it in dev environments.
+     */
+    public VerificationSendResult generateAndSendCodeWithStatus(String email, VerificationCode.CodeType type) {
         try {
             log.debug("Generating verification code for: {} (type: {})", email, type);
             
@@ -85,17 +102,15 @@ public class VerificationService {
             verificationCodeRepository.save(verificationCode);
             log.debug("Verification code saved to database for: {}", email);
 
-            // Envoyer par email
+            // Envoyer par email (best effort)
             try {
                 emailService.sendVerificationCode(email, code, type);
+                log.info("✓ Verification code generated and sent for: {} (type: {})", email, type);
+                return new VerificationSendResult(code, true, null);
             } catch (Exception e) {
                 log.error("Failed to send email, but code is saved. Code: {}", code, e);
-                // En dev mode, on continue même si l'email échoue
-                throw e;
+                return new VerificationSendResult(code, false, e.getMessage());
             }
-
-            log.info("✓ Verification code generated and sent for: {} (type: {})", email, type);
-            return code;
         } catch (RuntimeException e) {
             // Re-throw rate limiting exceptions
             throw e;
