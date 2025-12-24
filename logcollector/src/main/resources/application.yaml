@@ -100,9 +100,6 @@ logging:
     org.apache.coyote: INFO
     root: INFO
 
-  file:
-    name: logs/demo-application.log
-
 # Custom Application Properties
 app:
   name: SafeOps LogMiner
