@@ -178,3 +178,15 @@
 [01:32:56.222] Server  LOG      ○ Compiling /dashboard/logs/[id] ...
 [01:33:08.013] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/logs/694c40790575d31bbdaf7a97 color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/logs/[id]","o":"http://localhost:3000/dashboard/logs/694c40790575d31bbdaf7a97","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1766604936501}
 [01:33:08.148] Server  ERROR   Setup check failed with status: 403
+[01:35:27.395] Server  ERROR   Setup check failed with status: 403
+[01:35:27.427] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/logs color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/logs","o":"http://localhost:3000/dashboard/logs","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1766605076006}
+[01:35:30.541] Server  ERROR   Setup check failed with status: 403
+[01:35:30.573] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/logs/collect color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/logs/collect","o":"http://localhost:3000/dashboard/logs/collect","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1766605079182}
+[01:35:31.708] Browser WARN    Jenkins jobs endpoint not available, returning empty array
+[01:35:32.052] Browser WARN    Jenkins jobs endpoint not available, returning empty array
+[01:35:57.332] Server  ERROR   Setup check failed with status: 403
+[01:35:57.345] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/webhooks color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/webhooks","o":"http://localhost:3000/dashboard/webhooks","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1766605106001}
+[01:41:21.643] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/webhooks/events color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/webhooks/events","o":"http://localhost:3000/dashboard/webhooks/events","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1766605428945}
+[01:41:22.024] Server  ERROR   Setup check failed with status: 403
+[01:42:25.137] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard/logs/694c42b43c9ec34ed707c3a9 color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard/logs/[id]","o":"http://localhost:3000/dashboard/logs/694c42b43c9ec34ed707c3a9","sdkn":"@vercel/analytics/next","sdkv":"1.5.0","sv":"0.1.3","ts":1766605493746}
+[01:42:25.446] Server  ERROR   Setup check failed with status: 403

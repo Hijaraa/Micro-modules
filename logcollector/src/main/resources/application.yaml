@@ -122,7 +122,7 @@ app:
   # GitHub Configuration
   github:
     api-url: https://api.github.com
-    token: ${GITHUB_TOKEN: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}
+    token: ${GITHUB_TOKEN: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}
     webhook-secret: ${GITHUB_WEBHOOK_SECRET:my_super_secret_token_12345}
     rate-limit: 5000
 

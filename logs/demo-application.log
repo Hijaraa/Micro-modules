@@ -1300,3 +1300,363 @@ Caused by: java.net.ConnectException: Connection refused: getsockopt
 2025-12-24 20:35:37.128 [parallel-2] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
 2025-12-24 20:35:37.131 [parallel-2] INFO com.safeops.api_gateway.filter.ClientIpGatewayFilterFactory - 🌐 Client IP extracted: 127.0.0.1 for http://localhost:9090/api/logs/694c40790575d31bbdaf7a97 (Remote: 0:0:0:0:0:0:0:1)
 2025-12-24 20:35:37.265 [reactor-http-nio-3] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [1379037f-234] Completed 200 OK
+2025-12-24 20:37:56.008 [reactor-http-nio-2] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [3b9f777a-235] HTTP OPTIONS "/api/logs?page=0&size=20&sortBy=startedAt&direction=DESC"
+2025-12-24 20:37:56.014 [reactor-http-nio-3] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [389a8e6d-236] HTTP OPTIONS "/api/logs?page=0&size=20&sortBy=startedAt&direction=DESC"
+2025-12-24 20:37:56.017 [parallel-3] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 20:37:56.018 [parallel-4] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 20:37:56.023 [parallel-3] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [389a8e6d-236] Completed 200 OK
+2025-12-24 20:37:56.024 [parallel-4] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [3b9f777a-235] Completed 200 OK
+2025-12-24 20:37:56.026 [reactor-http-nio-3] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [389a8e6d-237] HTTP GET "/api/logs?page=0&size=20&sortBy=startedAt&direction=DESC"
+2025-12-24 20:37:56.029 [parallel-1] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 20:37:56.032 [parallel-1] INFO com.safeops.api_gateway.filter.ClientIpGatewayFilterFactory - 🌐 Client IP extracted: 127.0.0.1 for http://localhost:9090/api/logs?page=0&size=20&sortBy=startedAt&direction=DESC (Remote: 0:0:0:0:0:0:0:1)
+2025-12-24 20:37:56.069 [reactor-http-nio-1] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [1d1b4778-238] HTTP GET "/api/setup/check"
+2025-12-24 20:37:56.071 [reactor-http-nio-2] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [b1b60567-239] HTTP GET "/api/auth/me"
+2025-12-24 20:37:56.071 [parallel-2] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 20:37:56.072 [parallel-3] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 20:37:56.075 [parallel-3] INFO com.safeops.api_gateway.filter.ClientIpGatewayFilterFactory - 🌐 Client IP extracted: ::1 for http://localhost:9090/api/auth/me (Remote: 0:0:0:0:0:0:0:1)
+2025-12-24 20:37:56.079 [parallel-2] INFO com.safeops.api_gateway.filter.ClientIpGatewayFilterFactory - 🌐 Client IP extracted: 127.0.0.1 for http://localhost:9090/api/setup/check (Remote: 0:0:0:0:0:0:0:1)
+2025-12-24 20:37:56.152 [reactor-http-nio-1] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [1d1b4778-238] Completed 403 FORBIDDEN
+2025-12-24 20:37:56.305 [reactor-http-nio-2] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [b1b60567-239] Completed 200 OK
+2025-12-24 20:37:56.525 [reactor-http-nio-1] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [1d1b4778-240] HTTP GET "/api/auth/me"
+2025-12-24 20:37:56.529 [parallel-4] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 20:37:56.537 [parallel-4] INFO com.safeops.api_gateway.filter.ClientIpGatewayFilterFactory - 🌐 Client IP extracted: ::1 for http://localhost:9090/api/auth/me (Remote: 0:0:0:0:0:0:0:1)
+2025-12-24 20:37:56.637 [reactor-http-nio-1] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [1d1b4778-240] Completed 200 OK
+2025-12-24 20:37:56.842 [reactor-http-nio-2] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [3b9f777a-241] HTTP GET "/api/logs?page=0&size=20&sortBy=startedAt&direction=DESC"
+2025-12-24 20:37:56.844 [reactor-http-nio-3] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [389a8e6d-237] Completed 200 OK
+2025-12-24 20:37:56.847 [parallel-1] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 20:37:56.849 [parallel-1] INFO com.safeops.api_gateway.filter.ClientIpGatewayFilterFactory - 🌐 Client IP extracted: 127.0.0.1 for http://localhost:9090/api/logs?page=0&size=20&sortBy=startedAt&direction=DESC (Remote: 0:0:0:0:0:0:0:1)
+2025-12-24 20:37:56.908 [reactor-http-nio-2] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [3b9f777a-241] Completed 200 OK
+2025-12-24 20:37:59.234 [reactor-http-nio-1] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [1d1b4778-242] HTTP GET "/api/setup/check"
+2025-12-24 20:37:59.238 [parallel-2] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 20:37:59.243 [parallel-2] INFO com.safeops.api_gateway.filter.ClientIpGatewayFilterFactory - 🌐 Client IP extracted: 127.0.0.1 for http://localhost:9090/api/setup/check (Remote: 0:0:0:0:0:0:0:1)
+2025-12-24 20:37:59.267 [reactor-http-nio-2] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [b1b60567-243] HTTP GET "/api/auth/me"
+2025-12-24 20:37:59.269 [parallel-3] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 20:37:59.270 [parallel-3] INFO com.safeops.api_gateway.filter.ClientIpGatewayFilterFactory - 🌐 Client IP extracted: ::1 for http://localhost:9090/api/auth/me (Remote: 0:0:0:0:0:0:0:1)
+2025-12-24 20:37:59.293 [reactor-http-nio-1] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [1d1b4778-242] Completed 403 FORBIDDEN
+2025-12-24 20:37:59.350 [reactor-http-nio-2] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [b1b60567-243] Completed 200 OK
+2025-12-24 20:37:59.410 [reactor-http-nio-1] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [1d1b4778-244] HTTP GET "/api/auth/me"
+2025-12-24 20:37:59.411 [parallel-4] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 20:37:59.414 [parallel-4] INFO com.safeops.api_gateway.filter.ClientIpGatewayFilterFactory - 🌐 Client IP extracted: ::1 for http://localhost:9090/api/auth/me (Remote: 0:0:0:0:0:0:0:1)
+2025-12-24 20:37:59.418 [reactor-http-nio-2] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [3b9f777a-245] HTTP OPTIONS "/api/logs/jenkins/jobs"
+2025-12-24 20:37:59.420 [reactor-http-nio-3] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [389a8e6d-246] HTTP OPTIONS "/api/logs/jenkins/jobs"
+2025-12-24 20:37:59.421 [parallel-1] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 20:37:59.422 [parallel-1] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [3b9f777a-245] Completed 200 OK
+2025-12-24 20:37:59.426 [parallel-2] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 20:37:59.432 [parallel-2] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [389a8e6d-246] Completed 200 OK
+2025-12-24 20:37:59.440 [reactor-http-nio-3] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [389a8e6d-247] HTTP GET "/api/logs/jenkins/jobs"
+2025-12-24 20:37:59.443 [parallel-3] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 20:37:59.448 [parallel-3] INFO com.safeops.api_gateway.filter.ClientIpGatewayFilterFactory - 🌐 Client IP extracted: 127.0.0.1 for http://localhost:9090/api/logs/jenkins/jobs (Remote: 0:0:0:0:0:0:0:1)
+2025-12-24 20:37:59.596 [reactor-http-nio-1] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [1d1b4778-244] Completed 200 OK
+2025-12-24 20:38:00.369 [reactor-http-nio-2] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [3b9f777a-248] HTTP GET "/api/logs/jenkins/jobs"
+2025-12-24 20:38:00.369 [parallel-4] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 20:38:00.374 [parallel-4] INFO com.safeops.api_gateway.filter.ClientIpGatewayFilterFactory - 🌐 Client IP extracted: 127.0.0.1 for http://localhost:9090/api/logs/jenkins/jobs (Remote: 0:0:0:0:0:0:0:1)
+2025-12-24 20:38:00.399 [reactor-http-nio-3] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [389a8e6d-247] Completed 503 SERVICE_UNAVAILABLE
+2025-12-24 20:38:00.709 [reactor-http-nio-2] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [3b9f777a-248] Completed 503 SERVICE_UNAVAILABLE
+2025-12-24 20:38:26.040 [reactor-http-nio-1] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [77b0a70f-249] HTTP GET "/api/setup/check"
+2025-12-24 20:38:26.042 [parallel-1] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 20:38:26.043 [parallel-1] INFO com.safeops.api_gateway.filter.ClientIpGatewayFilterFactory - 🌐 Client IP extracted: 127.0.0.1 for http://localhost:9090/api/setup/check (Remote: 0:0:0:0:0:0:0:1)
+2025-12-24 20:38:26.080 [reactor-http-nio-1] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [77b0a70f-249] Completed 403 FORBIDDEN
+2025-12-24 20:38:26.106 [reactor-http-nio-2] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [bc73b11f-250] HTTP GET "/api/auth/me"
+2025-12-24 20:38:26.107 [parallel-2] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 20:38:26.110 [parallel-2] INFO com.safeops.api_gateway.filter.ClientIpGatewayFilterFactory - 🌐 Client IP extracted: ::1 for http://localhost:9090/api/auth/me (Remote: 0:0:0:0:0:0:0:1)
+2025-12-24 20:38:26.160 [reactor-http-nio-2] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [bc73b11f-250] Completed 200 OK
+2025-12-24 20:38:26.182 [reactor-http-nio-3] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [10c1bfc2-251] HTTP OPTIONS "/api/webhooks/config"
+2025-12-24 20:38:26.183 [reactor-http-nio-4] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [98830747-252] HTTP OPTIONS "/api/webhooks/config/urls"
+2025-12-24 20:38:26.189 [reactor-http-nio-1] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [b893e5ec-253] HTTP OPTIONS "/api/webhooks/config"
+2025-12-24 20:38:26.192 [parallel-3] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 20:38:26.193 [parallel-4] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 20:38:26.193 [reactor-http-nio-2] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [3a709820-254] HTTP OPTIONS "/api/webhooks/config/urls"
+2025-12-24 20:38:26.193 [parallel-1] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 20:38:26.193 [parallel-3] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [10c1bfc2-251] Completed 200 OK
+2025-12-24 20:38:26.194 [parallel-2] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 20:38:26.196 [parallel-2] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [3a709820-254] Completed 200 OK
+2025-12-24 20:38:26.197 [parallel-4] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [98830747-252] Completed 200 OK
+2025-12-24 20:38:26.206 [parallel-1] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [b893e5ec-253] Completed 200 OK
+2025-12-24 20:38:26.218 [reactor-http-nio-1] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [b893e5ec-255] HTTP GET "/api/webhooks/config"
+2025-12-24 20:38:26.221 [reactor-http-nio-4] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [98830747-256] HTTP GET "/api/webhooks/config/urls"
+2025-12-24 20:38:26.237 [parallel-3] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 20:38:26.238 [parallel-4] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 20:38:26.242 [parallel-4] INFO com.safeops.api_gateway.filter.ClientIpGatewayFilterFactory - 🌐 Client IP extracted: 127.0.0.1 for http://localhost:9090/api/webhooks/config/urls (Remote: 0:0:0:0:0:0:0:1)
+2025-12-24 20:38:26.245 [parallel-3] INFO com.safeops.api_gateway.filter.ClientIpGatewayFilterFactory - 🌐 Client IP extracted: 127.0.0.1 for http://localhost:9090/api/webhooks/config (Remote: 0:0:0:0:0:0:0:1)
+2025-12-24 20:38:26.260 [reactor-http-nio-1] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [77b0a70f-257] HTTP GET "/api/auth/me"
+2025-12-24 20:38:26.274 [parallel-1] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 20:38:26.278 [parallel-1] INFO com.safeops.api_gateway.filter.ClientIpGatewayFilterFactory - 🌐 Client IP extracted: ::1 for http://localhost:9090/api/auth/me (Remote: 0:0:0:0:0:0:0:1)
+2025-12-24 20:38:26.346 [reactor-http-nio-1] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [b893e5ec-255] Completed 200 OK
+2025-12-24 20:38:26.346 [reactor-http-nio-4] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [98830747-256] Completed 200 OK
+2025-12-24 20:38:26.360 [reactor-http-nio-1] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [b893e5ec-258] HTTP GET "/api/webhooks/config/urls"
+2025-12-24 20:38:26.361 [reactor-http-nio-4] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [98830747-259] HTTP GET "/api/webhooks/config"
+2025-12-24 20:38:26.362 [parallel-2] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 20:38:26.362 [parallel-3] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 20:38:26.368 [parallel-2] INFO com.safeops.api_gateway.filter.ClientIpGatewayFilterFactory - 🌐 Client IP extracted: 127.0.0.1 for http://localhost:9090/api/webhooks/config/urls (Remote: 0:0:0:0:0:0:0:1)
+2025-12-24 20:38:26.369 [parallel-3] INFO com.safeops.api_gateway.filter.ClientIpGatewayFilterFactory - 🌐 Client IP extracted: 127.0.0.1 for http://localhost:9090/api/webhooks/config (Remote: 0:0:0:0:0:0:0:1)
+2025-12-24 20:38:26.393 [reactor-http-nio-1] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [77b0a70f-257] Completed 200 OK
+2025-12-24 20:38:26.412 [reactor-http-nio-1] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [b893e5ec-258] Completed 200 OK
+2025-12-24 20:38:26.437 [reactor-http-nio-4] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [98830747-259] Completed 200 OK
+2025-12-24 20:43:39.345 [reactor-http-nio-1] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [92c691e7-260] HTTP POST "/api/webhooks/github"
+2025-12-24 20:43:39.563 [parallel-4] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 20:43:39.659 [parallel-4] INFO com.safeops.api_gateway.filter.ClientIpGatewayFilterFactory - 🌐 Client IP extracted: 140.82.115.25 for http://0b250ac82d63.ngrok-free.app/api/webhooks/github (Remote: 0:0:0:0:0:0:0:1)
+2025-12-24 20:43:40.888 [reactor-http-nio-3] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [529e43d2-261] HTTP POST "/api/webhooks/github"
+2025-12-24 20:43:40.894 [parallel-1] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 20:43:40.898 [parallel-1] INFO com.safeops.api_gateway.filter.ClientIpGatewayFilterFactory - 🌐 Client IP extracted: 140.82.115.252 for http://0b250ac82d63.ngrok-free.app/api/webhooks/github (Remote: 0:0:0:0:0:0:0:1)
+2025-12-24 20:43:41.091 [reactor-http-nio-1] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [5c5a8139-262] HTTP POST "/api/webhooks/github"
+2025-12-24 20:43:41.096 [parallel-2] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 20:43:41.105 [parallel-2] INFO com.safeops.api_gateway.filter.ClientIpGatewayFilterFactory - 🌐 Client IP extracted: 140.82.115.9 for http://0b250ac82d63.ngrok-free.app/api/webhooks/github (Remote: 0:0:0:0:0:0:0:1)
+2025-12-24 20:43:41.384 [reactor-http-nio-3] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [a49eaad8-263] HTTP POST "/api/webhooks/github"
+2025-12-24 20:43:41.390 [parallel-3] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 20:43:41.392 [parallel-3] INFO com.safeops.api_gateway.filter.ClientIpGatewayFilterFactory - 🌐 Client IP extracted: 140.82.115.174 for http://0b250ac82d63.ngrok-free.app/api/webhooks/github (Remote: 0:0:0:0:0:0:0:1)
+2025-12-24 20:43:41.820 [reactor-http-nio-1] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [5c5a8139-262] Completed 200 OK
+2025-12-24 20:43:41.826 [reactor-http-nio-1] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [92c691e7-260] Completed 200 OK
+2025-12-24 20:43:41.878 [reactor-http-nio-3] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [a49eaad8-263] Completed 200 OK
+2025-12-24 20:43:41.880 [reactor-http-nio-3] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [529e43d2-261] Completed 200 OK
+2025-12-24 20:43:43.514 [reactor-http-nio-1] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [0e676fb0-264] HTTP POST "/api/webhooks/github"
+2025-12-24 20:43:43.516 [parallel-4] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 20:43:43.518 [parallel-4] INFO com.safeops.api_gateway.filter.ClientIpGatewayFilterFactory - 🌐 Client IP extracted: 140.82.115.148 for http://0b250ac82d63.ngrok-free.app/api/webhooks/github (Remote: 0:0:0:0:0:0:0:1)
+2025-12-24 20:43:43.592 [reactor-http-nio-1] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [0e676fb0-264] Completed 200 OK
+2025-12-24 20:43:43.726 [reactor-http-nio-2] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [f12cd95d-265] HTTP POST "/api/webhooks/github"
+2025-12-24 20:43:43.726 [parallel-1] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 20:43:43.727 [parallel-1] INFO com.safeops.api_gateway.filter.ClientIpGatewayFilterFactory - 🌐 Client IP extracted: 140.82.115.118 for http://0b250ac82d63.ngrok-free.app/api/webhooks/github (Remote: 0:0:0:0:0:0:0:1)
+2025-12-24 20:43:43.830 [reactor-http-nio-2] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [f12cd95d-265] Completed 200 OK
+2025-12-24 20:43:48.953 [reactor-http-nio-3] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [77b04ade-266] HTTP OPTIONS "/api/webhooks/events/groups"
+2025-12-24 20:43:48.957 [reactor-http-nio-4] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [59ed1438-267] HTTP OPTIONS "/api/webhooks/events/groups"
+2025-12-24 20:43:48.959 [parallel-2] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 20:43:48.969 [parallel-2] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [77b04ade-266] Completed 200 OK
+2025-12-24 20:43:48.979 [reactor-http-nio-3] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [77b04ade-268] HTTP GET "/api/webhooks/events/groups"
+2025-12-24 20:43:48.981 [parallel-3] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 20:43:48.985 [parallel-4] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 20:43:48.990 [parallel-4] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [59ed1438-267] Completed 200 OK
+2025-12-24 20:43:48.992 [parallel-3] INFO com.safeops.api_gateway.filter.ClientIpGatewayFilterFactory - 🌐 Client IP extracted: 127.0.0.1 for http://localhost:9090/api/webhooks/events/groups (Remote: 0:0:0:0:0:0:0:1)
+2025-12-24 20:43:49.923 [reactor-http-nio-1] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [721e4f93-269] HTTP POST "/api/webhooks/github"
+2025-12-24 20:43:49.925 [parallel-1] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 20:43:49.928 [parallel-1] INFO com.safeops.api_gateway.filter.ClientIpGatewayFilterFactory - 🌐 Client IP extracted: 140.82.115.36 for http://0b250ac82d63.ngrok-free.app/api/webhooks/github (Remote: 0:0:0:0:0:0:0:1)
+2025-12-24 20:43:50.055 [reactor-http-nio-3] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [2867e52a-270] HTTP POST "/api/webhooks/github"
+2025-12-24 20:43:50.056 [parallel-2] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 20:43:50.059 [reactor-http-nio-2] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [293b42f3-271] HTTP POST "/api/webhooks/github"
+2025-12-24 20:43:50.060 [parallel-3] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 20:43:50.072 [parallel-2] INFO com.safeops.api_gateway.filter.ClientIpGatewayFilterFactory - 🌐 Client IP extracted: 140.82.115.252 for http://0b250ac82d63.ngrok-free.app/api/webhooks/github (Remote: 0:0:0:0:0:0:0:1)
+2025-12-24 20:43:50.073 [reactor-http-nio-4] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [73af5af9-272] HTTP POST "/api/webhooks/github"
+2025-12-24 20:43:50.075 [parallel-4] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 20:43:50.075 [parallel-3] INFO com.safeops.api_gateway.filter.ClientIpGatewayFilterFactory - 🌐 Client IP extracted: 140.82.115.89 for http://0b250ac82d63.ngrok-free.app/api/webhooks/github (Remote: 0:0:0:0:0:0:0:1)
+2025-12-24 20:43:50.076 [parallel-4] INFO com.safeops.api_gateway.filter.ClientIpGatewayFilterFactory - 🌐 Client IP extracted: 140.82.115.82 for http://0b250ac82d63.ngrok-free.app/api/webhooks/github (Remote: 0:0:0:0:0:0:0:1)
+2025-12-24 20:43:50.437 [reactor-http-nio-2] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [5819eb26-273] HTTP GET "/api/setup/check"
+2025-12-24 20:43:50.457 [parallel-1] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 20:43:50.475 [parallel-1] INFO com.safeops.api_gateway.filter.ClientIpGatewayFilterFactory - 🌐 Client IP extracted: 127.0.0.1 for http://localhost:9090/api/setup/check (Remote: 0:0:0:0:0:0:0:1)
+2025-12-24 20:43:50.658 [reactor-http-nio-2] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [5819eb26-273] Completed 403 FORBIDDEN
+2025-12-24 20:43:50.851 [reactor-http-nio-3] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [2867e52a-270] Completed 200 OK
+2025-12-24 20:43:51.804 [reactor-http-nio-1] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [721e4f93-269] Completed 200 OK
+2025-12-24 20:43:51.805 [reactor-http-nio-4] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [73af5af9-272] Completed 200 OK
+2025-12-24 20:43:51.804 [reactor-http-nio-2] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [293b42f3-271] Completed 200 OK
+2025-12-24 20:43:52.384 [reactor-http-nio-3] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [77b04ade-268] Completed 200 OK
+2025-12-24 20:43:52.392 [reactor-http-nio-3] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [77b04ade-274] HTTP GET "/api/webhooks/events/groups"
+2025-12-24 20:43:52.399 [parallel-2] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 20:43:52.407 [parallel-2] INFO com.safeops.api_gateway.filter.ClientIpGatewayFilterFactory - 🌐 Client IP extracted: 127.0.0.1 for http://localhost:9090/api/webhooks/events/groups (Remote: 0:0:0:0:0:0:0:1)
+2025-12-24 20:43:52.583 [reactor-http-nio-4] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [22ca54da-275] HTTP POST "/api/webhooks/github"
+2025-12-24 20:43:52.585 [parallel-3] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 20:43:52.586 [parallel-3] INFO com.safeops.api_gateway.filter.ClientIpGatewayFilterFactory - 🌐 Client IP extracted: 140.82.115.248 for http://0b250ac82d63.ngrok-free.app/api/webhooks/github (Remote: 0:0:0:0:0:0:0:1)
+2025-12-24 20:43:52.660 [reactor-http-nio-3] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [77b04ade-274] Completed 200 OK
+2025-12-24 20:43:52.675 [reactor-http-nio-3] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [77b04ade-276] HTTP GET "/api/webhooks/events/groups"
+2025-12-24 20:43:52.676 [parallel-4] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 20:43:52.678 [parallel-4] INFO com.safeops.api_gateway.filter.ClientIpGatewayFilterFactory - 🌐 Client IP extracted: 127.0.0.1 for http://localhost:9090/api/webhooks/events/groups (Remote: 0:0:0:0:0:0:0:1)
+2025-12-24 20:43:52.710 [reactor-http-nio-1] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [65f6bdd4-277] HTTP POST "/api/webhooks/github"
+2025-12-24 20:43:52.713 [parallel-1] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 20:43:52.715 [parallel-1] INFO com.safeops.api_gateway.filter.ClientIpGatewayFilterFactory - 🌐 Client IP extracted: 140.82.115.82 for http://0b250ac82d63.ngrok-free.app/api/webhooks/github (Remote: 0:0:0:0:0:0:0:1)
+2025-12-24 20:43:52.885 [reactor-http-nio-3] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [77b04ade-276] Completed 200 OK
+2025-12-24 20:43:53.348 [reactor-http-nio-4] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [22ca54da-275] Completed 200 OK
+2025-12-24 20:43:53.449 [reactor-http-nio-1] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [65f6bdd4-277] Completed 200 OK
+2025-12-24 20:44:02.465 [reactor-http-nio-2] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [e74c9ec1-278] HTTP POST "/api/webhooks/github"
+2025-12-24 20:44:02.466 [parallel-2] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 20:44:02.469 [parallel-2] INFO com.safeops.api_gateway.filter.ClientIpGatewayFilterFactory - 🌐 Client IP extracted: 140.82.115.100 for http://0b250ac82d63.ngrok-free.app/api/webhooks/github (Remote: 0:0:0:0:0:0:0:1)
+2025-12-24 20:44:02.477 [reactor-http-nio-3] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [d23c9d43-279] HTTP POST "/api/webhooks/github"
+2025-12-24 20:44:02.479 [parallel-3] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 20:44:02.480 [parallel-3] INFO com.safeops.api_gateway.filter.ClientIpGatewayFilterFactory - 🌐 Client IP extracted: 140.82.115.0 for http://0b250ac82d63.ngrok-free.app/api/webhooks/github (Remote: 0:0:0:0:0:0:0:1)
+2025-12-24 20:44:02.534 [reactor-http-nio-3] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [d23c9d43-279] Completed 200 OK
+2025-12-24 20:44:02.541 [reactor-http-nio-2] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [e74c9ec1-278] Completed 200 OK
+2025-12-24 20:44:02.701 [reactor-http-nio-4] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [ddcbc357-280] HTTP POST "/api/webhooks/github"
+2025-12-24 20:44:02.702 [parallel-4] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 20:44:02.704 [parallel-4] INFO com.safeops.api_gateway.filter.ClientIpGatewayFilterFactory - 🌐 Client IP extracted: 140.82.115.252 for http://0b250ac82d63.ngrok-free.app/api/webhooks/github (Remote: 0:0:0:0:0:0:0:1)
+2025-12-24 20:44:02.758 [reactor-http-nio-4] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [ddcbc357-280] Completed 200 OK
+2025-12-24 20:44:02.782 [reactor-http-nio-1] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [6552566c-281] HTTP POST "/api/webhooks/github"
+2025-12-24 20:44:02.783 [parallel-1] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 20:44:02.784 [parallel-1] INFO com.safeops.api_gateway.filter.ClientIpGatewayFilterFactory - 🌐 Client IP extracted: 140.82.115.251 for http://0b250ac82d63.ngrok-free.app/api/webhooks/github (Remote: 0:0:0:0:0:0:0:1)
+2025-12-24 20:44:02.865 [reactor-http-nio-1] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [6552566c-281] Completed 200 OK
+2025-12-24 20:44:05.177 [reactor-http-nio-2] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [d156ec47-282] HTTP POST "/api/webhooks/github"
+2025-12-24 20:44:05.179 [parallel-2] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 20:44:05.183 [parallel-2] INFO com.safeops.api_gateway.filter.ClientIpGatewayFilterFactory - 🌐 Client IP extracted: 140.82.115.100 for http://0b250ac82d63.ngrok-free.app/api/webhooks/github (Remote: 0:0:0:0:0:0:0:1)
+2025-12-24 20:44:05.225 [reactor-http-nio-2] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [d156ec47-282] Completed 200 OK
+2025-12-24 20:44:05.285 [reactor-http-nio-3] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [e2c45902-283] HTTP POST "/api/webhooks/github"
+2025-12-24 20:44:05.285 [parallel-3] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 20:44:05.285 [parallel-3] INFO com.safeops.api_gateway.filter.ClientIpGatewayFilterFactory - 🌐 Client IP extracted: 140.82.115.10 for http://0b250ac82d63.ngrok-free.app/api/webhooks/github (Remote: 0:0:0:0:0:0:0:1)
+2025-12-24 20:44:05.325 [reactor-http-nio-3] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [e2c45902-283] Completed 200 OK
+2025-12-24 20:44:11.402 [reactor-http-nio-4] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [cd15fc3f-284] HTTP POST "/api/webhooks/github"
+2025-12-24 20:44:11.403 [parallel-4] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 20:44:11.403 [parallel-4] INFO com.safeops.api_gateway.filter.ClientIpGatewayFilterFactory - 🌐 Client IP extracted: 140.82.115.154 for http://0b250ac82d63.ngrok-free.app/api/webhooks/github (Remote: 0:0:0:0:0:0:0:1)
+2025-12-24 20:44:11.447 [reactor-http-nio-4] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [cd15fc3f-284] Completed 200 OK
+2025-12-24 20:44:11.458 [reactor-http-nio-1] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [2a6caa94-285] HTTP POST "/api/webhooks/github"
+2025-12-24 20:44:11.459 [parallel-1] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 20:44:11.459 [parallel-1] INFO com.safeops.api_gateway.filter.ClientIpGatewayFilterFactory - 🌐 Client IP extracted: 140.82.115.46 for http://0b250ac82d63.ngrok-free.app/api/webhooks/github (Remote: 0:0:0:0:0:0:0:1)
+2025-12-24 20:44:11.493 [reactor-http-nio-1] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [2a6caa94-285] Completed 200 OK
+2025-12-24 20:44:11.529 [reactor-http-nio-2] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [08a2d98e-286] HTTP POST "/api/webhooks/github"
+2025-12-24 20:44:11.530 [parallel-2] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 20:44:11.531 [parallel-2] INFO com.safeops.api_gateway.filter.ClientIpGatewayFilterFactory - 🌐 Client IP extracted: 140.82.115.250 for http://0b250ac82d63.ngrok-free.app/api/webhooks/github (Remote: 0:0:0:0:0:0:0:1)
+2025-12-24 20:44:11.566 [reactor-http-nio-2] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [08a2d98e-286] Completed 200 OK
+2025-12-24 20:44:11.617 [reactor-http-nio-3] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [0d045f6a-287] HTTP POST "/api/webhooks/github"
+2025-12-24 20:44:11.617 [parallel-3] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 20:44:11.618 [parallel-3] INFO com.safeops.api_gateway.filter.ClientIpGatewayFilterFactory - 🌐 Client IP extracted: 140.82.115.117 for http://0b250ac82d63.ngrok-free.app/api/webhooks/github (Remote: 0:0:0:0:0:0:0:1)
+2025-12-24 20:44:11.690 [reactor-http-nio-3] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [0d045f6a-287] Completed 200 OK
+2025-12-24 20:44:29.831 [reactor-http-nio-4] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [ea7100e0-288] HTTP OPTIONS "/api/webhooks/events/groups"
+2025-12-24 20:44:29.833 [parallel-4] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 20:44:29.835 [parallel-4] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [ea7100e0-288] Completed 200 OK
+2025-12-24 20:44:29.838 [reactor-http-nio-4] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [ea7100e0-289] HTTP GET "/api/webhooks/events/groups"
+2025-12-24 20:44:29.840 [parallel-1] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 20:44:29.845 [parallel-1] INFO com.safeops.api_gateway.filter.ClientIpGatewayFilterFactory - 🌐 Client IP extracted: 127.0.0.1 for http://localhost:9090/api/webhooks/events/groups (Remote: 0:0:0:0:0:0:0:1)
+2025-12-24 20:44:29.951 [reactor-http-nio-4] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [ea7100e0-289] Completed 200 OK
+2025-12-24 20:44:33.522 [reactor-http-nio-4] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [ea7100e0-290] HTTP OPTIONS "/api/webhooks/events/groups/github_salaheddinemchich_safeops-test-webhook_20492862367?platform=GITHUB_ACTIONS"
+2025-12-24 20:44:33.523 [parallel-2] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 20:44:33.524 [parallel-2] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [ea7100e0-290] Completed 200 OK
+2025-12-24 20:44:33.525 [reactor-http-nio-4] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [ea7100e0-291] HTTP GET "/api/webhooks/events/groups/github_salaheddinemchich_safeops-test-webhook_20492862367?platform=GITHUB_ACTIONS"
+2025-12-24 20:44:33.528 [parallel-3] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 20:44:33.529 [parallel-3] INFO com.safeops.api_gateway.filter.ClientIpGatewayFilterFactory - 🌐 Client IP extracted: 127.0.0.1 for http://localhost:9090/api/webhooks/events/groups/github_salaheddinemchich_safeops-test-webhook_20492862367?platform=GITHUB_ACTIONS (Remote: 0:0:0:0:0:0:0:1)
+2025-12-24 20:44:33.664 [reactor-http-nio-4] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [ea7100e0-291] Completed 200 OK
+2025-12-24 20:44:33.667 [reactor-http-nio-4] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [ea7100e0-292] HTTP OPTIONS "/api/webhooks/events/groups/github_actions_salaheddinemchich_safeops-test-webhook_individual_eacd2d50-e100-11f0-8743-40ecdc31c586?platform=GITHUB_ACTIONS"
+2025-12-24 20:44:33.667 [parallel-4] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 20:44:33.668 [parallel-4] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [ea7100e0-292] Completed 200 OK
+2025-12-24 20:44:33.670 [reactor-http-nio-4] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [ea7100e0-293] HTTP GET "/api/webhooks/events/groups/github_actions_salaheddinemchich_safeops-test-webhook_individual_eacd2d50-e100-11f0-8743-40ecdc31c586?platform=GITHUB_ACTIONS"
+2025-12-24 20:44:33.673 [parallel-1] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 20:44:33.675 [parallel-1] INFO com.safeops.api_gateway.filter.ClientIpGatewayFilterFactory - 🌐 Client IP extracted: 127.0.0.1 for http://localhost:9090/api/webhooks/events/groups/github_actions_salaheddinemchich_safeops-test-webhook_individual_eacd2d50-e100-11f0-8743-40ecdc31c586?platform=GITHUB_ACTIONS (Remote: 0:0:0:0:0:0:0:1)
+2025-12-24 20:44:33.740 [reactor-http-nio-4] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [ea7100e0-293] Completed 200 OK
+2025-12-24 20:44:33.744 [reactor-http-nio-4] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [ea7100e0-294] HTTP OPTIONS "/api/webhooks/events/groups/github_actions_salaheddinemchich_safeops-test-webhook_individual_eabf4aa0-e100-11f0-877a-0489f05fc043?platform=GITHUB_ACTIONS"
+2025-12-24 20:44:33.745 [parallel-2] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 20:44:33.746 [parallel-2] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [ea7100e0-294] Completed 200 OK
+2025-12-24 20:44:33.748 [reactor-http-nio-4] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [ea7100e0-295] HTTP GET "/api/webhooks/events/groups/github_actions_salaheddinemchich_safeops-test-webhook_individual_eabf4aa0-e100-11f0-877a-0489f05fc043?platform=GITHUB_ACTIONS"
+2025-12-24 20:44:33.748 [parallel-3] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 20:44:33.750 [parallel-3] INFO com.safeops.api_gateway.filter.ClientIpGatewayFilterFactory - 🌐 Client IP extracted: 127.0.0.1 for http://localhost:9090/api/webhooks/events/groups/github_actions_salaheddinemchich_safeops-test-webhook_individual_eabf4aa0-e100-11f0-877a-0489f05fc043?platform=GITHUB_ACTIONS (Remote: 0:0:0:0:0:0:0:1)
+2025-12-24 20:44:33.814 [reactor-http-nio-4] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [ea7100e0-295] Completed 200 OK
+2025-12-24 20:44:33.817 [reactor-http-nio-4] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [ea7100e0-296] HTTP OPTIONS "/api/webhooks/events/groups/github_actions_salaheddinemchich_safeops-test-webhook_individual_eabbe266-e100-11f0-9e50-4a74a660b518?platform=GITHUB_ACTIONS"
+2025-12-24 20:44:33.818 [parallel-4] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 20:44:33.820 [parallel-4] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [ea7100e0-296] Completed 200 OK
+2025-12-24 20:44:33.826 [reactor-http-nio-4] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [ea7100e0-297] HTTP GET "/api/webhooks/events/groups/github_actions_salaheddinemchich_safeops-test-webhook_individual_eabbe266-e100-11f0-9e50-4a74a660b518?platform=GITHUB_ACTIONS"
+2025-12-24 20:44:33.827 [parallel-1] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 20:44:33.829 [parallel-1] INFO com.safeops.api_gateway.filter.ClientIpGatewayFilterFactory - 🌐 Client IP extracted: 127.0.0.1 for http://localhost:9090/api/webhooks/events/groups/github_actions_salaheddinemchich_safeops-test-webhook_individual_eabbe266-e100-11f0-9e50-4a74a660b518?platform=GITHUB_ACTIONS (Remote: 0:0:0:0:0:0:0:1)
+2025-12-24 20:44:33.893 [reactor-http-nio-4] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [ea7100e0-297] Completed 200 OK
+2025-12-24 20:44:33.895 [reactor-http-nio-4] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [ea7100e0-298] HTTP OPTIONS "/api/webhooks/events/groups/github_actions_salaheddinemchich_safeops-test-webhook_individual_e6fd3990-e100-11f0-95a2-8a954dce9b12?platform=GITHUB_ACTIONS"
+2025-12-24 20:44:33.896 [parallel-2] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 20:44:33.897 [parallel-2] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [ea7100e0-298] Completed 200 OK
+2025-12-24 20:44:33.898 [reactor-http-nio-4] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [ea7100e0-299] HTTP GET "/api/webhooks/events/groups/github_actions_salaheddinemchich_safeops-test-webhook_individual_e6fd3990-e100-11f0-95a2-8a954dce9b12?platform=GITHUB_ACTIONS"
+2025-12-24 20:44:33.899 [parallel-3] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 20:44:33.899 [parallel-3] INFO com.safeops.api_gateway.filter.ClientIpGatewayFilterFactory - 🌐 Client IP extracted: 127.0.0.1 for http://localhost:9090/api/webhooks/events/groups/github_actions_salaheddinemchich_safeops-test-webhook_individual_e6fd3990-e100-11f0-95a2-8a954dce9b12?platform=GITHUB_ACTIONS (Remote: 0:0:0:0:0:0:0:1)
+2025-12-24 20:44:33.944 [reactor-http-nio-4] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [ea7100e0-299] Completed 200 OK
+2025-12-24 20:44:33.948 [reactor-http-nio-4] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [ea7100e0-300] HTTP OPTIONS "/api/webhooks/events/groups/github_actions_salaheddinemchich_safeops-test-webhook_individual_e563f1d2-e100-11f0-83bd-4f610f03d407?platform=GITHUB_ACTIONS"
+2025-12-24 20:44:33.948 [parallel-4] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 20:44:33.949 [parallel-4] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [ea7100e0-300] Completed 200 OK
+2025-12-24 20:44:33.951 [reactor-http-nio-4] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [ea7100e0-301] HTTP GET "/api/webhooks/events/groups/github_actions_salaheddinemchich_safeops-test-webhook_individual_e563f1d2-e100-11f0-83bd-4f610f03d407?platform=GITHUB_ACTIONS"
+2025-12-24 20:44:33.952 [parallel-1] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 20:44:33.953 [parallel-1] INFO com.safeops.api_gateway.filter.ClientIpGatewayFilterFactory - 🌐 Client IP extracted: 127.0.0.1 for http://localhost:9090/api/webhooks/events/groups/github_actions_salaheddinemchich_safeops-test-webhook_individual_e563f1d2-e100-11f0-83bd-4f610f03d407?platform=GITHUB_ACTIONS (Remote: 0:0:0:0:0:0:0:1)
+2025-12-24 20:44:34.011 [reactor-http-nio-4] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [ea7100e0-301] Completed 200 OK
+2025-12-24 20:44:34.015 [reactor-http-nio-4] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [ea7100e0-302] HTTP OPTIONS "/api/webhooks/events/groups/github_actions_salaheddinemchich_safeops-test-webhook_individual_e567cc80-e100-11f0-8275-fc44d3a3ae73?platform=GITHUB_ACTIONS"
+2025-12-24 20:44:34.016 [parallel-2] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 20:44:34.017 [parallel-2] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [ea7100e0-302] Completed 200 OK
+2025-12-24 20:44:34.019 [reactor-http-nio-4] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [ea7100e0-303] HTTP GET "/api/webhooks/events/groups/github_actions_salaheddinemchich_safeops-test-webhook_individual_e567cc80-e100-11f0-8275-fc44d3a3ae73?platform=GITHUB_ACTIONS"
+2025-12-24 20:44:34.020 [parallel-3] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 20:44:34.023 [parallel-3] INFO com.safeops.api_gateway.filter.ClientIpGatewayFilterFactory - 🌐 Client IP extracted: 127.0.0.1 for http://localhost:9090/api/webhooks/events/groups/github_actions_salaheddinemchich_safeops-test-webhook_individual_e567cc80-e100-11f0-8275-fc44d3a3ae73?platform=GITHUB_ACTIONS (Remote: 0:0:0:0:0:0:0:1)
+2025-12-24 20:44:34.081 [reactor-http-nio-4] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [ea7100e0-303] Completed 200 OK
+2025-12-24 20:44:34.085 [reactor-http-nio-4] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [ea7100e0-304] HTTP OPTIONS "/api/webhooks/events/groups/github_actions_salaheddinemchich_safeops-test-webhook_individual_e55f6810-e100-11f0-94b1-dbfff9a86638?platform=GITHUB_ACTIONS"
+2025-12-24 20:44:34.087 [parallel-4] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 20:44:34.091 [parallel-4] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [ea7100e0-304] Completed 200 OK
+2025-12-24 20:44:34.093 [reactor-http-nio-4] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [ea7100e0-305] HTTP GET "/api/webhooks/events/groups/github_actions_salaheddinemchich_safeops-test-webhook_individual_e55f6810-e100-11f0-94b1-dbfff9a86638?platform=GITHUB_ACTIONS"
+2025-12-24 20:44:34.093 [parallel-1] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 20:44:34.095 [parallel-1] INFO com.safeops.api_gateway.filter.ClientIpGatewayFilterFactory - 🌐 Client IP extracted: 127.0.0.1 for http://localhost:9090/api/webhooks/events/groups/github_actions_salaheddinemchich_safeops-test-webhook_individual_e55f6810-e100-11f0-94b1-dbfff9a86638?platform=GITHUB_ACTIONS (Remote: 0:0:0:0:0:0:0:1)
+2025-12-24 20:44:34.166 [reactor-http-nio-4] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [ea7100e0-305] Completed 200 OK
+2025-12-24 20:44:34.169 [reactor-http-nio-4] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [ea7100e0-306] HTTP OPTIONS "/api/webhooks/events/groups/github_actions_salaheddinemchich_safeops-test-webhook_individual_e55c78b2-e100-11f0-9e67-9fccf44d4dd2?platform=GITHUB_ACTIONS"
+2025-12-24 20:44:34.170 [parallel-2] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 20:44:34.175 [parallel-2] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [ea7100e0-306] Completed 200 OK
+2025-12-24 20:44:34.179 [reactor-http-nio-4] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [ea7100e0-307] HTTP GET "/api/webhooks/events/groups/github_actions_salaheddinemchich_safeops-test-webhook_individual_e55c78b2-e100-11f0-9e67-9fccf44d4dd2?platform=GITHUB_ACTIONS"
+2025-12-24 20:44:34.179 [parallel-3] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 20:44:34.181 [parallel-3] INFO com.safeops.api_gateway.filter.ClientIpGatewayFilterFactory - 🌐 Client IP extracted: 127.0.0.1 for http://localhost:9090/api/webhooks/events/groups/github_actions_salaheddinemchich_safeops-test-webhook_individual_e55c78b2-e100-11f0-9e67-9fccf44d4dd2?platform=GITHUB_ACTIONS (Remote: 0:0:0:0:0:0:0:1)
+2025-12-24 20:44:34.255 [reactor-http-nio-4] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [ea7100e0-307] Completed 200 OK
+2025-12-24 20:44:34.263 [reactor-http-nio-4] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [ea7100e0-308] HTTP OPTIONS "/api/webhooks/events/groups/github_actions_salaheddinemchich_safeops-test-webhook_individual_df7c72d0-e100-11f0-8475-cdc0ed2fe93b?platform=GITHUB_ACTIONS"
+2025-12-24 20:44:34.264 [parallel-4] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 20:44:34.265 [parallel-4] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [ea7100e0-308] Completed 200 OK
+2025-12-24 20:44:34.268 [reactor-http-nio-4] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [ea7100e0-309] HTTP GET "/api/webhooks/events/groups/github_actions_salaheddinemchich_safeops-test-webhook_individual_df7c72d0-e100-11f0-8475-cdc0ed2fe93b?platform=GITHUB_ACTIONS"
+2025-12-24 20:44:34.270 [parallel-1] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 20:44:34.275 [parallel-1] INFO com.safeops.api_gateway.filter.ClientIpGatewayFilterFactory - 🌐 Client IP extracted: 127.0.0.1 for http://localhost:9090/api/webhooks/events/groups/github_actions_salaheddinemchich_safeops-test-webhook_individual_df7c72d0-e100-11f0-8475-cdc0ed2fe93b?platform=GITHUB_ACTIONS (Remote: 0:0:0:0:0:0:0:1)
+2025-12-24 20:44:34.362 [reactor-http-nio-4] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [ea7100e0-309] Completed 200 OK
+2025-12-24 20:44:34.367 [reactor-http-nio-4] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [ea7100e0-310] HTTP OPTIONS "/api/webhooks/events/groups/github_actions_salaheddinemchich_safeops-test-webhook_individual_ddafa15c-e100-11f0-8852-b7c8da94cdf2?platform=GITHUB_ACTIONS"
+2025-12-24 20:44:34.369 [parallel-2] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 20:44:34.370 [parallel-2] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [ea7100e0-310] Completed 200 OK
+2025-12-24 20:44:34.378 [reactor-http-nio-4] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [ea7100e0-311] HTTP GET "/api/webhooks/events/groups/github_actions_salaheddinemchich_safeops-test-webhook_individual_ddafa15c-e100-11f0-8852-b7c8da94cdf2?platform=GITHUB_ACTIONS"
+2025-12-24 20:44:34.379 [parallel-3] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 20:44:34.380 [parallel-3] INFO com.safeops.api_gateway.filter.ClientIpGatewayFilterFactory - 🌐 Client IP extracted: 127.0.0.1 for http://localhost:9090/api/webhooks/events/groups/github_actions_salaheddinemchich_safeops-test-webhook_individual_ddafa15c-e100-11f0-8852-b7c8da94cdf2?platform=GITHUB_ACTIONS (Remote: 0:0:0:0:0:0:0:1)
+2025-12-24 20:44:34.522 [reactor-http-nio-4] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [ea7100e0-311] Completed 200 OK
+2025-12-24 20:44:34.529 [reactor-http-nio-4] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [ea7100e0-312] HTTP OPTIONS "/api/webhooks/events/groups/github_actions_salaheddinemchich_safeops-test-webhook_individual_ddb399b0-e100-11f0-9a22-4866ba4302c7?platform=GITHUB_ACTIONS"
+2025-12-24 20:44:34.531 [parallel-4] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 20:44:34.533 [parallel-4] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [ea7100e0-312] Completed 200 OK
+2025-12-24 20:44:34.538 [reactor-http-nio-4] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [ea7100e0-313] HTTP GET "/api/webhooks/events/groups/github_actions_salaheddinemchich_safeops-test-webhook_individual_ddb399b0-e100-11f0-9a22-4866ba4302c7?platform=GITHUB_ACTIONS"
+2025-12-24 20:44:34.542 [parallel-1] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 20:44:34.543 [parallel-1] INFO com.safeops.api_gateway.filter.ClientIpGatewayFilterFactory - 🌐 Client IP extracted: 127.0.0.1 for http://localhost:9090/api/webhooks/events/groups/github_actions_salaheddinemchich_safeops-test-webhook_individual_ddb399b0-e100-11f0-9a22-4866ba4302c7?platform=GITHUB_ACTIONS (Remote: 0:0:0:0:0:0:0:1)
+2025-12-24 20:44:34.612 [reactor-http-nio-4] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [ea7100e0-313] Completed 200 OK
+2025-12-24 20:44:34.615 [reactor-http-nio-4] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [ea7100e0-314] HTTP OPTIONS "/api/webhooks/events/groups/github_actions_salaheddinemchich_safeops-test-webhook_individual_dda5b700-e100-11f0-8929-e3626c4ff22a?platform=GITHUB_ACTIONS"
+2025-12-24 20:44:34.616 [parallel-2] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 20:44:34.618 [parallel-2] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [ea7100e0-314] Completed 200 OK
+2025-12-24 20:44:34.627 [reactor-http-nio-4] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [ea7100e0-315] HTTP GET "/api/webhooks/events/groups/github_actions_salaheddinemchich_safeops-test-webhook_individual_dda5b700-e100-11f0-8929-e3626c4ff22a?platform=GITHUB_ACTIONS"
+2025-12-24 20:44:34.628 [parallel-3] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 20:44:34.629 [parallel-3] INFO com.safeops.api_gateway.filter.ClientIpGatewayFilterFactory - 🌐 Client IP extracted: 127.0.0.1 for http://localhost:9090/api/webhooks/events/groups/github_actions_salaheddinemchich_safeops-test-webhook_individual_dda5b700-e100-11f0-8929-e3626c4ff22a?platform=GITHUB_ACTIONS (Remote: 0:0:0:0:0:0:0:1)
+2025-12-24 20:44:34.694 [reactor-http-nio-4] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [ea7100e0-315] Completed 200 OK
+2025-12-24 20:44:34.698 [reactor-http-nio-4] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [ea7100e0-316] HTTP OPTIONS "/api/webhooks/events/groups/github_actions_salaheddinemchich_safeops-test-webhook_individual_dda2892c-e100-11f0-9f9f-ae408b1accb2?platform=GITHUB_ACTIONS"
+2025-12-24 20:44:34.700 [parallel-4] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 20:44:34.700 [parallel-4] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [ea7100e0-316] Completed 200 OK
+2025-12-24 20:44:34.707 [reactor-http-nio-4] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [ea7100e0-317] HTTP GET "/api/webhooks/events/groups/github_actions_salaheddinemchich_safeops-test-webhook_individual_dda2892c-e100-11f0-9f9f-ae408b1accb2?platform=GITHUB_ACTIONS"
+2025-12-24 20:44:34.708 [parallel-1] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 20:44:34.711 [parallel-1] INFO com.safeops.api_gateway.filter.ClientIpGatewayFilterFactory - 🌐 Client IP extracted: 127.0.0.1 for http://localhost:9090/api/webhooks/events/groups/github_actions_salaheddinemchich_safeops-test-webhook_individual_dda2892c-e100-11f0-9f9f-ae408b1accb2?platform=GITHUB_ACTIONS (Remote: 0:0:0:0:0:0:0:1)
+2025-12-24 20:44:34.777 [reactor-http-nio-4] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [ea7100e0-317] Completed 200 OK
+2025-12-24 20:44:34.779 [reactor-http-nio-4] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [ea7100e0-318] HTTP OPTIONS "/api/webhooks/events/groups/github_actions_salaheddinemchich_safeops-test-webhook_individual_da1f0140-e100-11f0-80aa-b06d8c57998e?platform=GITHUB_ACTIONS"
+2025-12-24 20:44:34.780 [parallel-2] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 20:44:34.781 [parallel-2] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [ea7100e0-318] Completed 200 OK
+2025-12-24 20:44:34.783 [reactor-http-nio-4] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [ea7100e0-319] HTTP GET "/api/webhooks/events/groups/github_actions_salaheddinemchich_safeops-test-webhook_individual_da1f0140-e100-11f0-80aa-b06d8c57998e?platform=GITHUB_ACTIONS"
+2025-12-24 20:44:34.784 [parallel-3] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 20:44:34.784 [parallel-3] INFO com.safeops.api_gateway.filter.ClientIpGatewayFilterFactory - 🌐 Client IP extracted: 127.0.0.1 for http://localhost:9090/api/webhooks/events/groups/github_actions_salaheddinemchich_safeops-test-webhook_individual_da1f0140-e100-11f0-80aa-b06d8c57998e?platform=GITHUB_ACTIONS (Remote: 0:0:0:0:0:0:0:1)
+2025-12-24 20:44:34.832 [reactor-http-nio-4] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [ea7100e0-319] Completed 200 OK
+2025-12-24 20:44:34.835 [reactor-http-nio-4] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [ea7100e0-320] HTTP OPTIONS "/api/webhooks/events/groups/github_actions_salaheddinemchich_safeops-test-webhook_individual_d8b1cf2c-e100-11f0-9b0a-7f0b978a97ee?platform=GITHUB_ACTIONS"
+2025-12-24 20:44:34.835 [parallel-4] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 20:44:34.836 [parallel-4] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [ea7100e0-320] Completed 200 OK
+2025-12-24 20:44:34.842 [reactor-http-nio-4] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [ea7100e0-321] HTTP GET "/api/webhooks/events/groups/github_actions_salaheddinemchich_safeops-test-webhook_individual_d8b1cf2c-e100-11f0-9b0a-7f0b978a97ee?platform=GITHUB_ACTIONS"
+2025-12-24 20:44:34.843 [parallel-1] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 20:44:34.844 [parallel-1] INFO com.safeops.api_gateway.filter.ClientIpGatewayFilterFactory - 🌐 Client IP extracted: 127.0.0.1 for http://localhost:9090/api/webhooks/events/groups/github_actions_salaheddinemchich_safeops-test-webhook_individual_d8b1cf2c-e100-11f0-9b0a-7f0b978a97ee?platform=GITHUB_ACTIONS (Remote: 0:0:0:0:0:0:0:1)
+2025-12-24 20:44:34.927 [reactor-http-nio-4] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [ea7100e0-321] Completed 200 OK
+2025-12-24 20:44:34.929 [reactor-http-nio-4] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [ea7100e0-322] HTTP OPTIONS "/api/webhooks/events/groups/github_actions_salaheddinemchich_safeops-test-webhook_individual_d77e0a3a-e100-11f0-900f-242a8dc8e68e?platform=GITHUB_ACTIONS"
+2025-12-24 20:44:34.930 [parallel-2] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 20:44:34.931 [parallel-2] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [ea7100e0-322] Completed 200 OK
+2025-12-24 20:44:34.932 [reactor-http-nio-4] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [ea7100e0-323] HTTP GET "/api/webhooks/events/groups/github_actions_salaheddinemchich_safeops-test-webhook_individual_d77e0a3a-e100-11f0-900f-242a8dc8e68e?platform=GITHUB_ACTIONS"
+2025-12-24 20:44:34.933 [parallel-3] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 20:44:34.935 [parallel-3] INFO com.safeops.api_gateway.filter.ClientIpGatewayFilterFactory - 🌐 Client IP extracted: 127.0.0.1 for http://localhost:9090/api/webhooks/events/groups/github_actions_salaheddinemchich_safeops-test-webhook_individual_d77e0a3a-e100-11f0-900f-242a8dc8e68e?platform=GITHUB_ACTIONS (Remote: 0:0:0:0:0:0:0:1)
+2025-12-24 20:44:34.988 [reactor-http-nio-4] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [ea7100e0-323] Completed 200 OK
+2025-12-24 20:44:34.994 [reactor-http-nio-4] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [ea7100e0-324] HTTP OPTIONS "/api/webhooks/events/groups/github_actions_salaheddinemchich_safeops-test-webhook_individual_d8b4e9f0-e100-11f0-8df5-e8e57573dfaf?platform=GITHUB_ACTIONS"
+2025-12-24 20:44:34.995 [parallel-4] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 20:44:34.996 [parallel-4] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [ea7100e0-324] Completed 200 OK
+2025-12-24 20:44:34.999 [reactor-http-nio-4] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [ea7100e0-325] HTTP GET "/api/webhooks/events/groups/github_actions_salaheddinemchich_safeops-test-webhook_individual_d8b4e9f0-e100-11f0-8df5-e8e57573dfaf?platform=GITHUB_ACTIONS"
+2025-12-24 20:44:35.000 [parallel-1] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 20:44:35.001 [parallel-1] INFO com.safeops.api_gateway.filter.ClientIpGatewayFilterFactory - 🌐 Client IP extracted: 127.0.0.1 for http://localhost:9090/api/webhooks/events/groups/github_actions_salaheddinemchich_safeops-test-webhook_individual_d8b4e9f0-e100-11f0-8df5-e8e57573dfaf?platform=GITHUB_ACTIONS (Remote: 0:0:0:0:0:0:0:1)
+2025-12-24 20:44:35.069 [reactor-http-nio-4] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [ea7100e0-325] Completed 200 OK
+2025-12-24 20:44:49.122 [reactor-http-nio-1] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [3fbf02e1-326] HTTP OPTIONS "/api/webhooks/events/694c428b3c9ec34ed707c3a8/collect"
+2025-12-24 20:44:49.126 [parallel-2] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 20:44:49.127 [parallel-2] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [3fbf02e1-326] Completed 200 OK
+2025-12-24 20:44:49.129 [reactor-http-nio-1] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [3fbf02e1-327] HTTP POST "/api/webhooks/events/694c428b3c9ec34ed707c3a8/collect"
+2025-12-24 20:44:49.130 [parallel-3] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 20:44:49.132 [parallel-3] INFO com.safeops.api_gateway.filter.ClientIpGatewayFilterFactory - 🌐 Client IP extracted: 127.0.0.1 for http://localhost:9090/api/webhooks/events/694c428b3c9ec34ed707c3a8/collect (Remote: 0:0:0:0:0:0:0:1)
+2025-12-24 20:44:53.091 [reactor-http-nio-1] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [3fbf02e1-327] Completed 201 CREATED
+2025-12-24 20:44:53.747 [reactor-http-nio-1] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [3fbf02e1-328] HTTP OPTIONS "/api/logs/694c42b43c9ec34ed707c3a9"
+2025-12-24 20:44:53.800 [reactor-http-nio-2] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [ca510881-329] HTTP OPTIONS "/api/logs/694c42b43c9ec34ed707c3a9"
+2025-12-24 20:44:53.803 [parallel-4] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 20:44:53.804 [parallel-4] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [3fbf02e1-328] Completed 200 OK
+2025-12-24 20:44:53.811 [parallel-1] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 20:44:53.813 [parallel-1] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [ca510881-329] Completed 200 OK
+2025-12-24 20:44:53.833 [reactor-http-nio-2] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [ca510881-330] HTTP GET "/api/logs/694c42b43c9ec34ed707c3a9"
+2025-12-24 20:44:53.839 [parallel-2] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 20:44:53.843 [parallel-2] INFO com.safeops.api_gateway.filter.ClientIpGatewayFilterFactory - 🌐 Client IP extracted: 127.0.0.1 for http://localhost:9090/api/logs/694c42b43c9ec34ed707c3a9 (Remote: 0:0:0:0:0:0:0:1)
+2025-12-24 20:44:53.910 [reactor-http-nio-3] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [2debc31d-331] HTTP GET "/api/setup/check"
+2025-12-24 20:44:53.911 [parallel-3] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 20:44:53.912 [parallel-3] INFO com.safeops.api_gateway.filter.ClientIpGatewayFilterFactory - 🌐 Client IP extracted: 127.0.0.1 for http://localhost:9090/api/setup/check (Remote: 0:0:0:0:0:0:0:1)
+2025-12-24 20:44:54.166 [reactor-http-nio-3] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [2debc31d-331] Completed 403 FORBIDDEN
+2025-12-24 20:44:54.314 [reactor-http-nio-2] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [ca510881-330] Completed 200 OK
+2025-12-24 20:44:54.325 [reactor-http-nio-2] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [ca510881-332] HTTP GET "/api/logs/694c42b43c9ec34ed707c3a9"
+2025-12-24 20:44:54.326 [parallel-4] DEBUG org.springframework.web.server.session.DefaultWebSessionManager - Created new WebSession.
+2025-12-24 20:44:54.327 [parallel-4] INFO com.safeops.api_gateway.filter.ClientIpGatewayFilterFactory - 🌐 Client IP extracted: 127.0.0.1 for http://localhost:9090/api/logs/694c42b43c9ec34ed707c3a9 (Remote: 0:0:0:0:0:0:0:1)
+2025-12-24 20:44:54.405 [reactor-http-nio-2] DEBUG org.springframework.web.server.adapter.HttpWebHandlerAdapter - [ca510881-332] Completed 200 OK
