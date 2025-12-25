@@ -12,6 +12,7 @@ import {
   LayoutDashboard,
   Users,
   Settings,
+  Activity,
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
@@ -93,6 +94,12 @@ export default function DashboardLayout({
       href: "/dashboard/logs",
       icon: FileText,
       // Everyone can view logs
+    },
+    {
+      title: "Log Analysis",
+      href: "/dashboard/log-analysis",
+      icon: Activity,
+      // Everyone can run analysis
     },
     {
       title: "Parsed Logs",

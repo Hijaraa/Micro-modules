@@ -9,6 +9,9 @@
 // Gateway runs on port 9090, which forwards to the actual API on port 9091
 export const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:9090"
 
+// Log Analysis microservice (FastAPI) base URL
+export const LOG_ANALYSIS_BASE_URL = process.env.NEXT_PUBLIC_LOG_ANALYSIS_URL || "http://localhost:8000"
+
 // API Endpoints (Spring Boot backend)
 export const API_ENDPOINTS = {
   LOGIN: "/api/auth/login",
