@@ -1,0 +1,104 @@
+{# Curl Pipe Bash Fix Template #}
+{% set original_code = original_code or matched_content %}
+{% set explanation = "Never pipe untrusted scripts directly to bash. Download the script first, verify its checksum, then execute it separately. This prevents execution of malicious code if the download is intercepted or compromised." %}
+
+{# Extract URL and command #}
+{% if "curl" in original_code.lower() %}
+  {% if "|" in original_code %}
+    {% set parts = original_code.split("|") %}
+    {% set curl_part = parts[0].strip() %}
+    {% set script_name = "install.sh" %}
+    
+    {# Simple URL extraction - look for http:// or https:// #}
+    {% if "http://" in curl_part or "https://" in curl_part %}
+      {# Extract URL by finding http/https and taking until space or quote #}
+      {% set url_start = curl_part.find("http") %}
+      {% if url_start >= 0 %}
+        {% set url_part = curl_part[url_start:] %}
+        {% set url_end = url_part.find(" ") %}
+        {% if url_end < 0 %}
+          {% set url_end = url_part.find('"') %}
+        {% endif %}
+        {% if url_end < 0 %}
+          {% set url_end = url_part.find("'") %}
+        {% endif %}
+        {% if url_end < 0 %}
+          {% set script_url = url_part %}
+        {% else %}
+          {% set script_url = url_part[:url_end] %}
+        {% endif %}
+      {% else %}
+        {% set script_url = "<url>" %}
+      {% endif %}
+    {% else %}
+      {% set script_url = "<url>" %}
+    {% endif %}
+    
+    # Download script
+    curl -sSL -o {{ script_name }} {{ script_url }}
+    
+    # Verify checksum (if available)
+    # curl -sSL -o {{ script_name }}.sha256 {{ script_url }}.sha256
+    # sha256sum -c {{ script_name }}.sha256
+    
+    # Execute script
+    bash {{ script_name }}
+  {% else %}
+    # Download script first, then execute
+    curl -sSL -o install.sh <url>
+    bash install.sh
+  {% endif %}
+{% elif "wget" in original_code.lower() %}
+  {% if "|" in original_code %}
+    {% set parts = original_code.split("|") %}
+    {% set wget_part = parts[0].strip() %}
+    {% set script_name = "install.sh" %}
+    
+    {# Extract URL #}
+    {% if "http://" in wget_part or "https://" in wget_part %}
+      {% set url_start = wget_part.find("http") %}
+      {% if url_start >= 0 %}
+        {% set url_part = wget_part[url_start:] %}
+        {% set url_end = url_part.find(" ") %}
+        {% if url_end < 0 %}
+          {% set url_end = url_part.find('"') %}
+        {% endif %}
+        {% if url_end < 0 %}
+          {% set url_end = url_part.find("'") %}
+        {% endif %}
+        {% if url_end < 0 %}
+          {% set script_url = url_part %}
+        {% else %}
+          {% set script_url = url_part[:url_end] %}
+        {% endif %}
+      {% else %}
+        {% set script_url = "<url>" %}
+      {% endif %}
+    {% else %}
+      {% set script_url = "<url>" %}
+    {% endif %}
+    
+    # Download script
+    wget -O {{ script_name }} {{ script_url }}
+    
+    # Verify checksum (if available)
+    # wget -O {{ script_name }}.sha256 {{ script_url }}.sha256
+    # sha256sum -c {{ script_name }}.sha256
+    
+    # Execute script
+    bash {{ script_name }}
+  {% else %}
+    # Download script first, then execute
+    wget -O install.sh <url>
+    bash install.sh
+  {% endif %}
+{% else %}
+  # Replace: <command> | bash
+  # With:
+  # 1. Download script
+  # 2. Verify checksum (if available)
+  # 3. Execute separately
+  curl -sSL -o script.sh <url>
+  bash script.sh
+{% endif %}
+

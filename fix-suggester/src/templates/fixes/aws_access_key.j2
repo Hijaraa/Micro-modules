@@ -1,0 +1,23 @@
+{# AWS Access Key Fix Template #}
+{% set original_code = original_code or matched_content %}
+{% set explanation = "AWS access keys should never be hardcoded in CI/CD workflows. Use GitHub Secrets or AWS IAM roles for secure credential management." %}
+
+{# Extract the variable name if present #}
+{% if "=" in original_code %}
+  {% set var_part = original_code.split("=")[0].strip() %}
+  {% set var_name = var_part.split()[-1] if var_part.split() else "aws_access_key_id" %}
+  {% if "AWS_ACCESS_KEY_ID" in original_code.upper() or "ACCESS_KEY" in original_code.upper() %}
+    {% set secret_name = "AWS_ACCESS_KEY_ID" %}
+  {% elif "AWS_SECRET" in original_code.upper() or "SECRET_KEY" in original_code.upper() %}
+    {% set secret_name = "AWS_SECRET_ACCESS_KEY" %}
+  {% else %}
+    {% set secret_name = "AWS_ACCESS_KEY_ID" %}
+  {% endif %}
+  {{ var_part }} = ${{ "{{ secrets." + secret_name + " }}" }}
+{% else %}
+  # Remove hardcoded AWS key
+  # Use GitHub Secret instead:
+  aws_access_key_id = ${{ "{{ secrets.AWS_ACCESS_KEY_ID }}" }}
+  aws_secret_access_key = ${{ "{{ secrets.AWS_SECRET_ACCESS_KEY }}" }}
+{% endif %}
+

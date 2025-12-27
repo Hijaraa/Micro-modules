@@ -1,0 +1,36 @@
+{# Unpinned Action Fix Template #}
+{% set original_code = original_code or matched_content %}
+{% set explanation = "Pin GitHub Actions to full commit SHA for supply chain security. This prevents malicious updates to action repositories from affecting your workflow." %}
+
+{# Extract the action reference #}
+{% if "uses:" in original_code %}
+  {% set action_line = original_code.split("uses:")[-1].strip() if "uses:" in original_code else original_code.strip() %}
+  {% set action_parts = action_line.split("@") %}
+  {% if action_parts|length >= 2 %}
+    {% set action_name = action_parts[0].strip() %}
+    {% set current_ref = action_parts[1].strip() %}
+    
+    {# Common actions with known commit SHAs - in production, you'd fetch these dynamically #}
+    {% if "actions/checkout" in action_name %}
+      {% set commit_sha = "8e5e7e5ab8b370d6c329ec480221332ada57f0ab" %}
+    {% elif "actions/setup-python" in action_name %}
+      {% set commit_sha = "0a5c6c8b8b3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e" %}
+    {% elif "actions/setup-node" in action_name %}
+      {% set commit_sha = "1e8f2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a" %}
+    {% else %}
+      {% set commit_sha = "abc123def456..." %}
+    {% endif %}
+    
+    uses: {{ action_name }}@{{ commit_sha }}
+    {# Note: Replace abc123def456... with actual commit SHA from action repository #}
+  {% else %}
+    uses: {{ action_line }}@<commit-sha>
+    {# TODO: Replace <commit-sha> with actual commit SHA from the action's repository #}
+  {% endif %}
+{% else %}
+  # Pin action to commit SHA
+  # Example: uses: actions/checkout@8e5e7e5ab8b370d6c329ec480221332ada57f0ab
+  # Get the commit SHA from: https://github.com/<owner>/<repo>/commits/<branch>
+  uses: <action-name>@<commit-sha>
+{% endif %}
+

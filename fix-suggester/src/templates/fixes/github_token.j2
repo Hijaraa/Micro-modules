@@ -1,0 +1,17 @@
+{# GitHub Token Fix Template #}
+{% set original_code = original_code or matched_content %}
+{% set explanation = "Use the built-in GITHUB_TOKEN secret instead of personal access tokens. The GITHUB_TOKEN is automatically provided by GitHub Actions and has appropriate scopes for your workflow." %}
+
+{# Check if it's in a YAML context (GitHub Actions) #}
+{% if ":" in original_code or "token:" in original_code.lower() %}
+  # Replace with built-in GitHub token
+  token: ${{ "{{ secrets.GITHUB_TOKEN }}" }}
+{% elif "=" in original_code %}
+  {% set var_part = original_code.split("=")[0].strip() %}
+  {{ var_part }} = ${{ "{{ secrets.GITHUB_TOKEN }}" }}
+{% else %}
+  # Replace hardcoded GitHub token
+  # Use built-in GITHUB_TOKEN instead:
+  token: ${{ "{{ secrets.GITHUB_TOKEN }}" }}
+{% endif %}
+

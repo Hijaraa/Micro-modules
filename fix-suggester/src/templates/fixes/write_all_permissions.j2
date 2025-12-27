@@ -1,0 +1,28 @@
+{# Write All Permissions Fix Template #}
+{% set original_code = original_code or matched_content %}
+{% set explanation = "Grant only the minimal permissions your workflow needs. Using 'write-all' grants excessive permissions that could be exploited if your workflow is compromised." %}
+
+{# Check the context to determine what permissions are actually needed #}
+{% if "permissions:" in original_code.lower() or "write-all" in original_code.lower() %}
+  # Replace write-all with minimal required permissions
+  permissions:
+    contents: read
+    pull-requests: write
+    issues: write
+  {# 
+  Common permission scopes:
+  - contents: read (for reading repository contents)
+  - pull-requests: write (for creating/updating PRs)
+  - issues: write (for creating/updating issues)
+  - packages: write (for publishing packages)
+  - actions: read (for reading workflow runs)
+  
+  Adjust based on your workflow's actual needs.
+  #}
+{% else %}
+  permissions:
+    contents: read
+    pull-requests: write
+    issues: write
+{% endif %}
+
