@@ -70,6 +70,20 @@ export async function healthCheck(): Promise<HealthStatus> {
   return fetchJson<HealthStatus>("/health", { method: "GET" }, 5000)
 }
 
+export async function getRootStatus(): Promise<{
+  service: string
+  version: string
+  description: string
+  endpoints: Record<string, string>
+}> {
+  return fetchJson<{
+    service: string
+    version: string
+    description: string
+    endpoints: Record<string, string>
+  }>("/", { method: "GET" }, 5000)
+}
+
 export async function scanLog(
   payload: ScanRequest,
   timeoutMs: number = DEFAULT_TIMEOUT_MS

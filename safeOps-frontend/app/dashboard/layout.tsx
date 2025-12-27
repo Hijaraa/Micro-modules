@@ -13,6 +13,7 @@ import {
   Users,
   Settings,
   Activity,
+  Shield,
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
@@ -60,7 +61,10 @@ export default function DashboardLayout({
     
     const checkSetup = async () => {
       try {
-        const setupResponse = await fetch("/api/setup/check")
+        const setupResponse = await fetch("/api/setup/check", {
+          cache: "no-store",
+          signal: AbortSignal.timeout(3000) // 3 second timeout
+        })
         const setupData = await setupResponse.json()
         console.log("Dashboard layout - Setup check result:", setupData)
         
@@ -72,6 +76,18 @@ export default function DashboardLayout({
         }
       } catch (error) {
         console.error("Dashboard layout - Setup check error:", error)
+        // If backend is not available, check if we have a dev token
+        const token = localStorage.getItem("token")
+        if (token && token.includes("dev-token")) {
+          console.log("Dashboard layout - Dev token found, allowing access")
+          setIsInitialized(true)
+          return
+        }
+        // No dev token and backend unavailable - redirect to dev setup
+        console.log("Dashboard layout - Backend unavailable, redirecting to dev setup")
+        setIsInitialized(false)
+        router.push("/dev-setup")
+        return
       }
       // No setup needed and no token - redirect to auth
       console.log("Dashboard layout - No token and setup complete, redirecting to /auth")
@@ -100,6 +116,12 @@ export default function DashboardLayout({
       href: "/dashboard/log-analysis",
       icon: Activity,
       // Everyone can run analysis
+    },
+    {
+      title: "Vulnerability Scan",
+      href: "/dashboard/vulnerability-scan",
+      icon: Shield,
+      // Everyone can scan for vulnerabilities
     },
     {
       title: "Parsed Logs",

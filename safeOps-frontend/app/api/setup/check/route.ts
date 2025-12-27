@@ -49,7 +49,22 @@ export async function GET(request: NextRequest) {
     }, { status: 200 })
   } catch (error) {
     console.error("Setup check error:", error)
-    // On error, assume setup is needed (safer default for first-time setup)
+    // On error, check if it's a connection error
+    // For development: if backend is not available, allow bypassing setup
+    // This allows testing microservices (VulnDetector, FixSuggester) without main backend
+    const isDevMode = process.env.NODE_ENV === "development"
+    if (isDevMode) {
+      console.log("Development mode: Backend unavailable, allowing access without setup")
+      return NextResponse.json(
+        { 
+          needsSetup: false, // Allow access in dev mode
+          error: "Backend unavailable in development mode",
+          message: "Development mode: Access allowed without setup. Backend services (VulnDetector, FixSuggester) can be tested directly."
+        },
+        { status: 200 }
+      )
+    }
+    // Production: assume setup is needed (safer default for first-time setup)
     return NextResponse.json(
       { 
         needsSetup: true, 

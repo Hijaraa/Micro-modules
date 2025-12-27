@@ -12,6 +12,12 @@ export const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || "http://loca
 // Log Analysis microservice (FastAPI) base URL
 export const LOG_ANALYSIS_BASE_URL = process.env.NEXT_PUBLIC_LOG_ANALYSIS_URL || "http://localhost:8000"
 
+// VulnDetector microservice (FastAPI) base URL
+export const VULN_DETECTOR_BASE_URL = process.env.NEXT_PUBLIC_VULN_DETECTOR_URL || "http://localhost:8001"
+
+// FixSuggester microservice (FastAPI) base URL
+export const FIX_SUGGESTER_BASE_URL = process.env.NEXT_PUBLIC_FIX_SUGGESTER_URL || "http://localhost:8002"
+
 // API Endpoints (Spring Boot backend)
 export const API_ENDPOINTS = {
   LOGIN: "/api/auth/login",

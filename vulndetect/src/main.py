@@ -154,6 +154,24 @@ async def get_vulnerabilities(log_id: str, db: Session = Depends(get_db)):
         raise HTTPException(status_code=500, detail=f"Error fetching vulnerabilities: {str(e)}")
 
 
+@app.get("/")
+async def root():
+    """Root endpoint with service information."""
+    return {
+        "service": "VulnDetector",
+        "version": "1.0.0",
+        "description": "Security vulnerability detection service for CI/CD logs",
+        "endpoints": {
+            "POST /scan": "Scan CI/CD log content for vulnerabilities",
+            "GET /rules": "Get all security rules",
+            "GET /vulnerabilities/{log_id}": "Get vulnerabilities for a log ID",
+            "GET /health": "Health check",
+            "GET /docs": "Interactive API documentation (Swagger UI)",
+            "GET /redoc": "Alternative API documentation (ReDoc)"
+        }
+    }
+
+
 @app.get("/health")
 async def health_check():
     """Health check endpoint."""

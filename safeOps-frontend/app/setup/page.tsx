@@ -324,7 +324,10 @@ export default function SetupPage() {
               </Alert>
             </div>
             <Button
-              onClick={() => setCurrentStep("create")}
+              onClick={() => {
+                console.log("Continue Setup clicked, moving to create step")
+                setCurrentStep("create")
+              }}
               className="w-full"
               size="lg"
             >
